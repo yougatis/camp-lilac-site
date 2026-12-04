@@ -1,5 +1,5 @@
 ---
-// Landing page for the 3-Day Mikumi Luxury Safari (US$890 per person, fully inclusive). Rebuilt 4 Dec 2026.
+// Landing page for the 3-Day Mikumi Luxury Safari (US$790 per person, minimum two guests, fully inclusive; price lowered from US$890 on 4 Dec 2026). Rebuilt 4 Dec 2026.
 // Package facts come from Gatis (3–4 Dec 2026): 2 nights in the Mountain View Cabin or a Luxury Mountain View Tent;
 // game drives on days 1 and 2; day 3 is breakfast and the transfer back; day 1 is planned with each guest around their
 // arrival; SGR train tickets, beer and wine included; optional Maasai village visit on day 2 at no extra cost.
@@ -8,12 +8,12 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { reviews, reviewScore, sources } from '../data/reviews';
 
-const PRICE = 890;
+const PRICE = 790;
 const SLUG = '3-day-luxury-safari'; // value sent by the booking form
 const name = '3-Day Mikumi Luxury Safari';
 const title = '3-Day Mikumi Luxury Safari, Everything Included | Camp Lilac';
 const description =
-  'Three days, two nights, US$890 per person with everything included: train tickets, private car, your own 4x4 and guide, lunch at a table under a tree in the park, beer and wine, and a room facing the Mikumi Mountains.';
+  'Three days, two nights, US$790 per person with everything included: train tickets, private car, your own 4x4 and guide, lunch at a table under a tree in the park, beer and wine, and a room facing the Mikumi Mountains.';
 const crumbs = [{ name: 'Safaris', href: '/safaris' }, { name, href: '/luxury-safari' }];
 const bookHref = `/book?safari=${SLUG}&adults=2`;
 const waHref = `${site.whatsapp}?text=${encodeURIComponent('Hello Camp Lilac, I am interested in the 3-Day Mikumi Luxury Safari. My dates: ')}`;
@@ -147,7 +147,8 @@ const included = [
   },
 ];
 const excluded = [
-  'Flights. If you prefer to fly to the Mikumi airstrip, ask us for the fly-in price.',
+  'Flights, if you choose to fly from Zanzibar: about US$160 to US$200 per person each way.',
+  'The ferry between Zanzibar and Dar es Salaam, and a private car from Dar es Salaam if you choose it over the train.',
   'Spirits and cocktails, apart from your welcome drink.',
   'Tips for your guide and the camp team, if you wish to give them.',
   'Travel insurance, visa fees and personal purchases.',
@@ -159,16 +160,22 @@ const steps = [
   { n: '3', t: 'On safari the same afternoon', d: 'No small plane, no day lost on the road. You are among elephants on the day you leave the city.' },
 ];
 
+const routes = [
+  { k: 'Fastest', t: 'Fly from Zanzibar', d: 'A short flight by light aircraft, and we are waiting when you land. The fare depends on the season and the airline.', p: 'About US$160 to US$200 per person each way, added to the package' },
+  { k: 'Included', t: 'Ferry, then the train', d: 'The morning ferry to Dar es Salaam, then the electric train to Morogoro, where your private car is waiting.', p: 'Train tickets are in the package. The ferry is paid separately.' },
+  { k: 'Door to door', t: 'Ferry, then a private car', d: 'The ferry to Dar es Salaam, where a private car collects you and drives you all the way to Mikumi.', p: 'Ask us for the price of the car' },
+];
+
 const picks = reviews.filter((r) => ['Nassima & Karim', 'Famille C.', 'Ursina'].includes(r.name));
 
 const faqs = [
   { q: 'What will we see?', a: 'Mikumi is known for elephants, giraffes, zebras, buffalo, hippos and lions, with impala and wildebeest across the open plains. Leopards and wild dogs live here too, but they are rare, so we never promise them.' },
   { q: 'Is the price really all-inclusive?', a: `Yes. US$${PRICE} per person for two or more guests covers the train, the transfers, the room, every meal, soft drinks, beer and wine, the private vehicle and guide, and all park fees. The short list of what is not included is shown above.` },
-  { q: 'We are staying in Zanzibar. Can we do this?', a: 'Yes. Take the morning ferry or a short flight to Dar es Salaam and we arrange the timing with the train. Many guests add these three days to a beach holiday. The ferry or flight to Dar es Salaam is not included.' },
+  { q: 'We are staying in Zanzibar. Can we do this?', a: 'Yes, and there are three ways. Fly from Zanzibar, which costs about US$160 to US$200 per person each way on top of the package. Take the ferry to Dar es Salaam and then the train, which is included. Or take the ferry and have a private car drive you from Dar es Salaam. We organise whichever you choose; the ferry, the flight and the car from Dar es Salaam are not in the package price.' },
   { q: 'Which room will we have?', a: 'The Mountain View Cabin or a Luxury Mountain View Tent, depending on what is free on your dates. Both face the Mikumi Mountains and have a private bathroom, air conditioning and a private deck.' },
   { q: 'Can we change the plan?', a: 'Yes. The three days above are a starting point. An earlier start, a slower morning, a birthday or honeymoon surprise: tell us and we shape the days around you.' },
   { q: 'When is the best time to come?', a: 'June to October is the dry season, when the grass is short and the animals gather near water. November to February is greener and quieter, with young animals. March to May is the long rains.' },
-  { q: 'How do we book, and what about children or a single traveller?', a: `Send us your dates. We reply ${site.replyTime} with availability, and a deposit holds your room. The US$890 price needs at least two guests travelling together. For one guest the price is different, so ask us and we will send it to you; the same goes for children.` },
+  { q: 'How do we book, and what about children or a single traveller?', a: `Send us your dates. We reply ${site.replyTime} with availability, and a deposit holds your room. The US$790 price needs at least two guests travelling together. For one guest the price is different, so ask us and we will send it to you; the same goes for children.` },
 ];
 
 const schema = [
@@ -351,6 +358,7 @@ const schema = [
         <header class="lx-head">
           <p class="lx-kicker rv">Getting here</p>
           <h2 class="rv rv-d1">The easiest way <em>to a real safari</em></h2>
+          <p class="lx-lede rv rv-d2">From Dar es Salaam it takes three and a half hours, and the train is in the price.</p>
         </header>
         <ol class="lx-steps">
           {steps.map((s, i) => (
@@ -361,7 +369,21 @@ const schema = [
             </li>
           ))}
         </ol>
-        <p class="lx-way-note rv">On a beach holiday in Zanzibar? Take the morning ferry or a short flight to Dar es Salaam and we arrange the rest. Prefer to fly straight to Mikumi? Ask us for the fly-in price.</p>
+        <div class="lx-zan">
+          <p class="lx-kicker rv">Coming from Zanzibar</p>
+          <h3 class="rv rv-d1">Three ways from the beach <em>to the bush</em></h3>
+          <ul class="lx-routes">
+            {routes.map((r, i) => (
+              <li class={`rv rv-d${i + 1}`}>
+                <span>{r.k}</span>
+                <h4>{r.t}</h4>
+                <p>{r.d}</p>
+                <b>{r.p}</b>
+              </li>
+            ))}
+          </ul>
+          <p class="lx-way-note rv">Tell us where you are staying and we organise every step, whichever way you choose.</p>
+        </div>
       </div>
     </section>
 
@@ -570,6 +592,15 @@ const schema = [
   .lx-step-n { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--ink); background: var(--sand); font-family: var(--font-display); font-size: 1.7rem; font-style: italic; margin-bottom: 28px; }
   .lx-steps h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 400; line-height: 1.14; margin: 0 0 12px; }
   .lx-steps p { margin: 0; font-weight: 300; line-height: 1.7; color: var(--ink-soft); max-width: 34ch; }
+  .lx-zan { margin-top: clamp(64px, 8vw, 112px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--rule); }
+  .lx-zan h3 { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 300; line-height: 1.08; margin: 0 0 clamp(32px, 4vw, 52px); }
+  .lx-zan h3 em { color: var(--lilac-deep); }
+  .lx-routes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); }
+  .lx-routes li { background: rgba(244, 240, 232, 0.6); border: 1px solid var(--rule); padding: 30px 28px 32px; display: flex; flex-direction: column; }
+  .lx-routes span { font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lilac-deep); margin-bottom: 16px; }
+  .lx-routes h4 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.1vw, 1.9rem); font-weight: 400; line-height: 1.14; margin: 0 0 12px; }
+  .lx-routes p { margin: 0 0 22px; font-weight: 300; line-height: 1.65; color: var(--ink-soft); }
+  .lx-routes b { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule); font-weight: 400; font-size: 0.92rem; line-height: 1.5; }
   .lx-way-note { margin: clamp(40px, 5vw, 64px) 0 0; font-weight: 300; line-height: 1.7; max-width: 64ch; color: var(--ink-soft); }
 
   /* ───── guests ───── */
@@ -653,6 +684,7 @@ const schema = [
     .lx-steps li { display: grid; grid-template-columns: 60px 1fr; column-gap: 22px; padding-bottom: 36px; }
     .lx-step-n { grid-row: span 2; margin: 0; }
     .lx-steps h3 { align-self: end; margin-top: 6px; }
+    .lx-routes { grid-template-columns: 1fr; }
     .lx-quotes { grid-template-columns: 1fr; }
     .lx-faq summary { padding: 22px 40px 22px 0; }
     .lx-faq details p { padding-right: 0; }
