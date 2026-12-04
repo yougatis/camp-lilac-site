@@ -1,0 +1,272 @@
+---
+// Landing page for the 3-Day Mikumi Luxury Safari (US$890 per person, fully inclusive). Built 4 Dec 2026 for ads.
+// Package facts come from Gatis (3–4 Dec 2026): 2 nights, game drives on days 1 and 2, day 3 is breakfast and the
+// transfer back; day 1 is planned with each guest around their arrival; beer and wine included; optional Maasai
+// village visit on day 2 at no extra cost. The picnic lunch in the park is part of THIS package only.
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Photo from '../components/Photo.astro';
+import Wildlife from '../components/Wildlife.astro';
+import { site } from '../data/site';
+import { reviews, reviewScore } from '../data/reviews';
+import { roomBySlug } from '../data/rooms';
+
+const PRICE = 890;
+const SLUG = '3-day-luxury-safari'; // value sent by the booking form
+const name = '3-Day Mikumi Luxury Safari';
+const title = '3-Day Mikumi Luxury Safari, Fully Inclusive | Camp Lilac';
+const description =
+  'Three days, two nights, US$890 per person: private 4x4 and guide, a chef’s lunch set under a tree in Mikumi National Park, beer and wine included, two nights in a luxury tent.';
+const crumbs = [{ name: 'Safaris', href: '/safaris' }, { name, href: '/luxury-safari' }];
+const bookHref = `/book?safari=${SLUG}&adults=2`;
+const waHref = `${site.whatsapp}?text=${encodeURIComponent('Hello Camp Lilac, I am interested in the 3-Day Mikumi Luxury Safari. My dates: ')}`;
+
+const tent = roomBySlug('luxury-mountain-view-tent')!;
+const cabin = roomBySlug('mountain-view-cabin')!;
+
+const details = [
+  { t: 'A private car waiting for you', d: 'Your driver meets you at Morogoro station with a cold towel. Cold drinks, hot coffee and snacks are already in the car.' },
+  { t: 'A welcome you will remember', d: 'The team greets you at the camp with a song and a cold mimosa, or fresh juice if you prefer.' },
+  { t: 'Your own 4×4 and guide', d: 'The vehicle is yours alone. Stay with the lions as long as you like, and leave a busy sighting for a quiet one.' },
+  { t: 'Lunch under a tree in the park', d: 'A table, a tablecloth, real plates and glasses, and a lunch from our chef in one of the quietest, most beautiful spots in Mikumi.' },
+  { t: 'Drinks at every step', d: 'Coffee, cold soft drinks, beer and wine in the vehicle and at the camp. All included, nothing to sign for.' },
+  { t: 'Binoculars in the vehicle', d: 'They are ready on board, for the moment the lions are resting far out on the plain.' },
+  { t: 'Dinner by the fire', d: 'On your second evening we can set your table next to the fire pit, under the stars.' },
+  { t: 'Coffee where you want it', d: 'In the morning, coffee or tea comes to your room, or you take it in the restaurant facing the Mikumi Mountains.' },
+];
+
+const days = [
+  {
+    title: 'Day 1 — Arrival and your first game drive',
+    text: 'Your private transfer car meets you at Morogoro station, 1.5 hours from Dar es Salaam by SGR train, for the 2-hour drive to Mikumi. We plan this day with you around your arrival time. Arrive early and you can go straight into the park for a welcome picnic and an afternoon game drive. Or come to the camp first: a welcome song, a cold mimosa, time to change, lunch facing the Mikumi Mountains, then your first game drive. Dinner is at the camp.',
+    meals: 'Lunch and dinner, with soft drinks, beer and wine',
+    stay: true,
+  },
+  {
+    title: 'Day 2 — A full day in Mikumi National Park',
+    text: 'Coffee or tea first, then breakfast, and a full day on the Mkata floodplain in your private 4×4: elephant, giraffe, zebra, buffalo, hippo and, with luck, lions. Around midday your guide stops at a quiet spot under a tree, where a table is set for a special lunch from our chef. In the late afternoon you can visit a Maasai village if you would like to; it is included. Back at the camp there is a cold towel, a drink, and dinner by the fire if you want it.',
+    meals: 'Breakfast, lunch in the park and dinner, with soft drinks, beer and wine',
+    stay: true,
+  },
+  {
+    title: 'Day 3 — Breakfast and departure',
+    text: 'A slow breakfast at the camp, then your private transfer back to Morogoro station, with drinks and snacks in the car for the road.',
+    meals: 'Breakfast',
+    stay: false,
+  },
+];
+
+const included = [
+  'Two nights in a Luxury Mountain View Tent: king-size bed or two single beds, private bathroom, private deck and air conditioning',
+  'Private transfers between Morogoro SGR station and the camp, both ways',
+  'Two days of game drives in a private open-roof 4×4, for your group only',
+  'Professional English-speaking driver-guide',
+  'Mikumi National Park entry fees for both safari days',
+  'All meals from lunch on day 1 to breakfast on day 3, including a chef’s lunch in the park',
+  'Soft drinks, coffee, tea, beer and wine at the camp and in the vehicle',
+  'Welcome drink at the camp',
+  'Binoculars to use on your game drives',
+  'Optional Maasai village visit on day 2',
+  'Dinner by the fire on request',
+  'All taxes',
+];
+const excluded = [
+  'SGR train tickets between Dar es Salaam and Morogoro (we book them for you)',
+  'Flights to the Mikumi airstrip or to Dar es Salaam (ask us for the fly-in price)',
+  'Upgrade to the Mountain View Cabin, with its bathtub and wide view of the Mikumi Mountains (ask us for the price)',
+  'Spirits and cocktails',
+  'Tips (guideline US$10 per person per day)',
+  'Personal items, travel insurance and visa fees',
+  'Any government increase in taxes or park fees',
+];
+
+const picks = reviews.filter((r) => ['Nassima & Karim', 'Famille C.', 'Ursina'].includes(r.name));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name,
+  description,
+  image: new URL('/images/wild/jeep-giraffes-1600.jpg', site.url).href,
+  url: `${site.url}/luxury-safari`,
+  touristType: ['Wildlife safari', 'Couples', 'Honeymoon'],
+  itinerary: { '@type': 'ItemList', itemListElement: days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.title, description: d.text })) },
+  provider: { '@id': `${site.url}/#camp` },
+  offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${site.url}${bookHref}`, priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE, priceCurrency: 'USD', unitText: 'per person, fully inclusive' } },
+};
+---
+
+<Base {title} {description} {schema} ogImage="/images/wild/jeep-giraffes-1600.jpg" breadcrumbs={crumbs} dark>
+  <section class="hero hero--inner">
+    <div class="hero-media"><img src="/images/wild/jeep-giraffes-1600.webp" srcset="/images/wild/jeep-giraffes-800.webp 800w, /images/wild/jeep-giraffes-1200.webp 1200w, /images/wild/jeep-giraffes-1600.webp 1600w" sizes="100vw" alt="A Camp Lilac safari jeep stopped beside giraffes in Mikumi National Park" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="wrap hero-content">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="label">3 days · 2 nights · fully inclusive</p>
+        <h1 style="max-width:15ch"><span class="w"><span>3-Day Mikumi&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">Luxury Safari</em></span></h1>
+        <p class="lead">Serengeti-level service without the Serengeti price or the long journey. Your own guide and 4×4, lunch set under a tree in the park, and two nights in a luxury tent facing the Mikumi Mountains.</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn--fill" href={bookHref}>Request your dates</a>
+          <a class="btn btn--light" href={waHref} rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-side"><b>US${PRICE} per person</b>Everything included:<br />park fees, meals, beer and wine</div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap split--aside" style="display:grid">
+      <div class="article">
+        <h2>A luxury safari, 3.5 hours from Dar es Salaam</h2>
+        <p>
+          A luxury safari in Tanzania usually means a long drive north or a small plane, and a bill to match. Mikumi National
+          Park is different: a morning train from Dar es Salaam, a private car, and you are watching elephants the same day.
+        </p>
+        <p>
+          We built this package around the small things that make a safari feel looked after. Our head chef spent 15 years in
+          Serengeti lodges and our manager 10 years in Serengeti hotels, and they run this trip the way they learned there.
+          You pay one price and never reach for your wallet: every meal, every drink and every park fee is in it.
+        </p>
+        <p>
+          The plan below is a starting point. Tell us your arrival time and what you enjoy, and we move things around until it
+          fits you.
+        </p>
+      </div>
+      <aside class="aside">
+        <p class="aside-price"><span>US${PRICE} <small>per person</small></span></p>
+        <ul>
+          <li>3 days, 2 nights</li>
+          <li>For two or more guests (one guest: ask us)</li>
+          <li>Private vehicle and guide</li>
+          <li>Meals, beer, wine and park fees included</li>
+          <li>Starts: Morogoro SGR station</li>
+        </ul>
+        <a class="btn btn--fill" href={bookHref}>Request your dates</a>
+        <p style="margin-top:12px;font-size:0.9rem">Nothing to pay to enquire. We reply {site.replyTime}.<br />or <a href={waHref} rel="noopener">message us on WhatsApp</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <p class="label rv">What makes it luxury</p>
+      <h2 class="rv" style="margin-bottom:40px">The small details</h2>
+      <ul class="lux-grid">
+        {details.map((d, i) => (
+          <li class={`rv rv-d${(i % 4) + 1}`}>
+            <span class="lux-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{d.t}</h3>
+            <p>{d.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap split--aside" style="display:grid">
+      <div class="article">
+        <h2>Your three days</h2>
+        <ol class="itinerary">
+          {days.map((d) => (
+            <li>
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+              <p class="meta"><span>Meals: {d.meals}</span>{d.stay && <><br /><span>Stay: Camp Lilac, Luxury Mountain View Tent, just outside the park</span></>}</p>
+            </li>
+          ))}
+        </ol>
+        <p>
+          Everything here can be changed: an early start instead of a slow breakfast, a second full day in the park, a birthday
+          or honeymoon surprise. Children under 2 cannot join game drives.
+        </p>
+      </div>
+      <aside class="aside">
+        <h3>Coming from Zanzibar?</h3>
+        <p style="font-size:0.95rem">Take the morning ferry or a short flight to Dar es Salaam and we organise the rest: train tickets, pickups and timing. <a href="/safari-from-zanzibar">How it works</a></p>
+        <h3>Prefer to fly in?</h3>
+        <p style="font-size:0.95rem">Light aircraft land at the Mikumi airstrip. Flights are not included; ask us for the fly-in price.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <p class="label rv">Where you sleep</p>
+      <h2 class="rv" style="margin-bottom:40px">Two nights facing the Mikumi Mountains</h2>
+      <div class="lux-rooms">
+        <a class="lux-room rv" href={`/rooms/${tent.slug}`}>
+          <Photo src={tent.images[0]} alt={tent.imageAlt} caption="Included" />
+          <h3>{tent.name}</h3>
+          <p>A luxury tent on a raised wooden deck, with a king-size bed or two single beds, a private bathroom, air conditioning and a private deck looking towards the Mikumi Mountains.</p>
+        </a>
+        <a class="lux-room rv rv-d1" href={`/rooms/${cabin.slug}`}>
+          <Photo src={cabin.images[0]} alt={cabin.imageAlt} caption="Upgrade" />
+          <h3>{cabin.name}</h3>
+          <p>Our best room: a spacious cabin under a grass roof, with a bathtub by the window and the widest view in the camp. Available as an upgrade; ask us for the price.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap lux-incl">
+      <div class="article">
+        <h2>Included in US${PRICE}</h2>
+        <ul>{included.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div class="article">
+        <h2>Not included</h2>
+        <ul>{excluded.map((i) => <li>{i}</li>)}</ul>
+        <p>The price is per person for two or more guests travelling together. Children 4–11 pay half; under 4 stay free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="wrap">
+      <p class="label rv">{reviewScore.score} out of 5 · {reviewScore.count} reviews on {reviewScore.platform}</p>
+      <h2 class="rv" style="margin-bottom:36px">What guests say</h2>
+      <div class="lux-reviews">
+        {picks.map((r, i) => (
+          <blockquote class={`rv rv-d${i + 1}`}>
+            <p>“{r.text}”</p>
+            <footer>{r.name}{r.country && `, ${r.country}`} · {r.platform}, {r.date}</footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wildlife label="On your game drives" title="What lives in Mikumi" pick={['elephants-plain', 'lioness-cubs', 'giraffe-group', 'zebra-line', 'hippo-calf', 'buffalo-herd']} />
+
+  <section class="section on-dark band">
+    <div class="wrap">
+      <h2 class="rv">Three days. US${PRICE}. Everything included.</h2>
+      <p class="lead rv rv-d1">Tell us your dates and how you are arriving. We reply {site.replyTime} with availability and a plan built around you. Nothing to pay to enquire.</p>
+      <div class="btn-row rv rv-d2">
+        <a class="btn btn--fill" href={bookHref}>Request your dates</a>
+        <a class="btn btn--light" href={waHref} rel="noopener">WhatsApp {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lux-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 28px; }
+  .lux-grid li { border-top: 1px solid rgba(16, 38, 58, 0.25); padding-top: 18px; }
+  .lux-n { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--lilac-deep); display: block; margin-bottom: 8px; }
+  .lux-grid h3 { font-size: 1.45rem; line-height: 1.15; margin: 0 0 8px; }
+  .lux-grid p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+  .lux-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .lux-room { display: block; color: inherit; }
+  .lux-rooms h3 { margin: 18px 0 6px; font-size: 1.7rem; }
+  .lux-rooms p { margin: 0; color: var(--ink-soft); }
+  .lux-incl { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .lux-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .lux-reviews blockquote { margin: 0; border-left: 3px solid var(--lilac); padding: 4px 0 4px 22px; }
+  .lux-reviews p { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.35; margin: 0 0 12px; }
+  .lux-reviews footer { font-size: 0.85rem; color: var(--ink-soft); }
+  @media (max-width: 1000px) { .lux-grid { grid-template-columns: repeat(2, 1fr); } .lux-reviews { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .lux-grid, .lux-rooms, .lux-incl { grid-template-columns: 1fr; } .lux-incl { gap: 24px; } }
+</style>
