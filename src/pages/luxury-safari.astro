@@ -2,7 +2,7 @@
 // Landing page for the 3-Day Mikumi Luxury Safari (US$790 per person, minimum two guests, fully inclusive; price lowered from US$890 on 4 Dec 2026). Rebuilt 4 Dec 2026.
 // Package facts come from Gatis (3–4 Dec 2026): 2 nights in the Mountain View Cabin or a Luxury Mountain View Tent;
 // game drives on days 1 and 2; day 3 is breakfast and the transfer back; day 1 is planned with each guest around their
-// arrival; SGR train tickets, beer and wine included; optional Maasai village visit on day 2 at no extra cost.
+// arrival; SGR train and Zanzibar ferry tickets and all drinks at the camp included (only flights are extra); optional Maasai village visit on day 2 at no extra cost.
 // The lunch set in the park belongs to THIS package only. Don't promise a sunset, a specific room, or warm food in the park.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
@@ -13,7 +13,7 @@ const SLUG = '3-day-luxury-safari'; // value sent by the booking form
 const name = '3-Day Mikumi Luxury Safari';
 const title = '3-Day Mikumi Luxury Safari, Everything Included | Camp Lilac';
 const description =
-  'Three days, two nights, US$790 per person with everything included: train tickets, private car, your own 4x4 and guide, lunch at a table under a tree in the park, beer and wine, and a room facing the Mikumi Mountains.';
+  'Three days, two nights, US$790 per person with everything included: train tickets, private car, your own 4x4 and guide, lunch at a table under a tree in the park, all drinks at the camp, and a room facing the Mikumi Mountains.';
 const crumbs = [{ name: 'Safaris', href: '/safaris' }, { name, href: '/luxury-safari' }];
 const bookHref = `/book?safari=${SLUG}&adults=2`;
 const waHref = `${site.whatsapp}?text=${encodeURIComponent('Hello Camp Lilac, I am interested in the 3-Day Mikumi Luxury Safari. My dates: ')}`;
@@ -74,7 +74,7 @@ const care = [
   { t: 'A welcome with a song', d: 'The team greets you at the camp with a song and a cold mimosa, or fresh juice if you prefer.' },
   { t: 'The best vehicle, and it is yours alone', d: 'Our best safari vehicle and one of our best guides. No strangers, no fixed route, no rush.' },
   { t: 'Lunch at a table under a tree', d: 'Not a lunch box on your knees. A set table, in the middle of the park.' },
-  { t: 'Every drink included', d: 'Coffee, soft drinks, beer and wine, at the camp and in the vehicle. Nothing to sign for.' },
+  { t: 'Every drink included', d: 'At the camp, everything from the bar is yours: coffee, soft drinks, beer, wine and more. In the vehicle, cold drinks, beer and wine. Nothing to sign for.' },
   { t: 'Dinner by the fire', d: 'On the evening you choose, we set your table beside the fire pit.' },
   { t: 'Coffee where you want it', d: 'Brought to your room in the morning, or waiting in the restaurant.' },
   { t: 'A plan shaped around you', d: 'Your arrival time, your pace, your occasion. Tell us, and we arrange the days to fit.' },
@@ -94,6 +94,8 @@ const included = [
     h: 'Getting here',
     items: [
       'SGR train tickets between Dar es Salaam and Morogoro, booked for you',
+      'Ferry tickets between Zanzibar and Dar es Salaam, if you start from Zanzibar',
+      'A private car from Dar es Salaam instead of the train, if you prefer it',
       'Your driver waiting at Morogoro station',
       'Private transfer car from the station to Mikumi',
       'Private transfer back to the station on day 3',
@@ -139,7 +141,7 @@ const included = [
       'Dinner on both evenings',
       'Dinner by the fire, on the evening you choose',
       'Breakfast on days 2 and 3',
-      'Soft drinks, beer and wine with every meal',
+      'All drinks at the camp: soft drinks, beer, wine and the bar',
       'Coffee, tea and drinking water all day',
       'Your diet planned for by the chef: tell us in advance',
       'All taxes',
@@ -147,9 +149,7 @@ const included = [
   },
 ];
 const excluded = [
-  'Flights, if you choose to fly from Zanzibar: about US$160 to US$200 per person each way.',
-  'The ferry between Zanzibar and Dar es Salaam, and a private car from Dar es Salaam if you choose it over the train.',
-  'Spirits and cocktails, apart from your welcome drink.',
+  'Flights, if you choose to fly from Zanzibar: about US$150 to US$270 per person each way. This is the only transport that is not in the price.',
   'Tips for your guide and the camp team, if you wish to give them.',
   'Travel insurance, visa fees and personal purchases.',
 ];
@@ -161,17 +161,17 @@ const steps = [
 ];
 
 const routes = [
-  { k: 'Fastest', t: 'Fly from Zanzibar', d: 'A short flight by light aircraft, and we are waiting when you land. The fare depends on the season and the airline.', p: 'About US$160 to US$200 per person each way, added to the package' },
-  { k: 'Included', t: 'Ferry, then the train', d: 'The morning ferry to Dar es Salaam, then the electric train to Morogoro, where your private car is waiting.', p: 'Train tickets are in the package. The ferry is paid separately.' },
-  { k: 'Door to door', t: 'Ferry, then a private car', d: 'The ferry to Dar es Salaam, where a private car collects you and drives you all the way to Mikumi.', p: 'Ask us for the price of the car' },
+  { k: 'Fastest', t: 'Fly from Zanzibar', d: 'A short flight by light aircraft, and we are waiting when you land. The fare depends on the time of day you fly.', p: 'About US$150 to US$270 per person each way, added to the package' },
+  { k: 'Included', t: 'Ferry, then the train', d: 'The morning ferry to Dar es Salaam, then the electric train to Morogoro, where your private car is waiting.', p: 'Ferry and train tickets are both in the package' },
+  { k: 'Included', t: 'Ferry, then a private car', d: 'The ferry to Dar es Salaam, where a private car collects you and drives you all the way to Mikumi.', p: 'Ferry tickets and the private car are both in the package' },
 ];
 
 const picks = reviews.filter((r) => ['Nassima & Karim', 'Famille C.', 'Ursina'].includes(r.name));
 
 const faqs = [
   { q: 'What will we see?', a: 'Mikumi is known for elephants, giraffes, zebras, buffalo, hippos and lions, with impala and wildebeest across the open plains. Leopards and wild dogs live here too, but they are rare, so we never promise them.' },
-  { q: 'Is the price really all-inclusive?', a: `Yes. US$${PRICE} per person for two or more guests covers the train, the transfers, the room, every meal, soft drinks, beer and wine, the private vehicle and guide, and all park fees. The short list of what is not included is shown above.` },
-  { q: 'We are staying in Zanzibar. Can we do this?', a: 'Yes, and there are three ways. Fly from Zanzibar, which costs about US$160 to US$200 per person each way on top of the package. Take the ferry to Dar es Salaam and then the train, which is included. Or take the ferry and have a private car drive you from Dar es Salaam. We organise whichever you choose; the ferry, the flight and the car from Dar es Salaam are not in the package price.' },
+  { q: 'Is the price really all-inclusive?', a: `Yes. US$${PRICE} per person for two or more guests covers the train, the ferry from Zanzibar, the transfers, the room, every meal, every drink at the camp, the private vehicle and guide, and all park fees. The short list of what is not included is shown above.` },
+  { q: 'We are staying in Zanzibar. Can we do this?', a: 'Yes, and there are three ways. Fly from Zanzibar, which costs about US$150 to US$270 per person each way on top of the package, depending on the time of day you fly. Take the ferry to Dar es Salaam and then the train. Or take the ferry and have a private car drive you from Dar es Salaam. The ferry, the train and the car are all in the package price; only the flight is extra. We organise whichever you choose.' },
   { q: 'Which room will we have?', a: 'The Mountain View Cabin or a Luxury Mountain View Tent, depending on what is free on your dates. Both face the Mikumi Mountains and have a private bathroom, air conditioning and a private deck.' },
   { q: 'Can we change the plan?', a: 'Yes. The three days above are a starting point. An earlier start, a slower morning, a birthday or honeymoon surprise: tell us and we shape the days around you.' },
   { q: 'When is the best time to come?', a: 'June to October is the dry season, when the grass is short and the animals gather near water. November to February is greener and quieter, with young animals. March to May is the long rains.' },
