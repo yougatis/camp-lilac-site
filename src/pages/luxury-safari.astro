@@ -38,7 +38,7 @@ const days = [
     moments: [
       { t: 'Morning', d: 'Your driver is waiting at Morogoro station with a cold towel. In the car: cold drinks, hot coffee and something to eat. Two easy hours later you are in Mikumi.' },
       { t: 'Midday', d: 'We plan this part around you. Arrive early and your first lunch is a picnic inside the park. Or come to the camp first: a welcome song, a cold mimosa, time to change, and lunch facing the Mikumi Mountains.' },
-      { t: 'Afternoon', d: 'Your first game drive, in a 4×4 that is yours alone. Elephants on the floodplain, giraffes in the acacias, a cold drink in your hand.' },
+      { t: 'Afternoon', d: 'Your first game drive, in the best safari vehicle in Mikumi, and it is yours alone. Elephants on the floodplain, giraffes in the acacias, a cold drink in your hand.' },
       { t: 'Evening', d: 'Dinner at the camp, a glass of wine, and the quiet of the bush. No road, no town, only the night sounds.' },
     ],
   },
@@ -72,7 +72,7 @@ const days = [
 const care = [
   { t: 'A car waiting, a cold towel in your hand', d: 'Nobody looks for a taxi. Your driver meets you on arrival, and the drinks are already cold.' },
   { t: 'A welcome with a song', d: 'The team greets you at the camp with a song and a cold mimosa, or fresh juice if you prefer.' },
-  { t: 'A 4×4 that is yours alone', d: 'No strangers, no fixed route, no rush. Your guide drives the day you want.' },
+  { t: 'The best vehicle, and it is yours alone', d: 'Our best safari vehicle and one of our best guides. No strangers, no fixed route, no rush.' },
   { t: 'Lunch at a table under a tree', d: 'Not a lunch box on your knees. A set table, in the middle of the park.' },
   { t: 'Every drink included', d: 'Coffee, soft drinks, beer and wine, at the camp and in the vehicle. Nothing to sign for.' },
   { t: 'Dinner by the fire', d: 'On the evening you choose, we set your table beside the fire pit.' },
@@ -104,8 +104,8 @@ const included = [
   {
     h: 'On safari',
     items: [
-      'A private open-roof 4×4, for your group only',
-      'Your own professional English-speaking guide',
+      'Our best open-roof safari 4×4, private, for your group only',
+      'One of our most knowledgeable guides, English-speaking, with you for both days',
       'Afternoon game drive on day 1',
       'Full-day game drive on day 2',
       'Mikumi National Park entry fees for both safari days',
@@ -265,6 +265,31 @@ const schema = [
             </div>
           </article>
         ))}
+      </div>
+    </section>
+
+    <!-- VEHICLE AND GUIDE -->
+    <section class="lx-sec lx-drive">
+      <div class="lx-wrap">
+        <header class="lx-head">
+          <p class="lx-kicker rv">Your vehicle and your guide</p>
+          <h2 class="rv rv-d1">The best seat in Mikumi, <em>and the guide to match</em></h2>
+          <p class="lx-lede rv rv-d2">A safari is only as good as the vehicle you sit in and the person who drives it. This is where most of the difference lies, and it is why this safari costs more than a standard one.</p>
+        </header>
+        <div class="lx-duo">
+          <div class="rv">
+            <span class="lx-duo-k">The vehicle</span>
+            <h3>The best safari vehicle in Mikumi</h3>
+            <p>Many safari vehicles in Mikumi are basic. Yours is not. For this safari we use the best vehicle we have: a proper open-roof 4×4, clean, comfortable and well kept, with room to stand, a clear view from every seat, and cold drinks within reach.</p>
+            <p>It is yours alone for both days. Nobody else is on board, and nobody else decides where it goes.</p>
+          </div>
+          <div class="rv rv-d1">
+            <span class="lx-duo-k">The guide</span>
+            <h3>Our most knowledgeable guides</h3>
+            <p>The guides who lead this safari are our best. They know Mikumi closely: where the lions rest in the heat, which track the elephants take to water, and when to wait quietly instead of driving on.</p>
+            <p>They explain what you are looking at, answer every question, and set the pace of the day to suit you.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -536,6 +561,14 @@ const schema = [
   .lx-day li span { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lilac); padding-top: 6px; }
   .lx-day li p { margin: 0; font-weight: 300; line-height: 1.7; font-size: 1.04rem; opacity: 0.92; }
 
+  /* ───── vehicle and guide ───── */
+  .lx-duo { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+  .lx-duo > div { padding: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 64px) 0 0; }
+  .lx-duo > div + div { padding-left: clamp(24px, 4vw, 64px); padding-right: 0; border-left: 1px solid var(--rule); }
+  .lx-duo-k { display: block; font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lilac-deep); margin-bottom: 18px; }
+  .lx-duo h3 { font-size: clamp(1.8rem, 3vw, 2.7rem); font-weight: 300; line-height: 1.1; margin: 0 0 20px; }
+  .lx-duo p { margin: 0 0 14px; font-weight: 300; line-height: 1.75; color: var(--ink-soft); max-width: 46ch; font-size: 1.04rem; }
+
   /* ───── care rail ───── */
   .lx-rail { list-style: none; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; max-width: 1320px; }
   .lx-rail li { padding: 34px 28px 40px 0; border-top: 1px solid var(--rule); }
@@ -684,6 +717,8 @@ const schema = [
     .lx-steps li { display: grid; grid-template-columns: 60px 1fr; column-gap: 22px; padding-bottom: 36px; }
     .lx-step-n { grid-row: span 2; margin: 0; }
     .lx-steps h3 { align-self: end; margin-top: 6px; }
+    .lx-duo { grid-template-columns: 1fr; }
+    .lx-duo > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: 32px; }
     .lx-routes { grid-template-columns: 1fr; }
     .lx-quotes { grid-template-columns: 1fr; }
     .lx-faq summary { padding: 22px 40px 22px 0; }
