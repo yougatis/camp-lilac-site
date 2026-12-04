@@ -1,272 +1,670 @@
 ---
-// Landing page for the 3-Day Mikumi Luxury Safari (US$890 per person, fully inclusive). Built 4 Dec 2026 for ads.
-// Package facts come from Gatis (3–4 Dec 2026): 2 nights, game drives on days 1 and 2, day 3 is breakfast and the
-// transfer back; day 1 is planned with each guest around their arrival; beer and wine included; optional Maasai
-// village visit on day 2 at no extra cost. The picnic lunch in the park is part of THIS package only.
+// Landing page for the 3-Day Mikumi Luxury Safari (US$890 per person, fully inclusive). Rebuilt 4 Dec 2026.
+// Package facts come from Gatis (3–4 Dec 2026): 2 nights in the Mountain View Cabin or a Luxury Mountain View Tent;
+// game drives on days 1 and 2; day 3 is breakfast and the transfer back; day 1 is planned with each guest around their
+// arrival; SGR train tickets, beer and wine included; optional Maasai village visit on day 2 at no extra cost.
+// The lunch set in the park belongs to THIS package only. Don't promise a sunset, a specific room, or warm food in the park.
 import Base from '../layouts/Base.astro';
-import Crumbs from '../components/Crumbs.astro';
-import Photo from '../components/Photo.astro';
-import Wildlife from '../components/Wildlife.astro';
 import { site } from '../data/site';
-import { reviews, reviewScore } from '../data/reviews';
-import { roomBySlug } from '../data/rooms';
+import { reviews, reviewScore, sources } from '../data/reviews';
 
 const PRICE = 890;
 const SLUG = '3-day-luxury-safari'; // value sent by the booking form
 const name = '3-Day Mikumi Luxury Safari';
-const title = '3-Day Mikumi Luxury Safari, Fully Inclusive | Camp Lilac';
+const title = '3-Day Mikumi Luxury Safari, Everything Included | Camp Lilac';
 const description =
-  'Three days, two nights, US$890 per person: private 4x4 and guide, a chef’s lunch set under a tree in Mikumi National Park, beer and wine included, two nights in a luxury tent.';
+  'Three days, two nights, US$890 per person with everything included: train tickets, private car, your own 4x4 and guide, lunch at a table under a tree in the park, beer and wine, and a room facing the Mikumi Mountains.';
 const crumbs = [{ name: 'Safaris', href: '/safaris' }, { name, href: '/luxury-safari' }];
 const bookHref = `/book?safari=${SLUG}&adults=2`;
 const waHref = `${site.whatsapp}?text=${encodeURIComponent('Hello Camp Lilac, I am interested in the 3-Day Mikumi Luxury Safari. My dates: ')}`;
 
-const tent = roomBySlug('luxury-mountain-view-tent')!;
-const cabin = roomBySlug('mountain-view-cabin')!;
+// Responsive image helper: every photo exists as -800 / -1200 / -1600 .webp
+const set = (p: string, max = 1600) => [800, 1200, 1600, 2000].filter((w) => w <= max).map((w) => `${p}-${w}.webp ${w}w`).join(', ');
 
-const details = [
-  { t: 'A private car waiting for you', d: 'Your driver meets you at Morogoro station with a cold towel. Cold drinks, hot coffee and snacks are already in the car.' },
-  { t: 'A welcome you will remember', d: 'The team greets you at the camp with a song and a cold mimosa, or fresh juice if you prefer.' },
-  { t: 'Your own 4×4 and guide', d: 'The vehicle is yours alone. Stay with the lions as long as you like, and leave a busy sighting for a quiet one.' },
-  { t: 'Lunch under a tree in the park', d: 'A table, a tablecloth, real plates and glasses, and a lunch from our chef in one of the quietest, most beautiful spots in Mikumi.' },
-  { t: 'Drinks at every step', d: 'Coffee, cold soft drinks, beer and wine in the vehicle and at the camp. All included, nothing to sign for.' },
-  { t: 'Binoculars in the vehicle', d: 'They are ready on board, for the moment the lions are resting far out on the plain.' },
-  { t: 'Dinner by the fire', d: 'On your second evening we can set your table next to the fire pit, under the stars.' },
-  { t: 'Coffee where you want it', d: 'In the morning, coffee or tea comes to your room, or you take it in the restaurant facing the Mikumi Mountains.' },
+const glance = [
+  { k: 'Length', v: '3 days, 2 nights' },
+  { k: 'On safari', v: 'Your own 4×4 and guide' },
+  { k: 'From Dar es Salaam', v: '3.5 hours, door to door' },
+  { k: 'Price', v: `US$${PRICE} per person, everything included` },
 ];
 
 const days = [
   {
-    title: 'Day 1 — Arrival and your first game drive',
-    text: 'Your private transfer car meets you at Morogoro station, 1.5 hours from Dar es Salaam by SGR train, for the 2-hour drive to Mikumi. We plan this day with you around your arrival time. Arrive early and you can go straight into the park for a welcome picnic and an afternoon game drive. Or come to the camp first: a welcome song, a cold mimosa, time to change, lunch facing the Mikumi Mountains, then your first game drive. Dinner is at the camp.',
-    meals: 'Lunch and dinner, with soft drinks, beer and wine',
-    stay: true,
+    n: '01',
+    title: 'Arrive, and straight into the wild',
+    img: '/images/wild/safari-hero',
+    alt: 'A Camp Lilac safari vehicle among zebras in Mikumi National Park',
+    w: 1536, h: 1024,
+    moments: [
+      { t: 'Morning', d: 'Your driver is waiting at Morogoro station with a cold towel. In the car: cold drinks, hot coffee and something to eat. Two easy hours later you are in Mikumi.' },
+      { t: 'Midday', d: 'We plan this part around you. Arrive early and your first lunch is a picnic inside the park. Or come to the camp first: a welcome song, a cold mimosa, time to change, and lunch facing the Mikumi Mountains.' },
+      { t: 'Afternoon', d: 'Your first game drive, in a 4×4 that is yours alone. Elephants on the floodplain, giraffes in the acacias, a cold drink in your hand.' },
+      { t: 'Evening', d: 'Dinner at the camp, a glass of wine, and the quiet of the bush. No road, no town, only the night sounds.' },
+    ],
   },
   {
-    title: 'Day 2 — A full day in Mikumi National Park',
-    text: 'Coffee or tea first, then breakfast, and a full day on the Mkata floodplain in your private 4×4: elephant, giraffe, zebra, buffalo, hippo and, with luck, lions. Around midday your guide stops at a quiet spot under a tree, where a table is set for a special lunch from our chef. In the late afternoon you can visit a Maasai village if you would like to; it is included. Back at the camp there is a cold towel, a drink, and dinner by the fire if you want it.',
-    meals: 'Breakfast, lunch in the park and dinner, with soft drinks, beer and wine',
-    stay: true,
+    n: '02',
+    title: 'A full day in Mikumi',
+    img: '/images/wild/lions-tree',
+    alt: 'Lions asleep in the shade of a tree in Mikumi National Park',
+    w: 1300, h: 866,
+    moments: [
+      { t: 'Early', d: 'Coffee or tea comes to your room, or you take it in the restaurant as the light arrives over the Mikumi Mountains. Then breakfast.' },
+      { t: 'Morning', d: 'Out onto the Mkata floodplain with your guide. Stay with the lions for an hour if you like. When a sighting gets busy, your guide finds you a quiet one.' },
+      { t: 'Midday', d: 'A table is waiting under a tree, in one of the most beautiful, quiet corners of the park. A tablecloth, real plates and glasses, and a lunch made by our chef.' },
+      { t: 'Afternoon', d: 'More of the park, or a visit to a Maasai village if you would like one. It is included, and it is your choice.' },
+      { t: 'Evening', d: 'A cold towel and a drink as you step out of the vehicle. If you wish, your table is set next to the fire.' },
+    ],
   },
   {
-    title: 'Day 3 — Breakfast and departure',
-    text: 'A slow breakfast at the camp, then your private transfer back to Morogoro station, with drinks and snacks in the car for the road.',
-    meals: 'Breakfast',
-    stay: false,
+    n: '03',
+    title: 'A slow morning, and home',
+    img: '/images/rooms/hero-deck',
+    alt: 'Morning view over the bush to the Mikumi Mountains from a deck at Camp Lilac',
+    w: 1600, h: 900,
+    moments: [
+      { t: 'Morning', d: 'No alarm. Coffee where you want it, and an unhurried breakfast.' },
+      { t: 'Later', d: 'Your private car takes you back to Morogoro station, with drinks and snacks for the road. Your train tickets are already arranged.' },
+    ],
   },
 ];
 
+const care = [
+  { t: 'A car waiting, a cold towel in your hand', d: 'Nobody looks for a taxi. Your driver meets you on arrival, and the drinks are already cold.' },
+  { t: 'A welcome with a song', d: 'The team greets you at the camp with a song and a cold mimosa, or fresh juice if you prefer.' },
+  { t: 'A 4×4 that is yours alone', d: 'No strangers, no fixed route, no rush. Your guide drives the day you want.' },
+  { t: 'Lunch at a table under a tree', d: 'Not a lunch box on your knees. A set table, in the middle of the park.' },
+  { t: 'Every drink included', d: 'Coffee, soft drinks, beer and wine, at the camp and in the vehicle. Nothing to sign for.' },
+  { t: 'Dinner by the fire', d: 'On the evening you choose, we set your table beside the fire pit.' },
+  { t: 'Coffee where you want it', d: 'Brought to your room in the morning, or waiting in the restaurant.' },
+  { t: 'A plan shaped around you', d: 'Your arrival time, your pace, your occasion. Tell us, and we arrange the days to fit.' },
+];
+
+const stay = [
+  { img: '/images/rooms/mv-cabin-1', alt: 'Freestanding bathtub in the Mountain View Cabin at Camp Lilac, with the Mikumi Mountains through the window', cap: 'Mountain View Cabin: the bath by the window' },
+  { img: '/images/rooms/mv-tent-1', alt: 'King-size bed inside a Luxury Mountain View Tent at Camp Lilac, opening onto its wooden deck', cap: 'Luxury Mountain View Tent' },
+  { img: '/images/rooms/mv-cabin-2', alt: 'Bedroom of the Mountain View Cabin at Camp Lilac, with windows on two sides', cap: 'Mountain View Cabin: the bedroom' },
+  { img: '/images/rooms/mv-tent-2', alt: 'Armchair and deck of a Luxury Mountain View Tent at Camp Lilac in the evening light', cap: 'Evening light in the luxury tent' },
+  { img: '/images/rooms/mv-cabin-5', alt: 'The long wooden deck of the Mountain View Cabin, looking over the plain to the Mikumi Mountains', cap: 'Your private deck' },
+  { img: '/images/rooms/mv-tent-8', alt: 'Private bathroom with a round mirror and stone basin in a Luxury Mountain View Tent', cap: 'A private bathroom in every room' },
+];
+
 const included = [
-  'Two nights in a Luxury Mountain View Tent: king-size bed or two single beds, private bathroom, private deck and air conditioning',
-  'Private transfers between Morogoro SGR station and the camp, both ways',
-  'Two days of game drives in a private open-roof 4×4, for your group only',
-  'Professional English-speaking driver-guide',
-  'Mikumi National Park entry fees for both safari days',
-  'All meals from lunch on day 1 to breakfast on day 3, including a chef’s lunch in the park',
-  'Soft drinks, coffee, tea, beer and wine at the camp and in the vehicle',
-  'Welcome drink at the camp',
-  'Binoculars to use on your game drives',
-  'Optional Maasai village visit on day 2',
-  'Dinner by the fire on request',
-  'All taxes',
+  {
+    h: 'Getting here',
+    items: [
+      'SGR train tickets between Dar es Salaam and Morogoro, booked for you',
+      'Your driver waiting at Morogoro station',
+      'Private transfer car from the station to Mikumi',
+      'Private transfer back to the station on day 3',
+      'A cold towel when you arrive',
+      'Cold drinks, hot coffee and snacks in the car, both ways',
+    ],
+  },
+  {
+    h: 'On safari',
+    items: [
+      'A private open-roof 4×4, for your group only',
+      'Your own professional English-speaking guide',
+      'Afternoon game drive on day 1',
+      'Full-day game drive on day 2',
+      'Mikumi National Park entry fees for both safari days',
+      'Park fees for the vehicle and the guide',
+      'Cold soft drinks, beer and wine in the vehicle',
+      'Coffee, fruit and snacks on every drive',
+      'Binoculars on board',
+      'A Maasai village visit on day 2, if you would like one',
+    ],
+  },
+  {
+    h: 'At the camp',
+    items: [
+      'Two nights in the Mountain View Cabin or a Luxury Mountain View Tent',
+      'King-size bed, or two single beds',
+      'Private bathroom',
+      'Air conditioning',
+      'Private deck facing the Mikumi Mountains',
+      'A welcome song and a cold mimosa, or fresh juice',
+      'Coffee or tea brought to your room each morning',
+      'A cold towel and a drink after your game drive',
+      'Reception staffed day and night',
+      'Wi-Fi in the restaurant',
+    ],
+  },
+  {
+    h: 'Food and drink',
+    items: [
+      'Lunch on day 1, as a picnic in the park or at the camp',
+      'A chef’s lunch at a set table under a tree in the park on day 2',
+      'Dinner on both evenings',
+      'Dinner by the fire, on the evening you choose',
+      'Breakfast on days 2 and 3',
+      'Soft drinks, beer and wine with every meal',
+      'Coffee, tea and drinking water all day',
+      'Your diet planned for by the chef: tell us in advance',
+      'All taxes',
+    ],
+  },
 ];
 const excluded = [
-  'SGR train tickets between Dar es Salaam and Morogoro (we book them for you)',
-  'Flights to the Mikumi airstrip or to Dar es Salaam (ask us for the fly-in price)',
-  'Upgrade to the Mountain View Cabin, with its bathtub and wide view of the Mikumi Mountains (ask us for the price)',
-  'Spirits and cocktails',
-  'Tips (guideline US$10 per person per day)',
-  'Personal items, travel insurance and visa fees',
-  'Any government increase in taxes or park fees',
+  'Flights. If you prefer to fly to the Mikumi airstrip, ask us for the fly-in price.',
+  'Spirits and cocktails, apart from your welcome drink.',
+  'Tips for your guide and the camp team, if you wish to give them.',
+  'Travel insurance, visa fees and personal purchases.',
+];
+
+const steps = [
+  { n: '1', t: 'A morning train from Dar es Salaam', d: 'A modern electric train, 1.5 hours to Morogoro. We book your seats and send you the tickets.' },
+  { n: '2', t: 'A private car to Mikumi', d: 'Your driver is on the platform. Two hours by road, with cold drinks and coffee on board.' },
+  { n: '3', t: 'On safari the same afternoon', d: 'No small plane, no day lost on the road. You are among elephants on the day you leave the city.' },
 ];
 
 const picks = reviews.filter((r) => ['Nassima & Karim', 'Famille C.', 'Ursina'].includes(r.name));
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristTrip',
-  name,
-  description,
-  image: new URL('/images/wild/jeep-giraffes-1600.jpg', site.url).href,
-  url: `${site.url}/luxury-safari`,
-  touristType: ['Wildlife safari', 'Couples', 'Honeymoon'],
-  itinerary: { '@type': 'ItemList', itemListElement: days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.title, description: d.text })) },
-  provider: { '@id': `${site.url}/#camp` },
-  offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${site.url}${bookHref}`, priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE, priceCurrency: 'USD', unitText: 'per person, fully inclusive' } },
-};
+const faqs = [
+  { q: 'What will we see?', a: 'Mikumi is known for elephants, giraffes, zebras, buffalo, hippos and lions, with impala and wildebeest across the open plains. Leopards and wild dogs live here too, but they are rare, so we never promise them.' },
+  { q: 'Is the price really all-inclusive?', a: `Yes. US$${PRICE} per person covers the train, the transfers, the room, every meal, soft drinks, beer and wine, the private vehicle and guide, and all park fees. The short list of what is not included is shown above.` },
+  { q: 'We are staying in Zanzibar. Can we do this?', a: 'Yes. Take the morning ferry or a short flight to Dar es Salaam and we arrange the timing with the train. Many guests add these three days to a beach holiday. The ferry or flight to Dar es Salaam is not included.' },
+  { q: 'Which room will we have?', a: 'The Mountain View Cabin or a Luxury Mountain View Tent, depending on what is free on your dates. Both face the Mikumi Mountains and have a private bathroom, air conditioning and a private deck.' },
+  { q: 'Can we change the plan?', a: 'Yes. The three days above are a starting point. An earlier start, a slower morning, a birthday or honeymoon surprise: tell us and we shape the days around you.' },
+  { q: 'When is the best time to come?', a: 'June to October is the dry season, when the grass is short and the animals gather near water. November to February is greener and quieter, with young animals. March to May is the long rains.' },
+  { q: 'How do we book, and what about children or a single traveller?', a: `Send us your dates. We reply ${site.replyTime} with availability, and a deposit holds your room. The price is per person for two or more guests travelling together; for one guest, or for children, ask us and we will send you a price.` },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name,
+    description,
+    image: new URL('/images/wild/elephants-plain-1600.webp', site.url).href,
+    url: `${site.url}/luxury-safari`,
+    touristType: ['Wildlife safari', 'Couples', 'Honeymoon'],
+    itinerary: { '@type': 'ItemList', itemListElement: days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `Day ${i + 1}: ${d.title}`, description: d.moments.map((m) => m.d).join(' ') })) },
+    provider: { '@id': `${site.url}/#camp` },
+    offers: { '@type': 'Offer', price: PRICE, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${site.url}${bookHref}`, priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICE, priceCurrency: 'USD', unitText: 'per person, everything included' } },
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
 ---
 
-<Base {title} {description} {schema} ogImage="/images/wild/jeep-giraffes-1600.jpg" breadcrumbs={crumbs} dark>
-  <section class="hero hero--inner">
-    <div class="hero-media"><img src="/images/wild/jeep-giraffes-1600.webp" srcset="/images/wild/jeep-giraffes-800.webp 800w, /images/wild/jeep-giraffes-1200.webp 1200w, /images/wild/jeep-giraffes-1600.webp 1600w" sizes="100vw" alt="A Camp Lilac safari jeep stopped beside giraffes in Mikumi National Park" width="1600" height="1067" fetchpriority="high" /></div>
-    <div class="wrap hero-content">
-      <div>
-        <Crumbs items={crumbs} />
-        <p class="label">3 days · 2 nights · fully inclusive</p>
-        <h1 style="max-width:15ch"><span class="w"><span>3-Day Mikumi&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">Luxury Safari</em></span></h1>
-        <p class="lead">Serengeti-level service without the Serengeti price or the long journey. Your own guide and 4×4, lunch set under a tree in the park, and two nights in a luxury tent facing the Mikumi Mountains.</p>
-        <div class="btn-row" style="margin-top:28px">
+<Base {title} {description} {schema} ogImage="/images/wild/elephants-plain-1600.webp" breadcrumbs={crumbs} dark>
+  <div class="lx">
+    <!-- HERO -->
+    <section class="lx-hero" data-lx-hero>
+      <div class="lx-hero-media">
+        <img src="/images/wild/elephants-plain-1600.webp" srcset={set('/images/wild/elephants-plain')} sizes="100vw" alt="Elephants grazing on the open plain below the mountains" width="1600" height="901" fetchpriority="high" />
+      </div>
+      <div class="lx-hero-inner">
+        <p class="lx-kicker lx-in lx-in-1">Mikumi National Park · Tanzania</p>
+        <h1>
+          <span class="lx-line"><span>Three days in the wild,</span></span>
+          <span class="lx-line"><span><em>done the right way</em></span></span>
+        </h1>
+        <p class="lx-hero-sub lx-in lx-in-3">The 3-Day Mikumi Luxury Safari. Your own guide, your own 4×4, lunch at a table under a tree, and every detail taken care of.</p>
+        <div class="lx-hero-cta lx-in lx-in-4">
+          <a class="btn btn--fill" href={bookHref}>Request your dates</a>
+          <p class="lx-hero-price"><b>US${PRICE}</b> per person · everything included</p>
+        </div>
+      </div>
+      <span class="lx-scroll" aria-hidden="true"></span>
+    </section>
+
+    <!-- OPENING STATEMENT -->
+    <section class="lx-sec lx-open">
+      <div class="lx-wrap">
+        <p class="lx-kicker rv">A once-in-a-lifetime safari</p>
+        <p class="lx-statement rv rv-d1">
+          Some journeys you only make once. This one should be easy to say yes to. A morning train, a private car, and by the
+          afternoon you are watching elephants cross the plain, with a cold drink in your hand and <em>nothing left to arrange</em>.
+        </p>
+        <dl class="lx-glance">
+          {glance.map((g, i) => (
+            <div class={`rv rv-d${i + 1}`}>
+              <dt>{g.k}</dt>
+              <dd>{g.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- THREE DAYS -->
+    <section class="lx-sec lx-ink lx-days" id="days">
+      <div class="lx-wrap">
+        <header class="lx-head">
+          <p class="lx-kicker rv">Your three days</p>
+          <h2 class="rv rv-d1">Unhurried, private, <em>and yours</em></h2>
+          <p class="lx-lede rv rv-d2">This is how the days usually unfold. Nothing here is fixed: tell us how you like to travel and we move things around.</p>
+        </header>
+        {days.map((d) => (
+          <article class="lx-day">
+            <div class="lx-day-photo">
+              <figure class="lx-reveal">
+                <img src={`${d.img}-1200.webp`} srcset={set(d.img)} sizes="(max-width: 900px) 100vw, 46vw" alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" />
+              </figure>
+            </div>
+            <div class="lx-day-text">
+              <span class="lx-num rv" aria-hidden="true">{d.n}</span>
+              <h3 class="rv"><span class="lx-sr">Day {Number(d.n)}: </span>{d.title}</h3>
+              <ul>
+                {d.moments.map((m) => (
+                  <li class="rv">
+                    <span>{m.t}</span>
+                    <p>{m.d}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- HOW YOU ARE LOOKED AFTER -->
+    <section class="lx-sec lx-sand lx-care">
+      <div class="lx-wrap">
+        <header class="lx-head">
+          <p class="lx-kicker rv">The way it is done</p>
+          <h2 class="rv rv-d1">Looked after, <em>from the first minute</em></h2>
+        </header>
+      </div>
+      <ul class="lx-rail" aria-label="How you are looked after">
+        {care.map((c, i) => (
+          <li>
+            <span class="lx-rail-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.t}</h3>
+            <p>{c.d}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="lx-wrap">
+        <p class="lx-people rv">
+          Our head chef spent 15 years in the kitchens of Serengeti lodges, and our camp manager 10 years in Serengeti hotels.
+          They run these three days the way they learned there.
+        </p>
+      </div>
+    </section>
+
+    <!-- PHOTO BAND -->
+    <section class="lx-band">
+      <img src="/images/rooms/restaurant-dusk-1600.webp" srcset={set('/images/rooms/restaurant-dusk', 2000)} sizes="100vw" alt="The open restaurant at Camp Lilac at dusk, with a pink sky over the Mikumi Mountains" width="2000" height="1365" loading="lazy" decoding="async" />
+      <div class="lx-band-text">
+        <p class="rv">In the evening, your table faces <em>the Mikumi Mountains</em>.</p>
+        <span class="rv rv-d1">The restaurant at Camp Lilac</span>
+      </div>
+    </section>
+
+    <!-- STAY -->
+    <section class="lx-sec lx-stay">
+      <div class="lx-wrap">
+        <header class="lx-head">
+          <p class="lx-kicker rv">Where you sleep</p>
+          <h2 class="rv rv-d1">Two nights facing <em>the Mikumi Mountains</em></h2>
+          <p class="lx-lede rv rv-d2">You stay in the Mountain View Cabin or a Luxury Mountain View Tent, the two best rooms in the camp. Wooden floors, a king-size bed or two single beds, a private bathroom, air conditioning, and a deck where the only sound is the bush. The camp is just outside the park, two kilometres from the highway, and wonderfully quiet.</p>
+        </header>
+      </div>
+      <ul class="lx-gallery" aria-label="Photos of the Mountain View Cabin and the Luxury Mountain View Tent">
+        {stay.map((s) => (
+          <li>
+            <figure>
+              <div class="lx-gallery-ph"><img src={`${s.img}-800.webp`} srcset={set(s.img)} sizes="(max-width: 700px) 80vw, 30vw" alt={s.alt} width="1200" height="1600" loading="lazy" decoding="async" /></div>
+              <figcaption>{s.cap}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- EVERYTHING INCLUDED -->
+    <section class="lx-sec lx-ink lx-incl" id="included">
+      <div class="lx-wrap">
+        <header class="lx-head lx-head--center">
+          <p class="lx-kicker rv">One price</p>
+          <p class="lx-price rv rv-d1"><span>US$</span>{PRICE}</p>
+          <p class="lx-price-sub rv rv-d2">per person · three days · everything included</p>
+          <p class="lx-promise rv rv-d2">From the train ticket to the last glass of wine, it is all in the price. There is nothing to pay at the camp.</p>
+        </header>
+        <div class="lx-incl-grid">
+          {included.map((g) => (
+            <div class="lx-incl-col rv">
+              <h3>{g.h}</h3>
+              <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="lx-excl rv">
+          <h3>Not included</h3>
+          <ul>{excluded.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="lx-center rv">
+          <a class="btn btn--fill" href={bookHref}>Request your dates</a>
+          <p class="lx-note">Nothing to pay to enquire. We reply {site.replyTime}. The price is per person for two or more guests travelling together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GETTING HERE -->
+    <section class="lx-sec lx-sand lx-way">
+      <div class="lx-wrap">
+        <header class="lx-head">
+          <p class="lx-kicker rv">Getting here</p>
+          <h2 class="rv rv-d1">The easiest way <em>to a real safari</em></h2>
+        </header>
+        <ol class="lx-steps">
+          {steps.map((s, i) => (
+            <li class={`rv rv-d${i + 1}`}>
+              <span class="lx-step-n" aria-hidden="true">{s.n}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="lx-way-note rv">On a beach holiday in Zanzibar? Take the morning ferry or a short flight to Dar es Salaam and we arrange the rest. Prefer to fly straight to Mikumi? Ask us for the fly-in price.</p>
+      </div>
+    </section>
+
+    <!-- GUESTS -->
+    <section class="lx-sec lx-guests">
+      <div class="lx-wrap">
+        <header class="lx-head lx-head--center">
+          <p class="lx-kicker rv">Guests of Camp Lilac</p>
+          <h2 class="rv rv-d1">{reviewScore.score} out of 5, from {reviewScore.count} reviews</h2>
+        </header>
+        <div class="lx-quotes">
+          {picks.map((r, i) => (
+            <blockquote class={`rv rv-d${i + 1}`}>
+              <p>“{r.text}”</p>
+              <footer>{r.name}{r.country && `, ${r.country}`}<span>{r.platform} · {r.date}</span></footer>
+            </blockquote>
+          ))}
+        </div>
+        <p class="lx-sources rv">Read every review on {sources.map((s, i) => <>{i > 0 && (i === sources.length - 1 ? ' and ' : ', ')}<a href={s.url} rel="noopener" target="_blank">{s.platform}</a></>)}.</p>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="lx-sec lx-sand lx-faq">
+      <div class="lx-wrap lx-wrap--narrow">
+        <header class="lx-head">
+          <p class="lx-kicker rv">Good to know</p>
+          <h2 class="rv rv-d1">Questions, <em>answered</em></h2>
+        </header>
+        <div class="lx-faq-list">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="lx-close" id="request" data-lx-end>
+      <img src="/images/wild/giraffes-dusk-1200.webp" srcset={set('/images/wild/giraffes-dusk')} sizes="100vw" alt="Giraffes among acacia trees at dusk" width="1280" height="853" loading="lazy" decoding="async" />
+      <div class="lx-close-inner">
+        <p class="lx-kicker rv">The 3-Day Mikumi Luxury Safari</p>
+        <h2 class="rv rv-d1">Tell us your dates. <em>We take care of the rest.</em></h2>
+        <p class="rv rv-d2">US${PRICE} per person, everything included. Nothing to pay to enquire, and a reply {site.replyTime}.</p>
+        <div class="lx-close-cta rv rv-d3">
           <a class="btn btn--fill" href={bookHref}>Request your dates</a>
           <a class="btn btn--light" href={waHref} rel="noopener">Ask on WhatsApp</a>
         </div>
       </div>
-      <div class="hero-side"><b>US${PRICE} per person</b>Everything included:<br />park fees, meals, beer and wine</div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="section section--tight">
-    <div class="wrap split--aside" style="display:grid">
-      <div class="article">
-        <h2>A luxury safari, 3.5 hours from Dar es Salaam</h2>
-        <p>
-          A luxury safari in Tanzania usually means a long drive north or a small plane, and a bill to match. Mikumi National
-          Park is different: a morning train from Dar es Salaam, a private car, and you are watching elephants the same day.
-        </p>
-        <p>
-          We built this package around the small things that make a safari feel looked after. Our head chef spent 15 years in
-          Serengeti lodges and our manager 10 years in Serengeti hotels, and they run this trip the way they learned there.
-          You pay one price and never reach for your wallet: every meal, every drink and every park fee is in it.
-        </p>
-        <p>
-          The plan below is a starting point. Tell us your arrival time and what you enjoy, and we move things around until it
-          fits you.
-        </p>
-      </div>
-      <aside class="aside">
-        <p class="aside-price"><span>US${PRICE} <small>per person</small></span></p>
-        <ul>
-          <li>3 days, 2 nights</li>
-          <li>For two or more guests (one guest: ask us)</li>
-          <li>Private vehicle and guide</li>
-          <li>Meals, beer, wine and park fees included</li>
-          <li>Starts: Morogoro SGR station</li>
-        </ul>
-        <a class="btn btn--fill" href={bookHref}>Request your dates</a>
-        <p style="margin-top:12px;font-size:0.9rem">Nothing to pay to enquire. We reply {site.replyTime}.<br />or <a href={waHref} rel="noopener">message us on WhatsApp</a></p>
-      </aside>
+  <!-- STICKY BAR -->
+  <div class="lx-bar" data-lx-bar>
+    <p><b>US${PRICE} <small>per person</small></b><span><i>Mikumi Luxury Safari · </i>3 days · all included</span></p>
+    <div>
+      <a class="lx-bar-wa" href={waHref} rel="noopener" aria-label="Ask on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 8.6c.3 2.900 2.500 5.300 5.600 6.200l1.300-1.400-2-1-.9.800c-1-.5-1.800-1.300-2.300-2.300l.8-.900-1-2Z" fill="currentColor"/></svg></a>
+      <a class="btn btn--fill" href={bookHref}>Request dates</a>
     </div>
-  </section>
+  </div>
 
-  <section class="section section--sand">
-    <div class="wrap">
-      <p class="label rv">What makes it luxury</p>
-      <h2 class="rv" style="margin-bottom:40px">The small details</h2>
-      <ul class="lux-grid">
-        {details.map((d, i) => (
-          <li class={`rv rv-d${(i % 4) + 1}`}>
-            <span class="lux-n">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{d.t}</h3>
-            <p>{d.d}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap split--aside" style="display:grid">
-      <div class="article">
-        <h2>Your three days</h2>
-        <ol class="itinerary">
-          {days.map((d) => (
-            <li>
-              <h3>{d.title}</h3>
-              <p>{d.text}</p>
-              <p class="meta"><span>Meals: {d.meals}</span>{d.stay && <><br /><span>Stay: Camp Lilac, Luxury Mountain View Tent, just outside the park</span></>}</p>
-            </li>
-          ))}
-        </ol>
-        <p>
-          Everything here can be changed: an early start instead of a slow breakfast, a second full day in the park, a birthday
-          or honeymoon surprise. Children under 2 cannot join game drives.
-        </p>
-      </div>
-      <aside class="aside">
-        <h3>Coming from Zanzibar?</h3>
-        <p style="font-size:0.95rem">Take the morning ferry or a short flight to Dar es Salaam and we organise the rest: train tickets, pickups and timing. <a href="/safari-from-zanzibar">How it works</a></p>
-        <h3>Prefer to fly in?</h3>
-        <p style="font-size:0.95rem">Light aircraft land at the Mikumi airstrip. Flights are not included; ask us for the fly-in price.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section section--sand">
-    <div class="wrap">
-      <p class="label rv">Where you sleep</p>
-      <h2 class="rv" style="margin-bottom:40px">Two nights facing the Mikumi Mountains</h2>
-      <div class="lux-rooms">
-        <a class="lux-room rv" href={`/rooms/${tent.slug}`}>
-          <Photo src={tent.images[0]} alt={tent.imageAlt} caption="Included" />
-          <h3>{tent.name}</h3>
-          <p>A luxury tent on a raised wooden deck, with a king-size bed or two single beds, a private bathroom, air conditioning and a private deck looking towards the Mikumi Mountains.</p>
-        </a>
-        <a class="lux-room rv rv-d1" href={`/rooms/${cabin.slug}`}>
-          <Photo src={cabin.images[0]} alt={cabin.imageAlt} caption="Upgrade" />
-          <h3>{cabin.name}</h3>
-          <p>Our best room: a spacious cabin under a grass roof, with a bathtub by the window and the widest view in the camp. Available as an upgrade; ask us for the price.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap lux-incl">
-      <div class="article">
-        <h2>Included in US${PRICE}</h2>
-        <ul>{included.map((i) => <li>{i}</li>)}</ul>
-      </div>
-      <div class="article">
-        <h2>Not included</h2>
-        <ul>{excluded.map((i) => <li>{i}</li>)}</ul>
-        <p>The price is per person for two or more guests travelling together. Children 4–11 pay half; under 4 stay free.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sand section--tight">
-    <div class="wrap">
-      <p class="label rv">{reviewScore.score} out of 5 · {reviewScore.count} reviews on {reviewScore.platform}</p>
-      <h2 class="rv" style="margin-bottom:36px">What guests say</h2>
-      <div class="lux-reviews">
-        {picks.map((r, i) => (
-          <blockquote class={`rv rv-d${i + 1}`}>
-            <p>“{r.text}”</p>
-            <footer>{r.name}{r.country && `, ${r.country}`} · {r.platform}, {r.date}</footer>
-          </blockquote>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <Wildlife label="On your game drives" title="What lives in Mikumi" pick={['elephants-plain', 'lioness-cubs', 'giraffe-group', 'zebra-line', 'hippo-calf', 'buffalo-herd']} />
-
-  <section class="section on-dark band">
-    <div class="wrap">
-      <h2 class="rv">Three days. US${PRICE}. Everything included.</h2>
-      <p class="lead rv rv-d1">Tell us your dates and how you are arriving. We reply {site.replyTime} with availability and a plan built around you. Nothing to pay to enquire.</p>
-      <div class="btn-row rv rv-d2">
-        <a class="btn btn--fill" href={bookHref}>Request your dates</a>
-        <a class="btn btn--light" href={waHref} rel="noopener">WhatsApp {site.phoneDisplay}</a>
-      </div>
-    </div>
-  </section>
+  <script is:inline>
+    (function () {
+      var bar = document.querySelector('[data-lx-bar]'), hero = document.querySelector('[data-lx-hero]'), end = document.querySelector('[data-lx-end]');
+      document.documentElement.classList.add('lx-js');
+      if (!bar || !hero || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('is-on'); return; }
+      var past = false, atEnd = false;
+      function upd() { bar.classList.toggle('is-on', past && !atEnd); }
+      new IntersectionObserver(function (e) { past = !e[0].isIntersecting; upd(); }).observe(hero);
+      if (end) new IntersectionObserver(function (e) { atEnd = e[0].isIntersecting; upd(); }, { threshold: 0.35 }).observe(end);
+      // photo reveals: visible by default; animated only when this script runs
+      // (the wrapper is observed, not the clipped figure, so the clip can never hide it from the observer)
+      var figs = document.querySelectorAll('.lx-reveal');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { var f = x.target.querySelector('.lx-reveal'); if (f) f.classList.add('is-in'); io.unobserve(x.target); } }); }, { threshold: 0.12 });
+      figs.forEach(function (f) { f.classList.add('is-armed'); io.observe(f.parentElement); });
+      setTimeout(function () { figs.forEach(function (f) { var r = f.parentElement.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) f.classList.add('is-in'); }); }, 1200);
+    })();
+  </script>
 </Base>
 
 <style>
-  .lux-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 28px; }
-  .lux-grid li { border-top: 1px solid rgba(16, 38, 58, 0.25); padding-top: 18px; }
-  .lux-n { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--lilac-deep); display: block; margin-bottom: 8px; }
-  .lux-grid h3 { font-size: 1.45rem; line-height: 1.15; margin: 0 0 8px; }
-  .lux-grid p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
-  .lux-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .lux-room { display: block; color: inherit; }
-  .lux-rooms h3 { margin: 18px 0 6px; font-size: 1.7rem; }
-  .lux-rooms p { margin: 0; color: var(--ink-soft); }
-  .lux-incl { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-  .lux-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .lux-reviews blockquote { margin: 0; border-left: 3px solid var(--lilac); padding: 4px 0 4px 22px; }
-  .lux-reviews p { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.35; margin: 0 0 12px; }
-  .lux-reviews footer { font-size: 0.85rem; color: var(--ink-soft); }
-  @media (max-width: 1000px) { .lux-grid { grid-template-columns: repeat(2, 1fr); } .lux-reviews { grid-template-columns: 1fr; } }
-  @media (max-width: 700px) { .lux-grid, .lux-rooms, .lux-incl { grid-template-columns: 1fr; } .lux-incl { gap: 24px; } }
+  /* ───── tokens ───── */
+  .lx { --pad: clamp(22px, 5vw, 72px); --gap: clamp(72px, 11vw, 168px); --rule: rgba(16, 38, 58, 0.16); --rule-d: rgba(244, 240, 232, 0.18); --lilac-soft: #e4d9f7; overflow-x: clip; }
+  .lx-wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+  .lx-wrap--narrow { max-width: 900px; }
+  .lx-sec { padding: var(--gap) 0; position: relative; }
+  .lx-ink { background: var(--ink); color: var(--paper); }
+  .lx-sand { background: var(--sand); }
+  .lx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lx h2, .lx h3, .lx-statement, .lx h1 { text-wrap: balance; }
+  .lx p { text-wrap: pretty; }
+  .lx-kicker { font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; margin: 0 0 22px; opacity: 0.78; font-weight: 400; }
+  .lx-head { max-width: 760px; margin-bottom: clamp(44px, 6vw, 84px); }
+  .lx-head--center { margin-left: auto; margin-right: auto; text-align: center; }
+  .lx-head h2 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); font-weight: 300; line-height: 1.04; margin: 0; }
+  .lx-ink h2 em, .lx-ink h3 em, .lx-close h2 em { color: var(--lilac-soft); }
+  .lx-lede { font-size: clamp(1.05rem, 1.4vw, 1.22rem); line-height: 1.7; font-weight: 300; margin: 26px 0 0; max-width: 62ch; opacity: 0.86; }
+  .lx-center { text-align: center; }
+  .lx .btn { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* ───── hero ───── */
+  .lx-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; color: var(--paper); background: var(--ink); overflow: hidden; isolation: isolate; }
+  .lx-hero-media { position: absolute; inset: 0; z-index: -2; }
+  .lx-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; animation: lx-zoom 22s ease-out both; transform-origin: 60% 60%; }
+  .lx-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 24, 37, 0.5) 0%, rgba(10, 24, 37, 0.08) 26%, rgba(10, 24, 37, 0.2) 52%, rgba(10, 24, 37, 0.88) 100%); }
+  .lx-hero-inner { width: 100%; max-width: 1320px; margin: 0 auto; padding: 140px var(--pad) clamp(56px, 8vh, 96px); }
+  .lx-hero h1 { font-size: clamp(2.9rem, 8.2vw, 7.4rem); font-weight: 300; line-height: 0.98; letter-spacing: -0.005em; margin: 0 0 28px; color: var(--paper); max-width: none; }
+  .lx-hero h1 em { color: var(--lilac-soft); font-style: italic; }
+  .lx-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .lx-line > span { display: block; animation: lx-rise 1.25s var(--ease) both; }
+  .lx-line:nth-child(2) > span { animation-delay: 0.14s; }
+  .lx-in { animation: lx-fade 1.2s var(--ease) both; }
+  .lx-in-1 { animation-delay: 0.05s; } .lx-in-3 { animation-delay: 0.5s; } .lx-in-4 { animation-delay: 0.7s; }
+  .lx-hero-sub { font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 300; line-height: 1.6; max-width: 46ch; margin: 0 0 34px; }
+  .lx-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
+  .lx-hero-price { margin: 0; font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .lx-hero-price b { font-family: var(--font-display); font-size: 1.9rem; font-weight: 400; letter-spacing: 0; text-transform: none; margin-right: 6px; }
+  .lx-scroll { position: absolute; right: var(--pad); bottom: 0; width: 1px; height: 96px; background: linear-gradient(180deg, transparent, rgba(244, 240, 232, 0.8)); animation: lx-drop 2.6s ease-in-out infinite; transform-origin: top; }
+  @keyframes lx-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+  @keyframes lx-rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes lx-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes lx-drop { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* ───── opening ───── */
+  .lx-statement { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.75rem, 3.9vw, 3.3rem); line-height: 1.2; max-width: 24em; margin: 0 0 clamp(52px, 7vw, 96px); }
+  .lx-statement em { font-style: italic; color: var(--lilac-deep); }
+  .lx-glance { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--rule); }
+  .lx-glance div { padding: 26px 24px 0 0; }
+  .lx-glance div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .lx-glance dt { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.62; margin-bottom: 10px; }
+  .lx-glance dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.2; }
+
+  /* ───── days ───── */
+  .lx-day { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: clamp(32px, 6vw, 96px); align-items: start; padding: clamp(44px, 6vw, 84px) 0; border-top: 1px solid var(--rule-d); }
+  .lx-day:nth-of-type(even) .lx-day-photo { order: 2; }
+  .lx-day-photo { position: sticky; top: 108px; }
+  .lx-day-photo figure { margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: #0b1c2b; }
+  .lx-day-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lx-reveal.is-armed { clip-path: inset(0 0 100% 0); transition: clip-path 1.5s var(--ease); }
+  .lx-reveal.is-armed img { transform: scale(1.14); transition: transform 2s var(--ease); }
+  .lx-reveal.is-armed.is-in { clip-path: inset(0); }
+  .lx-reveal.is-armed.is-in img { transform: none; }
+  .lx-num { display: block; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(4.6rem, 10vw, 9rem); line-height: 0.8; color: var(--lilac); opacity: 0.9; margin-bottom: 22px; }
+  .lx-day h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 300; line-height: 1.08; margin: 0 0 30px; }
+  .lx-day ul { list-style: none; margin: 0; padding: 0; }
+  .lx-day li { display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--rule-d); }
+  .lx-day li span { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lilac); padding-top: 6px; }
+  .lx-day li p { margin: 0; font-weight: 300; line-height: 1.7; font-size: 1.04rem; opacity: 0.92; }
+
+  /* ───── care rail ───── */
+  .lx-rail { list-style: none; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; max-width: 1320px; }
+  .lx-rail li { padding: 34px 28px 40px 0; border-top: 1px solid var(--rule); }
+  .lx-rail li:not(:nth-child(4n + 1)) { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .lx-rail-n { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--lilac-deep); display: block; margin-bottom: 18px; }
+  .lx-rail h3 { font-size: clamp(1.45rem, 1.9vw, 1.8rem); font-weight: 400; line-height: 1.14; margin: 0 0 12px; }
+  .lx-rail p { margin: 0; font-weight: 300; line-height: 1.65; color: var(--ink-soft); }
+  .lx-people { font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.35; max-width: 30em; margin: clamp(48px, 6vw, 80px) 0 0; padding-left: 26px; border-left: 2px solid var(--lilac); }
+
+  /* ───── band ───── */
+  .lx-band { position: relative; height: min(92vh, 860px); overflow: hidden; color: var(--paper); display: grid; align-items: end; background: var(--ink); }
+  .lx-band img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }
+  .lx-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 24, 37, 0) 40%, rgba(10, 24, 37, 0.78) 100%); }
+  .lx-band-text { position: relative; z-index: 1; max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 var(--pad) clamp(40px, 7vw, 84px); }
+  .lx-band-text p { font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.08; margin: 0 0 16px; max-width: 16em; text-wrap: balance; }
+  .lx-band-text p em { color: var(--lilac-soft); }
+  .lx-band-text span { font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.8; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lx-band img { animation: lx-par linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+      @keyframes lx-par { from { transform: translateY(-6%); } to { transform: translateY(6%); } }
+    }
+  }
+
+  /* ───── stay gallery ───── */
+  .lx-gallery { list-style: none; margin: 0; display: flex; gap: clamp(14px, 2vw, 26px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 0 var(--pad) 22px; scrollbar-width: thin; scrollbar-color: var(--lilac) transparent; -webkit-overflow-scrolling: touch; }
+  .lx-gallery li { flex: 0 0 clamp(250px, 29vw, 420px); scroll-snap-align: start; }
+  .lx-gallery figure { margin: 0; }
+  .lx-gallery-ph { overflow: hidden; aspect-ratio: 3 / 4; background: var(--sand-deep); }
+  .lx-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); }
+  .lx-gallery li:hover img { transform: scale(1.05); }
+  .lx-gallery figcaption { font-family: var(--font-display); font-style: italic; font-size: 1.12rem; margin-top: 14px; color: var(--ink-soft); }
+
+  /* ───── included ───── */
+  .lx-price { font-family: var(--font-display); font-weight: 300; font-size: clamp(5rem, 15vw, 11.5rem); line-height: 0.9; margin: 0; letter-spacing: -0.02em; }
+  .lx-price span { font-size: 0.34em; vertical-align: 0.95em; margin-right: 0.1em; color: var(--lilac); letter-spacing: 0.02em; }
+  .lx-price-sub { font-size: 0.74rem; letter-spacing: 0.28em; text-transform: uppercase; margin: 22px 0 0; opacity: 0.8; }
+  .lx-promise { font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 2.3vw, 1.95rem); line-height: 1.35; margin: 34px auto 0; max-width: 26em; color: var(--lilac-soft); }
+  .lx-incl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3.4vw, 56px); margin-top: clamp(20px, 3vw, 40px); }
+  .lx-incl-col h3, .lx-excl h3 { font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lilac); font-weight: 400; margin: 0 0 6px; padding-bottom: 16px; border-bottom: 1px solid var(--rule-d); }
+  .lx-incl-col ul, .lx-excl ul { list-style: none; margin: 0; padding: 0; }
+  .lx-incl-col li { padding: 13px 0 13px 26px; border-bottom: 1px solid var(--rule-d); font-weight: 300; line-height: 1.5; position: relative; font-size: 0.99rem; }
+  .lx-incl-col li::before { content: ''; position: absolute; left: 2px; top: 1.28em; width: 11px; height: 6px; border-left: 1px solid var(--lilac); border-bottom: 1px solid var(--lilac); transform: rotate(-45deg); }
+  .lx-excl { margin: clamp(48px, 6vw, 80px) auto 0; max-width: 760px; opacity: 0.86; }
+  .lx-excl li { padding: 12px 0; border-bottom: 1px solid var(--rule-d); font-weight: 300; font-size: 0.97rem; line-height: 1.55; }
+  .lx-incl .lx-center { margin-top: clamp(44px, 6vw, 72px); }
+  .lx-note { font-size: 0.9rem; font-weight: 300; opacity: 0.75; max-width: 46ch; margin: 18px auto 0; line-height: 1.6; }
+
+  /* ───── getting here ───── */
+  .lx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); position: relative; }
+  .lx-steps::before { content: ''; position: absolute; left: 0; right: 0; top: 30px; height: 1px; background: var(--rule); }
+  .lx-step-n { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--ink); background: var(--sand); font-family: var(--font-display); font-size: 1.7rem; font-style: italic; margin-bottom: 28px; }
+  .lx-steps h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 400; line-height: 1.14; margin: 0 0 12px; }
+  .lx-steps p { margin: 0; font-weight: 300; line-height: 1.7; color: var(--ink-soft); max-width: 34ch; }
+  .lx-way-note { margin: clamp(40px, 5vw, 64px) 0 0; font-weight: 300; line-height: 1.7; max-width: 64ch; color: var(--ink-soft); }
+
+  /* ───── guests ───── */
+  .lx-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); }
+  .lx-quotes blockquote { margin: 0; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .lx-quotes p { font-family: var(--font-display); font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.32; font-weight: 300; margin: 0 0 22px; }
+  .lx-quotes footer { font-size: 0.92rem; }
+  .lx-quotes footer span { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; margin-top: 6px; }
+  .lx-sources { text-align: center; margin: clamp(40px, 5vw, 64px) 0 0; font-weight: 300; color: var(--ink-soft); }
+  .lx-sources a { border-bottom: 1px solid var(--lilac-deep); }
+
+  /* ───── faq ───── */
+  .lx-faq-list { border-top: 1px solid var(--rule); }
+  .lx-faq details { border-bottom: 1px solid var(--rule); }
+  .lx-faq summary { list-style: none; cursor: pointer; padding: 26px 48px 26px 0; position: relative; font-family: var(--font-display); font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.2; }
+  .lx-faq summary::-webkit-details-marker { display: none; }
+  .lx-faq summary::before, .lx-faq summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 18px; height: 1px; background: var(--ink); transition: transform 0.45s var(--ease); }
+  .lx-faq summary::after { transform: rotate(90deg); }
+  .lx-faq details[open] summary::after { transform: rotate(0deg); }
+  .lx-faq details p { margin: 0; padding: 0 48px 30px 0; font-weight: 300; line-height: 1.75; color: var(--ink-soft); max-width: 64ch; }
+
+  /* ───── closing ───── */
+  .lx-close { position: relative; min-height: min(88vh, 820px); display: grid; place-items: center; text-align: center; color: var(--paper); overflow: hidden; background: var(--ink); isolation: isolate; }
+  .lx-close > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .lx-close::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(10, 24, 37, 0.66); }
+  .lx-close-inner { padding: 96px var(--pad); max-width: 980px; }
+  .lx-close h2 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 300; line-height: 1.04; margin: 0 0 24px; }
+  .lx-close p:not(.lx-kicker) { font-weight: 300; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; max-width: 46ch; margin: 0 auto 36px; }
+  .lx-close-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+  /* ───── sticky bar ───── */
+  .lx-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 5vw, 72px) calc(12px + env(safe-area-inset-bottom)); background: rgba(16, 38, 58, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--paper); border-top: 1px solid rgba(244, 240, 232, 0.16); transition: transform 0.6s var(--ease), visibility 0.6s; }
+  :global(.lx-js) .lx-bar:not(.is-on) { transform: translateY(110%); visibility: hidden; }
+  .lx-bar p { margin: 0; line-height: 1.25; min-width: 0; }
+  .lx-bar p b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+  .lx-bar p span { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.78; }
+  .lx-bar p b small { font-family: var(--font-body); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 400; margin-left: 4px; opacity: 0.85; }
+  .lx-bar p span i { font-style: normal; }
+  .lx-bar div { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .lx-bar .btn { min-height: 48px; padding: 0 26px; display: inline-flex; align-items: center; white-space: nowrap; }
+  .lx-bar-wa { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(244, 240, 232, 0.4); border-radius: 50%; color: var(--paper); }
+  .lx-bar-wa svg { width: 24px; height: 24px; }
+  :global(.wa-float) { display: none !important; }
+  :global(.site-footer) { padding-bottom: 96px; }
+
+  /* ───── tablet ───── */
+  @media (max-width: 1080px) {
+    .lx-incl-grid { grid-template-columns: repeat(2, 1fr); }
+    .lx-rail { grid-template-columns: repeat(2, 1fr); }
+    .lx-rail li:not(:nth-child(4n + 1)) { padding-left: 0; border-left: 0; }
+    .lx-rail li:nth-child(even) { padding-left: 28px; border-left: 1px solid var(--rule); }
+  }
+
+  /* ───── phone ───── */
+  @media (max-width: 820px) {
+    .lx-hero-inner { padding-bottom: 44px; }
+    .lx-hero-media img { object-position: 38% 60%; }
+    .lx-hero h1 { font-size: clamp(2.75rem, 12.4vw, 4.4rem); margin-bottom: 20px; }
+    .lx-hero-cta { flex-direction: column; align-items: stretch; gap: 16px; }
+    .lx-hero-cta .btn { width: 100%; }
+    .lx-hero-price { text-align: center; font-size: 0.72rem; }
+    .lx-scroll { display: none; }
+    .lx-glance { grid-template-columns: 1fr 1fr; }
+    .lx-glance div { padding: 22px 16px 22px 0; border-bottom: 1px solid var(--rule); }
+    .lx-glance div + div { padding-left: 0; border-left: 0; }
+    .lx-glance div:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--rule); }
+    .lx-day { grid-template-columns: 1fr; gap: 30px; }
+    .lx-day:nth-of-type(even) .lx-day-photo { order: 0; }
+    .lx-day-photo { position: static; margin-inline: calc(var(--pad) * -1); }
+    .lx-day-photo figure { aspect-ratio: 5 / 4; }
+    .lx-day li { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+    .lx-day li span { padding-top: 0; }
+    .lx-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); gap: 14px; padding-bottom: 18px; scrollbar-width: none; }
+    .lx-rail::-webkit-scrollbar { display: none; }
+    .lx-rail li, .lx-rail li:nth-child(even), .lx-rail li:not(:nth-child(4n + 1)) { flex: 0 0 78%; scroll-snap-align: start; border: 1px solid var(--rule); padding: 26px 22px 30px; background: rgba(244, 240, 232, 0.55); }
+    .lx-band { height: 78vh; }
+    .lx-gallery li { flex-basis: 78%; }
+    .lx-incl-grid { grid-template-columns: 1fr; gap: 40px; }
+    .lx-steps { grid-template-columns: 1fr; gap: 0; }
+    .lx-steps::before { left: 30px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+    .lx-steps li { display: grid; grid-template-columns: 60px 1fr; column-gap: 22px; padding-bottom: 36px; }
+    .lx-step-n { grid-row: span 2; margin: 0; }
+    .lx-steps h3 { align-self: end; margin-top: 6px; }
+    .lx-quotes { grid-template-columns: 1fr; }
+    .lx-faq summary { padding: 22px 40px 22px 0; }
+    .lx-faq details p { padding-right: 0; }
+    .lx-close-cta { flex-direction: column; }
+    .lx-bar { gap: 10px; }
+    .lx-bar p b { font-size: 1.25rem; white-space: nowrap; }
+    .lx-bar p b small { font-size: 0.58rem; letter-spacing: 0.1em; }
+    .lx-bar p span { font-size: 0.58rem; letter-spacing: 0.1em; white-space: nowrap; }
+    .lx-bar p span i { display: none; }
+    .lx-bar .btn { padding: 0 18px; font-size: 0.72rem; }
+  }
+  @media (max-width: 360px) { .lx-bar p b small { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lx-hero-media img, .lx-line > span, .lx-in, .lx-scroll { animation: none; }
+    .lx-reveal.is-armed, .lx-reveal.is-armed img { clip-path: none; transform: none; transition: none; }
+  }
 </style>
