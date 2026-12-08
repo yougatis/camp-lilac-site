@@ -16,3 +16,5 @@
 # Earlier planned trade brochure links -> season 2026-27 files
 /trade/camp-lilac-trade-brochure-2026.pdf     /trade/camp-lilac-trade-brochure-2026-27.pdf     301
 /trade/camp-lilac-brochure-tanzania-2026.pdf  /trade/camp-lilac-brochure-tanzania-2026-27.pdf  301
+# The November 2026 deals page has ended; keep its visitors and links
+/mikumi-deals          /offers                        301
