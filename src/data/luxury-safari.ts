@@ -9,7 +9,8 @@ export const LX_PRICE = 790;
 export const LX_PRICE_GBP = 595;
 /** Optional flight from Zanzibar, per person each way: US$150–270 (Gatis), shown to UK visitors as about £115–£205. */
 export const LX_FLIGHT_GBP = { from: 115, to: 205 };
-/** Booking terms for the ad pages (Gatis, 8 Dec 2026): 20% deposit by card; free cancellation up to this many days before arrival. */
+/** Booking terms for the ad pages (Gatis, 8 Dec 2026): 20% deposit by card; free cancellation up to this many days before arrival
+ *  (14 confirmed); the other 80% is paid on arrival, by payment link or by card on the spot. */
 export const LX_DEPOSIT_PCT = 20;
 export const LX_FREE_CANCEL_DAYS = 14;
 /** Value the booking forms send for this package. */

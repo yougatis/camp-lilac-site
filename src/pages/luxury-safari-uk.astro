@@ -1,9 +1,9 @@
 ---
 // UK ad landing page for the 3-Day Mikumi Luxury Safari: £595 per person (Gatis, 8 Dec 2026), minimum two guests.
 // Built for the UK Meta ads A, C and D (utm_content a / c / d); hidden from Google (noindex), no site menu.
-// Booking terms from Gatis (8 Dec 2026): 20% deposit, free cancellation, reply within 4 hours, then WhatsApp all the way;
-// guides have 5+ years on safari and fluent English. The 14-day cancellation window is Claude's default: change
-// LX_FREE_CANCEL_DAYS in src/data/luxury-safari.ts if Gatis wants another one.
+// Booking terms from Gatis (8 Dec 2026): 20% deposit, free cancellation up to 14 days before (confirmed), the other 80%
+// paid on arrival by payment link or by card on the spot, reply within 4 hours, then WhatsApp all the way;
+// guides have 5+ years on safari and fluent English. Numbers live in src/data/luxury-safari.ts.
 // Layout: src/components/LuxuryLanding.astro. Package facts must match src/pages/luxury-safari.astro.
 import LuxuryLanding from '../components/LuxuryLanding.astro';
 import type { LpText } from '../data/luxury-landing';
@@ -201,7 +201,7 @@ const t: LpText = {
   steps: [
     { t: 'Send your dates', d: 'With the form below or on WhatsApp. Nothing to pay to ask.' },
     { t: 'We reply within 4 hours', d: 'During the day, East Africa time, with availability and your total price.' },
-    { t: `A ${DEP}% deposit holds your dates`, d: `Paid by card. Cancel up to ${CXL} days before your safari and we refund your deposit in full.` },
+    { t: `A ${DEP}% deposit holds your dates`, d: `Paid by card. Cancel up to ${CXL} days before your safari and we refund your deposit in full. You pay the other ${100 - DEP}% when you arrive, by payment link or by card on the spot.` },
     { t: 'We stay with you all the way', d: 'Once you have booked, we are with you on WhatsApp: tickets, timings, and anything you need on the day.' },
   ],
   company: 'Camp Lilac Mikumi Company Limited, registered in Tanzania (company no. 167521584), licensed tour operator (licence no. 033597).',
@@ -253,7 +253,7 @@ const t: LpText = {
     { q: 'Is it really all-inclusive?', a: `Yes. £${P} per person covers the ferry and train from Zanzibar (or a private car), your private 4×4 and guide, park fees, two nights in a luxury suite, every meal and every drink at the camp. The only extras are the flight if you choose to fly, tips, insurance and visas.` },
     { q: 'Can we fly from Zanzibar instead?', a: `Yes, it is the fastest way. The flight costs ${flight} on top of the package, depending on the time of day you fly. We book it for you.` },
     { q: 'Which room will we have?', a: 'The Mountain View Cabin or a Luxury Mountain View Tent, whichever is free on your dates. These are our luxury suites: both face the Mikumi Mountains and have a king-size bed or two single beds, a private bathroom, air conditioning and a private deck.' },
-    { q: 'How do the deposit and cancellation work?', a: `A ${DEP}% deposit by card holds your dates. If you cancel up to ${CXL} days before your safari, we refund the deposit in full.` },
+    { q: 'How do the deposit and cancellation work?', a: `A ${DEP}% deposit by card holds your dates. If you cancel up to ${CXL} days before your safari, we refund the deposit in full. You pay the other ${100 - DEP}% when you arrive, by payment link or by card on the spot.` },
     { q: 'Is the camp inside the park?', a: 'Just outside it: two kilometres off the highway, near the main gate of Mikumi National Park, and wonderfully quiet at night.' },
     { q: 'What will we see?', a: 'Mikumi is known for elephants, giraffes, zebras, buffalo, hippos and lions, with impala and wildebeest on the open plains. Leopards and wild dogs live here too, but they are rare, so we never promise them.' },
     { q: 'What about one guest, or children?', a: `£${P} is the price per person when two or more guests travel together. For one guest, or for children, ask us and we will send you the price.` },
