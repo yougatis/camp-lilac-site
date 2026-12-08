@@ -16,6 +16,17 @@ export async function onRequestPost({ request, env }) {
   if (!clean.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email) || !clean.checkin || !clean.phone || !clean.country) {
     return json({ ok: false, error: 'missing-fields' }, 400);
   }
+  // Same checks as the form: no past dates, check-out after check-in, no more guests than the camp sleeps (26).
+  const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const yesterday = new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 10); // slack for time zones
+  const adults = parseInt(clean.adults, 10) || 0;
+  const kids = parseInt((clean.children.match(/\d+/) || ['0'])[0], 10) || 0;
+  if (!isDate(clean.checkin) || clean.checkin < yesterday || (clean.checkout && (!isDate(clean.checkout) || clean.checkout <= clean.checkin))) {
+    return json({ ok: false, error: 'invalid-dates' }, 400);
+  }
+  if (adults < 1 || adults > 26 || kids > 26 || adults + kids > 26) {
+    return json({ ok: false, error: 'invalid-guests' }, 400);
+  }
   try {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(clean) });
     const out = await r.json().catch(() => ({}));

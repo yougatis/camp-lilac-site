@@ -1,8 +1,8 @@
 // Review sources — update counts when they change.
 export const sources = [
-  { platform: 'Google', logo: '/images/logo-google.png', score: 4.9, count: 78, url: 'https://www.google.com/maps/place/Camp+Lilac+Mikumi/@-7.3937545,37.028689,17z/data=!4m2!3m1!1s0x18574b730f6e30bb:0xe634ecb2de857e92' },
-  { platform: 'Tripadvisor', logo: '/images/logo-tripadvisor.png', score: 5.0, count: 13, url: 'https://www.tripadvisor.com/Hotel_Review-g14050057-d27434393-Reviews-Camp_Lilac_Mikumi-Mikumi_Morogoro_Region.html' },
-  { platform: 'SafariBookings', logo: '/images/logo-safaribookings.png', score: 4.9, count: 51, url: 'https://www.safaribookings.com/reviews/p6212' },
+  { platform: 'Google', logo: '/images/logo-google.png', score: 4.9, count: 79, url: 'https://www.google.com/maps/place/Camp+Lilac+Mikumi/@-7.3937545,37.028689,17z/data=!4m2!3m1!1s0x18574b730f6e30bb:0xe634ecb2de857e92' },
+  { platform: 'Tripadvisor', logo: '/images/logo-tripadvisor.png', score: 5.0, count: 22, url: 'https://www.tripadvisor.com/Hotel_Review-g14050057-d27434393-Reviews-Camp_Lilac_Mikumi-Mikumi_Morogoro_Region.html' },
+  { platform: 'SafariBookings', logo: '/images/logo-safaribookings.png', score: 4.9, count: 52, url: 'https://www.safaribookings.com/reviews/p6212' },
 ];
 export const safariSource = { platform: 'Tripadvisor (safaris)', score: 4.9, count: 19, url: 'https://www.tripadvisor.com/Attraction_Review-g14050057-d27438197-Reviews-CAMP_LILAC_MIKUMI_SAFARIS_LTD-Mikumi_Morogoro_Region.html' };
 export const totalReviews = sources.reduce((n, s) => n + s.count, 0);

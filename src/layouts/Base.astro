@@ -487,5 +487,44 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1131227682887375&ev=PageView&noscript=1" alt="" /></noscript>
     <!-- Cloudflare Web Analytics (privacy-friendly, no cookies). Token is public by design. -->
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "043b0bff8afd4c0abf6280c0f18dae2f"}'></script>
+      <script is:inline>
+      // Booking forms (all languages): no past dates, check-out after check-in, and no more guests than the camp sleeps (26).
+      (function () {
+        var f = document.getElementById('booking-form'); if (!f) return;
+        var ci = f.elements.namedItem('checkin'), co = f.elements.namedItem('checkout'), ad = f.elements.namedItem('adults'), ch = f.elements.namedItem('children');
+        if (!ci || !co) return;
+        var MAX = 26;
+        var lang = (document.documentElement.lang || 'en').slice(0, 2);
+        var MSG = {
+          en: ['Please choose a check-out date after your check-in date.', 'The camp sleeps up to 26 guests. For a larger group, please write to us on WhatsApp.'],
+          it: ['Scegliete una data di partenza successiva alla data di arrivo.', 'Il campo ospita fino a 26 persone. Per un gruppo più numeroso scriveteci su WhatsApp.'],
+          fr: ['Choisissez une date de départ postérieure à la date d’arrivée.', 'Le camp accueille jusqu’à 26 personnes. Pour un groupe plus grand, écrivez-nous sur WhatsApp.'],
+          de: ['Bitte wählen Sie ein Abreisedatum nach dem Anreisedatum.', 'Das Camp bietet Platz für bis zu 26 Gäste. Für größere Gruppen schreiben Sie uns bitte auf WhatsApp.'],
+          es: ['Elija una fecha de salida posterior a la fecha de entrada.', 'El campamento aloja hasta 26 huéspedes. Para un grupo más grande, escríbanos por WhatsApp.'],
+          ru: ['Выберите дату выезда позже даты заезда.', 'Кемп принимает до 26 гостей. Если ваша группа больше, напишите нам в WhatsApp.']
+        }[lang] || null;
+        if (!MSG) MSG = ['Please choose a check-out date after your check-in date.', 'The camp sleeps up to 26 guests. For a larger group, please write to us on WhatsApp.'];
+        var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+        var today = new Date();
+        ci.min = iso(today);
+        var far = new Date(today.getFullYear() + 3, today.getMonth(), today.getDate());
+        ci.max = iso(far); co.max = iso(new Date(far.getFullYear(), far.getMonth() + 1, far.getDate()));
+        if (ad) ad.max = String(MAX);
+        var check = function () {
+          var d = ci.value ? new Date(ci.value + 'T00:00:00') : today;
+          if (isNaN(d)) d = today;
+          var next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+          co.min = iso(next);
+          co.setCustomValidity(ci.value && co.value && co.value <= ci.value ? MSG[0] : '');
+          if (ch) {
+            var kids = parseInt((ch.value.match(/\d+/) || ['0'])[0], 10) || 0;
+            var adults = ad ? parseInt(ad.value, 10) || 0 : 0;
+            ch.setCustomValidity(kids > MAX || adults + kids > MAX ? MSG[1] : '');
+          }
+        };
+        ['input', 'change'].forEach(function (ev) { f.addEventListener(ev, check); });
+        check();
+      })();
+    </script>
   </body>
 </html>

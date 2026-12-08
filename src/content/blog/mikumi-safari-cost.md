@@ -1,7 +1,8 @@
 ---
-title: "Mikumi safari cost 2026: park fees, transport, where you sleep and what packages include"
-description: "What a Mikumi safari really costs in 2026: TANAPA park fees with VAT, the SGR train and transfers, where you sleep, and worked budgets from Dar es Salaam and Zanzibar."
+title: "Mikumi safari cost 2026/27: park fees, transport, where you sleep and what packages include"
+description: "What a Mikumi safari costs in 2026/27: TANAPA park fees with VAT, the SGR train and transfers, where you sleep, and budgets from Dar es Salaam and Zanzibar."
 pubDate: 2026-11-05
+updatedDate: 2026-12-08
 cover: /images/wild/jeep-giraffes-1600.jpg
 coverAlt: "A safari jeep stopped beside giraffes on the Mkata floodplain in Mikumi National Park"
 tags: ["costs", "park fees", "planning"]
@@ -11,7 +12,7 @@ Mikumi is the cheapest big-game safari in Tanzania that you can reach without fl
 
 ## The short answer
 
-For two or more people travelling together, in 2026 you can expect to pay roughly:
+For two or more people travelling together, in the 2026/27 season you can expect to pay roughly:
 
 - **A day in the park from Morogoro or the camp:** from US$214 per person, everything in the park included.
 - **A weekend from Dar es Salaam by train (2 days, 1 night):** about US$440 per person all-in, of which US$394 is the package.
@@ -20,7 +21,7 @@ For two or more people travelling together, in 2026 you can expect to pay roughl
 
 One person travelling alone pays more for the same trip, because the vehicle and guide are private and the cost is not shared. Children under 4 travel free and 4–11 pay half at Camp Lilac.
 
-## 1. Park fees (TANAPA, 2026)
+## 1. Park fees (TANAPA, 2026/27)
 
 Entry to Mikumi National Park is charged per person per 24 hours, and Tanzania adds 18% VAT to every fee. Mikumi is in TANAPA’s lowest price band — the same as Ruaha, and well under half of what Nyerere (Selous) charges.
 
@@ -38,7 +39,7 @@ Fees are paid at the gate by card or mobile money, not cash. All our safari pack
 
 ## 2. Getting to Mikumi
 
-| Leg | Cost (2026) | Notes |
+| Leg | Cost (2026/27) | Notes |
 |---|---|---|
 | SGR train Dar es Salaam → Morogoro, economy | A few US dollars per person | About 1.5 hours; business class costs more and has more space |
 | Transfer Morogoro station → Camp Lilac | US$75 per vehicle each way | About 2 hours; shared by everyone in the car |
@@ -74,7 +75,7 @@ Our packages are priced per person for two or more people and include everything
 
 ## 5. Four worked budgets
 
-All figures per person, for two people sharing a vehicle and a tent, in 2026.
+All figures per person, for two people sharing a vehicle and a tent, in the 2026/27 season.
 
 **A. A day in the park from Morogoro**
 1-Day Mikumi Safari US$214. Add a night at Camp Lilac before or after (from US$70 per person in a shared luxury tent, breakfast and dinner included) if you do not want to return to Morogoro the same evening. **Total: US$214–290.**
