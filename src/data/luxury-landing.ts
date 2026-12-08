@@ -48,6 +48,12 @@ export interface LpText {
   daysKicker: string;
   daysH2: string; // (HTML)
   days: { t: string; d: string }[];
+  /** Four animal photos from the website, one each: elephants, lions, giraffes, zebras. img = file stem in /images/wild (square tile `<img>-sq-480.webp`). */
+  animalsH: string;
+  animals: { img: string; label: string; alt: string }[];
+  /** AI picture of the day-2 lunch table in the park; the caption must say it was made with AI. */
+  lunchAlt: string;
+  lunchCap: string;
   zanKicker: string;
   zanH2: string; // (HTML)
   routes: { k: string; t: string; d: string; p: string }[];

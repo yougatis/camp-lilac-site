@@ -130,9 +130,19 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
       <div class="lp-wrap">
         <p class="lp-kick">{t.daysKicker}</p>
         <h2 set:html={t.daysH2} />
+        <p class="lp-sub">{t.animalsH}</p>
+        <ul class="lp-animals">
+          {t.animals.map((a) => (
+            <li><img src={`/images/wild/${a.img}-sq-480.webp`} alt={a.alt} width="480" height="480" loading="lazy" decoding="async" /><span>{a.label}</span></li>
+          ))}
+        </ul>
         <ol>
           {t.days.map((d) => (<li><h3>{d.t}</h3><p>{d.d}</p></li>))}
         </ol>
+        <figure class="lp-lunch">
+          <img src="/images/wild/lunch-park-800.webp" srcset="/images/wild/lunch-park-800.webp 800w, /images/wild/lunch-park-1348.webp 1348w" sizes="(max-width: 860px) 100vw, 820px" alt={t.lunchAlt} width="1348" height="896" loading="lazy" decoding="async" />
+          <figcaption>{t.lunchCap}</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -469,6 +479,15 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-days h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; color: var(--paper); margin-bottom: 6px; }
   .lp-days p { margin: 0; color: rgba(244, 240, 232, 0.82); line-height: 1.6; }
   @media (min-width: 800px) { .lp-days ol { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
+  .lp-days .lp-sub { margin: 18px 0 10px; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244, 240, 232, 0.7); }
+  .lp-animals { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lp-days .lp-animals li { position: relative; padding: 0; border: 0; overflow: hidden; }
+  .lp-animals img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+  .lp-animals span { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 10px 8px; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); background: linear-gradient(rgba(16, 38, 58, 0), rgba(16, 38, 58, 0.72)); }
+  @media (min-width: 800px) { .lp-animals { grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 30px; } }
+  .lp-lunch { margin: 24px 0 0; max-width: 820px; }
+  .lp-lunch img { width: 100%; height: auto; display: block; }
+  .lp-lunch figcaption { font-size: 0.78rem; color: rgba(244, 240, 232, 0.72); font-style: italic; margin-top: 6px; line-height: 1.4; }
 
   /* ---- from Zanzibar ---- */
   .lp-routes { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; }
