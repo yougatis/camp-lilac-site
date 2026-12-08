@@ -1,0 +1,255 @@
+---
+// UK ad landing page for the 3-Day Mikumi Luxury Safari: £595 per person (Gatis, 8 Dec 2026), minimum two guests.
+// Built for the UK Meta ads A, C and D (utm_content a / c / d); hidden from Google (noindex), no site menu.
+// Booking terms from Gatis (8 Dec 2026): 20% deposit, free cancellation, reply within 4 hours, then WhatsApp all the way;
+// guides have 5+ years on safari and fluent English. The 14-day cancellation window is Claude's default: change
+// LX_FREE_CANCEL_DAYS in src/data/luxury-safari.ts if Gatis wants another one.
+// Layout: src/components/LuxuryLanding.astro. Package facts must match src/pages/luxury-safari.astro.
+import LuxuryLanding from '../components/LuxuryLanding.astro';
+import type { LpText } from '../data/luxury-landing';
+import { LX_PRICE_GBP as P, LX_FLIGHT_GBP as FL, LX_DEPOSIT_PCT as DEP, LX_FREE_CANCEL_DAYS as CXL, LX_NAME_EN } from '../data/luxury-safari';
+
+const flight = `about £${FL.from} to £${FL.to} per person each way`;
+
+const t: LpText = {
+  lang: 'en',
+  path: '/luxury-safari-uk',
+  title: `3-Day Private Luxury Safari from Zanzibar, £${P} | Camp Lilac`,
+  description: `Three private days in Mikumi National Park from Zanzibar: your own 4×4 and guide, a luxury suite facing the Mikumi Mountains, every meal and every drink. £${P} per person, minimum two guests.`,
+  cur: '£',
+  price: P,
+  waText: `Hello Camp Lilac, I saw your 3-day luxury safari from Zanzibar for £${P} ({ad}). Our dates: `,
+  adPrefix: 'UK',
+  hooks: {
+    a: 'Going to Zanzibar?',
+    b: 'Already booked Zanzibar?',
+    c: 'A short flight from your Zanzibar beach',
+    d: `What does £${P} buy on safari?`,
+  },
+  heroAlt: {
+    a: 'Elephants grazing on the open plain of Mikumi National Park, below the mountains',
+    c: 'A lioness walking through dry grass',
+    d: 'A hippo and her calf in the water',
+  },
+  h1: ['3-Day Private Luxury Safari', 'from Zanzibar'],
+  pills: ['Private vehicle', 'Private guide', 'All inclusive', 'Luxury suite'],
+  priceLabel: 'Everything included',
+  per: 'per person',
+  heroFine: 'Minimum two guests. The ferry and train from Zanzibar are included; flying is optional and extra.',
+  ctaDates: 'Check my dates',
+  ctaWa: 'Ask on WhatsApp',
+  trust: (score, count) => `${score} from ${count} guest reviews`,
+  promises: ['Free cancellation', `${DEP}% deposit to book`, 'Reply within 4 hours'],
+
+  inclKicker: 'One price',
+  inclH2: `What £${P} <em>includes</em>`,
+  incl: [
+    { t: 'Getting here from Zanzibar', d: 'The ferry to Dar es Salaam and the train to Morogoro, or a private car. We book the tickets.' },
+    { t: 'Your own 4×4 and guide', d: 'Two days of game drives in Mikumi National Park, just you and your group.' },
+    { t: 'Two nights in a luxury suite', d: 'The Mountain View Cabin or a Luxury Mountain View Tent, facing the Mikumi Mountains. King-size bed, private bathroom, air conditioning.' },
+    { t: 'Every meal', d: 'From lunch on day 1 to breakfast on day 3, with a chef’s lunch at a set table in the park on day 2.' },
+    { t: 'Every drink at the camp', d: 'Coffee, soft drinks, beer, wine and the bar, as much as you like. Cold drinks in the vehicle too.' },
+    { t: 'Park fees and the welcome', d: 'Park entry, transfers and taxes. A cold towel and fresh juice when we meet you, and a welcome song at the camp.' },
+  ],
+  photos: [
+    { img: '/images/rooms/mv-cabin-1', w: 1200, h: 1600, alt: 'Freestanding bathtub in the Mountain View Cabin, with the Mikumi Mountains through the window', cap: 'Mountain View Cabin: the bath by the window' },
+    { img: '/images/rooms/mv-tent-1', w: 1200, h: 1600, alt: 'King-size bed in a Luxury Mountain View Tent, opening onto its wooden deck', cap: 'Luxury Mountain View Tent' },
+    { img: '/images/rooms/restaurant-dusk', w: 1200, h: 819, alt: 'The open restaurant at Camp Lilac at dusk, with a pink sky over the Mikumi Mountains', cap: 'Dinner faces the Mikumi Mountains' },
+  ],
+  inclAll: (n) => `See the full list (${n} things)`,
+  inclGroups: [
+    {
+      h: 'Getting here',
+      items: [
+        'Ferry tickets between Zanzibar and Dar es Salaam',
+        'SGR train tickets between Dar es Salaam and Morogoro, booked for you',
+        'Or a private car from Dar es Salaam instead of the train',
+        'Your driver waiting at Morogoro station',
+        'Private transfer from the station to Mikumi, and back on day 3',
+        'A cold towel and fresh juice when we meet you',
+        'Cold drinks, coffee and snacks in the car, both ways',
+      ],
+    },
+    {
+      h: 'On safari',
+      items: [
+        'An open-sided Land Rover safari vehicle, private for your group',
+        'A guide with 5+ years on safari, fluent in English, with you for both days',
+        'Afternoon game drive on day 1',
+        'Full-day game drive on day 2',
+        'Mikumi National Park entry fees for both safari days',
+        'Park fees for the vehicle and the guide',
+        'Cold soft drinks, beer and wine in the vehicle',
+        'Coffee, fruit and snacks on every drive',
+        'A Maasai village visit on day 2, if you would like one',
+      ],
+    },
+    {
+      h: 'At the camp',
+      items: [
+        'Two nights in the Mountain View Cabin or a Luxury Mountain View Tent',
+        'King-size bed, or two single beds',
+        'Private bathroom and air conditioning',
+        'Private deck facing the Mikumi Mountains',
+        'A welcome song and a cold mimosa, or fresh juice',
+        'Coffee or tea brought to your room each morning',
+        'A cold towel and a drink after your game drive',
+        'Reception staffed day and night',
+        'Wi-Fi in the restaurant',
+      ],
+    },
+    {
+      h: 'Food and drink',
+      items: [
+        'Lunch on day 1, as a picnic in the park or at the camp',
+        'A chef’s lunch at a set table in the park on day 2',
+        'Dinner on both evenings, by the fire on the evening you choose',
+        'Breakfast on days 2 and 3',
+        'All drinks at the camp: soft drinks, beer, wine and the bar',
+        'Coffee, tea and drinking water all day',
+        'Your diet planned for by the chef: tell us in advance',
+        'All taxes',
+      ],
+    },
+  ],
+  exclH: 'Not included',
+  excl: [
+    `The flight, if you choose to fly from Zanzibar: ${flight}.`,
+    'Tips for your guide and the camp team, if you wish.',
+    'Travel insurance, visas and personal purchases.',
+  ],
+
+  cmpKicker: 'Why it costs more',
+  cmpH2: 'Most Mikumi safaris are sold on price. <em>This one isn’t.</em>',
+  cmpLede: 'Here is what a cheaper safari usually cuts, and what you get instead.',
+  cmpThem: 'Typical budget safari',
+  cmpUs: 'This safari',
+  cmpRows: [
+    { k: 'Vehicle', them: 'Often an older 4×4, sometimes shared with strangers', us: 'An open-sided Land Rover with raised seats, just for you' },
+    { k: 'Guide', them: 'Often a driver who also guides; English varies', us: 'A guide with 5+ years on safari, fluent in English' },
+    { k: 'Pace', them: 'A fixed route and timetable', us: 'Your pace: stay with the lions as long as you like' },
+    { k: 'Lunch', them: 'A lunch box or a roadside stop', us: 'A chef’s lunch at a set table in the park' },
+    { k: 'Room', them: 'Often a mid-range hotel or lodge in town', us: 'A luxury suite facing the Mikumi Mountains' },
+    { k: 'Drinks', them: 'Water and soft drinks; alcohol extra', us: 'Every drink at the camp, the bar included' },
+    { k: 'Contact', them: 'Replies can be slow, and plans can change', us: 'A reply within 4 hours, then we’re with you on WhatsApp all the way' },
+  ],
+  cmpDay: '<b>Thinking of a day trip instead?</b> It usually means a 5 am pickup and about six hours in the park, in a shared vehicle.',
+  cmpSource: 'Based on 3-day Mikumi trips from Zanzibar listed on Expedia and Viator, and guest reviews on SafariBookings, December 2026.',
+
+  vgKicker: 'Your vehicle and your guide',
+  vgH2: 'A proper safari vehicle, <em>and a guide who knows Mikumi</em>',
+  vehicle: {
+    k: 'The vehicle',
+    h: 'A Land Rover built for safari',
+    p: [
+      'Open sides and a canvas roof for shade. The seats rise row by row, so everyone sees over the person in front.',
+      'Cold drinks on board. And it is yours for both days: nobody else gets in, and nobody else decides where it goes.',
+    ],
+  },
+  guide: {
+    k: 'The guide',
+    h: '5+ years on safari, fluent English',
+    p: [
+      'Our guides have led safaris for five years or more and speak fluent English. They know where the lions rest in the heat, and when to wait quietly instead of driving on.',
+      'Guests often mention them by name in their reviews. Ask them anything: that is what they are there for.',
+    ],
+  },
+  vehAlt: {
+    side: 'Camp Lilac’s open-sided Land Rover safari vehicle on dry grass, with raised rows of seats under a canvas roof',
+    front: 'The Camp Lilac Land Rover safari vehicle from the front, with its seats under the canvas roof',
+  },
+  vehCap: { side: 'Your vehicle for both days', front: 'Seats that rise row by row' },
+
+  daysKicker: 'Your three days',
+  daysH2: 'Unhurried, private, <em>and yours</em>',
+  days: [
+    { t: 'Day 1 · Into the wild', d: 'Your driver meets you with a cold towel and fresh juice. A welcome song at the camp, lunch, then your first game drive in the afternoon. Dinner at the camp.' },
+    { t: 'Day 2 · A full day in the park', d: 'Out with your guide all day, at your pace. Lunch from our chef at a set table in the park. A Maasai village visit if you would like one, and dinner by the fire if you wish.' },
+    { t: 'Day 3 · A slow morning', d: 'No alarm. Coffee where you want it, an unhurried breakfast, then your private car back. We arrange the whole journey to Zanzibar.' },
+  ],
+
+  zanKicker: 'From Zanzibar',
+  zanH2: 'Three ways from the beach <em>to the bush</em>',
+  routes: [
+    { k: 'Included', t: 'Ferry, then the train', d: 'The morning ferry to Dar es Salaam, then the electric train to Morogoro, where your driver is waiting.', p: 'Ferry and train tickets are in the price' },
+    { k: 'Included', t: 'Ferry, then a private car', d: 'The ferry to Dar es Salaam, then a private car all the way to Mikumi.', p: 'The ferry and the car are in the price' },
+    { k: 'Fastest', t: 'Fly', d: 'A short flight by light aircraft, and we are waiting when you land. The fare depends on the time of day you fly.', p: `About £${FL.from} to £${FL.to} per person each way, on top` },
+  ],
+  zanNote: 'Staying in Dar es Salaam instead? The train is in the price from there too. Tell us where you are staying and we organise every step.',
+
+  revKicker: 'Guests of Camp Lilac',
+  revH2: (score, count) => `${score} out of 5, from ${count} reviews`,
+  reviewPicks: ['Genevieve', 'Nassima & Karim', 'Ursina'],
+  readAll: 'Read every review on',
+  and: 'and',
+
+  bookKicker: 'How booking works',
+  bookH2: 'Easy to book, <em>free to cancel</em>',
+  steps: [
+    { t: 'Send your dates', d: 'With the form below or on WhatsApp. Nothing to pay to ask.' },
+    { t: 'We reply within 4 hours', d: 'During the day, East Africa time, with availability and your total price.' },
+    { t: `A ${DEP}% deposit holds your dates`, d: `Paid by card. Cancel up to ${CXL} days before your safari and we refund your deposit in full.` },
+    { t: 'We stay with you all the way', d: 'Once you have booked, we are with you on WhatsApp: tickets, timings, and anything you need on the day.' },
+  ],
+  company: 'Camp Lilac Mikumi Company Limited, registered in Tanzania (company no. 167521584), licensed tour operator (licence no. 033597).',
+
+  formKicker: 'Your dates',
+  formH2: 'Tell us when. <em>We do the rest.</em>',
+  formSteps: ['Step 1 of 2', 'Step 2 of 2'],
+  fDate: 'When would you like to arrive?',
+  fFlex: 'My dates are flexible',
+  fGuests: 'How many guests?',
+  fRoute: 'From Zanzibar, you would like to',
+  routeOpts: [
+    { v: 'ferry', l: 'Take the ferry and train' },
+    { v: 'fly', l: 'Fly (extra)' },
+    { v: 'unsure', l: 'Not sure yet' },
+  ],
+  fNext: 'Next',
+  fBack: 'Back',
+  fName: 'Your name',
+  fPhone: 'WhatsApp number',
+  fPhonePh: '+44 7700 900123',
+  fPhoneHint: 'With the country code, so we can reply on WhatsApp.',
+  fEmail: 'Email',
+  fSend: 'Send my dates',
+  fSending: 'Sending…',
+  fNote: 'Nothing to pay to ask. We reply within 4 hours during the day.',
+  fWaAlt: ['Prefer to chat?', 'Message us on WhatsApp'],
+  fErr: ['Sorry, that didn’t go through.', 'Send it on WhatsApp instead: it is already written for you.'],
+  fDateMsg: 'Please choose today or a later date.',
+  team: {
+    safari: `${LX_NAME_EN} — £${P} per person (minimum 2 guests), everything included [UK ad page]`,
+    room: 'Mountain View Cabin or Luxury Mountain View Tent (part of the luxury safari)',
+    routes: {
+      ferry: 'From Zanzibar by ferry and train (included)',
+      fly: 'From Zanzibar by plane (flight extra)',
+      unsure: 'From Zanzibar, not sure how yet',
+    },
+    flexible: 'Dates are flexible.',
+    five: '5 or more guests.',
+    from: `Sent from the UK ad page (price shown: £${P} per person).`,
+    waIntro: 'Booking request from camp-lilac.com (3-day luxury safari, UK page)',
+    labels: { name: 'Name', email: 'Email', wa: 'WhatsApp', arrive: 'Arriving', guests: 'Guests', safari: 'Safari', route: 'Travel', flex: 'Flexible dates', ad: 'Ad', yes: 'yes', no: 'no' },
+  },
+  phonePrefill: '+44 ',
+
+  faqKicker: 'Good to know',
+  faqH2: 'Questions, <em>answered</em>',
+  faqs: [
+    { q: 'Is it really all-inclusive?', a: `Yes. £${P} per person covers the ferry and train from Zanzibar (or a private car), your private 4×4 and guide, park fees, two nights in a luxury suite, every meal and every drink at the camp. The only extras are the flight if you choose to fly, tips, insurance and visas.` },
+    { q: 'Can we fly from Zanzibar instead?', a: `Yes, it is the fastest way. The flight costs ${flight} on top of the package, depending on the time of day you fly. We book it for you.` },
+    { q: 'Which room will we have?', a: 'The Mountain View Cabin or a Luxury Mountain View Tent, whichever is free on your dates. These are our luxury suites: both face the Mikumi Mountains and have a king-size bed or two single beds, a private bathroom, air conditioning and a private deck.' },
+    { q: 'How do the deposit and cancellation work?', a: `A ${DEP}% deposit by card holds your dates. If you cancel up to ${CXL} days before your safari, we refund the deposit in full.` },
+    { q: 'Is the camp inside the park?', a: 'Just outside it: two kilometres off the highway, near the main gate of Mikumi National Park, and wonderfully quiet at night.' },
+    { q: 'What will we see?', a: 'Mikumi is known for elephants, giraffes, zebras, buffalo, hippos and lions, with impala and wildebeest on the open plains. Leopards and wild dogs live here too, but they are rare, so we never promise them.' },
+    { q: 'What about one guest, or children?', a: `£${P} is the price per person when two or more guests travel together. For one guest, or for children, ask us and we will send you the price.` },
+  ],
+  endH2: 'Three private days. <em>Everything included.</em>',
+  barPer: 'per person',
+  barRest: '3 days · all included · min. 2 guests',
+  barCta: 'Check dates',
+};
+---
+
+<LuxuryLanding {t} />

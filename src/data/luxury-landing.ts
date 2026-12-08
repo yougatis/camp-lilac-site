@@ -1,0 +1,102 @@
+// Every word on the luxury safari ad landing page (src/components/LuxuryLanding.astro), for one language and currency.
+// English UK: src/pages/luxury-safari-uk.astro. Strings marked (HTML) may contain <em> or <b>.
+export interface LpText {
+  lang: string;
+  path: string;
+  title: string;
+  description: string;
+  cur: string; // currency sign shown before the price, e.g. '£'
+  price: number;
+  /** Text that opens in WhatsApp; {ad} becomes e.g. "UK-A" (prefix + the ad letter from utm_content). */
+  waText: string;
+  adPrefix: string;
+  /** Small line above the heading, one per ad (utm_content a/b/c/d); 'a' is the default. */
+  hooks: { a: string; b: string; c: string; d: string };
+  heroAlt: { a: string; c: string; d: string };
+  h1: [string, string];
+  pills: string[];
+  priceLabel: string;
+  per: string;
+  heroFine: string;
+  ctaDates: string;
+  ctaWa: string;
+  trust: (score: number, count: number) => string;
+  promises: string[];
+  inclKicker: string;
+  inclH2: string; // (HTML)
+  incl: { t: string; d: string }[];
+  photos: { img: string; w: number; h: number; alt: string; cap: string }[];
+  inclAll: (n: number) => string;
+  inclGroups: { h: string; items: string[] }[];
+  exclH: string;
+  excl: string[];
+  cmpKicker: string;
+  cmpH2: string; // (HTML)
+  cmpLede: string;
+  cmpThem: string;
+  cmpUs: string;
+  cmpRows: { k: string; them: string; us: string }[];
+  cmpDay: string; // (HTML)
+  cmpSource: string;
+  vgKicker: string;
+  vgH2: string; // (HTML)
+  vehicle: { k: string; h: string; p: string[] };
+  guide: { k: string; h: string; p: string[] };
+  vehAlt: { side: string; front: string };
+  vehCap: { side: string; front: string };
+  daysKicker: string;
+  daysH2: string; // (HTML)
+  days: { t: string; d: string }[];
+  zanKicker: string;
+  zanH2: string; // (HTML)
+  routes: { k: string; t: string; d: string; p: string }[];
+  zanNote: string;
+  revKicker: string;
+  revH2: (score: number, count: number) => string;
+  reviewPicks: string[];
+  readAll: string;
+  and: string;
+  bookKicker: string;
+  bookH2: string; // (HTML)
+  steps: { t: string; d: string }[];
+  company: string;
+  formKicker: string;
+  formH2: string; // (HTML)
+  formSteps: [string, string];
+  fDate: string;
+  fFlex: string;
+  fGuests: string;
+  fRoute: string;
+  routeOpts: { v: string; l: string }[];
+  fNext: string;
+  fBack: string;
+  fName: string;
+  fPhone: string;
+  fPhonePh: string;
+  fPhoneHint: string;
+  fEmail: string;
+  fSend: string;
+  fSending: string;
+  fNote: string;
+  fWaAlt: [string, string]; // text before the link, link text
+  fErr: [string, string]; // text before the link, link text
+  fDateMsg: string;
+  team: {
+    safari: string; // what the team sees in the "Safari" column
+    room: string;
+    routes: Record<string, string>;
+    flexible: string;
+    five: string;
+    from: string;
+    waIntro: string; // first line of the WhatsApp copy of the request
+    labels: { name: string; email: string; wa: string; arrive: string; guests: string; safari: string; route: string; flex: string; ad: string; yes: string; no: string };
+  };
+  phonePrefill: string;
+  faqKicker: string;
+  faqH2: string; // (HTML)
+  faqs: { q: string; a: string }[];
+  endH2: string; // (HTML)
+  barPer: string;
+  barRest: string;
+  barCta: string;
+}

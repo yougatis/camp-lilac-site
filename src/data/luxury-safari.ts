@@ -5,6 +5,13 @@
 import type { Lang } from './i18n';
 
 export const LX_PRICE = 790;
+/** Price in pounds for the UK ad page (Gatis, 8 Dec 2026). */
+export const LX_PRICE_GBP = 595;
+/** Optional flight from Zanzibar, per person each way: US$150–270 (Gatis), shown to UK visitors as about £115–£205. */
+export const LX_FLIGHT_GBP = { from: 115, to: 205 };
+/** Booking terms for the ad pages (Gatis, 8 Dec 2026): 20% deposit by card; free cancellation up to this many days before arrival. */
+export const LX_DEPOSIT_PCT = 20;
+export const LX_FREE_CANCEL_DAYS = 14;
 /** Value the booking forms send for this package. */
 export const LX_SLUG = '3-day-luxury-safari';
 /** English name the team sees in booking requests from every language. */

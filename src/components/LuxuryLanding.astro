@@ -1,0 +1,539 @@
+---
+// Ad landing page for the 3-Day Mikumi Luxury Safari (built 8 Dec 2026 for the UK Meta ads; an Italian copy can reuse it).
+// One job: turn an ad click into a WhatsApp chat or a date request. So: no site menu (Base `landing`), the first screen
+// repeats the ad (hook, heading, pills, price box), prices in the visitor's currency, a short two-step form on the page.
+// Plan and evidence: project doc claude/luxury-landing-page-plan-dec-2026.md.
+// The words of each language come in as `t` (English UK: src/pages/luxury-safari-uk.astro). Package facts must match
+// src/pages/luxury-safari.astro and src/data/luxury-safari.ts. Don't promise a sunset, a specific room or warm food in the
+// park; the lunch set in the park belongs to THIS package only. The camp is just outside the park, never inside it.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { reviews, reviewScore, sources } from '../data/reviews';
+import type { LpText } from '../data/luxury-landing';
+
+
+interface Props { t: LpText }
+const { t } = Astro.props;
+
+const waDefault = `${site.whatsapp}?text=${encodeURIComponent(t.waText.replace('{ad}', t.adPrefix))}`;
+const set = (p: string, ws: number[]) => ws.map((w) => `${p}-${w}.webp ${w}w`).join(', ');
+const picks = t.reviewPicks.map((n) => reviews.find((r) => r.name === n)).filter(Boolean) as typeof reviews;
+const inclCount = t.inclGroups.reduce((n, g) => n + g.items.length, 0);
+const today = new Date().toISOString().slice(0, 10);
+// Browsers compile `pattern` with the v flag: ( ) and - must be escaped inside the class, or the whole pattern is ignored.
+const PHONE_RE = '\\+?[0-9 \\(\\)\\-]{7,20}';
+const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.6c.3 2.9 2.5 5.3 5.6 6.2l1.3-1.4-2-1-.9.8c-1-.5-1.8-1.3-2.3-2.3l.8-.9-1-2Z" fill="currentColor"/></svg>';
+---
+
+<Base title={t.title} description={t.description} lang={t.lang} noindex landing ogImage="/images/wild/elephants-plain-1600.webp">
+  <a slot="header" class="lp-hwa" href={waDefault} data-wa rel="noopener"><Fragment set:html={waIcon} /><span>WhatsApp</span></a>
+
+  <script is:inline>
+    // Which ad brought the visitor (utm_content a/b/c/d): set before the first screen is drawn, so the matching
+    // hook and photo show at once, with no flicker.
+    (function () { var v = (new URLSearchParams(location.search).get('utm_content') || '').toLowerCase(); if (/^[abcd]$/.test(v)) document.documentElement.setAttribute('data-ad', v); })();
+  </script>
+
+  <div class="lp">
+    <!-- FIRST SCREEN: the same words, pills and price box as the ad -->
+    <section class="lp-hero" data-lp-hero>
+      <div class="lp-photo" role="img" aria-label={t.heroAlt.a}>
+        <span class="lp-ph-a"></span><span class="lp-ph-c"></span><span class="lp-ph-d"></span>
+      </div>
+      <div class="lp-card">
+        <p class="lp-kick lp-hook">
+          <span data-v="a">{t.hooks.a}</span><span data-v="b">{t.hooks.b}</span><span data-v="c">{t.hooks.c}</span><span data-v="d">{t.hooks.d}</span>
+        </p>
+        <h1>{t.h1[0]} <em>{t.h1[1]}</em></h1>
+        <ul class="lp-pills">{t.pills.map((p) => <li>{p}</li>)}</ul>
+        <p class="lp-pbox"><small>{t.priceLabel}</small><b>{t.cur}{t.price}<i>{t.per}</i></b></p>
+        <p class="lp-fine">{t.heroFine}</p>
+        <div class="lp-ctas">
+          <a class="btn btn--fill" href="#dates">{t.ctaDates}</a>
+          <a class="btn lp-wa" href={waDefault} data-wa rel="noopener"><Fragment set:html={waIcon} />{t.ctaWa}</a>
+        </div>
+        <p class="lp-trust"><a href="#reviews"><span aria-hidden="true">★★★★★</span> {t.trust(reviewScore.score, reviewScore.count)}</a></p>
+        <ul class="lp-promises">{t.promises.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </section>
+
+    <!-- WHAT THE PRICE INCLUDES -->
+    <section class="lp-sec lp-incl" id="included">
+      <div class="lp-wrap">
+        <p class="lp-kick">{t.inclKicker}</p>
+        <h2 set:html={t.inclH2} />
+        <ol class="lp-list">
+          {t.incl.map((x, i) => (
+            <li><span class="lp-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div><h3>{x.t}</h3><p>{x.d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <ul class="lp-strip" aria-label={t.inclKicker}>
+        {t.photos.map((p) => (
+          <li><figure><img src={`${p.img}-800.webp`} srcset={set(p.img, [800, 1200])} sizes="(max-width: 700px) 78vw, 30vw" alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /><figcaption>{p.cap}</figcaption></figure></li>
+        ))}
+      </ul>
+      <div class="lp-wrap">
+        <details class="lp-all">
+          <summary>{t.inclAll(inclCount)}</summary>
+          <div class="lp-all-grid">
+            {t.inclGroups.map((g) => (<div><h4>{g.h}</h4><ul>{g.items.map((i) => <li>{i}</li>)}</ul></div>))}
+          </div>
+        </details>
+        <div class="lp-excl">
+          <h3>{t.exclH}</h3>
+          <ul>{t.excl.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY IT COSTS MORE -->
+    <section class="lp-sec lp-sand lp-cmp" id="compare">
+      <div class="lp-wrap">
+        <p class="lp-kick">{t.cmpKicker}</p>
+        <h2 set:html={t.cmpH2} />
+        <p class="lp-lede">{t.cmpLede}</p>
+        <table>
+          <thead><tr><th scope="col"><span class="lp-sr">{t.cmpKicker}</span></th><th scope="col">{t.cmpThem}</th><th scope="col" class="us">{t.cmpUs}</th></tr></thead>
+          <tbody>
+            {t.cmpRows.map((r) => (<tr><th scope="row">{r.k}</th><td class="them">{r.them}</td><td class="us">{r.us}</td></tr>))}
+          </tbody>
+        </table>
+        <p class="lp-day" set:html={t.cmpDay} />
+        <p class="lp-src">{t.cmpSource}</p>
+        <a class="btn btn--fill lp-full" href="#dates">{t.ctaDates}</a>
+      </div>
+    </section>
+
+    <!-- VEHICLE AND GUIDE -->
+    <section class="lp-sec lp-vg">
+      <div class="lp-wrap">
+        <p class="lp-kick">{t.vgKicker}</p>
+        <h2 set:html={t.vgH2} />
+        <div class="lp-veh">
+          <figure class="lp-veh-side"><img src="/images/wild/vehicle-side-800.webp" srcset="/images/wild/vehicle-side-800.webp 800w, /images/wild/vehicle-side-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 60vw" alt={t.vehAlt.side} width="1080" height="720" loading="lazy" decoding="async" /><figcaption>{t.vehCap.side}</figcaption></figure>
+          <figure class="lp-veh-front"><img src="/images/wild/vehicle-front-540.webp" alt={t.vehAlt.front} width="540" height="675" loading="lazy" decoding="async" /><figcaption>{t.vehCap.front}</figcaption></figure>
+        </div>
+        <div class="lp-duo">
+          {[t.vehicle, t.guide].map((x) => (
+            <div><span class="lp-duo-k">{x.k}</span><h3>{x.h}</h3>{x.p.map((p) => <p>{p}</p>)}</div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE DAYS -->
+    <section class="lp-sec lp-ink lp-days">
+      <div class="lp-wrap">
+        <p class="lp-kick">{t.daysKicker}</p>
+        <h2 set:html={t.daysH2} />
+        <ol>
+          {t.days.map((d) => (<li><h3>{d.t}</h3><p>{d.d}</p></li>))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- FROM ZANZIBAR -->
+    <section class="lp-sec lp-zan">
+      <div class="lp-wrap">
+        <p class="lp-kick">{t.zanKicker}</p>
+        <h2 set:html={t.zanH2} />
+        <ul class="lp-routes">
+          {t.routes.map((r) => (<li><span>{r.k}</span><h3>{r.t}</h3><p>{r.d}</p><b>{r.p}</b></li>))}
+        </ul>
+        <p class="lp-note">{t.zanNote}</p>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="lp-sec lp-sand lp-rev" id="reviews">
+      <div class="lp-wrap">
+        <p class="lp-kick">{t.revKicker}</p>
+        <h2>{t.revH2(reviewScore.score, reviewScore.count)}</h2>
+        <div class="lp-quotes">
+          {picks.map((r) => (
+            <blockquote><p>“{r.text}”</p><footer>{r.name}{r.country && `, ${r.country}`}<span>{r.platform} · {r.date}</span></footer></blockquote>
+          ))}
+        </div>
+        <p class="lp-sources">{t.readAll} {sources.map((s, i) => <>{i > 0 && (i === sources.length - 1 ? ` ${t.and} ` : ', ')}<a href={s.url} rel="noopener" target="_blank">{s.platform} {s.score}/5</a></>)}.</p>
+      </div>
+    </section>
+
+    <!-- HOW BOOKING WORKS -->
+    <section class="lp-sec lp-book">
+      <div class="lp-wrap">
+        <p class="lp-kick">{t.bookKicker}</p>
+        <h2 set:html={t.bookH2} />
+        <ol class="lp-steps">
+          {t.steps.map((s, i) => (<li><span class="lp-step-n" aria-hidden="true">{i + 1}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>))}
+        </ol>
+        <p class="lp-company">{t.company}</p>
+      </div>
+    </section>
+
+    <!-- THE FORM -->
+    <section class="lp-sec lp-ink lp-form-sec" id="dates" data-lp-end>
+      <div class="lp-wrap lp-narrow">
+        <p class="lp-kick">{t.formKicker}</p>
+        <h2 set:html={t.formH2} />
+        <form id="lp-form" class="lp-form" novalidate data-api="/api/booking">
+          <fieldset data-step="1">
+            <legend>{t.formSteps[0]}</legend>
+            <div class="lp-progress" aria-hidden="true"><i class="on"></i><i></i></div>
+            <label class="lp-field"><span>{t.fDate}</span><input type="date" name="checkin" required min={today} /></label>
+            <label class="lp-check"><input type="checkbox" name="flexible" value="yes" /><span>{t.fFlex}</span></label>
+            <div class="lp-field" role="radiogroup" aria-labelledby="lp-g-l"><span id="lp-g-l">{t.fGuests}</span>
+              <div class="lp-seg">{['2', '3', '4', '5+'].map((g) => (<label><input type="radio" name="guests" value={g} checked={g === '2'} /><span>{g}</span></label>))}</div>
+            </div>
+            <div class="lp-field" role="radiogroup" aria-labelledby="lp-r-l"><span id="lp-r-l">{t.fRoute}</span>
+              <div class="lp-chips">{t.routeOpts.map((o, i) => (<label><input type="radio" name="route" value={o.v} checked={i === t.routeOpts.length - 1} /><span>{o.l}</span></label>))}</div>
+            </div>
+            <button type="button" class="btn btn--fill lp-full" data-next>{t.fNext}</button>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend>{t.formSteps[1]}</legend>
+            <div class="lp-progress" aria-hidden="true"><i class="on"></i><i class="on"></i></div>
+            <label class="lp-field"><span>{t.fName}</span><input name="name" required autocomplete="name" /></label>
+            <label class="lp-field"><span>{t.fPhone}</span><input name="phone" type="tel" required autocomplete="tel" placeholder={t.fPhonePh} pattern={PHONE_RE} title={t.fPhoneHint} /><small>{t.fPhoneHint}</small></label>
+            <label class="lp-field"><span>{t.fEmail}</span><input name="email" type="email" required autocomplete="email" /></label>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="lp-hp" aria-hidden="true" />
+            <input type="hidden" name="source" value="" />
+            <input type="hidden" name="source_detail" value="" />
+            <button type="submit" class="btn btn--fill lp-full">{t.fSend}</button>
+            <button type="button" class="lp-back" data-back>{t.fBack}</button>
+          </fieldset>
+          <p class="lp-status" role="alert" hidden></p>
+        </form>
+        <p class="lp-fnote">{t.fNote}</p>
+        <p class="lp-fnote">{t.fWaAlt[0]} <a href={waDefault} data-wa rel="noopener">{t.fWaAlt[1]}</a></p>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="lp-sec lp-faq">
+      <div class="lp-wrap lp-narrow">
+        <p class="lp-kick">{t.faqKicker}</p>
+        <h2 set:html={t.faqH2} />
+        {t.faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+        <div class="lp-end">
+          <h2 set:html={t.endH2} />
+          <a class="btn btn--fill lp-full" href="#dates">{t.ctaDates}</a>
+          <a class="btn lp-wa lp-full" href={waDefault} data-wa rel="noopener"><Fragment set:html={waIcon} />{t.ctaWa}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BAR: stays at the bottom of the screen after the first screen, hidden while the form is on screen -->
+  <div class="lp-bar" data-lp-bar>
+    <p><b>{t.cur}{t.price} <small>{t.barPer}</small></b><span>{t.barRest}</span></p>
+    <div>
+      <a class="lp-bar-wa" href={waDefault} data-wa rel="noopener" aria-label={t.ctaWa}><Fragment set:html={waIcon} /></a>
+      <a class="btn btn--fill" href="#dates">{t.barCta}</a>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ wa: site.whatsapp, waText: t.waText, adPrefix: t.adPrefix, team: t.team, fSend: t.fSend, fSending: t.fSending, fErr: t.fErr, fDateMsg: t.fDateMsg, phonePrefill: t.phonePrefill, cur: t.cur, price: t.price }}>
+    (function () {
+      // WhatsApp links carry the ad (e.g. "UK-A"), so the team can see which ad started the chat.
+      var ad = document.documentElement.getAttribute('data-ad');
+      var code = adPrefix + (ad ? '-' + ad.toUpperCase() : '');
+      var waHref = function (text) { return wa + '?text=' + encodeURIComponent(text); };
+      document.querySelectorAll('a[data-wa]').forEach(function (a) { a.href = waHref(waText.replace('{ad}', code)); });
+
+      // Bottom bar: on after the first screen, off while the form is on screen.
+      var bar = document.querySelector('[data-lp-bar]'), hero = document.querySelector('[data-lp-hero]'), end = document.querySelector('[data-lp-end]');
+      if (bar && hero && 'IntersectionObserver' in window) {
+        var past = false, atEnd = false;
+        var upd = function () { bar.classList.toggle('is-on', past && !atEnd); };
+        new IntersectionObserver(function (e) { past = !e[0].isIntersecting; upd(); }).observe(hero);
+        if (end) new IntersectionObserver(function (e) { atEnd = e[0].isIntersecting; upd(); }, { threshold: 0.2 }).observe(end);
+      } else if (bar) bar.classList.add('is-on');
+
+      // Two-step form. Step 1: arrival date, guests, route from Zanzibar. Step 2: name, WhatsApp, email.
+      var form = document.getElementById('lp-form');
+      if (!form) return;
+      var s1 = form.querySelector('[data-step="1"]'), s2 = form.querySelector('[data-step="2"]');
+      var status = form.querySelector('.lp-status');
+      var ci = form.elements.namedItem('checkin');
+      var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+      var now = new Date();
+      ci.min = iso(now);
+      ci.max = iso(new Date(now.getFullYear() + 3, now.getMonth(), now.getDate()));
+      var checkDate = function () { ci.setCustomValidity(ci.value && ci.value < ci.min ? fDateMsg : ''); };
+      ci.addEventListener('input', checkDate); ci.addEventListener('change', checkDate);
+      var valid = function (fs) { var ok = true; fs.querySelectorAll('input').forEach(function (i) { if (ok && !i.checkValidity()) { i.reportValidity(); ok = false; } }); return ok; };
+      form.querySelector('[data-next]').addEventListener('click', function () {
+        checkDate();
+        if (!valid(s1)) return;
+        s1.hidden = true; s2.hidden = false;
+        var ph = form.elements.namedItem('phone');
+        if (!ph.value && phonePrefill) ph.value = phonePrefill;
+        form.elements.namedItem('name').focus();
+      });
+      form.querySelector('[data-back]').addEventListener('click', function () { s2.hidden = true; s1.hidden = false; ci.focus(); });
+
+      // Country from the phone number's country code (the request sheet needs one).
+      var CC = [['44', 'United Kingdom'], ['353', 'Ireland'], ['1', 'United States or Canada'], ['255', 'Tanzania'], ['254', 'Kenya'], ['39', 'Italy'], ['33', 'France'], ['49', 'Germany'], ['34', 'Spain'], ['31', 'Netherlands'], ['32', 'Belgium'], ['41', 'Switzerland'], ['43', 'Austria'], ['45', 'Denmark'], ['46', 'Sweden'], ['47', 'Norway'], ['48', 'Poland'], ['351', 'Portugal'], ['371', 'Latvia'], ['7', 'Russia'], ['971', 'United Arab Emirates'], ['27', 'South Africa'], ['61', 'Australia'], ['64', 'New Zealand'], ['91', 'India']];
+      var country = function (phone) {
+        var d = phone.replace(/[^0-9+]/g, '');
+        if (d.indexOf('+') !== 0 && d.indexOf('00') !== 0) return d.indexOf('07') === 0 ? 'United Kingdom' : '';
+        d = d.replace(/^\+|^00/, '');
+        var hit = CC.filter(function (c) { return d.indexOf(c[0]) === 0; }).sort(function (a, b) { return b[0].length - a[0].length; })[0];
+        return hit ? hit[1] : '';
+      };
+      var addDays = function (s, n) { var d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!valid(s2)) return;
+        var fd = new FormData(form);
+        var g = function (k) { return String(fd.get(k) || '').trim(); };
+        if (g('website')) { location.href = '/thank-you'; return; } // honeypot: bots get a fake success
+        var guests = g('guests') || '2', route = g('route') || 'unsure', flex = !!fd.get('flexible');
+        var notes = [flex ? team.flexible : '', guests === '5+' ? team.five : '', team.from].filter(Boolean).join(' ');
+        var L = team.labels;
+        var text = team.waIntro + '\n' + L.name + ': ' + g('name') + '\n' + L.email + ': ' + g('email') + '\n' + L.wa + ': ' + g('phone') + '\n' + L.arrive + ': ' + g('checkin') + '\n' + L.guests + ': ' + guests + '\n' + L.safari + ': ' + team.safari + '\n' + L.route + ': ' + team.routes[route] + '\n' + L.flex + ': ' + (flex ? L.yes : L.no) + '\n' + L.ad + ': ' + code;
+        try { sessionStorage.setItem('cl-wa-text', text); } catch (err) {}
+        var payload = {
+          name: g('name'), email: g('email'), phone: g('phone'), country: country(g('phone')) || 'Not given (UK ad page)',
+          checkin: g('checkin'), checkout: addDays(g('checkin'), 2), adults: guests === '5+' ? '5' : guests, children: '',
+          room: team.room, safari: team.safari, offer: '', arrival: team.routes[route], message: notes,
+          source: g('source'), source_detail: g('source_detail'), website: ''
+        };
+        var btn = s2.querySelector('button[type="submit"]');
+        btn.disabled = true; btn.textContent = fSending; status.hidden = true;
+        try {
+          var res = await fetch(form.getAttribute('data-api'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          var out = await res.json().catch(function () { return {}; });
+          if (!res.ok || !out.ok) throw new Error(out.error || String(res.status));
+          location.href = '/thank-you';
+        } catch (err) {
+          btn.disabled = false; btn.textContent = fSend;
+          status.hidden = false;
+          status.textContent = fErr[0] + ' ';
+          var a = document.createElement('a'); a.href = waHref(text); a.rel = 'noopener'; a.textContent = fErr[1];
+          status.appendChild(a);
+        }
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  /* ---- header and footer of the landing layout (Base `landing`) ---- */
+  :global(.site-header.lp-head) { position: relative; box-shadow: 0 1px 0 rgba(16, 38, 58, 0.08); }
+  :global(.lp-head .header-inner) { padding-block: 10px; }
+  :global(.lp-head .brand img) { height: 34px; }
+  .lp-hwa { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(16, 38, 58, 0.35); border-radius: 999px; padding: 7px 14px; font-size: 0.8rem; letter-spacing: 0.06em; color: var(--ink); }
+  .lp-hwa :global(svg) { width: 17px; height: 17px; }
+  .lp-hwa:hover { border-color: var(--ink); }
+  :global(.site-footer.lp-foot) { padding-top: 0; padding-bottom: 96px; }
+  :global(.lp-foot .footer-legal) { padding-block: 22px; }
+  /* compact cookie banner, so it never hides the buttons on a phone */
+  :global(html body .cl-consent) { padding: 10px 12px; gap: 10px; font-size: 0.78rem; line-height: 1.4; left: 8px; right: 8px; bottom: 8px; }
+  @media (max-width: 640px) {
+    :global(html body .cl-consent) { flex-direction: row; align-items: center; }
+    :global(html body .cl-consent div) { flex-direction: column; gap: 6px; }
+    :global(html body .cl-consent .btn) { padding: 7px 10px; font-size: 0.66rem; letter-spacing: 0.1em; }
+  }
+
+  .lp { --lp-gold: #c4ae82; }
+  .lp-wrap { width: min(1080px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+  .lp-narrow { width: min(640px, 100% - 2 * var(--gutter)); }
+  .lp-sec { padding-block: clamp(56px, 8vw, 104px); }
+  .lp-sand { background: var(--sand); }
+  .lp-ink { background: var(--ink); color: var(--paper); }
+  .lp-kick { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lilac-deep); margin: 0 0 12px; font-weight: 500; }
+  .lp-ink .lp-kick { color: var(--lilac); }
+  .lp h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.06; margin: 0 0 18px; }
+  .lp-ink h2 :global(em) { color: var(--lilac); }
+  .lp h3 { font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0.01em; margin: 0 0 4px; }
+  .lp-lede { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; margin: 0 0 22px; max-width: 46ch; }
+  .lp-full { display: block; width: 100%; text-align: center; }
+  .lp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---- first screen ---- */
+  .lp-hero { background: var(--paper); }
+  .lp-photo { position: relative; height: clamp(150px, 22vh, 440px); overflow: hidden; }
+  @media (min-width: 800px) { .lp-photo { height: clamp(260px, 42vh, 460px); } }
+  .lp-photo span { position: absolute; inset: 0; background-size: cover; background-position: center 62%; display: none; }
+  .lp-ph-a { background-image: url(/images/wild/elephants-plain-800.webp); display: block !important; }
+  .lp-ph-c { background-image: url(/images/wild/lioness-800.webp); background-position: center 35% !important; }
+  .lp-ph-d { background-image: url(/images/wild/hippo-calf-800.webp); background-position: center 45% !important; }
+  :global(html[data-ad='c']) .lp-ph-a, :global(html[data-ad='d']) .lp-ph-a { display: none !important; }
+  :global(html[data-ad='c']) .lp-ph-c, :global(html[data-ad='d']) .lp-ph-d { display: block; }
+  @media (min-width: 800px) {
+    .lp-ph-a { background-image: url(/images/wild/elephants-plain-1600.webp); }
+    .lp-ph-c { background-image: url(/images/wild/lioness-1600.webp); }
+    .lp-ph-d { background-image: url(/images/wild/hippo-calf-1600.webp); }
+  }
+  .lp-card { position: relative; width: min(620px, 100% - 20px); margin: -34px auto 0; padding: 26px 22px 18px; text-align: center;
+    background: radial-gradient(120% 80% at 0% 0%, rgba(179, 157, 219, 0.2), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(43, 122, 153, 0.12), transparent 60%), var(--paper); }
+  .lp-card::after { content: ''; position: absolute; inset: 7px; border: 1.2px solid rgba(160, 136, 92, 0.5); pointer-events: none; }
+  .lp-hook span { display: none; }
+  .lp-hook span[data-v='a'] { display: inline; }
+  :global(html[data-ad='b']) .lp-hook span[data-v='a'], :global(html[data-ad='c']) .lp-hook span[data-v='a'], :global(html[data-ad='d']) .lp-hook span[data-v='a'] { display: none; }
+  :global(html[data-ad='b']) .lp-hook span[data-v='b'], :global(html[data-ad='c']) .lp-hook span[data-v='c'], :global(html[data-ad='d']) .lp-hook span[data-v='d'] { display: inline; }
+  .lp-card h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.15rem, 6vw, 3.4rem); line-height: 1.02; margin: 4px 0 14px; color: var(--ink); }
+  .lp-card h1 em { color: var(--lilac-deep); }
+  .lp-pills { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .lp-pills li { background: #fff; border: 1.3px solid var(--lp-gold); border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; }
+  .lp-pbox { display: inline-block; margin: 0 0 8px; padding: 8px 30px 7px; background: rgba(230, 220, 203, 0.8); border-radius: 14px; }
+  .lp-pbox small { display: block; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: #6b5a3c; font-weight: 500; }
+  .lp-pbox b { font-family: var(--font-display); font-weight: 400; font-size: 2.35rem; line-height: 1.05; }
+  .lp-pbox i { font-family: var(--font-body); font-style: normal; font-size: 0.85rem; color: var(--ink-soft); margin-left: 5px; }
+  .lp-fine { font-size: 0.8rem; line-height: 1.45; color: var(--ink-soft); margin: 0 auto 14px; max-width: 40ch; }
+  .lp-ctas { display: grid; gap: 8px; }
+  .lp-ctas .btn { text-align: center; }
+  .lp-wa { display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+  .lp-wa :global(svg) { width: 18px; height: 18px; }
+  .lp-trust { margin: 12px 0 4px; font-size: 0.84rem; }
+  .lp-trust a { color: var(--ink-soft); }
+  .lp-trust span { color: #d79b2a; letter-spacing: 1px; }
+  .lp-promises { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: 0.76rem; color: var(--ink-soft); }
+  .lp-promises li::before { content: '✓ '; color: var(--teal); }
+  @media (min-width: 800px) {
+    .lp-card { margin-top: -90px; padding: 36px 48px 26px; }
+    .lp-ctas { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ---- what's included ---- */
+  .lp-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 0; }
+  .lp-list li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid rgba(16, 38, 58, 0.12); }
+  .lp-list p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }
+  .lp-n { font-family: var(--font-display); font-size: 1.35rem; color: var(--lilac-deep); line-height: 1.1; }
+  @media (min-width: 800px) { .lp-list { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+  .lp-strip { list-style: none; margin: 30px 0 22px; padding: 0 var(--gutter); display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .lp-strip::-webkit-scrollbar { display: none; }
+  .lp-strip li { flex: 0 0 78%; scroll-snap-align: center; }
+  @media (min-width: 800px) { .lp-strip { width: min(1080px, 100% - 2 * var(--gutter)); margin-inline: auto; padding: 0; } .lp-strip li { flex: 1 1 0; } }
+  .lp-strip figure { margin: 0; }
+  .lp-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .lp-strip figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 6px; font-style: italic; }
+  .lp-all { border-top: 1px solid rgba(16, 38, 58, 0.12); border-bottom: 1px solid rgba(16, 38, 58, 0.12); }
+  .lp-all summary { cursor: pointer; padding: 14px 0; font-size: 0.92rem; color: var(--blue); list-style: none; }
+  .lp-all summary::after { content: ' +'; }
+  .lp-all[open] summary::after { content: ' −'; }
+  .lp-all-grid { display: grid; gap: 18px; padding-bottom: 18px; }
+  @media (min-width: 800px) { .lp-all-grid { grid-template-columns: repeat(4, 1fr); } }
+  .lp-all h4 { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 6px; color: var(--ink-soft); }
+  .lp-all ul { margin: 0; padding-left: 1.1em; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
+  .lp-excl { margin-top: 22px; padding: 14px 16px; background: rgba(230, 220, 203, 0.55); }
+  .lp-excl h3 { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .lp-excl ul { margin: 0; padding-left: 1.1em; font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); }
+
+  /* ---- comparison ---- */
+  .lp-cmp table { width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.35; margin-bottom: 14px; }
+  .lp-cmp thead th { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; text-align: left; font-weight: 500; color: #6a7783; padding: 0 8px 8px; vertical-align: bottom; }
+  .lp-cmp thead th.us { color: var(--blue); }
+  .lp-cmp tbody th { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; font-weight: 500; color: #6a7783; padding: 10px 6px 10px 0; vertical-align: top; width: 18%; }
+  .lp-cmp td { padding: 10px 8px; vertical-align: top; border-top: 1px solid rgba(16, 38, 58, 0.12); }
+  .lp-cmp tbody th { border-top: 1px solid rgba(16, 38, 58, 0.12); }
+  .lp-cmp td.them { color: #5d6b77; }
+  .lp-cmp td.us { background: rgba(43, 122, 153, 0.09); color: var(--ink); }
+  .lp-cmp td.us::before { content: '✓ '; color: var(--teal); font-weight: 500; }
+  @media (max-width: 360px) { .lp-cmp table { font-size: 0.8rem; } .lp-cmp tbody th { width: 16%; letter-spacing: 0.06em; } }
+  .lp-day { margin: 0 0 10px; padding: 12px 14px; background: rgba(244, 240, 232, 0.7); border-left: 3px solid var(--lilac); font-size: 0.92rem; line-height: 1.5; }
+  .lp-src { font-size: 0.72rem; color: #6a7783; margin: 0 0 20px; line-height: 1.45; }
+
+  /* ---- vehicle and guide ---- */
+  .lp-veh { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 10px 0 26px; }
+  .lp-veh figure { margin: 0; }
+  .lp-veh img { width: 100%; height: auto; display: block; }
+  .lp-veh figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 6px; font-style: italic; }
+  .lp-veh-front { display: none; }
+  @media (min-width: 640px) { .lp-veh { grid-template-columns: 2.4fr 1fr; align-items: start; } .lp-veh-front { display: block; } }
+  .lp-duo { display: grid; gap: 26px; }
+  @media (min-width: 800px) { .lp-duo { grid-template-columns: 1fr 1fr; gap: 48px; } }
+  .lp-duo-k { display: block; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lilac-deep); margin-bottom: 6px; }
+  .lp-duo h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.55rem; margin-bottom: 8px; }
+  .lp-duo p { margin: 0 0 10px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ---- three days ---- */
+  .lp-days ol { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 0; }
+  .lp-days li { padding: 16px 0; border-top: 1px solid rgba(244, 240, 232, 0.18); }
+  .lp-days h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; color: var(--paper); margin-bottom: 6px; }
+  .lp-days p { margin: 0; color: rgba(244, 240, 232, 0.82); line-height: 1.6; }
+  @media (min-width: 800px) { .lp-days ol { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
+
+  /* ---- from Zanzibar ---- */
+  .lp-routes { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; }
+  @media (min-width: 800px) { .lp-routes { grid-template-columns: repeat(3, 1fr); } }
+  .lp-routes li { background: #fff; border: 1px solid rgba(16, 38, 58, 0.1); padding: 18px 18px 16px; display: flex; flex-direction: column; }
+  .lp-routes span { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: 6px; }
+  .lp-routes h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; margin-bottom: 6px; }
+  .lp-routes p { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.5; }
+  .lp-routes b { margin-top: auto; font-weight: 500; font-size: 0.86rem; padding-top: 10px; border-top: 1px solid rgba(16, 38, 58, 0.1); }
+  .lp-note { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.55; }
+
+  /* ---- reviews ---- */
+  .lp-quotes { display: grid; gap: 22px; margin: 10px 0 18px; }
+  @media (min-width: 800px) { .lp-quotes { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+  .lp-quotes blockquote { margin: 0; border-top: 1px solid var(--lilac); padding-top: 14px; }
+  .lp-quotes p { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.35; margin: 0 0 10px; }
+  .lp-quotes footer { font-size: 0.85rem; color: var(--ink-soft); }
+  .lp-quotes footer span { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; opacity: 0.8; }
+  .lp-sources { font-size: 0.88rem; color: var(--ink-soft); margin: 0; }
+  .lp-sources a { color: var(--blue); border-bottom: 1px solid rgba(31, 78, 110, 0.35); }
+
+  /* ---- booking steps ---- */
+  .lp-steps { list-style: none; padding: 0; margin: 8px 0 18px; display: grid; gap: 0; }
+  @media (min-width: 800px) { .lp-steps { grid-template-columns: repeat(2, 1fr); column-gap: 48px; } }
+  .lp-steps li { display: grid; grid-template-columns: 38px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid rgba(16, 38, 58, 0.12); }
+  .lp-step-n { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--lilac-deep); color: var(--lilac-deep); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.1rem; }
+  .lp-steps p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }
+  .lp-company { font-size: 0.8rem; color: #6a7783; line-height: 1.5; margin: 0; }
+
+  /* ---- form ---- */
+  .lp-form fieldset { border: 0; margin: 0; padding: 0; }
+  .lp-form fieldset[hidden] { display: none; }
+  .lp-form legend { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244, 240, 232, 0.7); padding: 0; margin-bottom: 8px; }
+  .lp-progress { display: flex; gap: 6px; margin-bottom: 18px; }
+  .lp-progress i { flex: 1; height: 4px; border-radius: 2px; background: rgba(244, 240, 232, 0.18); }
+  .lp-progress i.on { background: var(--lilac); }
+  .lp-field { display: block; margin-bottom: 16px; }
+  .lp-field > span { display: block; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 7px; color: rgba(244, 240, 232, 0.85); }
+  .lp-field input[type='date'], .lp-field input[type='tel'], .lp-field input[type='email'], .lp-field input:not([type]) { width: 100%; box-sizing: border-box; padding: 13px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid rgba(244, 240, 232, 0.4); border-radius: 2px; min-height: 48px; }
+  .lp-field small { display: block; font-size: 0.75rem; color: rgba(244, 240, 232, 0.65); margin-top: 6px; }
+  .lp-check { display: flex; gap: 10px; align-items: center; margin: -4px 0 18px; font-size: 0.92rem; color: rgba(244, 240, 232, 0.9); }
+  .lp-check input { width: 18px; height: 18px; accent-color: var(--lilac); }
+  .lp-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .lp-seg label, .lp-chips label { position: relative; }
+  .lp-seg input, .lp-chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .lp-seg span { display: block; text-align: center; padding: 12px 0; border: 1px solid rgba(244, 240, 232, 0.4); font-size: 1rem; }
+  .lp-seg input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .lp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lp-chips span { display: block; padding: 9px 14px; border: 1px solid rgba(244, 240, 232, 0.4); border-radius: 999px; font-size: 0.9rem; }
+  .lp-chips input:checked + span { background: var(--lilac); color: var(--ink); border-color: var(--lilac); }
+  .lp-seg input:focus-visible + span, .lp-chips input:focus-visible + span { outline: 2px solid var(--lilac); outline-offset: 2px; }
+  .lp-form .btn--fill { margin-top: 6px; }
+  .lp-back { display: block; margin: 12px auto 0; background: none; border: 0; color: rgba(244, 240, 232, 0.75); font: inherit; font-size: 0.86rem; text-decoration: underline; cursor: pointer; }
+  .lp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .lp-status { margin: 14px 0 0; padding: 12px 14px; background: rgba(194, 73, 143, 0.18); font-size: 0.92rem; line-height: 1.5; }
+  .lp-status a { color: var(--paper); text-decoration: underline; }
+  .lp-fnote { text-align: center; font-size: 0.84rem; color: rgba(244, 240, 232, 0.75); margin: 14px 0 0; }
+  .lp-fnote a { color: var(--paper); text-decoration: underline; }
+
+  /* ---- questions ---- */
+  .lp-faq details { border-top: 1px solid rgba(16, 38, 58, 0.14); }
+  .lp-faq details:last-of-type { border-bottom: 1px solid rgba(16, 38, 58, 0.14); }
+  .lp-faq summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; position: relative; font-size: 1.02rem; }
+  .lp-faq summary::-webkit-details-marker { display: none; }
+  .lp-faq summary::after { content: '+'; position: absolute; right: 2px; top: 13px; font-size: 1.3rem; color: var(--lilac-deep); }
+  .lp-faq details[open] summary::after { content: '−'; }
+  .lp-faq details p { margin: 0 0 16px; color: var(--ink-soft); line-height: 1.6; }
+  .lp-end { margin-top: 44px; text-align: center; display: grid; gap: 8px; }
+  .lp-end h2 { margin-bottom: 10px; }
+
+  /* ---- bottom bar ---- */
+  .lp-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform 0.45s var(--ease); }
+  .lp-bar:global(.is-on) { transform: none; }
+  .lp-bar p { margin: 0; font-size: 0.74rem; line-height: 1.3; color: rgba(244, 240, 232, 0.78); }
+  .lp-bar p b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; color: var(--paper); }
+  .lp-bar p small { font-family: var(--font-body); font-size: 0.74rem; color: rgba(244, 240, 232, 0.78); }
+  .lp-bar div { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+  .lp-bar-wa { width: 42px; height: 42px; border: 1px solid rgba(244, 240, 232, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--paper); }
+  .lp-bar-wa :global(svg) { width: 20px; height: 20px; }
+  .lp-bar .btn { padding: 12px 16px; font-size: 0.72rem; }
+</style>
