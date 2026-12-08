@@ -25,6 +25,12 @@ const pages: Record<Lang, string>[] = [
   { en: '/luxury-safari', it: '/it/safari-di-lusso', fr: '/fr/safari-de-luxe', de: '/de/luxus-safari', es: '/es/safari-de-lujo', ru: '/ru/safari-lyuks' },
   { en: '/mikumi-national-park', it: '/it/parco-nazionale-mikumi', fr: '/fr/parc-national-mikumi', de: '/de/mikumi-nationalpark', es: '/es/parque-nacional-mikumi', ru: '/ru/nacionalnyj-park-mikumi' },
   { en: '/where-to-stay-in-mikumi', it: '/it/dove-dormire-a-mikumi', fr: '/fr/ou-dormir-a-mikumi', de: '/de/unterkuenfte-in-mikumi', es: '/es/donde-dormir-en-mikumi', ru: '/ru/gde-ostanovitsya-v-mikumi' },
+  // Blog: the list and every translated post (src/content/blog/<lang>/<slug>.md). An English post without a row stays English-only.
+  { en: '/blog', it: '/it/blog', fr: '/fr/blog', de: '/de/blog', es: '/es/blog', ru: '/ru/blog' },
+  { en: '/blog/best-time-to-visit-mikumi', it: '/it/blog/periodo-migliore-per-visitare-mikumi', fr: '/fr/blog/meilleure-periode-pour-visiter-mikumi', de: '/de/blog/beste-reisezeit-fuer-mikumi', es: '/es/blog/mejor-epoca-para-visitar-mikumi', ru: '/ru/blog/luchshee-vremya-dlya-poezdki-v-mikumi' },
+  { en: '/blog/dar-es-salaam-to-mikumi-by-sgr-train', it: '/it/blog/da-dar-es-salaam-a-mikumi-in-treno-sgr', fr: '/fr/blog/de-dar-es-salaam-a-mikumi-en-train-sgr', de: '/de/blog/mit-dem-sgr-zug-von-dar-es-salaam-nach-mikumi', es: '/es/blog/de-dar-es-salaam-a-mikumi-en-tren-sgr', ru: '/ru/blog/iz-dar-es-salama-v-mikumi-na-poezde-sgr' },
+  { en: '/blog/mikumi-safari-cost', it: '/it/blog/quanto-costa-un-safari-a-mikumi', fr: '/fr/blog/combien-coute-un-safari-a-mikumi', de: '/de/blog/was-kostet-eine-mikumi-safari', es: '/es/blog/cuanto-cuesta-un-safari-en-mikumi', ru: '/ru/blog/skolko-stoit-safari-v-mikumi' },
+  { en: '/blog/mikumi-vs-selous-nyerere', it: '/it/blog/mikumi-o-selous-nyerere', fr: '/fr/blog/mikumi-ou-selous-nyerere', de: '/de/blog/mikumi-oder-selous-nyerere', es: '/es/blog/mikumi-o-selous-nyerere', ru: '/ru/blog/mikumi-ili-selous-nyerere' },
 ];
 
 // Room and safari detail pages keep the English slug under the translated section path,

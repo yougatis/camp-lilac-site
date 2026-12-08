@@ -4,7 +4,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import Photo from '../../components/Photo.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection('blog', ({ data, id }) => !data.draft && !id.includes('/'))).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const title = 'Mikumi Safari Blog: Planning, Wildlife & Tips | Camp Lilac';
 const description =
   'Practical articles about Mikumi National Park from the Camp Lilac team: SGR train travel, best time to visit, costs, wildlife, trips from Dar es Salaam and Zanzibar.';

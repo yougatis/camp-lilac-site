@@ -1,0 +1,69 @@
+---
+// One translated blog post (Italian, French, German, Spanish, Russian). English posts use src/pages/blog/[id].astro.
+// The page passes its language's closing band in the "cta" slot.
+import Base from '../../layouts/Base.astro';
+import Photo from '../Photo.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
+import { localize, type Lang } from '../../data/i18n';
+import { blogUi } from '../../data/blog-ui';
+
+interface Props { post: any; lang: Exclude<Lang, 'en'> }
+const { post, lang } = Astro.props;
+const t = blogUi[lang];
+const L = (p: string) => localize(p, lang);
+const slugOf = (id: string) => id.split('/').slice(1).join('/');
+const { Content } = await render(post);
+const path = `/${lang}/blog/${slugOf(post.id)}`;
+const url = `${site.url}${path}`;
+const blogHref = L('/blog');
+const related = (await getCollection('blog', ({ data, id }) => !data.draft && id.startsWith(`${lang}/`) && id !== post.id))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric' });
+const author = { '@type': 'Person', name: t.authorName, jobTitle: t.jobTitle, url: `${site.url}${L('/about')}` };
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    image: [new URL(post.data.cover, site.url).href],
+    url,
+    inLanguage: lang,
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+    author,
+    publisher: { '@id': `${site.url}/#camp` },
+    mainEntityOfPage: url,
+    keywords: post.data.tags.join(', '),
+  },
+];
+---
+<Base title={`${post.data.title} | Camp Lilac`} description={post.data.description} {schema} lang={lang} ogType="article" ogImage={post.data.cover} breadcrumbs={[{ name: t.blog, href: blogHref }, { name: post.data.title, href: path }]}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href={L('/')}>{t.home}</a> / <a href={blogHref}>{t.blog}</a> / {post.data.title}</p>
+    <h1>{post.data.title}</h1>
+    <p class="lead">{post.data.description}</p>
+    <p class="meta">{t.published} {fmt(post.data.pubDate)}{post.data.updatedDate ? ` · ${t.updated} ${fmt(post.data.updatedDate)}` : ''} · {t.by} <a href={L('/about')}>{t.authorName}</a>, {t.owner}</p>
+  </div>
+  <div class="wrap split--aside" style="display:grid">
+    <article class="article">
+      <Photo src={post.data.cover} alt={post.data.coverAlt} ratio="wide" loading="eager" />
+      <Content />
+      {related.length > 0 && (
+        <>
+          <h2>{t.related}</h2>
+          <ul>{related.map((r) => <li><a href={`/${lang}/blog/${slugOf(r.id)}`}>{r.data.title}</a></li>)}</ul>
+        </>
+      )}
+    </article>
+    <aside class="aside">
+      <h3>{t.stayH}</h3>
+      <p>{t.stayP}</p>
+      <ul><li><a href={L('/rooms')}>{t.lRooms}</a></li><li><a href={L('/safaris')}>{t.lSafaris}</a></li><li><a href={L('/safari-from-zanzibar')}>{t.lZanzibar}</a></li><li><a href={L('/mikumi-national-park')}>{t.lPark}</a></li></ul>
+      <a class="btn btn--fill" href={L('/book')}>{t.cta}</a>
+    </aside>
+  </div>
+  <slot name="cta" />
+</Base>

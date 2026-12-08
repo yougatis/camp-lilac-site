@@ -1,0 +1,40 @@
+---
+// The translated blog list (Italian, French, German, Spanish, Russian). English: src/pages/blog/index.astro.
+import Base from '../../layouts/Base.astro';
+import Photo from '../Photo.astro';
+import { getCollection } from 'astro:content';
+import { localize, type Lang } from '../../data/i18n';
+import { blogUi } from '../../data/blog-ui';
+
+interface Props { lang: Exclude<Lang, 'en'> }
+const { lang } = Astro.props;
+const t = blogUi[lang];
+const L = (p: string) => localize(p, lang);
+const href = (id: string) => `/${lang}/blog/${id.split('/').slice(1).join('/')}`;
+const posts = (await getCollection('blog', ({ data, id }) => !data.draft && id.startsWith(`${lang}/`)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.data.title.localeCompare(b.data.title));
+const fmt = (d: Date) => d.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={t.indexTitle} description={t.indexDescription} lang={lang} breadcrumbs={[{ name: t.blog, href: L('/blog') }]}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href={L('/')}>{t.home}</a> / {t.blog}</p>
+    <h1>{t.indexH1}</h1>
+    <p class="lead">{t.indexLead}</p>
+  </div>
+  <div class="wrap" style="padding-bottom:var(--section)">
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <div>
+            <p class="meta">{fmt(p.data.pubDate)}{p.data.tags.length ? ` · ${p.data.tags.join(', ')}` : ''}</p>
+            <h2 style="font-size:1.8rem"><a href={href(p.id)}>{p.data.title}</a></h2>
+            <p>{p.data.description}</p>
+            <a href={href(p.id)}>{t.read}</a>
+          </div>
+          <a href={href(p.id)}><Photo src={p.data.cover} alt={p.data.coverAlt} /></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <slot name="cta" />
+</Base>

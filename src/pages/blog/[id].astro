@@ -6,13 +6,13 @@ import { getCollection, render } from 'astro:content';
 import { site } from '../../data/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ data, id }) => !data.draft && !id.includes('/')); // translations live in blog/<lang>/
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
 const url = `${site.url}/blog/${post.id}`;
-const related = (await getCollection('blog', ({ data, id }) => !data.draft && id !== post.id))
+const related = (await getCollection('blog', ({ data, id }) => !data.draft && !id.includes('/') && id !== post.id))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 const author = { '@type': 'Person', name: 'Gatis Melbārdis', jobTitle: 'Owner, Camp Lilac Mikumi', url: `${site.url}/about` };

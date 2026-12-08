@@ -1,0 +1,13 @@
+---
+// Blog posts in this language: src/content/blog/es/*.md. Layout: src/components/blog/BlogPost.astro.
+import { getCollection } from 'astro:content';
+import BlogPost from '../../../components/blog/BlogPost.astro';
+import Cta from '../_Cta.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data, id }) => !data.draft && id.startsWith('es/'));
+  return posts.map((post) => ({ params: { id: post.id.slice(2 + 1) }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+<BlogPost {post} lang="es"><Cta slot="cta" /></BlogPost>

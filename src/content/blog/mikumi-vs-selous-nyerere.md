@@ -7,7 +7,7 @@ coverAlt: "Elephants walking across the open Mkata floodplain in Mikumi National
 tags: ["planning", "Mikumi vs Selous", "Nyerere National Park"]
 ---
 
-If you are in Dar es Salaam or on Zanzibar and want a safari without crossing the country to the Serengeti, the choice comes down to two parks: Mikumi National Park, on the highway and the railway west of the city, and Nyerere National Park, the northern part of the old Selous Game Reserve, to the south. We run safaris in Mikumi, so you know where we stand — but we have sent plenty of guests to Nyerere when it was the better fit, and this is the comparison we give them.
+If you are in Dar es Salaam or on Zanzibar and want a safari without crossing the country to the Serengeti, the choice comes down to two parks: Mikumi National Park, on the main highway west of the city and within reach of the SGR train, and Nyerere National Park, the northern part of the old Selous Game Reserve, to the south. We run safaris in Mikumi, so you know where we stand — but we have sent plenty of guests to Nyerere when it was the better fit, and this is the comparison we give them.
 
 ## The two parks in one table
 
@@ -27,7 +27,7 @@ If you are in Dar es Salaam or on Zanzibar and want a safari without crossing th
 
 ## Where Mikumi wins
 
-**Time.** Mikumi is the only Tanzanian big-game park on a railway line. Leave Dar es Salaam after breakfast and you are on a game drive the same afternoon; a real two-day safari fits a weekend. Nyerere needs a flight each way or most of a day on the road, so a two-day trip is mostly travel.
+**Time.** Mikumi is 3.5 hours from Dar es Salaam by SGR train and road transfer. Leave Dar es Salaam after breakfast and you are on a game drive the same afternoon; a real two-day safari fits a weekend. Nyerere needs a flight each way or most of a day on the road, so a two-day trip is mostly travel.
 
 **Cost.** Park fees are less than half of Nyerere’s, there are no flights to pay for, and accommodation outside the park (where Camp Lilac is) carries no concession fees. A weekend in Mikumi for two people costs roughly what one person pays to fly into Nyerere.
 
