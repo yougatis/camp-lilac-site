@@ -2,7 +2,7 @@
 import { site, nav } from '../data/site';
 import { reviewScore, sources } from '../data/reviews';
 import { offersActive, OFFER_END } from '../data/offers';
-import { langs, langNames, ui, versionsOf, localize, type Lang } from '../data/i18n';
+import { langs, langNames, ui, versionsOf, localize, type Lang, enTag } from '../data/i18n';
 import '../styles/fonts.css';
 import '../styles/global.css';
 
@@ -211,7 +211,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
           <h4>{t.footerStay}</h4>
           <a href={loc('/rooms')}>{t.links.rooms}</a>
           <a href={loc('/rates')}>{t.links.rates}</a>
-          <a href="/offers">{L === 'en' ? (offersActive ? 'Safari deals' : 'Book direct benefits') : t.links.offers}</a>
+          <a href={loc('/offers')}>{L === 'en' ? (offersActive ? 'Safari deals' : 'Book direct benefits') : t.links.offers + enTag('/offers', L)}</a>
           <a href={loc('/restaurant')}>{t.links.restaurant}</a>
           <a href={loc('/about')}>{t.links.about}</a>
           <a href={loc('/book')}>{t.links.book}</a>
@@ -222,10 +222,10 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
           <a href={loc('/safaris')}>{t.links.safaris}</a>
           <a href={loc('/safari-from-dar-es-salaam')}>{t.links.fromDar}</a>
           <a href={loc('/safari-from-zanzibar')}>{t.links.fromZanzibar}</a>
-          <a href="/mikumi-national-park">{t.links.park}</a>
-          <a href="/where-to-stay-in-mikumi">{t.links.whereToStay}</a>
+          <a href={loc('/mikumi-national-park')}>{t.links.park}{enTag('/mikumi-national-park', L)}</a>
+          <a href={loc('/where-to-stay-in-mikumi')}>{t.links.whereToStay}{enTag('/where-to-stay-in-mikumi', L)}</a>
           <a href={loc('/getting-here')}>{t.links.gettingHere}</a>
-          <a href="/blog">{t.links.blog}</a>
+          <a href={loc('/blog')}>{t.links.blog}{enTag('/blog', L)}</a>
         </div>
         <div>
           <h4>{t.footerContact}</h4>

@@ -1,5 +1,6 @@
 ---
 // Spanish version of /contact. Hand-written; ask a native Spanish speaker to read it once.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { es, EN, replyTime } from '../../data/i18n-es';
@@ -44,7 +45,7 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Hola, Camp Lilac. Les es
 
       <h2>Cómo llegar</h2>
       <ul>
-        <li><strong>Desde Dar es Salaam:</strong> tren SGR a Morogoro (alrededor de 1,5 horas) y después nuestro traslado de 2 horas desde la estación: 3,5 horas en total. Por carretera son 5–6 horas. Vean <a href={es('/getting-here')}>cómo llegar</a> y la <a href="/blog/dar-es-salaam-to-mikumi-by-sgr-train">guía del tren paso a paso</a> {EN}.</li>
+        <li><strong>Desde Dar es Salaam:</strong> tren SGR a Morogoro (alrededor de 1,5 horas) y después nuestro traslado de 2 horas desde la estación: 3,5 horas en total. Por carretera son 5–6 horas. Vean <a href={es('/getting-here')}>cómo llegar</a> y la <a href={es('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guía del tren paso a paso</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'es')}.</li>
         <li><strong>Desde Zanzíbar:</strong> ferry o vuelo a Dar es Salaam y después el tren. Organizamos todo el viaje: vean <a href={es('/safari-from-zanzibar')}>safari desde Zanzíbar</a>.</li>
         <li><strong>Desde el sur</strong> (Iringa, Ruaha, Mbeya): estamos justo al lado de la carretera, una parada natural para pasar la noche. Los autobuses paran en el pueblo de Mikumi, donde podemos recogerlos.</li>
       </ul>

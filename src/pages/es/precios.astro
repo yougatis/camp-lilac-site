@@ -1,5 +1,6 @@
 ---
 // Spanish version of /rates. Hand-written; ask a native Spanish speaker to read it once.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Ofertas from './_Ofertas.astro';
 import Cta from './_Cta.astro';
@@ -70,7 +71,7 @@ const crumbs = [{ name: 'Precios', href: es('/rates') }];
         <h2>No incluido</h2>
         <ul>
           <li>El almuerzo o cualquier comida extra en las estancias de solo alojamiento: US$15 por persona</li><li>Bebidas: refrescos, cerveza, vino y licores del bar</li>
-          <li>Traslados en las estancias de solo alojamiento (los organizamos a precio fijo; solo tienen que pedirlo).{offersActive && <span data-offer> El traslado gratuito solo se ofrece con un safari reservado directamente que empiece en {offerMonth}: safari de 2 días, traslado gratis de ida Morogoro → Mikumi; safari de 3 o 4 días, billete de tren de ida desde Dar + traslado gratis. Los viajes de regreso se cobran.</span>} Para un presupuesto completo, vean <a href="/blog/mikumi-safari-cost">cuánto cuesta un safari en Mikumi</a> {EN}.</li>
+          <li>Traslados en las estancias de solo alojamiento (los organizamos a precio fijo; solo tienen que pedirlo).{offersActive && <span data-offer> El traslado gratuito solo se ofrece con un safari reservado directamente que empiece en {offerMonth}: safari de 2 días, traslado gratis de ida Morogoro → Mikumi; safari de 3 o 4 días, billete de tren de ida desde Dar + traslado gratis. Los viajes de regreso se cobran.</span>} Para un presupuesto completo, vean <a href={es('/blog/mikumi-safari-cost')}>cuánto cuesta un safari en Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'es')}.</li>
           <li>Bebidas alcohólicas, propinas, seguro de viaje</li>
         </ul>
         <h2>Reserva y pago</h2>

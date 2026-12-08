@@ -1,5 +1,6 @@
 ---
 // German version of /about. Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import CtaBand from './_parts/CtaBand.astro';
@@ -65,7 +66,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'AboutPage', url: `$
       <h3>{site.legalName}</h3>
       <ul><li>Mikumi, Region Morogoro, Tansania, {site.address.postalCode}</li><li>Eröffnet im August 2025</li><li>Etwa 2 km von der Hauptstraße, im Busch, außerhalb des Parks</li><li>{site.units} Unterkünfte, bis zu {site.maxGuests} Gäste</li><li>Eigene Safarifahrzeuge und Guides</li><li>Gelistet bei Booking.com, Tripadvisor und SafariBookings</li></ul>
       <a class="btn" href={L('/contact')}>Kontakt</a>
-      <p style="margin-top:18px;font-size:0.9rem"><a href={L('/rooms')}>Luxuszelte und Cabins</a> · <a href={L('/safaris')}>Safaris</a> · <a href={L('/where-to-stay-in-mikumi')}>Übernachten in Mikumi</a>{EN}</p>
+      <p style="margin-top:18px;font-size:0.9rem"><a href={L('/rooms')}>Luxuszelte und Cabins</a> · <a href={L('/safaris')}>Safaris</a> · <a href={L('/where-to-stay-in-mikumi')}>Übernachten in Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'de')}</p>
     </aside>
   </div>
   <section class="section section--sand">

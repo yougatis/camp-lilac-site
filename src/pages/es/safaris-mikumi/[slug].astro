@@ -1,6 +1,7 @@
 ---
 // Spanish safari detail pages: /es/safaris-mikumi/<English safari slug>, one per safari in src/data/safaris.ts.
 // Texts from src/data/i18n-es.ts (English fallback when a safari has no Spanish text yet); prices from safaris.ts.
+import { enTag } from '../../../data/i18n';
 import Base from '../../../layouts/Base.astro';
 import Photo from '../../../components/Photo.astro';
 import Migas from '../_Migas.astro';
@@ -105,7 +106,7 @@ const schema = {
         <h2>Cómo llegar a Mikumi para este safari</h2>
         <p>
           Todos los safaris pueden empezar en Dar es Salaam o en Zanzíbar. La forma cómoda más rápida es el tren SGR de Dar es Salaam a Morogoro (alrededor de 1,5 horas) y nuestro traslado de 2 horas hasta el campamento; desde Zanzíbar se añade el ferry de la mañana o un vuelo corto a Dar es Salaam. Organizamos todo el viaje (billetes, recogidas, ferrys y vuelos): solo tienen que decirnos cómo quieren viajar.
-          Más información: <a href={es('/safari-from-dar-es-salaam')}>safari desde Dar es Salaam</a>, <a href={es('/safari-from-zanzibar')}>safari desde Zanzíbar</a>, la <a href="/blog/dar-es-salaam-to-mikumi-by-sgr-train">guía del tren SGR paso a paso</a> {EN} y <a href={es('/getting-here')}>todas las formas de llegar</a>.
+          Más información: <a href={es('/safari-from-dar-es-salaam')}>safari desde Dar es Salaam</a>, <a href={es('/safari-from-zanzibar')}>safari desde Zanzíbar</a>, la <a href={es('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guía del tren SGR paso a paso</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'es')} y <a href={es('/getting-here')}>todas las formas de llegar</a>.
         </p>
       </div>
       <aside class="aside">

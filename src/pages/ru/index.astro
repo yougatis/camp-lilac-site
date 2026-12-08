@@ -1,5 +1,6 @@
 ---
 // Russian home page (/de), translated from src/pages/index.astro. Hand-written; ask a Russian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import CtaBand from './_parts/CtaBand.astro';
@@ -119,7 +120,7 @@ const ribbon = [
       <div>
         <h2 class="rv">В Микуми обычно ночуют у шоссе. <em>У нас — нет.</em></h2>
         <p class="lead rv rv-d1">Camp Lilac стоит в глубине буша, с видом на горный хребет Микуми. Брезентовые палатки класса люкс построены по стандартам лучших лагерей Серенгети: собственная ванная комната, кондиционер и своя терраса. Из ресторана открывается прямой вид на горы, а ночью слышен только буш.</p>
-        <p class="rv rv-d2">Мы — единственный палаточный лагерь класса люкс в Микуми и единственный лагерь с видом на горный хребет Микуми. По территории гуляют импалы, бородавочники и обезьяны. Выезды в парк проводят наши собственные гиды, а мы организуем трансферы от вокзала SGR в Морогоро или из Дар-эс-Салама. Ещё сравниваете варианты? Прочитайте, <a href={L('/where-to-stay-in-mikumi')}>где остановиться в Микуми</a>{EN}.</p>
+        <p class="rv rv-d2">Мы — единственный палаточный лагерь класса люкс в Микуми и единственный лагерь с видом на горный хребет Микуми. По территории гуляют импалы, бородавочники и обезьяны. Выезды в парк проводят наши собственные гиды, а мы организуем трансферы от вокзала SGR в Морогоро или из Дар-эс-Салама. Ещё сравниваете варианты? Прочитайте, <a href={L('/where-to-stay-in-mikumi')}>где остановиться в Микуми</a>{enTag('/where-to-stay-in-mikumi', 'ru')}.</p>
         <a class="link rv rv-d3" href={L('/about')}>О лагере</a>
       </div>
       <div class="rv rv-d1">
@@ -205,7 +206,7 @@ const ribbon = [
   <section class="section section--sand section--tight">
     <div class="wrap tiles tiles--3" style="align-items:start">
       <a class="tile rv" href={L('/getting-here')}><h3>Как добраться</h3><p>Поезд 1,5 ч + машина 2 ч · с Занзибара</p></a>
-      <a class="tile rv rv-d1" href={L('/mikumi-national-park')}><h3>Путеводитель по парку Микуми{EN}</h3><p>Животные · лучшее время · сборы парка</p></a>
+      <a class="tile rv rv-d1" href={L('/mikumi-national-park')}><h3>Путеводитель по парку Микуми{enTag('/mikumi-national-park', 'ru')}</h3><p>Животные · лучшее время · сборы парка</p></a>
       <a class="tile rv rv-d2" href={L('/faq')}><h3>Вопросы и ответы</h3><p>Цены · дети · что включено</p></a>
     </div>
   </section>

@@ -1,5 +1,6 @@
 ---
 // German version of /safari-from-dar-es-salaam. Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_parts/Crumbs.astro';
 import CtaBand from './_parts/CtaBand.astro';
@@ -66,7 +67,7 @@ const schema = {
           </tbody>
         </table>
         <p>
-          Die Preise gelten pro Person ab zwei Personen und enthalten die Parkgebühren, einen privaten Geländewagen mit unserem eigenen Guide, alle Mahlzeiten und die Nächte im Camp Lilac. Wer allein reist, zahlt mehr, weil das Fahrzeug privat ist. Zugtickets und der Rücktransfer nach Morogoro (US$75 pro Fahrzeug) kommen dazu; beides organisieren wir.{offersActive && <span data-offer> Im November 2026 ist der Transfer nach Mikumi bei einer direkt gebuchten Safari ab zwei Tagen kostenlos, und bei drei oder vier Tagen bezahlen wir auch Ihre Zugtickets (jeweils für die Hinfahrt), siehe die <a href={L('/offers')}>Angebote</a>{EN}.</span>} Ein vollständiges Budget finden Sie unter <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a>{EN}.
+          Die Preise gelten pro Person ab zwei Personen und enthalten die Parkgebühren, einen privaten Geländewagen mit unserem eigenen Guide, alle Mahlzeiten und die Nächte im Camp Lilac. Wer allein reist, zahlt mehr, weil das Fahrzeug privat ist. Zugtickets und der Rücktransfer nach Morogoro (US$75 pro Fahrzeug) kommen dazu; beides organisieren wir.{offersActive && <span data-offer> Im November 2026 ist der Transfer nach Mikumi bei einer direkt gebuchten Safari ab zwei Tagen kostenlos, und bei drei oder vier Tagen bezahlen wir auch Ihre Zugtickets (jeweils für die Hinfahrt), siehe die <a href={L('/offers')}>Angebote</a>{EN}.</span>} Ein vollständiges Budget finden Sie unter <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a>{enTag('/blog/mikumi-safari-cost', 'de')}.
         </p>
 
         <h2 id="wochenende">Das Wochenende, Stunde für Stunde</h2>
@@ -87,14 +88,14 @@ const schema = {
 
         <h2 id="reisezeit">Wann Sie reisen sollten</h2>
         <p>
-          Mikumi lohnt sich das ganze Jahr: Die Runde über die Ebene ist nie gesperrt, und in der Trockenzeit von Juni bis Oktober sind die Tiere am leichtesten zu sehen. Wochenenden im Juli und August und rund um Feiertage sind schnell ausgebucht; buchen Sie Zug und Camp ein paar Wochen im Voraus. Die grünen Monate von November bis Februar sind ruhiger, mit dramatischem Himmel und niedrigeren Preisen. Der <a href={L('/blog/best-time-to-visit-mikumi')}>Reisezeit-Führer Monat für Monat</a>{EN} hat die Details.
+          Mikumi lohnt sich das ganze Jahr: Die Runde über die Ebene ist nie gesperrt, und in der Trockenzeit von Juni bis Oktober sind die Tiere am leichtesten zu sehen. Wochenenden im Juli und August und rund um Feiertage sind schnell ausgebucht; buchen Sie Zug und Camp ein paar Wochen im Voraus. Die grünen Monate von November bis Februar sind ruhiger, mit dramatischem Himmel und niedrigeren Preisen. Der <a href={L('/blog/best-time-to-visit-mikumi')}>Reisezeit-Führer Monat für Monat</a>{enTag('/blog/best-time-to-visit-mikumi', 'de')} hat die Details.
         </p>
 
         <h2 id="fragen">Häufige Fragen</h2>
         <div class="faq">
           {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}{f.link && <> <a href={f.link}>Zur Tagessafari</a>.</>}</p></details>))}
         </div>
-        <p style="margin-top:28px">Weiterlesen auf Englisch: <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>mit dem SGR-Zug von Dar es Salaam nach Mikumi, Schritt für Schritt</a> · <a href={L('/blog/mikumi-vs-selous-nyerere')}>Mikumi oder Selous (Nyerere)</a> · <a href={L('/mikumi-national-park')}>der Führer zum Mikumi-Nationalpark</a>. Auf Deutsch: <a href={L('/getting-here')}>Anreise</a> · <a href={L('/safari-from-zanzibar')}>Safari von Sansibar</a>.</p>
+        <p style="margin-top:28px">Weiterlesen: <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>mit dem SGR-Zug von Dar es Salaam nach Mikumi, Schritt für Schritt</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'de')} · <a href={L('/blog/mikumi-vs-selous-nyerere')}>Mikumi oder Selous (Nyerere)</a>{enTag('/blog/mikumi-vs-selous-nyerere', 'de')} · <a href={L('/mikumi-national-park')}>der Führer zum Mikumi-Nationalpark</a> · <a href={L('/getting-here')}>Anreise</a> · <a href={L('/safari-from-zanzibar')}>Safari von Sansibar</a>.</p>
       </article>
 
       <aside class="aside">
@@ -117,7 +118,7 @@ const schema = {
       <div class="split" style="align-items:center">
         <div>
           <h2 class="rv">Übernachten Sie im Busch. <em>Kein Tagesausflug.</em></h2>
-          <p class="rv rv-d1">Tagesausflügler verlassen den Park um vier. Genau dann erwacht die Ebene, und Sie sitzen mit einem Drink auf Ihrer Terrasse im Camp Lilac und sehen zu, wie das Licht hinter dem Bergkamm der Mikumi-Berge verschwindet. Luxuszelte und Cabins mit eigenem Bad und Klimaanlage, Frühstück und Abendessen inklusive. Sehen Sie sich die <a href={L('/rooms')}>Luxuszelte und Cabins</a> an und lesen Sie, <a href={L('/where-to-stay-in-mikumi')}>wie sie im Vergleich zu anderen Unterkünften in Mikumi abschneiden</a>{EN}.</p>
+          <p class="rv rv-d1">Tagesausflügler verlassen den Park um vier. Genau dann erwacht die Ebene, und Sie sitzen mit einem Drink auf Ihrer Terrasse im Camp Lilac und sehen zu, wie das Licht hinter dem Bergkamm der Mikumi-Berge verschwindet. Luxuszelte und Cabins mit eigenem Bad und Klimaanlage, Frühstück und Abendessen inklusive. Sehen Sie sich die <a href={L('/rooms')}>Luxuszelte und Cabins</a> an und lesen Sie, <a href={L('/where-to-stay-in-mikumi')}>wie sie im Vergleich zu anderen Unterkünften in Mikumi abschneiden</a>{enTag('/where-to-stay-in-mikumi', 'de')}.</p>
         </div>
         <div class="rv rv-d1">
           <Photo src="/images/rooms/family-tent-1-1600.jpg" alt="Die private Terrasse eines Luxury Family Tent im Camp Lilac bei Sonnenuntergang" caption="Terrasse des Family Tent, Sonnenuntergang" ratio="landscape" zoom />

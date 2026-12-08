@@ -1,6 +1,7 @@
 ---
 // Spanish version of /safaris (safari packages overview). Safari texts come from src/data/i18n-es.ts (shared with the safari pages).
 // Hand-written; ask a Spanish speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Migas from './_Migas.astro';
@@ -71,7 +72,7 @@ const schema = {
           El Parque Nacional de Mikumi es el gran parque de safari más cercano a Dar es Salaam y el más sencillo de alcanzar desde Zanzíbar. Forma parte del ecosistema de Nyerere (Selous) y tiene elefantes, leones, jirafas, cebras, búfalos, hipopótamos y más de 400 especies de aves, en una llanura abierta donde los animales se ven con facilidad. No hay multitudes: en la mayoría de los recorridos tendrán los avistamientos para ustedes solos.
         </p>
         <p>
-          Las entradas al parque están entre las más baratas de Tanzania y, como el campamento está a minutos de la puerta, el tiempo lo pasan en el parque y no en la carretera. Lean cómo funciona el viaje <a href={es('/safari-from-dar-es-salaam')}>desde Dar es Salaam</a> y <a href={es('/safari-from-zanzibar')}>desde Zanzíbar</a>, y <a href={es('/getting-here')}>cómo llegar</a>; en inglés, la <a href="/mikumi-national-park">guía completa de Mikumi</a> y <a href="/blog/mikumi-safari-cost">cuánto cuesta un safari en Mikumi</a>.
+          Las entradas al parque están entre las más baratas de Tanzania y, como el campamento está a minutos de la puerta, el tiempo lo pasan en el parque y no en la carretera. Lean cómo funciona el viaje <a href={es('/safari-from-dar-es-salaam')}>desde Dar es Salaam</a> y <a href={es('/safari-from-zanzibar')}>desde Zanzíbar</a>, y <a href={es('/getting-here')}>cómo llegar</a>, además de la <a href={es('/mikumi-national-park')}>guía completa de Mikumi</a> y <a href={es('/blog/mikumi-safari-cost')}>cuánto cuesta un safari en Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'es')}.
         </p>
         <p>Niños: los menores de 4 años no pagan, de 4 a 11 pagan la mitad y a partir de 12 pagan como adultos. Los menores de 2 años no pueden participar en los recorridos de safari.</p>
       </div>

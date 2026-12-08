@@ -1,5 +1,6 @@
 ---
 // Italian version of /safaris. Hand-written; ask an Italian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_Crumbs.astro';
@@ -72,7 +73,7 @@ const schema = {
           Il Parco Nazionale di Mikumi è il grande parco più vicino a Dar es Salaam e il più semplice da raggiungere da Zanzibar. Fa parte dell’ecosistema del Nyerere (Selous) e ospita elefanti, leoni, giraffe, zebre, bufali, ippopotami e oltre 400 specie di uccelli, su una piana alluvionale aperta dove gli animali si vedono facilmente. Non c’è folla: nella maggior parte dei game drive gli avvistamenti sono solo vostri.
         </p>
         <p>
-          Le tariffe d’ingresso sono tra le più basse della Tanzania e, dato che il campo è a pochi minuti dall’ingresso, il tempo lo passate nel parco e non in viaggio per raggiungerlo. Leggete anche <a href={L('/safari-from-zanzibar')}>come funziona il safari da Zanzibar</a>, <a href={L('/safari-from-dar-es-salaam')}>il viaggio da Dar es Salaam</a> e <a href={L('/getting-here')}>come arrivare</a>; in inglese, <a href={L('/mikumi-national-park')}>la guida completa a Mikumi</a> e <a href={L('/blog/mikumi-safari-cost')}>quanto costa un safari a Mikumi</a>.
+          Le tariffe d’ingresso sono tra le più basse della Tanzania e, dato che il campo è a pochi minuti dall’ingresso, il tempo lo passate nel parco e non in viaggio per raggiungerlo. Leggete anche <a href={L('/safari-from-zanzibar')}>come funziona il safari da Zanzibar</a>, <a href={L('/safari-from-dar-es-salaam')}>il viaggio da Dar es Salaam</a> e <a href={L('/getting-here')}>come arrivare</a>, poi <a href={L('/mikumi-national-park')}>la guida completa a Mikumi</a> e <a href={L('/blog/mikumi-safari-cost')}>quanto costa un safari a Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'it')}.
         </p>
       </div>
       <aside class="aside">

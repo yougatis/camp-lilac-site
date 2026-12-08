@@ -1,5 +1,6 @@
 ---
 // Spanish version of /getting-here. Hand-written; ask a Spanish speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { site } from '../../data/site';
@@ -50,7 +51,7 @@ const schema = {
         <li><strong>Horarios:</strong> con un tren de la mañana pueden estar en un recorrido de safari esa misma tarde.</li>
         <li><strong>Nuestro traslado:</strong> estación de Morogoro → campamento, unas 2 horas.{offersActive && <span data-offer> <strong>Gratis a la ida</strong> con un safari de 2 días o más reservado directamente con nosotros y que empiece en {offerMonth} (un valor de US$75); con un safari de 3 o 4 días también pagamos los billetes de tren SGR en clase económica desde Dar es Salaam. El regreso se cobra.</span>} ¿Reservan solo alojamiento? Entonces el traslado se cobra; pregúntennos el precio.</li>
         <li><strong>Estación de Kilosa:</strong> se está desarrollando una parada más cercana al parque; por ahora Morogoro es la opción práctica.</li>
-        <li><strong>Paso a paso:</strong> nuestra <a href="/blog/dar-es-salaam-to-mikumi-by-sgr-train">guía del tren SGR</a> {EN} explica billetes, horarios y la recogida. Para el viaje completo como paquete, vean el <a href={es('/safari-from-dar-es-salaam')}>safari desde Dar es Salaam</a>, los <a href={es('/safaris')}>safaris en Mikumi</a> y el <a href={es('/safaris/2-day-mikumi-safari')}>safari de 2 días</a>.</li>
+        <li><strong>Paso a paso:</strong> nuestra <a href={es('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guía del tren SGR</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'es')} explica billetes, horarios y la recogida. Para el viaje completo como paquete, vean el <a href={es('/safari-from-dar-es-salaam')}>safari desde Dar es Salaam</a>, los <a href={es('/safaris')}>safaris en Mikumi</a> y el <a href={es('/safaris/2-day-mikumi-safari')}>safari de 2 días</a>.</li>
       </ul>
 
       <h2 id="carretera">Opción 2: por carretera desde Dar es Salaam (no la recomendamos)</h2>

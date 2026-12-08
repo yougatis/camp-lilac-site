@@ -1,5 +1,6 @@
 ---
 // Italian version of /safari-from-dar-es-salaam. Hand-written; ask an Italian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_Crumbs.astro';
 import CtaBand from './_CtaBand.astro';
@@ -54,7 +55,7 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Buongiorno! Siamo a Dar 
           </tbody>
         </table>
         <p>
-          I prezzi sono a persona per due o più persone e comprendono gli ingressi al parco, una 4×4 privata con una nostra guida, tutti i pasti e le notti a Camp Lilac; chi viaggia da solo paga di più perché il veicolo è privato. I biglietti del treno e il transfer di ritorno a Morogoro (US$75 a veicolo) sono a parte, e li organizziamo noi.{offersActive && <span data-offer> A {MESE_ANNO} il transfer fino a Mikumi è gratuito con un safari di due o più giorni prenotato direttamente, e con tre o quattro giorni vi paghiamo anche i biglietti del treno: leggete le <a href={L('/offers')}>offerte</a> (in inglese).</span>} Per un budget completo leggete <a href={L('/blog/mikumi-safari-cost')}>quanto costa un safari a Mikumi</a> (in inglese).
+          I prezzi sono a persona per due o più persone e comprendono gli ingressi al parco, una 4×4 privata con una nostra guida, tutti i pasti e le notti a Camp Lilac; chi viaggia da solo paga di più perché il veicolo è privato. I biglietti del treno e il transfer di ritorno a Morogoro (US$75 a veicolo) sono a parte, e li organizziamo noi.{offersActive && <span data-offer> A {MESE_ANNO} il transfer fino a Mikumi è gratuito con un safari di due o più giorni prenotato direttamente, e con tre o quattro giorni vi paghiamo anche i biglietti del treno: leggete le <a href={L('/offers')}>offerte</a> (in inglese).</span>} Per un budget completo leggete <a href={L('/blog/mikumi-safari-cost')}>quanto costa un safari a Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'it')}.
         </p>
 
         <h2 id="weekend">Il fine settimana, ora per ora</h2>
@@ -75,7 +76,7 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Buongiorno! Siamo a Dar 
 
         <h2 id="quando">Quando andare</h2>
         <p>
-          Mikumi funziona tutto l’anno: il circuito della piana non chiude mai, e la stagione secca da giugno a ottobre offre gli avvistamenti più facili. I fine settimana di luglio e agosto e i periodi di festa si riempiono: prenotate treno e campo un paio di settimane prima. I mesi verdi da novembre a febbraio sono più tranquilli, con cieli spettacolari e tariffe più basse. La <a href={L('/blog/best-time-to-visit-mikumi')}>guida mese per mese</a> (in inglese) ha tutti i dettagli.
+          Mikumi funziona tutto l’anno: il circuito della piana non chiude mai, e la stagione secca da giugno a ottobre offre gli avvistamenti più facili. I fine settimana di luglio e agosto e i periodi di festa si riempiono: prenotate treno e campo un paio di settimane prima. I mesi verdi da novembre a febbraio sono più tranquilli, con cieli spettacolari e tariffe più basse. La <a href={L('/blog/best-time-to-visit-mikumi')}>guida mese per mese</a>{enTag('/blog/best-time-to-visit-mikumi', 'it')} ha tutti i dettagli.
         </p>
 
         <h2 id="domande">Domande frequenti</h2>
@@ -85,7 +86,7 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Buongiorno! Siamo a Dar 
           <details><summary>È adatto ai bambini?</summary><p>Moltissimo. Spostamenti brevi, tanti animali, niente voli lunghi. I bambini sotto i 4 anni non pagano, dai 4 agli 11 pagano la metà e la Luxury Family Tent ospita quattro persone. I bambini sotto i 2 anni non possono partecipare ai game drive.</p></details>
           <details><summary>E per residenti e gruppi?</summary><p>I residenti in Tanzania e in Africa orientale pagano ingressi al parco più bassi: ditecelo quando prenotate e adeguiamo il preventivo. Per gruppi o viaggi aziendali usiamo più veicoli.</p></details>
         </div>
-        <p style="margin-top:28px">Da leggere (in inglese): <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>da Dar es Salaam a Mikumi in treno SGR, passo passo</a> · <a href={L('/blog/mikumi-vs-selous-nyerere')}>Mikumi o Selous (Nyerere)</a> · <a href={L('/mikumi-national-park')}>la guida al Parco Nazionale di Mikumi</a>.</p>
+        <p style="margin-top:28px">Da leggere: <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>da Dar es Salaam a Mikumi in treno SGR, passo passo</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'it')} · <a href={L('/blog/mikumi-vs-selous-nyerere')}>Mikumi o Selous (Nyerere)</a>{enTag('/blog/mikumi-vs-selous-nyerere', 'it')} · <a href={L('/mikumi-national-park')}>la guida al Parco Nazionale di Mikumi</a>.</p>
       </article>
 
       <aside class="aside">
@@ -108,7 +109,7 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Buongiorno! Siamo a Dar 
       <div class="split" style="align-items:center">
         <div>
           <h2 class="rv">Dormite nella savana. <em>Non fatelo in giornata.</em></h2>
-          <p class="rv rv-d1">Chi viene in giornata lascia il parco alle quattro. È proprio allora che la piana si risveglia, e voi siete sulla vostra terrazza a Camp Lilac con un drink, a guardare la luce che scende dietro la catena dei monti Mikumi. Tende di lusso e cabin con bagno privato e aria condizionata, colazione e cena incluse. Guardate le <a href={L('/rooms')}>tende di lusso e le cabin</a> e <a href={L('/where-to-stay-in-mikumi')}>il confronto con il resto di Mikumi</a> (in inglese).</p>
+          <p class="rv rv-d1">Chi viene in giornata lascia il parco alle quattro. È proprio allora che la piana si risveglia, e voi siete sulla vostra terrazza a Camp Lilac con un drink, a guardare la luce che scende dietro la catena dei monti Mikumi. Tende di lusso e cabin con bagno privato e aria condizionata, colazione e cena incluse. Guardate le <a href={L('/rooms')}>tende di lusso e le cabin</a> e <a href={L('/where-to-stay-in-mikumi')}>il confronto con il resto di Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'it')}.</p>
         </div>
         <div class="rv rv-d1">
           <Photo src="/images/rooms/family-tent-1-1600.jpg" alt="La terrazza privata di una Luxury Family Tent di Camp Lilac al tramonto" caption="Terrazza della Luxury Family Tent, al tramonto" ratio="landscape" zoom />

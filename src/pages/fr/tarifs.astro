@@ -1,5 +1,6 @@
 ---
 // French version of /rates. Hand-written; ask a French speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Offers from './_components/Offers.astro';
 import CtaBand from './_components/CtaBand.astro';
@@ -72,7 +73,7 @@ const sameDay = day1?.variants?.[1]?.price?.match(/\d+/)?.[0];
         <h2>Non compris</h2>
         <ul>
           <li>Le déjeuner ou tout repas supplémentaire pour les séjours sans safari : US$15 par personne</li><li>Les boissons : sodas, bière, vin et alcools au bar</li>
-          <li>Les transferts pour les séjours sans safari (nous les organisons à prix fixe, demandez-nous).{offersActive && <span data-offer> Le transfert offert ne s’applique qu’avec un safari réservé en direct et commençant en novembre 2026 : safari de 2 jours, transfert aller Morogoro → Mikumi offert ; safari de 3 ou 4 jours, billet de train aller depuis Dar es Salaam et transfert offerts. Les trajets retour sont facturés.</span>} Pour un budget détaillé, lisez <a href="/blog/mikumi-safari-cost">combien coûte un safari à Mikumi</a>{EN}.</li>
+          <li>Les transferts pour les séjours sans safari (nous les organisons à prix fixe, demandez-nous).{offersActive && <span data-offer> Le transfert offert ne s’applique qu’avec un safari réservé en direct et commençant en novembre 2026 : safari de 2 jours, transfert aller Morogoro → Mikumi offert ; safari de 3 ou 4 jours, billet de train aller depuis Dar es Salaam et transfert offerts. Les trajets retour sont facturés.</span>} Pour un budget détaillé, lisez <a href={lf('/blog/mikumi-safari-cost')}>combien coûte un safari à Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'fr')}.</li>
           <li>Boissons alcoolisées, pourboires, assurance voyage</li>
         </ul>
         <h2>Réservation et paiement</h2>

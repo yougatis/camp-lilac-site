@@ -1,5 +1,6 @@
 ---
 // French version of /contact. Hand-written; ask a French speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { lf, EN, frReply } from '../../data/i18n-fr';
@@ -39,7 +40,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${lat},${lng}&z=13&hl=fr&output
 
       <h2>Comment nous rejoindre</h2>
       <ul>
-        <li><strong>Depuis Dar es Salaam :</strong> train SGR jusqu’à Morogoro (environ 1,5 h), puis notre transfert de 2 h depuis la gare, soit 3,5 h en tout. Par la route, comptez 5 à 6 h. Voir <a href={lf('/getting-here')}>comment venir</a> et le <a href="/blog/dar-es-salaam-to-mikumi-by-sgr-train">guide du train SGR pas à pas</a>{EN}.</li>
+        <li><strong>Depuis Dar es Salaam :</strong> train SGR jusqu’à Morogoro (environ 1,5 h), puis notre transfert de 2 h depuis la gare, soit 3,5 h en tout. Par la route, comptez 5 à 6 h. Voir <a href={lf('/getting-here')}>comment venir</a> et le <a href={lf('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guide du train SGR pas à pas</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'fr')}.</li>
         <li><strong>Depuis Zanzibar :</strong> ferry ou vol jusqu’à Dar es Salaam, puis le train. Nous organisons tout le trajet : voir le <a href={lf('/safari-from-zanzibar')}>safari depuis Zanzibar</a>.</li>
         <li><strong>Depuis le sud</strong> (Iringa, Ruaha, Mbeya) : nous sommes juste à côté de la route principale, une étape naturelle. Les bus s’arrêtent dans la ville de Mikumi, où nous pouvons venir vous chercher.</li>
       </ul>

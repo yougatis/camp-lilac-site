@@ -1,5 +1,6 @@
 ---
 // French version of /safaris (safari packages overview). Hand-written; ask a French speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
@@ -77,7 +78,7 @@ const schema = {
           Le parc national de Mikumi est le grand parc le plus proche de Dar es Salaam et le plus simple à rejoindre depuis Zanzibar. Il fait partie de l’écosystème du Nyerere (Selous) et abrite éléphants, lions, girafes, zèbres, buffles, hippopotames et plus de 400 espèces d’oiseaux, sur une plaine ouverte où les animaux se laissent voir facilement. Pas de foule : la plupart du temps, vous êtes seuls devant l’animal.
         </p>
         <p>
-          Les droits d’entrée sont parmi les plus bas de Tanzanie et, comme le camp est à quelques minutes de la porte du parc, vous passez votre temps dans le parc et non sur la route pour y aller. Le déroulé complet depuis Zanzibar est sur notre page <a href={lf('/safari-from-zanzibar')}>safari depuis Zanzibar</a>, et tous les trajets sur <a href={lf('/getting-here')}>comment venir</a>. Depuis Dar es Salaam : <a href={lf('/safari-from-dar-es-salaam')}>le safari depuis Dar es Salaam</a>. En anglais : <a href="/mikumi-national-park">le guide complet de Mikumi</a> et <a href="/blog/mikumi-safari-cost">combien coûte un safari à Mikumi</a>.
+          Les droits d’entrée sont parmi les plus bas de Tanzanie et, comme le camp est à quelques minutes de la porte du parc, vous passez votre temps dans le parc et non sur la route pour y aller. Le déroulé complet depuis Zanzibar est sur notre page <a href={lf('/safari-from-zanzibar')}>safari depuis Zanzibar</a>, et tous les trajets sur <a href={lf('/getting-here')}>comment venir</a>. Depuis Dar es Salaam : <a href={lf('/safari-from-dar-es-salaam')}>le safari depuis Dar es Salaam</a>. À lire aussi : <a href={lf('/mikumi-national-park')}>le guide complet de Mikumi</a> et <a href={lf('/blog/mikumi-safari-cost')}>combien coûte un safari à Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'fr')}.
         </p>
       </div>
       <aside class="aside">
@@ -101,7 +102,7 @@ const schema = {
         <div class="rv rv-d0"><Photo src="/images/wild/zebra-line-1600.jpg" alt="Une file de zèbres traversant les herbes dorées" ratio="landscape" sizes="(max-width: 760px) 100vw, 33vw" /></div>
         <div class="rv rv-d1"><Photo src="/images/wild/buffalo-herd-1600.jpg" alt="Un troupeau de buffles d’Afrique" ratio="landscape" sizes="(max-width: 760px) 100vw, 33vw" /></div>
       </div>
-      <p class="meta" style="margin-top:14px;font-size:0.75rem">Touchez une photo pour la voir en grand · <a href="/mikumi-national-park#photo-credits">Crédits photo</a>{EN}</p>
+      <p class="meta" style="margin-top:14px;font-size:0.75rem">Touchez une photo pour la voir en grand · <a href={`${lf('/mikumi-national-park')}#photo-credits`}>Crédits photo</a>{enTag('/mikumi-national-park', 'fr')}</p>
     </div>
   </section>
 

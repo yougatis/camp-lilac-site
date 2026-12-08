@@ -1,5 +1,6 @@
 ---
 // Italian home page (/it). Same sections as src/pages/index.astro. Hand-written; ask an Italian speaker to read it once.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import CtaBand from './_CtaBand.astro';
@@ -114,7 +115,7 @@ const words = (s: string) => s.split(' ');
       <div>
         <h2 class="rv">A Mikumi quasi tutti dormono lungo la strada principale. <em>Noi no.</em></h2>
         <p class="lead rv rv-d1">Camp Lilac è nascosto nella savana, di fronte alla catena dei monti Mikumi. Tende di lusso in tela costruite allo stesso livello dei migliori campi del Serengeti, con bagno privato, aria condizionata e terrazza privata; un ristorante che guarda dritto verso i monti; e di notte si sente solo la savana.</p>
-        <p class="rv rv-d2">Siamo l’unico campo tendato di lusso di Mikumi e l’unico con la vista sulla catena dei monti Mikumi. Impala, facoceri e scimmie passeggiano nel campo. I game drive li fanno le nostre guide, e organizziamo noi i transfer dalla stazione SGR di Morogoro o da Dar es Salaam. State confrontando le alternative? Leggete <a href={L('/where-to-stay-in-mikumi')}>dove dormire a Mikumi</a> (in inglese).</p>
+        <p class="rv rv-d2">Siamo l’unico campo tendato di lusso di Mikumi e l’unico con la vista sulla catena dei monti Mikumi. Impala, facoceri e scimmie passeggiano nel campo. I game drive li fanno le nostre guide, e organizziamo noi i transfer dalla stazione SGR di Morogoro o da Dar es Salaam. State confrontando le alternative? Leggete <a href={L('/where-to-stay-in-mikumi')}>dove dormire a Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'it')}.</p>
         <a class="link rv rv-d3" href={L('/about')}>Il campo</a>
       </div>
       <div class="rv rv-d1">
@@ -200,7 +201,7 @@ const words = (s: string) => s.split(' ');
   <section class="section section--sand section--tight">
     <div class="wrap tiles tiles--3" style="align-items:start">
       <a class="tile rv" href={L('/getting-here')}><h3>Come arrivare</h3><p>Treno {trainH} h + strada {driveH} h · da Zanzibar</p></a>
-      <a class="tile rv rv-d1" href={L('/mikumi-national-park')}><h3>Guida al Parco Nazionale di Mikumi</h3><p>Animali · periodo migliore · tariffe (in inglese)</p></a>
+      <a class="tile rv rv-d1" href={L('/mikumi-national-park')}><h3>Guida al Parco Nazionale di Mikumi</h3><p>Animali · periodo migliore · tariffe{enTag('/mikumi-national-park', 'it')}</p></a>
       <a class="tile rv rv-d2" href={L('/faq')}><h3>Domande frequenti</h3><p>Costi · bambini · cosa è incluso</p></a>
     </div>
   </section>

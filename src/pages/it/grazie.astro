@@ -1,5 +1,6 @@
 ---
 // Italian version of /thank-you (noindex). Same WhatsApp hand-off: the request text saved by the booking form.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { L, replyIt } from '../../data/i18n-it';
@@ -14,7 +15,7 @@ import { L, replyIt } from '../../data/i18n-it';
       <p>Mandateci la stessa richiesta su WhatsApp. Il messaggio è già pronto: basta premere invio. È in inglese, così il nostro team la legge subito.</p>
       <a class="btn btn--fill" id="wa-send" href={site.whatsapp} rel="noopener">Inviatela su WhatsApp</a>
     </div>
-    <a class="link" href={L('/mikumi-national-park')}>Nell’attesa, leggete la guida a Mikumi (in inglese)</a>
+    <a class="link" href={L('/mikumi-national-park')}>Nell’attesa, leggete la guida a Mikumi{enTag('/mikumi-national-park', 'it')}</a>
   </div>
   <script is:inline define:vars={{ wa: site.whatsapp }}>
     let text = '';

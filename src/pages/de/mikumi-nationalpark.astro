@@ -1,0 +1,206 @@
+---
+// German version of /mikumi-national-park. Hand-written; ask a German speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import Crumbs from './_parts/Crumbs.astro';
+import Wildlife from './_parts/Wildlife.astro';
+import CtaBand from './_parts/CtaBand.astro';
+import credits from '../../data/photo-credits.json';
+import { site } from '../../data/site';
+import { offersActive } from '../../data/offers';
+import { enTag } from '../../data/i18n';
+import { L } from '../../data/i18n-de';
+
+const en = (p: string) => enTag(p, 'de');
+const path = L('/mikumi-national-park');
+const title = 'Mikumi-Nationalpark: Reiseführer 2027, Tiere, Gebühren, Reisezeit';
+const description =
+  'Safari im Mikumi-Nationalpark planen: Tiere, beste Reisezeit, Parkgebühren 2026/27, Anreise ab Dar es Salaam und Sansibar, Vergleich mit Selous und Ruaha.';
+const crumbs = [{ name: 'Führer zum Mikumi-Nationalpark', href: path }];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: 'Mikumi-Nationalpark',
+    description: 'Der am leichtesten erreichbare Nationalpark mit Großwild in Tansania, 300 km westlich von Dar es Salaam in der Region Morogoro.',
+    sameAs: 'https://en.wikipedia.org/wiki/Mikumi_National_Park',
+    touristType: ['Wildtiersafari', 'Wochenendsafari ab Dar es Salaam'],
+    includesAttraction: [
+      { '@type': 'TouristAttraction', name: 'Mkata-Ebene' },
+      { '@type': 'TouristAttraction', name: 'Flusspferd-Tümpel von Mikumi' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Mikumi-Nationalpark: der vollständige Reiseführer',
+    description,
+    image: [`${site.url}/images/wild/giraffe-sunset-1600.jpg`],
+    url: `${site.url}${path}`,
+    author: { '@type': 'Person', name: 'Gatis Melbārdis', jobTitle: 'Inhaber, Camp Lilac Mikumi', url: `${site.url}${L('/about')}` },
+    publisher: { '@id': `${site.url}/#camp` },
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    inLanguage: 'de',
+    mainEntityOfPage: `${site.url}${path}`,
+  },
+];
+---
+
+<Base {title} {description} {schema} lang="de" ogType="article" ogImage="/images/wild/giraffe-sunset-1600.jpg" breadcrumbs={crumbs} dark>
+  <section class="hero hero--inner">
+    <div class="hero-media"><img src="/images/wild/giraffe-sunset-1600.webp" srcset="/images/wild/giraffe-sunset-800.webp 800w, /images/wild/giraffe-sunset-1200.webp 1200w, /images/wild/giraffe-sunset-1600.webp 1600w" sizes="100vw" alt="Eine Giraffe überquert bei Sonnenuntergang die Ebene im Mikumi-Nationalpark" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="wrap hero-content">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1><span class="w"><span>Mikumi-Nationalpark:&nbsp;</span></span><span class="w"><em style="color:#e4d9f7">der vollständige Führer</em></span></h1>
+        <p class="lead">Geschrieben vom Team von Camp Lilac, das knapp außerhalb des Parks lebt. Stand: Dezember 2026.</p>
+      </div>
+      <div class="hero-side"><b>3.230 km²</b>4 der Big Five<br />wenige Minuten vom Camp</div>
+    </div>
+  </section>
+  <div class="wrap split--aside" style="display:grid">
+    <article class="article">
+      <p>
+        Der Mikumi-Nationalpark ist der viertgrößte Nationalpark Tansanias und mit Abstand der am leichtesten erreichbare. Er
+        liegt etwa 300 km westlich von Dar es Salaam an der Straße Dar–Mbeya in der Region Morogoro und grenzt an das riesige
+        Ökosystem des Nyerere (Selous). Deshalb hat ein so leicht erreichbarer Park immer noch so viele Tiere.
+      </p>
+      <p>
+        Für viele Besucher ist es die erste Safari in Tansania oder die einzige: ein langes Wochenende ab Dar es Salaam oder
+        Sansibar oder ein Zwischenstopp auf dem Weg nach Süden, nach Ruaha, Iringa und Mbeya. Dieser Führer erklärt, was Sie sehen
+        werden, wann Sie kommen sollten, was es kostet und wie Sie hinkommen.
+      </p>
+
+      <h2>Kurz und bündig</h2>
+      <table>
+        <tr><th>Fläche</th><td>3.230 km²</td></tr>
+        <tr><th>Lage</th><td>Region Morogoro, etwa 300 km westlich von Dar es Salaam</td></tr>
+        <tr><th>Haupteingang</th><td>An der Fernstraße A7 bei Mikumi-Stadt; die Straße durchquert den Park</td></tr>
+        <tr><th>Ökosystem</th><td>Teil des Ökosystems Nyerere–Selous; im Norden die Schwemmebene des Mkata, im Süden Miombo-Wald</td></tr>
+        <tr><th>Nächste Orte</th><td>Mikumi (Eingang), Morogoro (120 km, SGR-Bahnhof)</td></tr>
+        <tr><th>Bekannt für</th><td>Elefanten, Löwen, Giraffen, Büffel und große Herden in der Ebene, gut zu sehen vom Pistennetz aus</td></tr>
+      </table>
+
+      <h2>Tiere in Mikumi</h2>
+      <p>
+        Die Mkata-Ebene direkt hinter dem Haupteingang ist der Ort, an dem am meisten passiert. Es ist offenes Grasland mit
+        Akazien und Baobabs, auf dem man die Tiere schon von Weitem sieht. Sie können erwarten:
+      </p>
+      <ul>
+        <li><strong>Elefanten</strong>: große Familiengruppen, vor allem in der Trockenzeit an den Wasserstellen.</li>
+        <li><strong>Löwen</strong>: Die Löwen von Mikumi sind dafür bekannt, auf Bäume zu klettern, wenn der Boden heiß wird.</li>
+        <li><strong>Giraffen, Zebras, Büffel, Gnus, Impalas und Elenantilopen</strong>: in großer Zahl in der Schwemmebene.</li>
+        <li><strong>Flusspferde</strong>: an den Flusspferd-Tümpeln, etwa 5 km vom Eingang.</li>
+        <li><strong>Seltenere Sichtungen</strong>: Rappenantilope, Lichtenstein-Kuhantilope, Großer Kudu und mit Glück Afrikanische Wildhunde und Leoparden in den Wäldern im Süden.</li>
+        <li><strong>Vögel</strong>: mehr als 400 Arten, darunter Gabelracke, Gaukler, Marabu und in der Regenzeit Zugvögel aus Europa.</li>
+      </ul>
+      <p>
+        Rund um unser Camp sind Impalas, Warzenschweine und Grüne Meerkatzen tägliche Besucher.
+      </p>
+
+      <h2>Die beste Reisezeit für Mikumi</h2>
+      <p>Unten die Kurzfassung; der <a href={L('/blog/best-time-to-visit-mikumi')}>Reisezeit-Führer Monat für Monat</a>{en('/blog/best-time-to-visit-mikumi')} geht ins Detail.</p>
+      <table>
+        <tr><th>Juni – Oktober (Trockenzeit)</th><td>Die besten Tierbeobachtungen. Kurzes Gras, Tiere an den Wasserstellen, kühle Morgen. Hochsaison: rechtzeitig buchen.</td></tr>
+        <tr><th>November – Dezember (kleine Regenzeit)</th><td>Grün und ruhig. Schauer sind meist kurz; ausgezeichnet für Vogelbeobachtung.</td></tr>
+        <tr><th>Januar – Februar (kurze Trockenzeit)</th><td>Heiß, aber trocken und sehr gut für Tierbeobachtungen. Weniger Besucher als im Juli und August.</td></tr>
+        <tr><th>März – Mai (große Regenzeit)</th><td>Üppige Landschaft, Jungtiere, die niedrigsten Preise. Einige Pisten im Süden werden schlammig; die Runde über die Ebene bleibt befahrbar.</td></tr>
+      </table>
+      <p>
+        Mikumi lohnt sich das ganze Jahr. Anders als Parks, die in der Regenzeit schließen, ist die Hauptrunde über die Ebene in
+        jedem Monat befahrbar. Auch deshalb eignet sich Mikumi so gut für ein Wochenende.
+      </p>
+
+      <h2>Parkgebühren im Mikumi-Nationalpark (2026/27)</h2>
+      <p>
+        Die Eintrittsgebühren legt TANAPA fest; sie gelten jeweils für 24 Stunden. Mikumi gehört zur niedrigsten Preisstufe von
+        TANAPA und ist damit eine der günstigsten Großwild-Safaris in Ostafrika:
+      </p>
+      <table>
+        <tr><th>Erwachsene ohne Wohnsitz in Ostafrika</th><td>US$30 + 18 % MwSt. (US$35,40) pro 24 Stunden</td></tr>
+        <tr><th>Kinder ohne Wohnsitz in Ostafrika (5–15)</th><td>US$10 + 18 % MwSt. (US$11,80) pro 24 Stunden</td></tr>
+        <tr><th>Kinder unter 5 Jahren</th><td>Kostenlos</td></tr>
+        <tr><th>Einwohner und Bürger Ostafrikas</th><td>Niedrigere Preise in Tansania-Schilling: Fragen Sie uns</td></tr>
+        <tr><th>Fahrzeuggebühr</th><td>Pro Fahrzeug und Tag (in unseren Safaripaketen enthalten)</td></tr>
+      </table>
+      <p>Ein vollständiges Budget mit Gebühren, Anreise, Aufenthalt und dem, was unsere Pakete enthalten, finden Sie unter <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari 2026/27 kostet</a>{en('/blog/mikumi-safari-cost')}.</p>
+      <p>
+        Die Parkgebühren sind in allen unseren Safaripaketen enthalten. Sie ändern sich meist zum 1. Juli; prüfen Sie vor der
+        Reise die aktuellen Preise auf der <a href="https://www.tanzaniaparks.go.tz" rel="noopener">Website von TANAPA</a>. Wenn Sie
+        den Park auf eigene Faust besuchen, zahlen Sie die Gebühren am Tor mit Karte oder Mobile Money, nicht bar.
+      </p>
+
+      <h2>So kommen Sie nach Mikumi</h2>
+      <ul>
+        <li><strong>Mit dem SGR-Zug ab Dar es Salaam</strong>: etwa 1,5 Stunden bis Morogoro, dann 2 Stunden mit dem Auto bis zum Camp, insgesamt 3,5 Stunden. Die bequemste Variante; den Transfer übernehmen wir.{offersActive && <span data-offer> Er ist kostenlos, wenn Sie bei uns eine Safari ab 2 Tagen für November 2026 buchen.</span>} Schritt für Schritt: <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>mit dem SGR-Zug von Dar es Salaam nach Mikumi</a>{en('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}.</li>
+        <li><strong>Mit dem Auto ab Dar es Salaam</strong>: etwa 300 km, 5–6 Stunden auf der A7, je nach Verkehr beim Verlassen von Dar.</li>
+        <li><strong>Von Sansibar</strong>: Morgenfähre nach Dar es Salaam (2 Stunden) oder ein kurzer Flug, dann der SGR-Zug oder die Straße. Am späten Nachmittag können Sie im Camp sein. Siehe <a href={L('/safari-from-zanzibar')}>Safari von Sansibar</a>.</li>
+        <li><strong>Mit dem Flugzeug</strong>: Charterflüge landen auf der Landepiste von Mikumi; Linienflüge gehen nach Iringa oder Dar es Salaam.</li>
+      </ul>
+      <p>Alle Details, Zeiten und Preise auf unserer Seite <a href={L('/getting-here')}>Anreise</a>.</p>
+
+      <h2>Übernachten in Mikumi</h2>
+      <p>
+        Die Unterkünfte teilen sich in drei Gruppen: einige wenige Camps im Park (abgelegen, teuer, mit einer Konzessionsgebühr
+        zusätzlich zum Eintritt), einfache Gästehäuser in Mikumi-Stadt und ein paar Camps und Lodges im Busch rund um den Park. Die
+        meisten Camps und Lodges außerhalb des Parks liegen im Ort oder direkt an der Hauptstraße, und das heißt nachts Lärm von
+        Lastwagen.
+      </p>
+      <p>
+        <a href={L('/')}>Camp Lilac</a> gehört zur dritten Gruppe, liegt aber abseits der Straße, mit Luxuszelten mit eigenem Bad,
+        Klimaanlage und dem einzigen Blick auf den Bergkamm der Mikumi-Berge. Wenige Minuten vom Tor entfernt verlieren Sie keine
+        Safarizeit und zahlen keine Konzessionsgebühren wie im Park. Sehen Sie sich unsere <a href={L('/rooms')}>Luxuszelte und Cabins</a>
+        an oder den ausführlichen Vergleich unter <a href={L('/where-to-stay-in-mikumi')}>Unterkünfte in Mikumi</a>.
+      </p>
+
+      <h2>Mikumi, Selous (Nyerere) oder Ruaha?</h2>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Mikumi</th><th scope="col">Nyerere / Selous</th><th scope="col">Ruaha</th></tr></thead>
+        <tr><th>Ab Dar es Salaam</th><td>5–6 h Straße / 3,5 h mit Zug + Transfer</td><td>Flug oder 6–8 h holprige Straße</td><td>Flug oder über 10 h Straße</td></tr>
+        <tr><th>Parkgebühr (Erwachsene)</th><td>US$35,40</td><td>US$82,60</td><td>US$35,40</td></tr>
+        <tr><th>Tierbeobachtung</th><td>Sehr gut, einfach, offene Ebenen</td><td>Ausgezeichnet, Bootssafaris, abgelegener</td><td>Ausgezeichnet, wild, viele Elefanten und Löwen</td></tr>
+        <tr><th>Typische Reise</th><td>1–3 Tage</td><td>3–4 Tage</td><td>3–5 Tage</td></tr>
+        <tr><th>Budget</th><td>Am niedrigsten</td><td>Hoch</td><td>Mittel bis hoch</td></tr>
+      </table>
+      <p>
+        Mikumi ist der richtige Park, wenn Zeit oder Budget knapp sind, wenn Sie mit Kindern reisen oder auf dem Weg nach Süden
+        durchkommen. Er lässt sich auch gut mit einer Wanderung zu den Wasserfällen der Udzungwa-Berge verbinden, eine Stunde
+        entfernt: siehe unsere <a href={L('/safaris/4-day-mikumi-udzungwa-safari')}>Mikumi- und Udzungwa-Safari</a>. Noch unentschlossen?
+        Lesen Sie <a href={L('/blog/mikumi-vs-selous-nyerere')}>Mikumi oder Selous (Nyerere): welche Safari ab Dar es Salaam?</a>{en('/blog/mikumi-vs-selous-nyerere')}
+      </p>
+
+      <h2>Praktische Tipps</h2>
+      <ul>
+        <li>Pirschfahrten sind von 06:30 bis 10:00 Uhr und von 15:30 bis 18:30 Uhr am besten; in der Mittagshitze ist die Ebene leer.</li>
+        <li>Nehmen Sie für die frühen Morgen von Juni bis August eine leichte Fleecejacke mit, und Kleidung in gedeckten Farben.</li>
+        <li>Eine Malariaprophylaxe wird empfohlen; das Camp hat Moskitonetze und Klimaanlage.</li>
+        <li>Mobile Daten funktionieren rund um Mikumi-Stadt und im Camp; im Park ist der Empfang lückenhaft.</li>
+        <li>Nachts ist die Fahrt durch den Park auf der Hauptstraße verboten, aus gutem Grund: Tiere überqueren die Straße. Planen Sie, vor Einbruch der Dunkelheit anzukommen.</li>
+      </ul>
+    </article>
+
+    <aside class="aside">
+      <h3>Übernachten am Park</h3>
+      <p>Luxuszelte und Cabins wenige Minuten vom Tor des Mikumi-Nationalparks, mit eigenen Guides und Fahrzeugen.</p>
+      <ul>
+        <li><a href={L('/rooms')}>Luxuszelte und Cabins</a></li>
+        <li><a href={L('/safaris')}>Safari-Pakete</a></li>
+        <li><a href={L('/getting-here')}>Anreise</a></li>
+        <li><a href={L('/faq')}>Häufige Fragen</a></li>
+      </ul>
+      <a class="btn btn--fill" href={L('/book')}>Verfügbarkeit anfragen</a>
+    </aside>
+  </div>
+
+  <Wildlife label="Tiere" title="Mikumi in Bildern" pick={['lion-pride','elephant','giraffe-portraits','hippo-calf','zebras-impala','lioness','elephant-herd','buffalo','impala']} />
+  <section class="section section--tight" id="photo-credits">
+    <div class="wrap">
+      <h3>Bildnachweise</h3>
+      <p class="meta" style="font-size:0.8rem;line-height:1.7">Tierfotos von Wikimedia Commons, verwendet unter Creative-Commons-Lizenzen:
+        {credits.map((c, i) => <span>{i > 0 && ' · '}{c.title.replace(/\.jpe?g$/i, '')} — {c.artist} ({c.license})</span>)}.
+        Lizenzen: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA</a>.</p>
+    </div>
+  </section>
+  <CtaBand title="Mikumi von der ruhigen Seite" />
+</Base>

@@ -1,5 +1,6 @@
 ---
 // Russian version of /contact. Hand-written; ask a Russian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { L, EN, replyHours } from '../../data/i18n-ru';
@@ -41,7 +42,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', url: 
 
       <h2>Как до нас добраться</h2>
       <ul>
-        <li><strong>Из Дар-эс-Салама:</strong> на поезде SGR до Морогоро (около {site.trainHours.replace('.', ',')} часа), затем {site.driveHours} часа на нашем трансфере от вокзала — всего 3,5 часа. На машине — 5–6 часов. См. <a href={L('/getting-here')}>как добраться</a> и <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>руководство по поезду SGR</a>{EN}.</li>
+        <li><strong>Из Дар-эс-Салама:</strong> на поезде SGR до Морогоро (около {site.trainHours.replace('.', ',')} часа), затем {site.driveHours} часа на нашем трансфере от вокзала — всего 3,5 часа. На машине — 5–6 часов. См. <a href={L('/getting-here')}>как добраться</a> и <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>руководство по поезду SGR</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'ru')}.</li>
         <li><strong>С Занзибара:</strong> на пароме или самолёте до Дар-эс-Салама, затем на поезде. Мы организуем всю дорогу, см. <a href={L('/safari-from-zanzibar')}>сафари с Занзибара</a>.</li>
         <li><strong>С юга</strong> (Иринга, Руаха, Мбея): мы стоим прямо у шоссе — удобная остановка на одну ночь. Автобусы останавливаются в городе Микуми, там мы вас встретим.</li>
       </ul>

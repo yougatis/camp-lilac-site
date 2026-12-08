@@ -1,5 +1,6 @@
 ---
 // German version of /rates. Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import CtaBand from './_parts/CtaBand.astro';
 import Offers from './_parts/Offers.astro';
@@ -74,7 +75,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', url: `${s
         <h2>Nicht enthalten</h2>
         <ul>
           <li>Mittagessen oder weitere Mahlzeiten bei reinen Übernachtungen: US$15 pro Person</li><li>Getränke: Softdrinks, Bier, Wein und Spirituosen von der Bar</li>
-          <li>Transfers bei reinen Übernachtungen (wir organisieren sie zu einem festen Preis, fragen Sie einfach).{offersActive && <span data-offer> Der kostenlose Transfer gilt nur zusammen mit einer direkt gebuchten Safari, die im November 2026 beginnt: bei der 2-Tage-Safari ein kostenloser Transfer Morogoro → Mikumi für die Hinfahrt, bei der 3- oder 4-Tage-Safari zusätzlich ein kostenloses Zugticket ab Dar es Salaam für die Hinfahrt. Die Rückreise wird berechnet.</span>} Ein durchgerechnetes Budget finden Sie unter <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a>{EN}.</li>
+          <li>Transfers bei reinen Übernachtungen (wir organisieren sie zu einem festen Preis, fragen Sie einfach).{offersActive && <span data-offer> Der kostenlose Transfer gilt nur zusammen mit einer direkt gebuchten Safari, die im November 2026 beginnt: bei der 2-Tage-Safari ein kostenloser Transfer Morogoro → Mikumi für die Hinfahrt, bei der 3- oder 4-Tage-Safari zusätzlich ein kostenloses Zugticket ab Dar es Salaam für die Hinfahrt. Die Rückreise wird berechnet.</span>} Ein durchgerechnetes Budget finden Sie unter <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a>{enTag('/blog/mikumi-safari-cost', 'de')}.</li>
           <li>Alkoholische Getränke, Trinkgelder, Reiseversicherung</li>
         </ul>
         <h2>Buchung und Bezahlung</h2>

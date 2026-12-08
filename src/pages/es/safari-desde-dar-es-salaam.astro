@@ -1,5 +1,6 @@
 ---
 // Spanish version of /safari-from-dar-es-salaam. Hand-written; ask a native Spanish speaker to read it once.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Migas from './_Migas.astro';
 import Photo from '../../components/Photo.astro';
@@ -68,7 +69,7 @@ const schema = {
           </tbody>
         </table>
         <p>
-          Los precios son por persona para dos o más personas e incluyen las entradas al parque, un 4×4 privado con un guía nuestro, todas las comidas y las noches en Camp Lilac; quien viaja solo paga más, porque el vehículo es privado. Los billetes de tren y el traslado de regreso a Morogoro (US$75 por vehículo) se pagan aparte, y organizamos ambos.{offersActive && <span data-offer> En {offerMonth}, el traslado a Mikumi es gratis con un safari de dos días o más reservado directamente, y con tres o cuatro días pagamos también sus billetes de tren: vean las <a href="/offers">ofertas</a> {EN}.</span>} Para un presupuesto completo, lean <a href="/blog/mikumi-safari-cost">cuánto cuesta un safari en Mikumi</a> {EN}.
+          Los precios son por persona para dos o más personas e incluyen las entradas al parque, un 4×4 privado con un guía nuestro, todas las comidas y las noches en Camp Lilac; quien viaja solo paga más, porque el vehículo es privado. Los billetes de tren y el traslado de regreso a Morogoro (US$75 por vehículo) se pagan aparte, y organizamos ambos.{offersActive && <span data-offer> En {offerMonth}, el traslado a Mikumi es gratis con un safari de dos días o más reservado directamente, y con tres o cuatro días pagamos también sus billetes de tren: vean las <a href="/offers">ofertas</a> {EN}.</span>} Para un presupuesto completo, lean <a href={es('/blog/mikumi-safari-cost')}>cuánto cuesta un safari en Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'es')}.
         </p>
 
         <h2 id="fin-de-semana">El fin de semana, hora a hora</h2>
@@ -89,14 +90,14 @@ const schema = {
 
         <h2 id="cuando">Cuándo ir</h2>
         <p>
-          Mikumi funciona todo el año: el circuito de la llanura aluvial nunca cierra, y la estación seca, de junio a octubre, es la más fácil para ver animales. Los fines de semana de julio y agosto y los puentes se llenan: reserven el tren y el campamento con un par de semanas de antelación. Los meses verdes, de noviembre a febrero, son más tranquilos, con cielos espectaculares y tarifas más bajas. La <a href="/blog/best-time-to-visit-mikumi">guía mes a mes</a> {EN} tiene los detalles.
+          Mikumi funciona todo el año: el circuito de la llanura aluvial nunca cierra, y la estación seca, de junio a octubre, es la más fácil para ver animales. Los fines de semana de julio y agosto y los puentes se llenan: reserven el tren y el campamento con un par de semanas de antelación. Los meses verdes, de noviembre a febrero, son más tranquilos, con cielos espectaculares y tarifas más bajas. La <a href={es('/blog/best-time-to-visit-mikumi')}>guía mes a mes</a>{enTag('/blog/best-time-to-visit-mikumi', 'es')} tiene los detalles.
         </p>
 
         <h2 id="preguntas">Preguntas frecuentes</h2>
         <div class="faq">
           {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}{f.link && <> <a href={f.link}>Ver el itinerario</a>.</>}</p></details>))}
         </div>
-        <p style="margin-top:28px">Para seguir leyendo, en inglés: <a href="/blog/dar-es-salaam-to-mikumi-by-sgr-train">de Dar es Salaam a Mikumi en tren SGR, paso a paso</a> · <a href="/blog/mikumi-vs-selous-nyerere">Mikumi o Selous (Nyerere)</a> · <a href="/mikumi-national-park">la guía del Parque Nacional de Mikumi</a>.</p>
+        <p style="margin-top:28px">Para seguir leyendo: <a href={es('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>de Dar es Salaam a Mikumi en tren SGR, paso a paso</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'es')} · <a href={es('/blog/mikumi-vs-selous-nyerere')}>Mikumi o Selous (Nyerere)</a>{enTag('/blog/mikumi-vs-selous-nyerere', 'es')} · <a href={es('/mikumi-national-park')}>la guía del Parque Nacional de Mikumi</a>.</p>
       </article>
 
       <aside class="aside">
@@ -119,7 +120,7 @@ const schema = {
       <div class="split" style="align-items:center">
         <div>
           <h2 class="rv">Duerman allí. <em>No vayan y vuelvan en el día.</em></h2>
-          <p class="rv rv-d1">Las excursiones de un día salen del parque a las cuatro. Justo cuando la llanura despierta, y cuando ustedes están en su terraza de Camp Lilac con una copa, viendo cómo la luz cae detrás de la cordillera de Mikumi. Tiendas de lujo y cabañas con baño privado y aire acondicionado, desayuno y cena incluidos. Vean las <a href={es('/rooms')}>tiendas de lujo y cabañas</a> y <a href="/where-to-stay-in-mikumi">cómo se comparan con el resto de Mikumi</a> {EN}.</p>
+          <p class="rv rv-d1">Las excursiones de un día salen del parque a las cuatro. Justo cuando la llanura despierta, y cuando ustedes están en su terraza de Camp Lilac con una copa, viendo cómo la luz cae detrás de la cordillera de Mikumi. Tiendas de lujo y cabañas con baño privado y aire acondicionado, desayuno y cena incluidos. Vean las <a href={es('/rooms')}>tiendas de lujo y cabañas</a> y <a href={es('/where-to-stay-in-mikumi')}>cómo se comparan con el resto de Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'es')}.</p>
         </div>
         <div class="rv rv-d1">
           <Photo src="/images/rooms/family-tent-1-1600.jpg" alt="La terraza privada de una Luxury Family Tent en Camp Lilac al atardecer" caption="Terraza de la Luxury Family Tent, atardecer" ratio="landscape" zoom />

@@ -1,5 +1,6 @@
 ---
 // Italian version of /about. Hand-written; ask an Italian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import CtaBand from './_CtaBand.astro';
 import Photo from '../../components/Photo.astro';
@@ -64,7 +65,7 @@ const crumbs = [{ name: 'Chi siamo', href: L('/about') }];
       <h3>{site.legalName}</h3>
       <ul><li>Mikumi, regione di Morogoro, Tanzania, {site.address.postalCode}</li><li>Aperto nell’agosto 2025</li><li>A circa 2 km dalla strada principale, nella savana, fuori dal parco</li><li>{site.units} alloggi, fino a {site.maxGuests} ospiti</li><li>Veicoli e guide safari propri</li><li>Presente su Booking.com, Tripadvisor e SafariBookings</li></ul>
       <a class="btn" href={L('/contact')}>Contattateci</a>
-      <p style="margin-top:18px;font-size:0.9rem"><a href={L('/rooms')}>Tende di lusso e cabin</a> · <a href={L('/safaris')}>Safari</a> · <a href={L('/where-to-stay-in-mikumi')}>Dove dormire a Mikumi</a> (in inglese)</p>
+      <p style="margin-top:18px;font-size:0.9rem"><a href={L('/rooms')}>Tende di lusso e cabin</a> · <a href={L('/safaris')}>Safari</a> · <a href={L('/where-to-stay-in-mikumi')}>Dove dormire a Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'it')}</p>
     </aside>
   </div>
   <section class="section section--sand">

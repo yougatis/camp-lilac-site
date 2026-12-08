@@ -1,5 +1,6 @@
 ---
 // German version of /getting-here. Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { site } from '../../data/site';
@@ -52,7 +53,7 @@ const schema = {
         <li><strong>Zeitplanung:</strong> Mit einem Morgenzug können Sie noch am selben Nachmittag auf Pirschfahrt gehen.</li>
         <li><strong>Unser Transfer:</strong> Bahnhof Morogoro → Camp, etwa {site.driveHours} Stunden.{offersActive && <span data-offer> <strong>Kostenlos für die Hinfahrt</strong> mit einer direkt gebuchten Safari ab 2 Tagen, die im November 2026 beginnt (im Wert von US$75). Bei einer 3- oder 4-Tage-Safari übernehmen wir zusätzlich die Economy-Zugtickets von Dar es Salaam nach Morogoro. Die Rückfahrt wird berechnet.</span>} Sie buchen nur eine Übernachtung? Dann wird der Transfer berechnet; fragen Sie uns nach dem Preis.</li>
         <li><strong>Bahnhof Kilosa:</strong> Ein Halt näher am Park ist im Aufbau; vorerst ist Morogoro die praktische Wahl.</li>
-        <li><strong>Schritt für Schritt:</strong> Unser <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>Leitfaden zum SGR-Zug</a>{EN} erklärt Tickets, Zeiten und die Abholung. Die ganze Reise als Paket finden Sie unter <a href={L('/safari-from-dar-es-salaam')}>Safari ab Dar es Salaam</a> und <a href={L('/safaris')}>Mikumi-Safaris</a>; die meisten Gäste wählen die <a href={L(`/safaris/${s2.slug}`)}>2-Tage-Safari</a> oder die <a href={L(`/safaris/${s3.slug}`)}>3-Tage-Safari</a>.</li>
+        <li><strong>Schritt für Schritt:</strong> Unser <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>Leitfaden zum SGR-Zug</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'de')} erklärt Tickets, Zeiten und die Abholung. Die ganze Reise als Paket finden Sie unter <a href={L('/safari-from-dar-es-salaam')}>Safari ab Dar es Salaam</a> und <a href={L('/safaris')}>Mikumi-Safaris</a>; die meisten Gäste wählen die <a href={L(`/safaris/${s2.slug}`)}>2-Tage-Safari</a> oder die <a href={L(`/safaris/${s3.slug}`)}>3-Tage-Safari</a>.</li>
       </ul>
 
       <h2 id="strasse">Option 2: Mit dem Auto aus Dar es Salaam (nicht unsere Empfehlung)</h2>

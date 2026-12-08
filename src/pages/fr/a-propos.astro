@@ -1,5 +1,6 @@
 ---
 // French version of /about. Hand-written; ask a French speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import CtaBand from './_components/CtaBand.astro';
 import Photo from '../../components/Photo.astro';
@@ -64,7 +65,7 @@ const crumbs = [{ name: 'À propos', href: lf('/about') }];
       <h3>Camp Lilac Mikumi Company Limited</h3>
       <ul><li>Mikumi, région de Morogoro, Tanzanie, {site.address.postalCode}</li><li>Ouvert en août 2025</li><li>À environ 2 km de la route, dans la brousse, à l’extérieur du parc</li><li>{site.units} hébergements, jusqu’à {site.maxGuests} personnes</li><li>Nos propres véhicules de safari et nos guides</li><li>Présent sur Booking.com, Tripadvisor et SafariBookings</li></ul>
       <a class="btn" href={lf('/contact')}>Nous contacter</a>
-      <p style="margin-top:18px;font-size:0.9rem"><a href={lf('/rooms')}>Tentes de luxe et cabines</a> · <a href={lf('/safaris')}>Safaris</a> · <a href="/where-to-stay-in-mikumi">Où dormir à Mikumi</a>{EN}</p>
+      <p style="margin-top:18px;font-size:0.9rem"><a href={lf('/rooms')}>Tentes de luxe et cabines</a> · <a href={lf('/safaris')}>Safaris</a> · <a href={lf('/where-to-stay-in-mikumi')}>Où dormir à Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'fr')}</p>
     </aside>
   </div>
   <section class="section section--sand">

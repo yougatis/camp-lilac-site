@@ -1,5 +1,6 @@
 ---
 // Italian version of /contact. Hand-written; ask an Italian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { L, replyIt, trainH, driveH } from '../../data/i18n-it';
@@ -43,7 +44,7 @@ const gps = (n: number) => Math.abs(n).toFixed(4).replace('.', ',');
 
       <h2>Come raggiungerci</h2>
       <ul>
-        <li><strong>Da Dar es Salaam:</strong> treno SGR fino a Morogoro (circa {trainH} ore), poi il nostro transfer di {driveH} ore dalla stazione: 3,5 ore in tutto. In auto ci vogliono 5–6 ore. Leggete <a href={L('/getting-here')}>come arrivare</a> e la <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guida passo passo al treno</a> (in inglese).</li>
+        <li><strong>Da Dar es Salaam:</strong> treno SGR fino a Morogoro (circa {trainH} ore), poi il nostro transfer di {driveH} ore dalla stazione: 3,5 ore in tutto. In auto ci vogliono 5–6 ore. Leggete <a href={L('/getting-here')}>come arrivare</a> e la <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guida passo passo al treno</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'it')}.</li>
         <li><strong>Da Zanzibar:</strong> traghetto o volo fino a Dar es Salaam, poi il treno. Organizziamo noi tutto il viaggio: leggete <a href={L('/safari-from-zanzibar')}>safari da Zanzibar</a>.</li>
         <li><strong>Dal sud</strong> (Iringa, Ruaha, Mbeya): siamo appena fuori dalla strada principale, una tappa naturale per la notte. Gli autobus fermano nel paese di Mikumi, dove possiamo venirvi a prendere.</li>
       </ul>

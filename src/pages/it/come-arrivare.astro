@@ -1,5 +1,6 @@
 ---
 // Italian version of /getting-here. Hand-written; ask an Italian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { site } from '../../data/site';
@@ -53,7 +54,7 @@ const schema = {
         <li><strong>Orari:</strong> con un treno del mattino potete essere in game drive già nel pomeriggio dello stesso giorno.</li>
         <li><strong>Il nostro transfer:</strong> stazione di Morogoro → campo, circa {strada} ore.{offersActive && <span data-offer> <strong>Gratuito all’andata</strong> con un safari di 2 giorni prenotato direttamente con noi con partenza a {MESE_ANNO}. Con un safari di 3 o 4 giorni paghiamo anche i biglietti del treno in economica da Dar es Salaam. Il ritorno è a pagamento.</span>} Prenotate solo l’alloggio? Allora il transfer è a pagamento: chiedeteci il prezzo.</li>
         <li><strong>Stazione di Kilosa:</strong> è in costruzione una fermata più vicina al parco; per ora Morogoro è la scelta pratica.</li>
-        <li><strong>Passo dopo passo:</strong> la nostra <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guida al treno SGR</a> (in inglese) spiega biglietti, orari e il pickup. Per il viaggio completo come pacchetto, guardate i nostri <a href={L('/safaris')}>safari a Mikumi</a> e il <a href={L('/safaris/2-day-mikumi-safari')}>safari di 2 giorni</a>.</li>
+        <li><strong>Passo dopo passo:</strong> la nostra <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>guida al treno SGR</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'it')} spiega biglietti, orari e il pickup. Per il viaggio completo come pacchetto, guardate i nostri <a href={L('/safaris')}>safari a Mikumi</a> e il <a href={L('/safaris/2-day-mikumi-safari')}>safari di 2 giorni</a>.</li>
       </ul>
 
       <h2 id="strada">Opzione 2: in auto da Dar es Salaam (non la consigliamo)</h2>

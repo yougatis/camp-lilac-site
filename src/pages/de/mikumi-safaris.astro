@@ -1,5 +1,6 @@
 ---
 // German version of /safaris (safari packages overview). Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
@@ -69,7 +70,7 @@ const schema = {
           Der Mikumi-Nationalpark ist der nächstgelegene große Safaripark ab Dar es Salaam und der am einfachsten zu erreichende ab Sansibar. Er gehört zum Ökosystem des Nyerere-Nationalparks (Selous) und beherbergt Elefanten, Löwen, Giraffen, Zebras, Büffel, Flusspferde und über 400 Vogelarten, auf einer offenen Ebene, auf der die Tiere gut zu sehen sind. Massentourismus gibt es hier nicht: Auf den meisten Fahrten haben Sie die Sichtungen für sich allein.
         </p>
         <p>
-          Die Parkgebühren gehören zu den niedrigsten in Tansania, und weil das Camp nur wenige Minuten vom Parkeingang entfernt liegt, verbringen Sie Ihre Zeit im Park und nicht auf dem Weg dorthin. Lesen Sie, wie die Reise <a href={L('/safari-from-dar-es-salaam')}>ab Dar es Salaam</a> oder <a href={L('/safari-from-zanzibar')}>ab Sansibar</a> funktioniert, oder alles zur <a href={L('/getting-here')}>Anreise</a>. Auf Englisch: <a href={L('/mikumi-national-park')}>der ausführliche Mikumi-Führer</a> und <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a>.
+          Die Parkgebühren gehören zu den niedrigsten in Tansania, und weil das Camp nur wenige Minuten vom Parkeingang entfernt liegt, verbringen Sie Ihre Zeit im Park und nicht auf dem Weg dorthin. Lesen Sie, wie die Reise <a href={L('/safari-from-dar-es-salaam')}>ab Dar es Salaam</a> oder <a href={L('/safari-from-zanzibar')}>ab Sansibar</a> funktioniert, oder alles zur <a href={L('/getting-here')}>Anreise</a>. Mehr dazu im <a href={L('/mikumi-national-park')}>ausführlichen Mikumi-Führer</a> und unter <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a>{enTag('/blog/mikumi-safari-cost', 'de')}.
         </p>
         <h3>Preise, Kinder und Mahlzeiten</h3>
         <ul>

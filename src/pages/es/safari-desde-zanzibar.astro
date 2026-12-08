@@ -1,5 +1,6 @@
 ---
 // Spanish version of /safari-from-zanzibar. Hand-written; ask a Spanish speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Migas from './_Migas.astro';
 import Photo from '../../components/Photo.astro';
@@ -108,7 +109,7 @@ const schema = {
         <div class="faq">
           {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
         </div>
-        <p style="margin-top:28px">Para profundizar, en inglés: <a href="/safari-from-zanzibar">la versión inglesa de esta página</a> · <a href="/blog/dar-es-salaam-to-mikumi-by-sgr-train">el tren SGR paso a paso</a> · <a href="/blog/mikumi-safari-cost">cuánto cuesta un safari en Mikumi</a> · <a href="/mikumi-national-park">la guía del Parque Nacional de Mikumi</a>. En español: <a href={es('/safari-from-dar-es-salaam')}>safari desde Dar es Salaam</a> · <a href={es('/rooms')}>tiendas de lujo y cabañas</a> · <a href={es('/getting-here')}>cómo llegar</a>.</p>
+        <p style="margin-top:28px">Para profundizar: <a href={es('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>el tren SGR paso a paso</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'es')} · <a href={es('/blog/mikumi-safari-cost')}>cuánto cuesta un safari en Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'es')} · <a href={es('/mikumi-national-park')}>la guía del Parque Nacional de Mikumi</a> · <a href={es('/safari-from-dar-es-salaam')}>safari desde Dar es Salaam</a> · <a href={es('/rooms')}>tiendas de lujo y cabañas</a> · <a href={es('/getting-here')}>cómo llegar</a> · <a href="/safari-from-zanzibar">la versión inglesa de esta página</a>.</p>
       </article>
 
       <aside class="aside">
@@ -149,7 +150,7 @@ const schema = {
           <div class={`rv rv-d${i % 4}`}><Photo src={`/images/wild/${w.k}-1600.jpg`} alt={w.alt} ratio="landscape" sizes="(max-width: 760px) 100vw, 33vw" /></div>
         ))}
       </div>
-      <p class="meta" style="margin-top:14px;font-size:0.75rem">Toquen una foto para verla a tamaño completo · <a href="/mikumi-national-park#photo-credits">Créditos de las fotos</a> {EN}</p>
+      <p class="meta" style="margin-top:14px;font-size:0.75rem">Toquen una foto para verla a tamaño completo · <a href={`${es('/mikumi-national-park')}#photo-credits`}>Créditos de las fotos</a>{enTag('/mikumi-national-park', 'es')}</p>
     </div>
   </section>
 

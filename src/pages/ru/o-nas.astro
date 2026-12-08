@@ -1,5 +1,6 @@
 ---
 // Russian version of /about. Hand-written; ask a Russian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import CtaBand from './_parts/CtaBand.astro';
@@ -65,7 +66,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'AboutPage', url: `$
       <h3>{site.legalName}</h3>
       <ul><li>Микуми, регион Морогоро, Танзания, {site.address.postalCode}</li><li>Открыт в августе 2025 года</li><li>Около 2 км от шоссе, в буше, за пределами парка</li><li>Номеров: {site.units}, гостей: до {site.maxGuests}</li><li>Свои сафари-джипы и гиды</li><li>Есть на Booking.com, Tripadvisor и SafariBookings</li></ul>
       <a class="btn" href={L('/contact')}>Контакты</a>
-      <p style="margin-top:18px;font-size:0.9rem"><a href={L('/rooms')}>Палатки люкс и домики</a> · <a href={L('/safaris')}>Сафари</a> · <a href={L('/where-to-stay-in-mikumi')}>Где остановиться в Микуми</a>{EN}</p>
+      <p style="margin-top:18px;font-size:0.9rem"><a href={L('/rooms')}>Палатки люкс и домики</a> · <a href={L('/safaris')}>Сафари</a> · <a href={L('/where-to-stay-in-mikumi')}>Где остановиться в Микуми</a>{enTag('/where-to-stay-in-mikumi', 'ru')}</p>
     </aside>
   </div>
   <section class="section section--sand">

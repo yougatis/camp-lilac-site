@@ -1,5 +1,6 @@
 ---
 // German version of /safari-from-zanzibar. Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_parts/Crumbs.astro';
 import Wildlife from './_parts/Wildlife.astro';
@@ -106,7 +107,7 @@ const schema = {
         <div class="faq">
           {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
         </div>
-        <p style="margin-top:28px">Auf Deutsch weiterlesen: <a href={L('/getting-here')}>Anreise</a> · <a href={L('/safaris')}>alle Mikumi-Safaris</a> · <a href={L('/rooms')}>Luxuszelte und Cabins</a> · <a href={L('/faq')}>häufige Fragen</a>. Auf Englisch: <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>der SGR-Zug Schritt für Schritt</a> · <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a> · <a href={L('/mikumi-national-park')}>unser Führer zum Mikumi-Nationalpark</a>.</p>
+        <p style="margin-top:28px">Weiterlesen: <a href={L('/getting-here')}>Anreise</a> · <a href={L('/safaris')}>alle Mikumi-Safaris</a> · <a href={L('/rooms')}>Luxuszelte und Cabins</a> · <a href={L('/faq')}>häufige Fragen</a> · <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>der SGR-Zug Schritt für Schritt</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'de')} · <a href={L('/blog/mikumi-safari-cost')}>was eine Mikumi-Safari kostet</a>{enTag('/blog/mikumi-safari-cost', 'de')} · <a href={L('/mikumi-national-park')}>unser Führer zum Mikumi-Nationalpark</a>.</p>
       </article>
 
       <aside class="aside">

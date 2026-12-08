@@ -1,5 +1,6 @@
 ---
 // Russian version of /safaris (safari packages overview). Hand-written; ask a Russian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
@@ -69,7 +70,7 @@ const schema = {
           Национальный парк Микуми — ближайший к Дар-эс-Саламу большой сафари-парк, и до него проще всего добраться с Занзибара. Он входит в экосистему национального парка Ньерере (Селус). Здесь живут слоны, львы, жирафы, зебры, буйволы, бегемоты и более 400 видов птиц, а на открытой равнине животных хорошо видно. Массового туризма здесь нет: в большинстве выездов рядом с животными будете только вы.
         </p>
         <p>
-          Сборы парка — одни из самых низких в Танзании, а лагерь стоит в нескольких минутах от ворот, так что время вы проводите в парке, а не в дороге к нему. Прочитайте, как устроена поездка <a href={L('/safari-from-dar-es-salaam')}>из Дар-эс-Салама</a> или <a href={L('/safari-from-zanzibar')}>с Занзибара</a>, или всё о том, <a href={L('/getting-here')}>как добраться</a>. На английском: <a href={L('/mikumi-national-park')}>подробный путеводитель по Микуми</a> и <a href={L('/blog/mikumi-safari-cost')}>сколько стоит сафари в Микуми</a>.
+          Сборы парка — одни из самых низких в Танзании, а лагерь стоит в нескольких минутах от ворот, так что время вы проводите в парке, а не в дороге к нему. Прочитайте, как устроена поездка <a href={L('/safari-from-dar-es-salaam')}>из Дар-эс-Салама</a> или <a href={L('/safari-from-zanzibar')}>с Занзибара</a>, или всё о том, <a href={L('/getting-here')}>как добраться</a>. Также читайте <a href={L('/mikumi-national-park')}>подробный путеводитель по Микуми</a> и статью <a href={L('/blog/mikumi-safari-cost')}>сколько стоит сафари в Микуми</a>{enTag('/blog/mikumi-safari-cost', 'ru')}.
         </p>
         <h3>Цены, дети и питание</h3>
         <ul>

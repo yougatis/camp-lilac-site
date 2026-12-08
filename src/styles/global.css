@@ -208,6 +208,8 @@ a .ph:hover img, .ph.zoom:hover img { transform: scale(1.04); }
 .split--text-wide { grid-template-columns: 1.4fr 1fr; align-items: start; }
 .split--aside { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); align-items: start; }
 @media (max-width: 860px) { .split, .split--text-wide, .split--aside { grid-template-columns: 1fr; } }
+/* phones: the article column never grows past the screen, and long words in tables (German, Russian) may break */
+@media (max-width: 860px) { .split--aside { grid-template-columns: minmax(0, 1fr); } .article th, .article td { overflow-wrap: anywhere; hyphens: auto; } }
 
 /* ── Page head (inner pages) ─────────────────────────────────── */
 .page-head { padding: calc(96px + 6vw) 0 clamp(28px, 4vw, 56px); }

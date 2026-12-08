@@ -1,5 +1,6 @@
 ---
 // Italian version of /safari-from-zanzibar. Hand-written; ask an Italian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_Crumbs.astro';
 import Photo from '../../components/Photo.astro';
@@ -102,7 +103,7 @@ const schema = {
         <div class="faq">
           {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
         </div>
-        <p style="margin-top:28px">Per approfondire: <a href={L('/rooms')}>tende di lusso e cabin</a> · <a href={L('/getting-here')}>come arrivare</a> · in inglese, <a href={L('/blog/mikumi-safari-cost')}>quanto costa un safari a Mikumi</a> e <a href={L('/mikumi-national-park')}>la guida al Parco Nazionale di Mikumi</a>.</p>
+        <p style="margin-top:28px">Per approfondire: <a href={L('/rooms')}>tende di lusso e cabin</a> · <a href={L('/getting-here')}>come arrivare</a> · <a href={L('/blog/mikumi-safari-cost')}>quanto costa un safari a Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'it')} · <a href={L('/mikumi-national-park')}>la guida al Parco Nazionale di Mikumi</a>.</p>
       </article>
 
       <aside class="aside">

@@ -5,13 +5,13 @@ import Base from '../../layouts/Base.astro';
 import CtaBand from './_CtaBand.astro';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
+import { enTag } from '../../data/i18n';
 import { L, MESE_ANNO, trainH, driveH } from '../../data/i18n-it';
 
 const title = 'Domande su Mikumi e Camp Lilac: ingressi, transfer, bambini';
 const description =
   'Le risposte alle domande più frequenti: arrivare a Mikumi da Dar es Salaam e Zanzibar, ingressi al parco, tende di lusso, bambini, pasti, Wi-Fi e pagamenti.';
 const crumbs = [{ name: 'Domande frequenti', href: L('/faq') }];
-const en = ' (in inglese)';
 
 type Faq = { q: string; a: string; offer?: string; links?: { text: string; href: string }[]; group: string };
 const faqGroups = ['Come arrivare', 'Il soggiorno', 'Safari', 'Prenotazione e pagamento'] as const;
@@ -26,14 +26,14 @@ const faqs: Faq[] = [
     group: 'Come arrivare',
     q: 'Camp Lilac è dentro il Parco Nazionale di Mikumi?',
     a: 'No, ed è una scelta precisa. Il campo è fuori dal parco, a pochi minuti dall’ingresso principale: pagate le tariffe d’ingresso solo nei giorni in cui fate davvero un game drive, e potete arrivare in treno e transfer a qualsiasi ora. I lodge dentro il parco aggiungono una tassa di concessione a ogni notte e vi obbligano a passare il cancello prima che chiuda la sera.',
-    links: [{ text: 'Dove dormire a Mikumi: campi, lodge e hotel a confronto' + en, href: L('/where-to-stay-in-mikumi') }],
+    links: [{ text: 'Dove dormire a Mikumi: campi, lodge e hotel a confronto' + enTag('/where-to-stay-in-mikumi', 'it'), href: L('/where-to-stay-in-mikumi') }],
   },
   {
     group: 'Come arrivare',
     q: 'Come si arriva a Mikumi da Dar es Salaam?',
     a: `In auto sono circa 300 km (5–6 ore). La soluzione più rapida e comoda è il treno SGR da Dar es Salaam a Morogoro (circa ${trainH} ore), poi ${driveH} ore di transfer su strada: 3,5 ore porta a porta, e il transfer lo facciamo noi. Prenotate solo l’alloggio? Allora il transfer è a pagamento: chiedeteci il prezzo.`,
     offer: `A ${MESE_ANNO}, se prenotate con noi un safari di due o più giorni, il transfer Morogoro–Mikumi è gratuito; con tre o più giorni vi paghiamo anche i biglietti del treno da Dar es Salaam.`,
-    links: [{ text: 'Come arrivare', href: L('/getting-here') }, { text: 'Guida passo passo al treno SGR' + en, href: L('/blog/dar-es-salaam-to-mikumi-by-sgr-train') }],
+    links: [{ text: 'Come arrivare', href: L('/getting-here') }, { text: 'Guida passo passo al treno SGR' + enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'it'), href: L('/blog/dar-es-salaam-to-mikumi-by-sgr-train') }],
   },
   {
     group: 'Come arrivare',
@@ -91,19 +91,19 @@ const faqs: Faq[] = [
     group: 'Safari',
     q: 'Quanto costa l’ingresso al Parco Nazionale di Mikumi?',
     a: 'Mikumi è uno dei parchi più economici della Tanzania: per i non residenti US$30 per adulto più il 18% di IVA ogni 24 ore (US$10 più IVA per i ragazzi dai 5 ai 15 anni). Gli ingressi al parco sono compresi in tutti i pacchetti safari di Camp Lilac. Se entrate nel parco per conto vostro, le tariffe si pagano a TANAPA all’ingresso con carta, non in contanti.',
-    links: [{ text: 'Guida al Parco Nazionale di Mikumi: tariffe e fauna' + en, href: L('/mikumi-national-park') }, { text: 'Quanto costa un safari a Mikumi' + en, href: L('/blog/mikumi-safari-cost') }],
+    links: [{ text: 'Guida al Parco Nazionale di Mikumi: tariffe e fauna' + enTag('/mikumi-national-park', 'it'), href: L('/mikumi-national-park') }, { text: 'Quanto costa un safari a Mikumi' + enTag('/blog/mikumi-safari-cost', 'it'), href: L('/blog/mikumi-safari-cost') }],
   },
   {
     group: 'Safari',
     q: 'Mikumi o Selous (Nyerere): quale conviene da Dar es Salaam?',
     a: 'Per un fine settimana, Mikumi: si raggiunge in treno in 3,5 ore, gli ingressi costano meno della metà di quelli del Nyerere e la piana aperta del Mkata rende gli animali facili da vedere in poco tempo. Il Parco Nazionale del Nyerere è più grande e più selvaggio, con i safari in barca sul fiume Rufiji, ma richiede un volo o un lungo viaggio su strade difficili, e più giorni. Molti ospiti fanno prima Mikumi e il Nyerere o il Ruaha in un viaggio successivo.',
-    links: [{ text: 'Mikumi o Selous (Nyerere): quale safari da Dar es Salaam?' + en, href: L('/blog/mikumi-vs-selous-nyerere') }],
+    links: [{ text: 'Mikumi o Selous (Nyerere): quale safari da Dar es Salaam?' + enTag('/blog/mikumi-vs-selous-nyerere', 'it'), href: L('/blog/mikumi-vs-selous-nyerere') }],
   },
   {
     group: 'Safari',
     q: 'Qual è il periodo migliore per visitare Mikumi?',
     a: 'La stagione secca, da giugno a ottobre, è la più facile per vedere gli animali, perché si radunano intorno alle pozze d’acqua e l’erba è bassa. Anche gennaio e febbraio sono asciutti e ottimi. Le piogge (marzo–maggio e novembre–dicembre) portano paesaggi verdi, tanti uccelli e prezzi più bassi.',
-    links: [{ text: 'Il periodo migliore per Mikumi, mese per mese' + en, href: L('/blog/best-time-to-visit-mikumi') }],
+    links: [{ text: 'Il periodo migliore per Mikumi, mese per mese' + enTag('/blog/best-time-to-visit-mikumi', 'it'), href: L('/blog/best-time-to-visit-mikumi') }],
   },
   {
     group: 'Prenotazione e pagamento',

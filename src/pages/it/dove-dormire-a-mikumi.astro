@@ -1,0 +1,128 @@
+---
+// Italian version of /where-to-stay-in-mikumi. Hand-written; ask an Italian speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import Crumbs from './_Crumbs.astro';
+import CtaBand from './_CtaBand.astro';
+import Price from './_Price.astro';
+import Photo from '../../components/Photo.astro';
+import { rooms, cover } from '../../data/rooms';
+import { site } from '../../data/site';
+import { L, roomIt } from '../../data/i18n-it';
+
+const path = L('/where-to-stay-in-mikumi');
+const title = 'Dove dormire a Mikumi: campi, lodge e hotel a confronto (2027)';
+const description =
+  'Una guida onesta agli alloggi di Mikumi: lodge nel parco con tassa di concessione, hotel e guesthouse in paese sulla strada principale, campi nella savana fuori dal parco.';
+const crumbs = [{ name: 'Soggiorno', href: L('/rooms') }, { name: 'Dove dormire a Mikumi', href: path }];
+const minRoom = Math.min(...rooms.map((r) => r.price ?? Infinity));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Dove dormire a Mikumi: campi, lodge e hotel a confronto',
+  description,
+  image: [`${site.url}/images/rooms/hero-ridge-2000.jpg`],
+  url: `${site.url}${path}`,
+  author: { '@type': 'Person', name: 'Gatis Melbārdis', jobTitle: 'Proprietario, Camp Lilac Mikumi', url: `${site.url}${L('/about')}` },
+  publisher: { '@id': `${site.url}/#camp` },
+  datePublished: '2026-12-08',
+  dateModified: '2026-12-08',
+  inLanguage: 'it',
+  mainEntityOfPage: `${site.url}${path}`,
+};
+---
+
+<Base {title} {description} {schema} lang="it" ogType="article" ogImage="/images/rooms/hero-ridge-2000.jpg" breadcrumbs={crumbs} dark>
+  <section class="hero hero--inner">
+    <div class="hero-media"><img src="/images/rooms/hero-ridge-1600.webp" srcset="/images/rooms/hero-ridge-800.webp 800w, /images/rooms/hero-ridge-1200.webp 1200w, /images/rooms/hero-ridge-1600.webp 1600w" sizes="100vw" alt="La catena dei monti Mikumi vista da Camp Lilac" width="1600" height="900" fetchpriority="high" /></div>
+    <div class="wrap hero-content">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1><span class="w"><span>Dove dormire&nbsp;</span></span><span class="w"><em style="color:#e4d9f7">a Mikumi</em></span></h1>
+        <p class="lead">A Mikumi ci sono tre tipi di alloggio, e quello giusto dipende dal budget, da come arrivate e da quanto vi danno fastidio i camion. L’ha scritta chi ne gestisce uno: leggetela come un’opinione onesta, non come un elenco neutrale.</p>
+      </div>
+      <div class="hero-side"><b>3 gruppi</b>nel parco · in paese<br />campi nella savana fuori dal parco</div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap split--aside" style="display:grid">
+      <article class="article">
+        <h2>La risposta breve</h2>
+        <p>
+          Se il budget non è un problema e arrivate in auto o in aereo con la luce del giorno, un lodge <strong>dentro il parco</strong> vi mette in mezzo alla fauna, al prezzo delle tariffe TANAPA per ogni notte più una tassa di concessione. Se il budget è stretto o siete solo di passaggio sulla strada principale, una guesthouse o un hotel <strong>nella cittadina di Mikumi</strong> è economico e comodo, ma si trova su una delle rotte di camion più trafficate dell’Africa orientale. Per la maggior parte dei visitatori (coppie, famiglie, chiunque arrivi in treno per due o tre notti) un <strong>campo nella savana fuori dal parco</strong>, lontano dalla strada e a pochi minuti dall’ingresso, è il miglior equilibrio tra comfort, silenzio e costo. È il gruppo a cui appartiene Camp Lilac, e il resto della pagina spiega i pro e i contro.
+        </p>
+
+        <h2 id="nel-parco">1. Lodge e campi dentro il Parco Nazionale di Mikumi</h2>
+        <p>
+          Alcune strutture si trovano dentro i confini del parco: il nuovo Mikumi Wildlife Lodge (Wellworth, 48 camere, aperto a fine 2025, a circa 9 km dall’ingresso principale), i classici campi tendati Foxes, Vuma Hills e Stanley’s Kopje, e i bungalow (banda) del Mikumi Wildlife Camp vicino alla pozza d’acqua accanto all’ingresso.
+        </p>
+        <ul>
+          <li><strong>Cosa offrono:</strong> animali intorno al lodge giorno e notte, nessun tragitto fino all’ingresso al mattino e, in alcuni lodge, game drive notturni, che dall’esterno del parco non sono consentiti.</li>
+          <li><strong>Quanto costano:</strong> le tariffe dentro il parco sono le più alte di Mikumi, e il TANAPA fa pagare l’ingresso al parco (US$35,40 per adulto ogni 24 ore) per ogni giorno che passate dentro, più una tassa di concessione per l’alloggio per persona e per notte. Su tre notti queste tasse si sommano anche nei giorni in cui non uscite.</li>
+          <li><strong>Aspetti pratici:</strong> dovete passare l’ingresso prima che chiuda la sera, il che esclude i treni del tardo pomeriggio; e con le grandi piogge alcune piste dentro il parco diventano difficili.</li>
+          <li><strong>Per chi:</strong> chi arriva in aereo, i fotografi che vogliono l’alba sulla piana senza transfer, e chiunque non abbia problemi di budget.</li>
+        </ul>
+
+        <h2 id="in-paese">2. Hotel e guesthouse nella cittadina di Mikumi e sulla strada principale</h2>
+        <p>
+          La cittadina di Mikumi si trova sulla A7, al margine occidentale del parco, e la strada tra il paese e Morogoro è fiancheggiata da lodge e motel: Tan-Swiss Lodge, Mikumi Adventure Lodge e una dozzina di guesthouse. Sulla strada passa il traffico merci tra Dar es Salaam, lo Zambia e il Malawi, e i camion viaggiano tutta la notte.
+        </p>
+        <ul>
+          <li><strong>Cosa offrono:</strong> i prezzi più bassi di Mikumi, ristoranti e negozi a pochi passi, buoni collegamenti in autobus e un breve tragitto fino all’ingresso.</li>
+          <li><strong>A cosa rinunciate:</strong> al silenzio. La maggior parte delle camere è a portata d’orecchio dalla strada, e l’ambiente è un paese, non la savana. Gli standard variano molto: i lodge migliori hanno piscina e ristoranti discreti, le guesthouse sono essenziali.</li>
+          <li><strong>Per chi:</strong> chi viaggia in overland, chi ha un budget ridotto, chi prende l’autobus verso sud e chiunque abbia bisogno solo di un letto prima di un game drive mattutino.</li>
+        </ul>
+
+        <h2 id="nella-savana">3. Campi e lodge nella savana fuori dal parco</h2>
+        <p>
+          Il terzo gruppo è piccolo: una manciata di campi nella savana intorno al parco, fuori dai confini ma vicino all’ingresso. Camp Bastian, a circa 10 km dal parco, ha cabin e piscina; l’Angalia Tented Camp ha tende vicino alla strada principale; e Camp Lilac si trova a 2 km dalla strada, di fronte alla catena dei monti Mikumi, a pochi minuti dall’ingresso principale.
+        </p>
+        <ul>
+          <li><strong>Cosa offrono:</strong> la savana (impala, facoceri e scimmie nel campo, i suoni della notte, il cielo buio) senza tariffe del parco per le notti in cui non fate safari e senza tasse di concessione. E si può arrivare a qualsiasi ora: è questo che rende possibile il treno.</li>
+          <li><strong>Cosa cambia da un campo all’altro:</strong> la distanza dalla strada (e quindi il rumore), la vista, e se il campo organizza i propri safari o vi affida a terzi.</li>
+          <li><strong>Per chi:</strong> quasi tutti quelli che arrivano con il treno SGR, famiglie, coppie e chiunque si fermi due o tre notti e voglia comfort senza il prezzo dei lodge nel parco.</li>
+        </ul>
+
+        <h2 id="confronto">In sintesi</h2>
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Dentro il parco</th><th scope="col">Paese / strada principale</th><th scope="col">Campi nella savana fuori dal parco</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Prezzo a notte</th><td>Il più alto</td><td>Il più basso</td><td>Intermedio</td></tr>
+            <tr><th scope="row">Tariffe del parco</th><td>Ogni 24 h dentro + tassa di concessione</td><td>Solo nei giorni di safari</td><td>Solo nei giorni di safari</td></tr>
+            <tr><th scope="row">Rumore di notte</th><td>Savana</td><td>Camion sulla strada</td><td>Savana (se lontano dalla strada)</td></tr>
+            <tr><th scope="row">Tragitto fino all’ingresso</th><td>Nessuno: siete già dentro</td><td>5–15 minuti</td><td>Pochi minuti (Camp Lilac) – 15 minuti</td></tr>
+            <tr><th scope="row">Arrivo serale in treno</th><td>Difficile: l’ingresso chiude</td><td>Nessun problema</td><td>Nessun problema</td></tr>
+            <tr><th scope="row">Game drive notturni</th><td>In alcuni lodge</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="camp-lilac">Dove si colloca Camp Lilac</h2>
+        <p>
+          Camp Lilac è un campo tendato di lusso del terzo gruppo: fuori dal parco, a 2 km dalla strada principale nella savana, a pochi minuti dall’ingresso principale, e l’unico campo di Mikumi di fronte alla catena dei monti Mikumi. Dieci sistemazioni (tende di lusso in tela costruite allo standard dei migliori campi del Serengeti, due cabin con tetto di paglia e tende familiari), ognuna con bagno privato, aria condizionata e terrazza privata, da US${minRoom} a notte con colazione e cena. Organizziamo i nostri game drive con guide e 4×4 nostri, e ci occupiamo del treno, del ritiro a Morogoro e del traghetto o del volo da Zanzibar. Abbiamo aperto ad agosto 2025 e, alla fine del 2026, abbiamo le valutazioni degli ospiti più alte di Mikumi su Google, Tripadvisor e SafariBookings.
+        </p>
+        <p>
+          Le avvertenze oneste: non facciamo game drive notturni (nessuno fuori dal parco li fa), non c’è ancora una piscina, e nelle tende il Wi-Fi manca di proposito: funziona al ristorante. Se per voi queste cose contano più del silenzio, della vista e del prezzo, uno dei lodge nel parco potrebbe essere la scelta migliore, e ve lo diremo volentieri su WhatsApp.
+        </p>
+        <div class="tiles tiles--3" style="margin-top:32px">
+          {rooms.slice(0, 3).map((r, i) => (
+            <a class={`tile rv rv-d${i}`} href={L(`/rooms/${r.slug}`)}>
+              <Photo src={cover(r)} alt={roomIt(r).imageAlt} caption={r.numeral} />
+              <h3>{r.name}</h3>
+              <p><Price price={r.price} /> · {roomIt(r).sleeps}</p>
+            </a>
+          ))}
+        </div>
+        <p style="margin-top:24px">Tutti e cinque i tipi di sistemazione: <a href={L('/rooms')}>tende di lusso e cabin</a> · <a href={L('/rates')}>prezzi e cosa è incluso</a> · <a href={L('/safaris')}>pacchetti safari</a> · <a href={L('/mikumi-national-park')}>guida al Parco Nazionale di Mikumi</a>.</p>
+      </article>
+
+      <aside class="aside">
+        <h3>Chiedeteci con sincerità</h3>
+        <p>Diteci le vostre date, come arrivate e cosa conta di più (vista, budget, silenzio, una piscina) e vi diremo se Camp Lilac fa per voi o vi indicheremo un’altra soluzione.</p>
+        <a class="btn btn--fill" href={L('/book')}>Verifica disponibilità</a>
+        <p style="margin-top:12px;font-size:0.9rem"><a href={site.whatsapp} rel="noopener">WhatsApp {site.phoneDisplay}</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand title="Il lato tranquillo di Mikumi, a pochi minuti dall’ingresso" />
+</Base>

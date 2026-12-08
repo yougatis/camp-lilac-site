@@ -1,5 +1,6 @@
 ---
 // Russian version of /safari-from-zanzibar. Hand-written; ask a Russian speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_parts/Crumbs.astro';
 import Wildlife from './_parts/Wildlife.astro';
@@ -106,7 +107,7 @@ const schema = {
         <div class="faq">
           {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
         </div>
-        <p style="margin-top:28px">Читать дальше на русском: <a href={L('/getting-here')}>как добраться</a> · <a href={L('/safaris')}>все сафари в Микуми</a> · <a href={L('/rooms')}>палатки люкс и домики</a> · <a href={L('/faq')}>частые вопросы</a>. На английском: <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>поезд SGR шаг за шагом</a> · <a href={L('/blog/mikumi-safari-cost')}>сколько стоит сафари в Микуми</a> · <a href={L('/mikumi-national-park')}>наш путеводитель по национальному парку Микуми</a>.</p>
+        <p style="margin-top:28px">Читать дальше: <a href={L('/getting-here')}>как добраться</a> · <a href={L('/safaris')}>все сафари в Микуми</a> · <a href={L('/rooms')}>палатки люкс и домики</a> · <a href={L('/faq')}>частые вопросы</a> · <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>поезд SGR шаг за шагом</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'ru')} · <a href={L('/blog/mikumi-safari-cost')}>сколько стоит сафари в Микуми</a>{enTag('/blog/mikumi-safari-cost', 'ru')} · <a href={L('/mikumi-national-park')}>наш путеводитель по национальному парку Микуми</a>.</p>
       </article>
 
       <aside class="aside">

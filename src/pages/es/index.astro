@@ -1,6 +1,7 @@
 ---
 // Spanish home page (/es), translation of src/pages/index.astro. Shared texts live in src/data/i18n-es.ts.
 // Hand-written; ask a native Spanish speaker to read it once.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Precio from './_Precio.astro';
@@ -123,7 +124,7 @@ const words = (s: string) => s.split(' ');
       <div>
         <h2 class="rv">Casi todo Mikumi duerme junto a la carretera. <em>Nosotros no.</em></h2>
         <p class="lead rv rv-d1">Camp Lilac está retirado, en plena sabana, frente a la cordillera de Mikumi. Tiendas de lujo de lona construidas con el mismo nivel que los mejores campamentos del Serengeti (baño privado, aire acondicionado y terraza privada), un restaurante que mira directamente a los montes y, por la noche, solo los sonidos de la sabana.</p>
-        <p class="rv rv-d2">Somos el único campamento de tiendas de lujo de Mikumi y el único con vista a la cordillera de Mikumi. Impalas, facoceros y monos pasean por el campamento. Nuestros propios guías hacen los recorridos de safari, y organizamos sus traslados desde la estación SGR de Morogoro o desde Dar es Salaam. ¿Están comparando opciones? Lean <a href="/where-to-stay-in-mikumi">dónde alojarse en Mikumi</a> {EN}.</p>
+        <p class="rv rv-d2">Somos el único campamento de tiendas de lujo de Mikumi y el único con vista a la cordillera de Mikumi. Impalas, facoceros y monos pasean por el campamento. Nuestros propios guías hacen los recorridos de safari, y organizamos sus traslados desde la estación SGR de Morogoro o desde Dar es Salaam. ¿Están comparando opciones? Lean <a href={es('/where-to-stay-in-mikumi')}>dónde alojarse en Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'es')}.</p>
         <a class="link rv rv-d3" href={es('/about')}>El campamento</a>
       </div>
       <div class="rv rv-d1">
@@ -215,7 +216,7 @@ const words = (s: string) => s.split(' ');
   <section class="section section--sand section--tight">
     <div class="wrap tiles tiles--3" style="align-items:start">
       <a class="tile rv" href={es('/getting-here')}><h3>Cómo llegar</h3><p>Tren 1,5 h + carretera 2 h · desde Zanzíbar</p></a>
-      <a class="tile rv rv-d1" href="/mikumi-national-park"><h3>Guía del Parque Nacional de Mikumi {EN}</h3><p>Animales · mejor época · entradas</p></a>
+      <a class="tile rv rv-d1" href={es('/mikumi-national-park')}><h3>Guía del Parque Nacional de Mikumi{enTag('/mikumi-national-park', 'es')}</h3><p>Animales · mejor época · entradas</p></a>
       <a class="tile rv rv-d2" href={es('/faq')}><h3>Preguntas frecuentes</h3><p>Costes · niños · qué está incluido</p></a>
     </div>
   </section>

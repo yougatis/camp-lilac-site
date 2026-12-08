@@ -1,5 +1,6 @@
 ---
 // German version of /rooms (tents & cabins overview). Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Crumbs from './_parts/Crumbs.astro';
@@ -70,7 +71,7 @@ const schema = {
           <li>WLAN gibt es im Restaurant und an der Bar. Die Luxuszelte sind bewusst offline.</li>
           <li>Abholungen am SGR-Bahnhof Morogoro, in Dar es Salaam und am Flughafen sind gegen Aufpreis möglich.{offersActive && <span data-offer> Der Transfer ab Morogoro ist nur dann kostenlos, wenn Sie bei uns eine Safari ab 2 Tagen direkt buchen, die im November 2026 beginnt; bei 3 oder 4 Tagen übernehmen wir zusätzlich die Economy-Tickets für den SGR-Zug von Dar es Salaam nach Morogoro. Jeweils nur die Hinfahrt, die Rückfahrt wird berechnet.</span>} Die Mahlzeiten werden im <a href={L('/restaurant')}>Restaurant</a> mit Blick auf den Bergkamm der Mikumi-Berge serviert.</li>
           <li>Wir antworten tagsüber in der Regel innerhalb von {replyHours} Stunden. Schreiben Sie uns gern auf Deutsch; unser Team antwortet auf Englisch oder Swahili, bei Bedarf mit Übersetzer.</li>
-          <li>Sie möchten wissen, wie wir im Vergleich zu den Lodges im Park oder den Hotels in Mikumi-Stadt abschneiden? Lesen Sie <a href={L('/where-to-stay-in-mikumi')}>wo man in Mikumi übernachtet</a>{EN}.</li>
+          <li>Sie möchten wissen, wie wir im Vergleich zu den Lodges im Park oder den Hotels in Mikumi-Stadt abschneiden? Lesen Sie <a href={L('/where-to-stay-in-mikumi')}>wo man in Mikumi übernachtet</a>{enTag('/where-to-stay-in-mikumi', 'de')}.</li>
           <li>Keine Haustiere. Das Camp ist noch nicht barrierefrei.</li>
         </ul>
       </div>

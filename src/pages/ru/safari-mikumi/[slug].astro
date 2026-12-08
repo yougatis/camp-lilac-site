@@ -1,6 +1,7 @@
 ---
 // Russian safari pages (/ru/safari-mikumi/<english slug>), translated from src/pages/safaris/[slug].astro.
 // Texts come from src/data/i18n-ru.ts. Hand-written; ask a Russian speaker to read them once before promoting them.
+import { enTag } from '../../../data/i18n';
 import Base from '../../../layouts/Base.astro';
 import Photo from '../../../components/Photo.astro';
 import Crumbs from '../_parts/Crumbs.astro';
@@ -107,7 +108,7 @@ const schema = {
         <h2>Как добраться до Микуми на это сафари</h2>
         <p>
           Любое сафари может начинаться в Дар-эс-Саламе или на Занзибаре. Быстрее и удобнее всего — поезд SGR из Дар-эс-Салама в Морогоро (около 1,5 часа) и наш двухчасовой трансфер до лагеря; с Занзибара к этому добавляется утренний паром или короткий перелёт в Дар-эс-Салам. Мы организуем всю дорогу: билеты, встречи, паромы и перелёты. Просто скажите, как вы хотите добираться.
-          Подробнее: <a href={L('/safari-from-dar-es-salaam')}>сафари из Дар-эс-Салама</a>, <a href={L('/safari-from-zanzibar')}>сафари с Занзибара</a>, <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>поезд SGR шаг за шагом</a>{EN} и <a href={L('/getting-here')}>все способы добраться до нас</a>.
+          Подробнее: <a href={L('/safari-from-dar-es-salaam')}>сафари из Дар-эс-Салама</a>, <a href={L('/safari-from-zanzibar')}>сафари с Занзибара</a>, <a href={L('/blog/dar-es-salaam-to-mikumi-by-sgr-train')}>поезд SGR шаг за шагом</a>{enTag('/blog/dar-es-salaam-to-mikumi-by-sgr-train', 'ru')} и <a href={L('/getting-here')}>все способы добраться до нас</a>.
         </p>
       </div>
       <aside class="aside">

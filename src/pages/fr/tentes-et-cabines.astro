@@ -1,5 +1,6 @@
 ---
 // French version of /rooms (tents & cabins overview). Hand-written; ask a French speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Crumbs from './_components/Crumbs.astro';
@@ -75,7 +76,7 @@ const schema = {
           <li>Chaque hébergement, tentes de luxe comprises, a la climatisation, une salle de bain privée et une terrasse privée.</li>
           <li>Wi-Fi au restaurant et au bar. Les tentes de luxe sont volontairement hors ligne.</li>
           <li>Les transferts depuis la gare SGR de Morogoro, Dar es Salaam et l’aéroport sont possibles, moyennant un supplément.{offersActive && <span data-offer> Offre de novembre : le transfert Morogoro → camp est offert (valeur US$75) uniquement avec un safari de 2 jours ou plus réservé en direct et commençant en novembre 2026 ; avec un safari de 3 ou 4 jours, nous offrons aussi les billets de train SGR en classe économique Dar es Salaam → Morogoro. Aller simple, le retour est facturé.</span>} Les repas sont servis au <a href={lf('/restaurant')}>restaurant</a> face à la chaîne des monts Mikumi.</li>
-          <li>Le camp se trouve juste à l’extérieur du parc national de Mikumi, à 2 km de la route principale et à quelques minutes de la porte du parc. Pour comparer avec les lodges situés dans le parc ou les hôtels de la ville de Mikumi, lisez <a href="/where-to-stay-in-mikumi">où dormir à Mikumi</a>{EN}.</li>
+          <li>Le camp se trouve juste à l’extérieur du parc national de Mikumi, à 2 km de la route principale et à quelques minutes de la porte du parc. Pour comparer avec les lodges situés dans le parc ou les hôtels de la ville de Mikumi, lisez <a href={lf('/where-to-stay-in-mikumi')}>où dormir à Mikumi</a>{enTag('/where-to-stay-in-mikumi', 'fr')}.</li>
           <li>Les animaux de compagnie ne sont pas admis. Le camp n’est pas encore accessible en fauteuil roulant.</li>
         </ul>
       </div>

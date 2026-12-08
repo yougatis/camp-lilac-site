@@ -1,5 +1,6 @@
 ---
 // German home page (/de), translated from src/pages/index.astro. Hand-written; ask a German speaker to read it once before promoting it.
+import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import CtaBand from './_parts/CtaBand.astro';
@@ -119,7 +120,7 @@ const ribbon = [
       <div>
         <h2 class="rv">In Mikumi schläft man meist an der Hauptstraße. <em>Bei uns nicht.</em></h2>
         <p class="lead rv rv-d1">Camp Lilac liegt zurückgesetzt im Busch, mit Blick auf den Bergkamm der Mikumi-Berge. Luxuszelte aus Segeltuch, gebaut nach dem Standard der besten Camps der Serengeti, mit eigenem Bad, Klimaanlage und privater Terrasse, ein Restaurant mit direktem Blick auf die Berge, und nachts hören Sie nichts als den Busch.</p>
-        <p class="rv rv-d2">Wir sind das einzige Luxus-Zeltcamp in Mikumi und das einzige Camp mit Blick auf den Bergkamm der Mikumi-Berge. Impalas, Warzenschweine und Affen spazieren durchs Camp. Unsere eigenen Guides fahren die Pirschfahrten, und wir organisieren Ihre Transfers ab dem SGR-Bahnhof Morogoro oder ab Dar es Salaam. Sie vergleichen noch? Lesen Sie, <a href={L('/where-to-stay-in-mikumi')}>wo man in Mikumi übernachtet</a>{EN}.</p>
+        <p class="rv rv-d2">Wir sind das einzige Luxus-Zeltcamp in Mikumi und das einzige Camp mit Blick auf den Bergkamm der Mikumi-Berge. Impalas, Warzenschweine und Affen spazieren durchs Camp. Unsere eigenen Guides fahren die Pirschfahrten, und wir organisieren Ihre Transfers ab dem SGR-Bahnhof Morogoro oder ab Dar es Salaam. Sie vergleichen noch? Lesen Sie, <a href={L('/where-to-stay-in-mikumi')}>wo man in Mikumi übernachtet</a>{enTag('/where-to-stay-in-mikumi', 'de')}.</p>
         <a class="link rv rv-d3" href={L('/about')}>Über das Camp</a>
       </div>
       <div class="rv rv-d1">
@@ -205,7 +206,7 @@ const ribbon = [
   <section class="section section--sand section--tight">
     <div class="wrap tiles tiles--3" style="align-items:start">
       <a class="tile rv" href={L('/getting-here')}><h3>Anreise</h3><p>Zug 1,5 h + Fahrt 2 h · ab Sansibar</p></a>
-      <a class="tile rv rv-d1" href={L('/mikumi-national-park')}><h3>Führer zum Mikumi-Nationalpark{EN}</h3><p>Tiere · beste Reisezeit · Parkgebühren</p></a>
+      <a class="tile rv rv-d1" href={L('/mikumi-national-park')}><h3>Führer zum Mikumi-Nationalpark{enTag('/mikumi-national-park', 'de')}</h3><p>Tiere · beste Reisezeit · Parkgebühren</p></a>
       <a class="tile rv rv-d2" href={L('/faq')}><h3>Häufige Fragen</h3><p>Kosten · Kinder · Leistungen</p></a>
     </div>
   </section>
