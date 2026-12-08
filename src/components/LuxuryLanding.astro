@@ -111,8 +111,11 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         <p class="lp-kick">{t.vgKicker}</p>
         <h2 set:html={t.vgH2} />
         <div class="lp-veh">
-          <figure class="lp-veh-side"><img src="/images/wild/vehicle-side-800.webp" srcset="/images/wild/vehicle-side-800.webp 800w, /images/wild/vehicle-side-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 60vw" alt={t.vehAlt.side} width="1080" height="720" loading="lazy" decoding="async" /><figcaption>{t.vehCap.side}</figcaption></figure>
-          <figure class="lp-veh-front"><img src="/images/wild/vehicle-front-540.webp" alt={t.vehAlt.front} width="540" height="675" loading="lazy" decoding="async" /><figcaption>{t.vehCap.front}</figcaption></figure>
+          <figure class="lp-veh-main"><img src="/images/wild/vehicle-corner-800.webp" srcset="/images/wild/vehicle-corner-800.webp 800w, /images/wild/vehicle-corner-1346.webp 1346w" sizes="(max-width: 640px) 100vw, 66vw" alt={t.vehAlt.main} width="1346" height="896" loading="lazy" decoding="async" /><figcaption>{t.vehCap.main}</figcaption></figure>
+          <figure class="lp-veh-real">
+            <div><img src="/images/wild/vehicle-side-800.webp" alt={t.vehAlt.side} width="800" height="533" loading="lazy" decoding="async" /><img src="/images/wild/vehicle-front-540.webp" alt={t.vehAlt.front} width="540" height="675" loading="lazy" decoding="async" /></div>
+            <figcaption>{t.vehCap.real}</figcaption>
+          </figure>
         </div>
         <div class="lp-duo">
           {[t.vehicle, t.guide].map((x) => (
@@ -438,12 +441,22 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-src { font-size: 0.72rem; color: #6a7783; margin: 0 0 20px; line-height: 1.45; }
 
   /* ---- vehicle and guide ---- */
-  .lp-veh { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 10px 0 26px; }
+  .lp-veh { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 10px 0 26px; }
   .lp-veh figure { margin: 0; }
   .lp-veh img { width: 100%; height: auto; display: block; }
-  .lp-veh figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 6px; font-style: italic; }
-  .lp-veh-front { display: none; }
-  @media (min-width: 640px) { .lp-veh { grid-template-columns: 2.4fr 1fr; align-items: start; } .lp-veh-front { display: block; } }
+  .lp-veh figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 6px; font-style: italic; line-height: 1.4; }
+  .lp-veh-real > div { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; align-items: stretch; }
+  .lp-veh-real img { height: 100%; aspect-ratio: auto; object-fit: cover; }
+  /* Wider screens: the two real photos sit beside the main picture and share its height
+     (absolutely placed, so they never make the row taller than the main picture). */
+  @media (min-width: 640px) {
+    .lp-veh { grid-template-columns: 2fr 1fr; align-items: stretch; }
+    .lp-veh-real { display: flex; flex-direction: column; }
+    .lp-veh-real > div { display: block; position: relative; flex: 1 1 auto; min-height: 120px; }
+    .lp-veh-real img { position: absolute; left: 0; width: 100%; height: calc(50% - 4px); object-fit: cover; }
+    .lp-veh-real img:first-child { top: 0; }
+    .lp-veh-real img:last-child { bottom: 0; }
+  }
   .lp-duo { display: grid; gap: 26px; }
   @media (min-width: 800px) { .lp-duo { grid-template-columns: 1fr 1fr; gap: 48px; } }
   .lp-duo-k { display: block; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lilac-deep); margin-bottom: 6px; }

@@ -42,8 +42,9 @@ export interface LpText {
   vgH2: string; // (HTML)
   vehicle: { k: string; h: string; p: string[] };
   guide: { k: string; h: string; p: string[] };
-  vehAlt: { side: string; front: string };
-  vehCap: { side: string; front: string };
+  /** main = the AI picture made from the real photos (its caption must say so); side and front = the real photos. */
+  vehAlt: { main: string; side: string; front: string };
+  vehCap: { main: string; real: string };
   daysKicker: string;
   daysH2: string; // (HTML)
   days: { t: string; d: string }[];
