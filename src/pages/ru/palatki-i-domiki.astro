@@ -1,0 +1,96 @@
+---
+// Russian version of /rooms (tents & cabins overview). Hand-written; ask a Russian speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Crumbs from './_parts/Crumbs.astro';
+import { rooms, cover } from '../../data/rooms';
+import { site } from '../../data/site';
+import { offersActive } from '../../data/offers';
+import { L, EN, replyHours, roomRu, fromNight } from '../../data/i18n-ru';
+
+const title = 'Палатки класса люкс и домики у парка Микуми | Camp Lilac';
+const description =
+  'Пять типов номеров у границы национального парка Микуми: палатки класса люкс и домики с собственной ванной, кондиционером и террасой. Завтрак и ужин включены.';
+const crumbs = [{ name: 'Палатки люкс и домики', href: L('/rooms') }];
+const wa = `${site.whatsapp}?text=${encodeURIComponent('Здравствуйте! Мы хотели бы остановиться в Camp Lilac. Нас ... взрослых и ... детей, даты поездки: ...')}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Палатки класса люкс и домики в Camp Lilac',
+  inLanguage: 'ru',
+  itemListElement: rooms.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}${L(`/rooms/${r.slug}`)}`, name: r.name })),
+};
+---
+
+<Base {title} {description} {schema} lang="ru" ogImage="/images/rooms/jungle-tent-1-1600.jpg" breadcrumbs={crumbs} dark>
+  <section class="hero hero--inner">
+    <div class="hero-media"><img src="/images/rooms/jungle-tent-1-1600.webp" srcset="/images/rooms/jungle-tent-1-800.webp 800w, /images/rooms/jungle-tent-1-1200.webp 1200w, /images/rooms/jungle-tent-1-1600.webp 1600w" sizes="100vw" alt="Палатка класса люкс в Camp Lilac на приподнятой деревянной террасе" width="1600" height="1200" fetchpriority="high" /></div>
+    <div class="wrap hero-content">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1 style="max-width:17ch"><span class="w"><span>Палатки люкс и домики&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">у национального парка Микуми</em></span></h1>
+        <p class="lead">Два домика под тростниковой крышей и восемь брезентовых палаток класса люкс у самой границы парка. В каждом номере — собственная ванная комната, кондиционер и своя терраса. Завтрак и ужин включены.</p>
+      </div>
+      <div class="hero-side"><b>Заезд с {site.checkIn}</b>Выезд до {site.checkOut}<br />До 4 лет бесплатно · 4–11 лет за полцены</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="meta"><a href="/rooms">Читать эту страницу на английском</a> · Другие страницы на русском: <a href={L('/safaris')}>Сафари в Микуми</a> · <a href={L('/rates')}>Цены</a> · <a href={L('/safari-from-zanzibar')}>Сафари с Занзибара</a> · <a href={L('/getting-here')}>Как добраться</a></p>
+      <ul class="room-rows">
+        {rooms.map((r) => (
+          <li class="room-row">
+            <a class="room-row-media rv" href={L(`/rooms/${r.slug}`)}>
+              <Photo src={cover(r)} alt={roomRu(r).alt} caption={roomRu(r).caption} ratio="landscape" />
+            </a>
+            <div>
+              <span class="numeral rv">{r.numeral}</span>
+              <h2 class="rv rv-d1"><a href={L(`/rooms/${r.slug}`)} style="color:inherit">{r.name}</a></h2>
+              <p class="meta rv rv-d1">{roomRu(r).gloss} · {r.units > 1 ? `номеров: ${r.units}` : 'один такой номер'} · {roomRu(r).sleeps} · {roomRu(r).view}</p>
+              <p class="price rv rv-d2">{r.price ? <span>От US${r.price} <small>за ночь</small></span> : <span>{fromNight(null)}</span>}</p>
+              <p class="rv rv-d2">{roomRu(r).summary}</p>
+              <a class="link rv rv-d3" href={L(`/rooms/${r.slug}`)}>Подробности и фото</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="wrap split--aside" style="display:grid">
+      <div class="article">
+        <h2 class="rv">Полезно знать</h2>
+        <ul class="rv rv-d1">
+          <li>При прямом бронировании в цену любого номера входят завтрак и ужин в ресторане. Обед или любой дополнительный приём пищи стоит US$15 с человека, напитки оплачиваются отдельно. В сафари-программы включено всё питание.</li>
+          <li>Дети от 0 до 3 лет живут бесплатно, с 4 до 11 лет платят половину взрослой цены, с 12 лет — полную. Завтрак и ужин включены и для детей; дети до 4 лет питаются бесплатно. Дети до 2 лет не могут участвовать в выездах в парк.</li>
+          <li>В каждом номере, включая палатки класса люкс, есть кондиционер, собственная ванная комната и своя терраса.</li>
+          <li>Wi-Fi есть в ресторане и в баре. В палатках его нет намеренно.</li>
+          <li>Встреча на вокзале SGR в Морогоро, в Дар-эс-Саламе и в аэропорту возможна за дополнительную плату.{offersActive && <span data-offer> Трансфер из Морогоро бесплатен, только если вы бронируете напрямую у нас сафари от 2 дней с началом в ноябре 2026 года; при сафари на 3 или 4 дня мы дополнительно оплачиваем билеты эконом-класса на поезд SGR из Дар-эс-Салама в Морогоро. В обоих случаях только в одну сторону, обратная дорога оплачивается.</span>} Еду подают в <a href={L('/restaurant')}>ресторане</a> с видом на горный хребет Микуми.</li>
+          <li>Днём мы обычно отвечаем в течение {replyHours} часов. Можно писать нам по-русски; команда отвечает на английском, при необходимости с помощью переводчика.</li>
+          <li>Хотите сравнить нас с лоджами внутри парка и отелями в городке Микуми? Прочитайте, <a href={L('/where-to-stay-in-mikumi')}>где остановиться в Микуми</a>{EN}.</li>
+          <li>С домашними животными нельзя. Лагерь пока не приспособлен для гостей на инвалидных колясках.</li>
+        </ul>
+      </div>
+      <aside class="aside rv rv-d2">
+        <h3>Не знаете, какой номер выбрать?</h3>
+        <p>Пары чаще всего выбирают Mountain View Cabin или Luxury Mountain View Tent, семьи — Luxury Family Tent. Напишите, кто едет, и мы предложим подходящий вариант.</p>
+        <a class="btn" href={wa} rel="noopener">Узнать о наличии мест в WhatsApp</a>
+        <p style="margin-top:12px;font-size:0.9rem">или <a href={L('/book')}>форма заявки</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section on-dark band">
+    <div class="wrap">
+      <h2 class="rv">Ужин с видом на горный хребет Микуми. А потом — только буш.</h2>
+      <p class="lead rv rv-d1">Напишите нам даты поездки и состав группы. Мы ответим в тот же день: есть ли места, какова итоговая цена и какое сафари мы советуем.</p>
+      <div class="btn-row rv rv-d2">
+        <a class="btn btn--fill" href={wa} rel="noopener">WhatsApp {site.phoneDisplay}</a>
+        <a class="btn btn--light" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>

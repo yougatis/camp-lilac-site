@@ -1,0 +1,118 @@
+---
+// Russian version of /safaris (safari packages overview). Hand-written; ask a Russian speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Crumbs from './_parts/Crumbs.astro';
+import Travel from './_parts/Travel.astro';
+import Wildlife from './_parts/Wildlife.astro';
+import { safaris } from '../../data/safaris';
+import { site } from '../../data/site';
+import { offersActive } from '../../data/offers';
+import { L, EN, replyHours, safariRu, days } from '../../data/i18n-ru';
+
+const title = 'Сафари в Микуми из Дар-эс-Салама и с Занзибара | Camp Lilac';
+const description =
+  'Сафари в Микуми со своими гидами и джипами: 1 день, 2 и 3 дня на поезде SGR из Дар-эс-Салама, 4 дня Микуми и Удзунгва. Цены в долларах США.';
+const crumbs = [{ name: 'Сафари в Микуми', href: L('/safaris') }];
+const wa = `${site.whatsapp}?text=${encodeURIComponent('Здравствуйте! Нас интересует сафари в Микуми. Нас ... человек, даты поездки: ..., начало в Дар-эс-Саламе / на Занзибаре.')}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Сафари-программы в Микуми',
+  inLanguage: 'ru',
+  itemListElement: safaris.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}${L(`/safaris/${s.slug}`)}`, name: safariRu(s).name })),
+};
+---
+
+<Base {title} {description} {schema} lang="ru" ogImage="/images/wild/safari-hero-1600.jpg" breadcrumbs={crumbs} dark>
+  <section class="hero hero--inner">
+    <div class="hero-media"><img src="/images/wild/safari-hero-1600.webp" srcset="/images/wild/safari-hero-800.webp 800w, /images/wild/safari-hero-1200.webp 1200w, /images/wild/safari-hero-1600.webp 1600w" sizes="100vw" alt="Сафари-джип Camp Lilac с гостями среди зебр" width="1536" height="1024" fetchpriority="high" /></div>
+    <div class="wrap hero-content">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1 style="max-width:17ch"><span class="w"><span>Сафари в Микуми&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">со своими гидами и джипами</em></span></h1>
+        <p class="lead">Мы не передаём вас стороннему туроператору. У Camp Lilac свои гиды и свои джипы, поэтому выезды в национальный парк Микуми начинаются прямо от лагеря, подстраиваются под ваше расписание и заканчиваются ужином с видом на горный хребет Микуми. Из Дар-эс-Салама, с Занзибара или по дороге на юг страны.</p>
+      </div>
+      <div class="hero-side"><b>US$35,40</b>сбор парка со взрослого в день<br />включён в каждую программу</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="meta"><a href="/safaris">Читать эту страницу на английском</a> · Другие страницы на русском: <a href={L('/safari-from-dar-es-salaam')}>Сафари из Дар-эс-Салама</a> · <a href={L('/safari-from-zanzibar')}>Сафари с Занзибара</a> · <a href={L('/rooms')}>Палатки люкс и домики</a> · <a href={L('/rates')}>Цены</a> · <a href={L('/getting-here')}>Как добраться</a></p>
+      <ul class="room-rows">
+        {safaris.map((s) => (
+          <li class="room-row">
+            <a class="room-row-media rv" href={L(`/safaris/${s.slug}`)}><Photo src={s.image} alt={safariRu(s).imageAlt} caption={days(s.days)} /></a>
+            <div>
+              <h2 class="rv"><a href={L(`/safaris/${s.slug}`)} style="color:inherit">{safariRu(s).name}</a></h2>
+              <p class="meta rv rv-d1">{days(s.days)} · {safariRu(s).bestFor}</p>
+              <p class="price rv rv-d1">{s.price ? <span>От US${s.price} <small>с человека</small></span> : <span>Цена по запросу</span>}</p>
+              <p>{safariRu(s).summary}</p>
+              {offersActive && safariRu(s).offer && <p data-offer><strong>Предложение на ноябрь:</strong> {safariRu(s).offer}</p>}
+              <a class="link rv rv-d2" href={L(`/safaris/${s.slug}`)}>Программа и что включено</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="wrap split--aside" style="display:grid">
+      <div class="article">
+        <h2>Почему Микуми — самое простое сафари</h2>
+        <p>
+          Национальный парк Микуми — ближайший к Дар-эс-Саламу большой сафари-парк, и до него проще всего добраться с Занзибара. Он входит в экосистему национального парка Ньерере (Селус). Здесь живут слоны, львы, жирафы, зебры, буйволы, бегемоты и более 400 видов птиц, а на открытой равнине животных хорошо видно. Массового туризма здесь нет: в большинстве выездов рядом с животными будете только вы.
+        </p>
+        <p>
+          Сборы парка — одни из самых низких в Танзании, а лагерь стоит в нескольких минутах от ворот, так что время вы проводите в парке, а не в дороге к нему. Прочитайте, как устроена поездка <a href={L('/safari-from-dar-es-salaam')}>из Дар-эс-Салама</a> или <a href={L('/safari-from-zanzibar')}>с Занзибара</a>, или всё о том, <a href={L('/getting-here')}>как добраться</a>. На английском: <a href={L('/mikumi-national-park')}>подробный путеводитель по Микуми</a> и <a href={L('/blog/mikumi-safari-cost')}>сколько стоит сафари в Микуми</a>.
+        </p>
+        <h3>Цены, дети и питание</h3>
+        <ul>
+          <li>Все цены указаны в долларах США с человека при поездке от двух человек. Для одного путешественника цена выше — она указана на странице каждой программы.</li>
+          <li>Дети до 4 лет — бесплатно, с 4 до 11 лет — за полцены, с 12 лет — по взрослой цене. Дети до 2 лет не могут участвовать в выездах в парк.</li>
+          <li>На сафари включено всё питание. Если вы бронируете напрямую только проживание, включены завтрак и ужин, а обед стоит US$15 с человека.</li>
+          <li>Днём мы обычно отвечаем в течение {replyHours} часов и называем одну итоговую цену за сафари, проживание и дорогу.</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>Индивидуальные маршруты</h3>
+        <p>Едете дальше в Руаху, Ирингу или Удзунгву? Или прилетаете с Занзибара? Напишите свой маршрут, и мы выстроим сафари вокруг него.</p>
+        <a class="btn btn--fill" href={wa} rel="noopener">Спланировать в WhatsApp</a>
+        <p style="margin-top:12px;font-size:0.9rem">или <a href={L('/book')}>форма заявки</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <Wildlife label="Что вы увидите" title="Микуми совсем близко" pick={['leopard-drive', 'elephant-family', 'giraffe-group', 'lioness-cubs', 'zebra-line', 'buffalo-herd']} />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <Travel tight text="Любое сафари может начинаться в Дар-эс-Саламе или на Занзибаре. Выберите, как вы хотите ехать, и мы возьмём на себя всю дорогу: билеты, встречи и трансферы." />
+    </div>
+  </section>
+
+  {offersActive && (
+    <section class="section section--tight section--sand" data-offer>
+      <div class="wrap">
+        <p class="label rv" style="color:var(--lilac-deep);margin-bottom:12px">Предложения в ноябре · при прямом бронировании</p>
+        <h2 class="rv" style="margin-bottom:16px">Бронируйте напрямую и экономьте в <em>ноябре</em></h2>
+        <p class="rv rv-d1">Предложение действует только для сафари от двух дней, которые вы бронируете напрямую у нас и которые начинаются в ноябре 2026 года. При сафари на 2 дня трансфер от вокзала в Морогоро до лагеря бесплатный (стоимостью US$75). При сафари на 3 и 4 дня мы дополнительно оплачиваем билеты эконом-класса на поезд SGR из Дар-эс-Салама в Морогоро. В обоих случаях только в одну сторону, обратная дорога оплачивается. Проживание без сафари не включает бесплатный трансфер.</p>
+        <div class="btn-row rv rv-d2"><a class="link" href={L('/offers')}>Как работают предложения{EN}</a></div>
+      </div>
+    </section>
+  )}
+
+  <section class="section on-dark band">
+    <div class="wrap">
+      <h2 class="rv">Бронируйте сафари вместе с проживанием</h2>
+      <p class="lead rv rv-d1">{offersActive ? 'Напишите нам даты поездки и размер группы. Мы ответим в тот же день и пришлём предложение с учётом преимуществ прямого бронирования.' : 'Напишите нам даты поездки и размер группы. Мы ответим в тот же день и назовём одну итоговую цену за проживание, сафари и дорогу.'}</p>
+      <div class="btn-row rv rv-d2">
+        <a class="btn btn--fill" href={wa} rel="noopener">WhatsApp {site.phoneDisplay}</a>
+        <a class="btn btn--light" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -2,26 +2,26 @@
 // The layout (Base.astro) uses this for the language switcher, the hreflang tags and the translated nav/footer.
 // English-only pages (blog, park guide, deals…) have no entry: switching language there goes to that language's home page.
 
-export const langs = ['en', 'it', 'fr', 'de', 'es'] as const;
+export const langs = ['en', 'it', 'fr', 'de', 'es', 'ru'] as const;
 export type Lang = (typeof langs)[number];
 
-export const langNames: Record<Lang, string> = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español' };
+export const langNames: Record<Lang, string> = { en: 'English', it: 'Italiano', fr: 'Français', de: 'Deutsch', es: 'Español', ru: 'Русский' };
 
 // One row per page: the English path, then the path of each translation.
 const pages: Record<Lang, string>[] = [
-  { en: '/', it: '/it', fr: '/fr', de: '/de', es: '/es' },
-  { en: '/rooms', it: '/it/tende-e-cabin', fr: '/fr/tentes-et-cabines', de: '/de/zelte-und-cabins', es: '/es/tiendas-y-cabanas' },
-  { en: '/safaris', it: '/it/safari-mikumi', fr: '/fr/safaris-mikumi', de: '/de/mikumi-safaris', es: '/es/safaris-mikumi' },
-  { en: '/rates', it: '/it/prezzi', fr: '/fr/tarifs', de: '/de/preise', es: '/es/precios' },
-  { en: '/getting-here', it: '/it/come-arrivare', fr: '/fr/comment-venir', de: '/de/anreise', es: '/es/como-llegar' },
-  { en: '/contact', it: '/it/contatti', fr: '/fr/contact', de: '/de/kontakt', es: '/es/contacto' },
-  { en: '/faq', it: '/it/domande', fr: '/fr/questions', de: '/de/fragen', es: '/es/preguntas' },
-  { en: '/book', it: '/it/prenota', fr: '/fr/reserver', de: '/de/buchen', es: '/es/reservar' },
-  { en: '/thank-you', it: '/it/grazie', fr: '/fr/merci', de: '/de/danke', es: '/es/gracias' },
-  { en: '/restaurant', it: '/it/ristorante', fr: '/fr/restaurant', de: '/de/restaurant', es: '/es/restaurante' },
-  { en: '/about', it: '/it/chi-siamo', fr: '/fr/a-propos', de: '/de/ueber-uns', es: '/es/sobre-nosotros' },
-  { en: '/safari-from-zanzibar', it: '/it/safari-da-zanzibar', fr: '/fr/safari-depuis-zanzibar', de: '/de/safari-ab-sansibar', es: '/es/safari-desde-zanzibar' },
-  { en: '/safari-from-dar-es-salaam', it: '/it/safari-da-dar-es-salaam', fr: '/fr/safari-depuis-dar-es-salaam', de: '/de/safari-ab-dar-es-salaam', es: '/es/safari-desde-dar-es-salaam' },
+  { en: '/', it: '/it', fr: '/fr', de: '/de', es: '/es', ru: '/ru' },
+  { en: '/rooms', it: '/it/tende-e-cabin', fr: '/fr/tentes-et-cabines', de: '/de/zelte-und-cabins', es: '/es/tiendas-y-cabanas', ru: '/ru/palatki-i-domiki' },
+  { en: '/safaris', it: '/it/safari-mikumi', fr: '/fr/safaris-mikumi', de: '/de/mikumi-safaris', es: '/es/safaris-mikumi', ru: '/ru/safari-mikumi' },
+  { en: '/rates', it: '/it/prezzi', fr: '/fr/tarifs', de: '/de/preise', es: '/es/precios', ru: '/ru/ceny' },
+  { en: '/getting-here', it: '/it/come-arrivare', fr: '/fr/comment-venir', de: '/de/anreise', es: '/es/como-llegar', ru: '/ru/kak-dobratsya' },
+  { en: '/contact', it: '/it/contatti', fr: '/fr/contact', de: '/de/kontakt', es: '/es/contacto', ru: '/ru/kontakty' },
+  { en: '/faq', it: '/it/domande', fr: '/fr/questions', de: '/de/fragen', es: '/es/preguntas', ru: '/ru/voprosy' },
+  { en: '/book', it: '/it/prenota', fr: '/fr/reserver', de: '/de/buchen', es: '/es/reservar', ru: '/ru/bronirovanie' },
+  { en: '/thank-you', it: '/it/grazie', fr: '/fr/merci', de: '/de/danke', es: '/es/gracias', ru: '/ru/spasibo' },
+  { en: '/restaurant', it: '/it/ristorante', fr: '/fr/restaurant', de: '/de/restaurant', es: '/es/restaurante', ru: '/ru/restoran' },
+  { en: '/about', it: '/it/chi-siamo', fr: '/fr/a-propos', de: '/de/ueber-uns', es: '/es/sobre-nosotros', ru: '/ru/o-nas' },
+  { en: '/safari-from-zanzibar', it: '/it/safari-da-zanzibar', fr: '/fr/safari-depuis-zanzibar', de: '/de/safari-ab-sansibar', es: '/es/safari-desde-zanzibar', ru: '/ru/safari-s-zanzibara' },
+  { en: '/safari-from-dar-es-salaam', it: '/it/safari-da-dar-es-salaam', fr: '/fr/safari-depuis-dar-es-salaam', de: '/de/safari-ab-dar-es-salaam', es: '/es/safari-desde-dar-es-salaam', ru: '/ru/safari-iz-dar-es-salama' },
 ];
 
 // Room and safari detail pages keep the English slug under the translated section path,
@@ -35,7 +35,7 @@ const rowOf = (path: string): Record<Lang, string> | undefined => pages.find((r)
 
 /** The language a clean path belongs to. */
 export function langOf(path: string): Lang {
-  const m = path.match(/^\/(it|fr|de|es)(\/|$)/);
+  const m = path.match(/^\/(it|fr|de|es|ru)(\/|$)/);
   return (m ? m[1] : 'en') as Lang;
 }
 
@@ -111,5 +111,13 @@ export const ui: Record<Lang, {
     footerStay: 'Alojamiento', footerMikumi: 'Mikumi', footerContact: 'Contacto', footerReviews: 'Opiniones', footerLangs: 'Idiomas',
     links: { rooms: 'Tiendas de lujo y cabañas', rates: 'Precios', restaurant: 'Restaurante y bar', about: 'Sobre nosotros', book: 'Consultar disponibilidad', faq: 'Preguntas frecuentes', safaris: 'Paquetes de safari', fromDar: 'Safari desde Dar es Salaam', fromZanzibar: 'Safari desde Zanzíbar', park: 'Guía del parque (en inglés)', whereToStay: 'Dónde dormir en Mikumi (en inglés)', gettingHere: 'Cómo llegar', blog: 'Blog (en inglés)', offers: 'Ofertas de safari (en inglés)' },
     checkIn: 'Entrada', checkOut: 'Salida', englishOnly: 'Esta página solo está disponible en inglés.',
+  },
+  ru: {
+    nav: { stay: 'Проживание', safaris: 'Сафари', rates: 'Цены', mikumi: 'Микуми', gettingHere: 'Как добраться', contact: 'Контакты' },
+    cta: 'Забронировать', reviews: 'отзыва', skip: 'Перейти к содержанию', menu: 'Меню', whatsappAria: 'Написать нам в WhatsApp', language: 'Язык',
+    footerTagline: 'Палаточный сафари-лагерь класса люкс у границы национального парка Микуми, регион Морогоро, Танзания.',
+    footerStay: 'Проживание', footerMikumi: 'Микуми', footerContact: 'Контакты', footerReviews: 'Отзывы', footerLangs: 'Языки',
+    links: { rooms: 'Палатки люкс и домики', rates: 'Цены', restaurant: 'Ресторан и бар', about: 'О лагере', book: 'Узнать о наличии мест', faq: 'Вопросы и ответы', safaris: 'Сафари-программы', fromDar: 'Сафари из Дар-эс-Салама', fromZanzibar: 'Сафари с Занзибара', park: 'Путеводитель по парку (на английском)', whereToStay: 'Где остановиться в Микуми (на английском)', gettingHere: 'Как добраться', blog: 'Блог (на английском)', offers: 'Предложения (на английском)' },
+    checkIn: 'Заезд', checkOut: 'Выезд', englishOnly: 'Эта страница доступна только на английском языке.',
   },
 };

@@ -1,0 +1,23 @@
+---
+// Russian version of components/TravelOptions.astro.
+import { travelOptionsRu } from '../../../data/i18n-ru';
+interface Props { heading?: string; tight?: boolean; text?: string }
+const {
+  heading = 'Добирайтесь так, как удобно вам. Мы всё организуем.',
+  tight = false,
+  text = 'Любое сафари может начинаться в Дар-эс-Саламе или на Занзибаре. Выберите, как вы хотите ехать, и мы возьмём на себя всю дорогу: билеты, встречи и трансферы. Просто напишите об этом в форме заявки.',
+} = Astro.props;
+---
+<div class={`travel ${tight ? 'travel--tight' : ''}`}>
+  <h2 class="rv">{heading}</h2>
+  <p class="rv rv-d1">{text}</p>
+  <div class="travel-grid">
+    {travelOptionsRu.map((o, i) => (
+      <div class={`travel-item rv rv-d${Math.min(i, 3)}`}>
+        <h3>{o.href ? <a href={o.href} style="color:inherit">{o.title}</a> : o.title}{o.tag && <span class="tag">{o.tag}</span>}</h3>
+        <p>{o.text}</p>
+      </div>
+    ))}
+  </div>
+  <p class="anything rv"><strong>Есть особые пожелания?</strong> Спросите нас. Ужин в честь дня рождения, ночь на Занзибаре по дороге, другой маршрут, более долгое пребывание — мы это организуем. Смело пишите, чего именно вы хотите и как собираетесь добираться.</p>
+</div>

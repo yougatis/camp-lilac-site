@@ -1,0 +1,98 @@
+---
+// Russian version of /rates. Hand-written; ask a Russian speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import CtaBand from './_parts/CtaBand.astro';
+import Offers from './_parts/Offers.astro';
+import { rooms } from '../../data/rooms';
+import { safaris, safariBySlug } from '../../data/safaris';
+import { site } from '../../data/site';
+import { offersActive } from '../../data/offers';
+import { L, EN, replyHours, roomRu, safariRu } from '../../data/i18n-ru';
+
+const minOf = (list: (number | null)[]) => Math.min(...list.map((p) => p ?? Infinity));
+const minTent = minOf(rooms.filter((r) => r.tier === 'tent').map((r) => r.price));
+const minCabin = minOf(rooms.filter((r) => r.tier !== 'tent').map((r) => r.price));
+const sameDay = safariBySlug('1-day-mikumi-safari')?.variants?.[1]?.price?.match(/\d+/)?.[0] ?? '230';
+
+const title = 'Цены 2026–27: проживание и сафари | Camp Lilac';
+const description =
+  `Цены за номер за ночь с завтраком и ужином: палатки люкс от US$${minTent}, домики от US$${minCabin}. Цены сафари с человека, сборы парка, дети.`;
+const crumbs = [{ name: 'Цены', href: L('/rates') }];
+const schema = { '@context': 'https://schema.org', '@type': 'WebPage', url: `${site.url}${L('/rates')}`, name: title, description, inLanguage: 'ru', about: { '@id': `${site.url}/#camp` } };
+---
+<Base {title} {description} {schema} lang="ru" breadcrumbs={crumbs}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/ru">Главная</a> / Цены</p>
+    <h1>Цены в Микуми 2026–27: палатки класса люкс, домики и сафари</h1>
+    <p class="lead">Простые цены без скрытых доплат. Все цены указаны за номер за ночь и при прямом бронировании включают завтрак и ужин. Обед или любой дополнительный приём пищи стоит US$15 с человека, напитки оплачиваются отдельно. Цены сафари указаны с человека и включают сборы парка.</p>
+  </div>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap split--aside" style="display:grid">
+      <div class="article" style="max-width:none">
+        <h2>Палатки класса люкс и домики: за номер за ночь</h2>
+        <table class="rates">
+          <thead><tr><th scope="col">Номер</th><th scope="col">Вместимость</th><th scope="col">Международная цена</th></tr></thead>
+          {rooms.map((r) => (
+            <tr><td><a href={L(`/rooms/${r.slug}`)}>{r.name}</a>{r.units > 1 ? <span class="meta"> · {r.units} шт.</span> : ''}</td><td>{roomRu(r).sleeps}</td><td class="price">{r.price ? `US$${r.price}` : 'По запросу'}</td></tr>
+          ))}
+        </table>
+        <p class="meta">Жителям Танзании и Восточной Африки: цены для резидентов — по запросу, напишите нам даты поездки. Цены могут меняться каждый год с 1 июля.</p>
+
+        <h2>Дети</h2>
+        <table class="rates">
+          <thead><tr><th scope="col">Возраст</th><th scope="col">Цена</th><th scope="col">Питание</th></tr></thead>
+          <tr><td>0–3</td><td>Бесплатно</td><td>Всё питание бесплатно</td></tr>
+          <tr><td>4–11</td><td>50 % взрослой цены</td><td>Завтрак и ужин включены, обед US$15</td></tr>
+          <tr><td>От 12</td><td>Взрослая цена</td><td>Завтрак и ужин включены, обед US$15</td></tr>
+        </table>
+        <p class="meta">Дети до 2 лет не могут участвовать в выездах в парк.</p>
+
+        <h2>Сафари: с человека</h2>
+        <table class="rates">
+          <tr><th>Программа</th><th>Дней</th><th>1 человек</th><th>2 и более</th></tr>
+          {safaris.map((s) => (
+            <tr><td><a href={L(`/safaris/${s.slug}`)}>{safariRu(s).name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '–'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '–'}</td></tr>
+          ))}
+        </table>
+        <p class="meta">Сафари одним днём из Дар-эс-Салама на поезде SGR (с возвращением в тот же день): от US${sameDay} с человека при группе от 2 человек. Цены многодневных сафари включают ночи в Camp Lilac и начинаются с поезда SGR из Дар-эс-Салама.</p>
+
+        <h2>Включено в любое проживание</h2>
+        <ul>
+          <li>Завтрак и ужин в ресторане (при прямом бронировании)</li><li>Всё питание в сафари-программах (полный пансион)</li>
+          <li>Кондиционер, собственная ванная комната и своя терраса в каждой палатке и каждом домике</li>
+          <li>Wi-Fi в ресторане и баре</li>
+          <li>Парковка</li>
+        </ul>
+        <h2>Включено в любое сафари</h2>
+        <ul>
+          <li>Входной сбор национального парка Микуми (US$35,40 со взрослого в день, оплачиваем мы)</li>
+          <li>Частный джип (4×4) с открывающейся крышей только для вашей группы, с нашим собственным гидом</li>
+          <li>Питание по программе, вода и безалкогольные напитки</li>
+          <li>Ночи в Camp Lilac на многодневных сафари</li>
+        </ul>
+        <h2>Не включено</h2>
+        <ul>
+          <li>Обед или дополнительное питание при проживании без сафари: US$15 с человека</li><li>Напитки: безалкогольные, пиво, вино и крепкий алкоголь из бара</li>
+          <li>Трансферы при проживании без сафари (мы организуем их по фиксированной цене, просто спросите).{offersActive && <span data-offer> Бесплатный трансфер действует только вместе с сафари, забронированным напрямую и начинающимся в ноябре 2026 года: при сафари на 2 дня — бесплатный трансфер Морогоро → Микуми в одну сторону, при сафари на 3 или 4 дня — дополнительно бесплатный билет на поезд из Дар-эс-Салама в одну сторону. Обратная дорога оплачивается.</span>} Подробный расчёт бюджета — в статье <a href={L('/blog/mikumi-safari-cost')}>сколько стоит сафари в Микуми</a>{EN}.</li>
+          <li>Алкогольные напитки, чаевые, туристическая страховка</li>
+        </ul>
+        <h2>Бронирование и оплата</h2>
+        <ul>
+          <li>Запросите предложение: заявка бесплатна. Днём мы обычно отвечаем в течение {replyHours} часов и сообщаем о наличии мест; затем предоплата закрепляет бронь за вами.</li>
+          <li>В лагере можно платить наличными или картой. Предоплата вносится картой онлайн по защищённой платёжной ссылке, которую мы вам пришлём.</li>
+          <li>Заезд с {site.checkIn}, выезд до {site.checkOut}.</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>Ваша точная цена</h3>
+        <p>Напишите даты поездки, кто едет и какое сафари вы хотите. Мы пришлём одну итоговую сумму, в которую всё включено.</p>
+        <a class="btn btn--fill" href={L('/book')}>Запросить предложение</a>
+        <p style="margin:14px 0 0;font-size:0.9rem;text-align:center">или <a href={site.whatsapp} rel="noopener" style="border-bottom:1px solid var(--lilac)">написать в WhatsApp</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <Offers compact />
+  <CtaBand />
+</Base>

@@ -1,0 +1,214 @@
+---
+// Russian home page (/de), translated from src/pages/index.astro. Hand-written; ask a Russian speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import CtaBand from './_parts/CtaBand.astro';
+import Offers from './_parts/Offers.astro';
+import { rooms, cover } from '../../data/rooms';
+import { safaris } from '../../data/safaris';
+import { reviews, reviewScore, sources } from '../../data/reviews';
+import { site } from '../../data/site';
+import { offersActive } from '../../data/offers';
+import { L, EN, num, days, replyHours, roomRu, safariRu, fromNight, fromPerson } from '../../data/i18n-ru';
+
+const title = 'Camp Lilac Mikumi | Палаточный лагерь класса люкс и сафари в Танзании';
+const description =
+  'Палатки класса люкс и домики с собственной ванной и кондиционером у границы национального парка Микуми, с видом на горы. Свои гиды, 3,5 часа от Дар-эс-Салама.';
+
+const featured = ['mountain-view-cabin', 'luxury-mountain-view-tent', 'jungle-cabin'].map((s) => rooms.find((r) => r.slug === s)!);
+const by = (slug: string) => safaris.find((s) => s.slug === slug)!;
+const s1 = by('1-day-mikumi-safari'), s2 = by('2-day-mikumi-safari'), s3 = by('3-day-mikumi-safari'), s4 = by('4-day-mikumi-udzungwa-safari');
+const otherRooms = rooms.filter((r) => !featured.includes(r));
+const minRoom = Math.min(...rooms.map((r) => r.price ?? Infinity));
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${site.url}/ru#webpage`, url: `${site.url}/ru`, name: title, description, inLanguage: 'ru', isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#camp` } },
+];
+const words = (s: string) => s.split(' ');
+const ribbon = [
+  ...(offersActive ? ['Ноябрь: бесплатный трансфер при сафари от 2 дней'] : []),
+  'Завтрак и ужин включены',
+  'Палатки класса люкс и домики с кондиционером',
+  'Свои гиды и джипы',
+  'Единственный лагерь с видом на горный хребет Микуми',
+  'Тихо, в 2 км от шоссе',
+  'Несколько минут до ворот парка',
+  'У самой границы национального парка Микуми',
+];
+---
+
+<Base {title} {description} {schema} lang="ru" dark>
+  <section class="hero">
+    <div class="hero-media">
+      <img src="/images/rooms/restaurant-dusk-1600.webp" srcset="/images/rooms/restaurant-dusk-800.webp 800w, /images/rooms/restaurant-dusk-1200.webp 1200w, /images/rooms/restaurant-dusk-1600.webp 1600w, /images/rooms/restaurant-dusk-2000.webp 2000w" sizes="100vw" alt="Ресторан Camp Lilac в сумерках, открытый к горному хребту Микуми под розовым небом" width="2000" height="1365" fetchpriority="high" />
+    </div>
+    <div class="wrap hero-content">
+      <div>
+        <p class="label">Парк Микуми · Танзания</p>
+        <h1>
+          {words('Единственный').map((w, i) => <span class="w"><span style={`transition-delay:${0.1 + i * 0.08}s`}>{w}&nbsp;</span></span>)}
+          <br />
+          {words('палаточный лагерь класса люкс').map((w, i) => <span class="w"><span style={`transition-delay:${0.26 + i * 0.08}s`}>{w}&nbsp;</span></span>)}
+          <span class="w"><em style="transition-delay:0.58s;color:#e4d9f7">в Микуми</em></span>
+        </h1>
+        <p class="lead">Палатки класса люкс и домики уровня Серенгети, с собственной ванной и кондиционером, у границы парка Микуми. Единственный лагерь с видом на горы Микуми. 3,5 часа от Дар-эс-Салама или короткий перелёт с Занзибара.</p>
+      </div>
+    </div>
+    <div class="wrap hero-form-wrap">
+      <div class="hero-side hero-side--form">
+        <b>{num(reviewScore.score)} / 5</b>
+        <span class="hero-logos"><img src="/images/logo-google.png" alt="Google" /><img src="/images/logo-tripadvisor.png" alt="Tripadvisor" class="ta" /><img src="/images/logo-safaribookings.png" alt="SafariBookings" class="sb" />отзывов: {reviewScore.count}</span><br />{site.units} палаток люкс и домиков · круглый год
+      </div>
+
+      <form class="hero-form" id="hero-form" action={L('/book')} method="get">
+        <label>Заезд <input type="date" name="checkin" required /></label>
+        <label>Выезд <input type="date" name="checkout" required /></label>
+        <label>Гости <select name="adults"><option value="2">2 взрослых</option><option value="1">1 взрослый</option><option value="3">3 взрослых</option><option value="4">4 взрослых</option><option value="5">5+ взрослых</option></select></label>
+        <button class="btn btn--fill" type="submit">Узнать цену бесплатно</button>
+        <small>Сейчас ничего платить не нужно. Днём мы обычно отвечаем в течение {replyHours} часов: сообщаем о наличии мест и итоговую цену. После этого номер закрепляется за вами предоплатой.</small>
+      </form>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      {[...ribbon, ...ribbon].map((t) => <span data-offer={t.startsWith('Ноябрь') ? '' : undefined}>{t}</span>)}
+    </div>
+  </div>
+
+  {offersActive && <a class="deal-bar" href={L('/offers')} data-offer>
+    <span class="wrap deal-bar-in">
+      <span class="deal-tag">Предложения на сафари в ноябре</span>
+      <span class="deal-text">Сафари на 2 дня: бесплатный трансфер до Микуми <b>(стоимостью US$75)</b><span class="sep"> · </span>сафари на 3 или 4 дня: бесплатный билет на поезд и трансфер</span>
+      <span class="deal-cta">К предложениям{EN} →</span>
+    </span>
+  </a>}
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="rv" style="margin-bottom:12px">Три пути в <em>Camp Lilac</em></h2>
+      <p class="lead rv rv-d1" style="margin-bottom:40px">Выберите тот, что подходит вам. В каждую программу входят сборы парка, частный джип с открывающейся крышей, наш собственный гид и питание.</p>
+      <div class="audience">
+        <div class="aud rv">
+          <span class="label">Из Дар-эс-Салама</span>
+          <h3>Выходные в дикой природе — на поезде SGR</h3>
+          <p class="from">От US${s2.price}<small>с человека</small></p>
+          <p>Утренний поезд из Дар-эс-Салама, в тот же день — выезд в парк, ночь в палатке класса люкс, сафари на рассвете, и к вечеру вы дома.{offersActive && <span data-offer> Забронируйте это двухдневное сафари напрямую на ноябрь, и трансфер из Морогоро в Микуми будет бесплатным.</span>} Мало времени? <a href={L(`/safaris/${s1.slug}`)}>Сафари на 1 день</a> умещает всё в один длинный день.</p>
+          <div class="actions"><a class="btn" href={L(`/safaris/${s2.slug}`)}>Сафари на 2 дня</a><a class="link" href={L('/safari-from-dar-es-salaam')}>Как это устроено</a></div>
+        </div>
+        <div class="aud rv rv-d1">
+          <span class="label">С Занзибара</span>
+          <h3>Настоящее сафари вместо экскурсии одним днём с подъёмом в 4 утра</h3>
+          <p class="from">От US${s2.price}<small>с человека, без перелётов</small></p>
+          <p>Самолётом или паромом до Дар-эс-Салама, поездом до Морогоро, два дня выездов в парк и ночь под брезентом с видом на горный хребет Микуми. На следующий вечер вы снова на пляже. Перелёт Занзибар — Дар-эс-Салам стоит US$160–200 с человека в одну сторону, в зависимости от дня и авиакомпании; мы с удовольствием забронируем его для вас.</p>
+          <div class="actions"><a class="btn" href={L('/safari-from-zanzibar')}>Сафари с Занзибара</a><a class="link" href={site.whatsapp} rel="noopener">WhatsApp</a></div>
+        </div>
+        <div class="aud rv rv-d2">
+          <span class="label">Южный маршрут</span>
+          <h3>Микуми, водопады Удзунгва и спокойный юг</h3>
+          <p class="from">От US${s3.price}<small>с человека</small></p>
+          <p>Три или четыре дня: равнина Микуми, заводи с бегемотами и поход к водопаду Санье в горах Удзунгва.{offersActive && <span data-offer> Забронируйте сафари на 3 или 4 дня напрямую на ноябрь, и билет на поезд из Дар-эс-Салама и трансфер до лагеря будут бесплатными.</span>}</p>
+          <div class="actions"><a class="btn" href={L(`/safaris/${s4.slug}`)}>Сафари на 3–4 дня</a><a class="link" href={site.whatsapp} rel="noopener">WhatsApp</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap split">
+      <div>
+        <h2 class="rv">В Микуми обычно ночуют у шоссе. <em>У нас — нет.</em></h2>
+        <p class="lead rv rv-d1">Camp Lilac стоит в глубине буша, с видом на горный хребет Микуми. Брезентовые палатки класса люкс построены по стандартам лучших лагерей Серенгети: собственная ванная комната, кондиционер и своя терраса. Из ресторана открывается прямой вид на горы, а ночью слышен только буш.</p>
+        <p class="rv rv-d2">Мы — единственный палаточный лагерь класса люкс в Микуми и единственный лагерь с видом на горный хребет Микуми. По территории гуляют импалы, бородавочники и обезьяны. Выезды в парк проводят наши собственные гиды, а мы организуем трансферы от вокзала SGR в Морогоро или из Дар-эс-Салама. Ещё сравниваете варианты? Прочитайте, <a href={L('/where-to-stay-in-mikumi')}>где остановиться в Микуми</a>{EN}.</p>
+        <a class="link rv rv-d3" href={L('/about')}>О лагере</a>
+      </div>
+      <div class="rv rv-d1">
+        <Photo src="/images/rooms/mv-cabin-2-1600.jpg" alt="Кровать king-size в Mountain View Cabin в Camp Lilac с видом на горный хребет Микуми" caption="Mountain View Cabin, 06:40" ratio="portrait" zoom />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap">
+        <div><h2 class="rv" style="margin:0 0 6px">Палатки класса люкс и домики</h2><p class="rv rv-d1" style="margin:0">От US${minRoom} за ночь, завтрак и ужин включены. <a class="link" href={L('/rates')} style="margin-left:10px">Цены и сезоны</a></p></div>
+        <a class="link rv rv-d1" href={L('/rooms')}>Все пять типов номеров</a>
+      </div>
+      <p class="rv" style="margin:0 0 28px;font-size:0.95rem">А также: {otherRooms.map((r, i) => <>{i > 0 && ' и '}<a href={L(`/rooms/${r.slug}`)}>{r.name}</a> (от US${r.price})</>)}.</p>
+      <div class="tiles">
+        {featured.map((r, i) => (
+          <a class={`tile rv rv-d${i}`} href={L(`/rooms/${r.slug}`)}>
+            <Photo src={cover(r)} alt={roomRu(r).alt} caption={r.numeral} />
+            <h3>{r.name}</h3>
+            <p><span>{fromNight(r.price)}</span> · {roomRu(r).sleeps}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:56px">
+        <h2 class="rv">Сафари в Микуми со <em>своими</em> гидами</h2>
+        <p class="lead rv rv-d1">Слоны, львы, жирафы, бегемоты и большие стада равнины Мката — всего в нескольких минутах от лагеря. Сборы парка, частный джип, гид и питание входят в каждую программу.</p>
+      </div>
+      <div class="tiles tiles--3">
+        {[s2, s3, s4].map((s, i) => (
+          <div class={`tile rv rv-d${i}`}>
+            <a href={L(`/safaris/${s.slug}`)}><Photo src={s.image} alt={safariRu(s).imageAlt} caption={days(s.days)} ratio="landscape" /></a>
+            <h3><a href={L(`/safaris/${s.slug}`)} style="color:inherit">{safariRu(s).name}</a></h3>
+            <p><span>{fromPerson(s.price)}</span></p>
+            <div class="tile-actions"><a class="link" href={L(`/safaris/${s.slug}`)}>Программа по дням</a><a class="link" href={site.whatsapp} rel="noopener">WhatsApp</a></div>
+          </div>
+        ))}
+      </div>
+      <div class="btn-row rv"><a class="btn btn--light" href={L('/safaris')}>Все сафари-программы</a></div>
+    </div>
+  </section>
+
+  <Offers compact />
+
+  <section class="section">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap">
+        <h2 class="rv" style="margin:0">Что говорят гости</h2>
+        <div class="rv rv-d1" style="display:flex;gap:22px;flex-wrap:wrap">{sources.filter((src) => src.logo).map((src) => <a class="badge badge--lg" href={src.url} rel="noopener" style="display:inline-flex"><img src={src.logo} alt={src.platform} class={src.platform === 'Tripadvisor' ? 'ta' : src.platform === 'SafariBookings' ? 'sb' : ''} /><span class="stars">★★★★★</span><b>{num(src.score)} / 5</b> · отзывов: {src.count}</a>)}</div>
+      </div>
+      <div class="reviews">
+        {reviews.slice(0, 3).map((r, i) => (
+          <div class={`review rv rv-d${i}`} lang="en">
+            <div class="stars">★★★★★</div>
+            <h3>{r.title}</h3>
+            <p>“{r.text}”</p>
+            <div class="who">{r.name}{r.country ? ` · ${r.country}` : ''} · {r.date} · {r.platform}</div>
+          </div>
+        ))}
+      </div>
+      <p class="meta" style="margin-top:14px;font-size:0.85rem">Отзывы приведены в оригинале, на английском языке.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap split">
+      <div class="rv">
+        <Photo src="/images/rooms/restaurant-dusk-1200.jpg" alt="Накрытые столы в открытом ресторане Camp Lilac, небо над горным хребтом Микуми розовеет" caption="Ресторан, 18:40" ratio="landscape" zoom />
+      </div>
+      <div>
+        <h2 class="rv">Каждый завтрак, обед и ужин — с видом на <em>горный хребет Микуми</em></h2>
+        <p class="rv rv-d1">Завтрак, обед и ужин подают в нашем открытом ресторане — единственном в Микуми с видом на горы. При прямом бронировании завтрак и ужин включены (обед стоит US$15). Готовим из свежих продуктов, танзанийские и международные блюда, а на террасе бара все собираются на закате.</p>
+        <a class="link rv rv-d2" href={L('/restaurant')}>Ресторан и бар</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="wrap tiles tiles--3" style="align-items:start">
+      <a class="tile rv" href={L('/getting-here')}><h3>Как добраться</h3><p>Поезд 1,5 ч + машина 2 ч · с Занзибара</p></a>
+      <a class="tile rv rv-d1" href={L('/mikumi-national-park')}><h3>Путеводитель по парку Микуми{EN}</h3><p>Животные · лучшее время · сборы парка</p></a>
+      <a class="tile rv rv-d2" href={L('/faq')}><h3>Вопросы и ответы</h3><p>Цены · дети · что включено</p></a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

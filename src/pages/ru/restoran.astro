@@ -1,0 +1,50 @@
+---
+// Russian version of /restaurant. Hand-written; ask a Russian speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import Crumbs from './_parts/Crumbs.astro';
+import CtaBand from './_parts/CtaBand.astro';
+import { site } from '../../data/site';
+import { L } from '../../data/i18n-ru';
+
+const title = 'Ресторан и бар с видом на горы в Микуми | Camp Lilac';
+const description =
+  'Ресторан Camp Lilac смотрит на горный хребет Микуми. Завтрак и ужин включены при прямом бронировании, обед US$15, бар с полным выбором напитков.';
+const crumbs = [{ name: 'Ресторан и бар', href: L('/restaurant') }];
+const schema = { '@context': 'https://schema.org', '@type': 'WebPage', url: `${site.url}${L('/restaurant')}`, name: title, description, inLanguage: 'ru', about: { '@id': `${site.url}/restaurant#restaurant` } };
+const wa = `${site.whatsapp}?text=${encodeURIComponent('Здравствуйте! Мы хотели бы поесть в ресторане Camp Lilac. Дата: ..., человек: ...')}`;
+---
+<Base {title} {description} {schema} lang="ru" breadcrumbs={crumbs} dark>
+  <section class="hero hero--inner">
+    <div class="hero-media"><img src="/images/rooms/restaurant-dusk-1600.webp" srcset="/images/rooms/restaurant-dusk-800.webp 800w, /images/rooms/restaurant-dusk-1200.webp 1200w, /images/rooms/restaurant-dusk-1600.webp 1600w, /images/rooms/restaurant-dusk-2000.webp 2000w" sizes="100vw" alt="Ресторан Camp Lilac в сумерках с видом на горный хребет Микуми" width="2000" height="1365" fetchpriority="high" /></div>
+    <div class="wrap hero-content">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1><span class="w"><span>Каждый приём пищи —&nbsp;</span></span><span class="w"><em style="color:#e4d9f7">с видом</em></span></h1>
+        <p class="lead">Наш ресторан и бар смотрят прямо на горный хребет Микуми. Здесь весь лагерь собирается на закате, и это единственный ресторан в Микуми с таким видом.</p>
+      </div>
+      <div class="hero-side"><b>Завтрак и ужин</b>включены при<br />прямом бронировании</div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap split--aside" style="display:grid">
+      <article class="article">
+        <h2>Завтрак и ужин включены</h2>
+        <p>Если вы бронируете напрямую у нас, завтрак и ужин включены в цену проживания. На завтрак — свежие фрукты, яйца на ваш вкус, танзанийские чапати и мандази, хороший кофе и чай. Ранний выезд на сафари? Тогда мы подадим завтрак до рассвета.</p>
+        <h2>Обед, ужин и питание на сафари</h2>
+        <p>Обед и ужин каждый день готовятся из свежих продуктов: это сочетание танзанийских блюд (ньяма чома, пилау, рыба в кокосовом молоке, угали с зеленью) и международной классики; вегетарианские блюда есть всегда. Питание оплачивается с человека за каждый приём пищи; при бронировании сообщите нам об аллергии или особых пожеланиях к питанию. Дети до 4 лет живут бесплатно, с 4 до 11 лет — за полцены; питание для детей оплачивается за каждый приём пищи. Обед или любой дополнительный приём пищи стоит US$15 с человека. В наших сафари-программах включено всё питание (полный пансион).</p>
+        <h2>Бар</h2>
+        <p>Холодное пиво Kilimanjaro и Serengeti, танзанийский коньяги, небольшая винная карта, безалкогольные напитки и свежие соки. Терраса бара — лучшее место, чтобы встретить закат. Здесь же есть Wi-Fi (в палатках его намеренно нет).</p>
+        <h2>Закаты и вечера</h2>
+        <p>Выезды в парк заканчиваются с последним светом, а терраса бара смотрит на запад. Поэтому вечер обычно начинается с бокала, пока солнце садится за горный хребет Микуми. Ужин подают, когда вы готовы, — фиксированного времени нет. В ясные ночи светятся только лагерь и звёзды. В дни сафари завтрак ранний: назовите гиду время, и кухня будет готова до рассвета.</p>
+        <h2>Вы не живёте у нас?</h2>
+        <p>Гостям на сафари и тем, кто проезжает через Микуми, мы рады на обед или ужин с видом. Пожалуйста, <a href={wa} rel="noopener">напишите нам заранее в WhatsApp</a>, чтобы кухня успела подготовиться. Если вы планируете остановиться у нас, посмотрите <a href={L('/rooms')}>палатки класса люкс и домики</a> и наши <a href={L('/safaris')}>сафари-программы</a>, в которые включено всё питание.</p>
+      </article>
+      <aside class="aside">
+        <h3>Коротко</h3>
+        <ul><li>Завтрак и ужин включены (при прямом бронировании)</li><li>Обед или дополнительное питание — US$15 с человека</li><li>В сафари-программах включено всё питание</li><li>Напитки оплачиваются в баре</li><li>Вегетарианские блюда каждый день</li><li>Бар с полным выбором напитков, Wi-Fi</li><li>Вид на горный хребет Микуми от каждого столика</li></ul>
+        <a class="btn btn--fill" href={L('/book')}>Запросить проживание</a>
+      </aside>
+    </div>
+  </section>
+  <CtaBand title="Ужин с видом на горный хребет Микуми" />
+</Base>

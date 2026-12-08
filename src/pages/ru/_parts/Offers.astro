@@ -1,0 +1,44 @@
+---
+// Russian version of components/Offers.astro: the November deals while they run, the book-direct benefits after.
+import { offersActive } from '../../../data/offers';
+import { offersRu, directBenefitsRu, L, EN } from '../../../data/i18n-ru';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+{offersActive ? (
+  <section class={`section ${compact ? 'section--tight' : ''} section--sand`} data-offer>
+    <div class="wrap">
+      <p class="label rv" style="color:var(--lilac-deep);margin-bottom:12px">Предложения на сафари в ноябре · при прямом бронировании</p>
+      <h2 class="rv" style="margin-bottom:36px">Два предложения на сафари в <em>ноябре</em></h2>
+      <div class="offers">
+        {offersRu.map((o, i) => (
+          <div class={`offer rv rv-d${i + 1}`}>
+            <p class="label" style="margin:0 0 10px">{o.who}</p>
+            <h3>{o.title}</h3>
+            <p class="worth">{o.worth}</p>
+            <p>{o.text}</p>
+            <a class="btn btn--fill" href={`${L('/book')}?safari=${o.safari}&offer=${o.id}`}>Запросить предложение</a>
+          </div>
+        ))}
+      </div>
+      <p class="rv" style="margin:24px 0 0;font-size:0.95rem">Действует для сафари от 2 дней, которые начинаются в ноябре 2026 года и забронированы напрямую у нас. Проживание без сафари не включает бесплатный трансфер.</p>
+      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Как работают предложения{EN}</a></div>
+    </div>
+  </section>
+) : (
+  <section class={`section ${compact ? 'section--tight' : ''} section--sand`}>
+    <div class="wrap">
+      <p class="label rv" style="color:var(--lilac-deep);margin-bottom:12px">Прямое бронирование</p>
+      <h2 class="rv" style="margin-bottom:36px">Что <em>всегда</em> входит в прямое бронирование</h2>
+      <div class="offers">
+        {directBenefitsRu.slice(0, 2).map((b, i) => (
+          <div class={`offer rv rv-d${i + 1}`}>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Все преимущества прямого бронирования{EN}</a></div>
+    </div>
+  </section>
+)}

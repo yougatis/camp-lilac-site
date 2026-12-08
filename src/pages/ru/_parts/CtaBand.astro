@@ -1,0 +1,21 @@
+---
+// Russian version of components/CtaBand.astro.
+import { site } from '../../../data/site';
+import { L } from '../../../data/i18n-ru';
+interface Props { title?: string; text?: string; book?: string }
+const {
+  title = 'Ужин с видом на горный хребет Микуми. А потом — только буш.',
+  text = 'Напишите нам даты поездки и состав группы. Мы ответим в тот же день: есть ли места, какова итоговая цена и какое сафари мы советуем.',
+  book = L('/book'),
+} = Astro.props;
+---
+<section class="section on-dark band">
+  <div class="wrap">
+    <h2 class="rv">{title}</h2>
+    <p class="lead rv rv-d1">{text}</p>
+    <div class="btn-row rv rv-d2">
+      <a class="btn btn--fill" href={book}>Спланировать поездку</a>
+      <a class="btn btn--light" href={site.whatsapp} rel="noopener">WhatsApp {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

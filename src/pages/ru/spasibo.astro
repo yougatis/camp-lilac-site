@@ -1,0 +1,25 @@
+---
+// Russian version of /thank-you (noindex). Hand-written; ask a Russian speaker to read it once before promoting it.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { L, replyHours } from '../../data/i18n-ru';
+---
+<Base title="Спасибо | Camp Lilac" description="Мы получили вашу заявку и скоро ответим." lang="ru" noindex>
+  <div class="wrap page-head" style="min-height:55vh">
+    <p class="label">Заявка получена</p>
+    <h1>Спасибо, мы получили вашу заявку</h1>
+    <p class="lead">Она уже у нас в почте. Днём мы обычно отвечаем в течение {replyHours} часов: сообщаем о наличии мест и итоговую цену. Наша команда отвечает на английском.</p>
+    <div class="wa-box">
+      <h2>Хотите получить ответ быстрее?</h2>
+      <p>Отправьте нам ту же заявку в WhatsApp. Текст уже подготовлен — остаётся только нажать «Отправить».</p>
+      <a class="btn btn--fill" id="wa-send" href={site.whatsapp} rel="noopener">Отправить через WhatsApp</a>
+    </div>
+    <a class="link" href={L('/safaris')}>А пока посмотрите наши сафари в Микуми</a>
+  </div>
+  <script is:inline define:vars={{ wa: site.whatsapp }}>
+    let text = '';
+    try { text = sessionStorage.getItem('cl-wa-text') || ''; } catch (e) {}
+    if (!text) text = 'Hi Camp Lilac, I just sent a booking request on your Russian website.';
+    document.getElementById('wa-send').href = wa + '?text=' + encodeURIComponent(text);
+  </script>
+</Base>

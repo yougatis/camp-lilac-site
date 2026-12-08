@@ -39,12 +39,13 @@ const consentText = {
   fr: { msg: 'Nous utilisons des cookies de Google et de Meta pour savoir quelles annonces nous amènent des voyageurs. Êtes-vous d’accord ?', yes: 'Accepter', no: 'Non merci', more: 'Confidentialité (en anglais)' },
   de: { msg: 'Wir nutzen Cookies von Google und Meta, um zu sehen, welche Anzeigen uns Gäste bringen. Sind Sie einverstanden?', yes: 'Akzeptieren', no: 'Nein, danke', more: 'Datenschutz (auf Englisch)' },
   es: { msg: 'Usamos cookies de Google y Meta para saber qué anuncios nos traen huéspedes. ¿Les parece bien?', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad (en inglés)' },
+  ru: { msg: 'Мы используем файлы cookie Google и Meta, чтобы понимать, какая реклама приводит к нам гостей. Вы согласны?', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность (на английском)' },
 }[L];
 const versions = versionsOf(cleanPath);
 const langLinks = langs.map((l) => ({ lang: l, name: langNames[l], href: versions ? versions[l] : localize('/', l), current: l === L }));
 const hreflangs = versions ? langs.map((l) => ({ lang: l, href: versions[l] })) : alternates;
 const loc = (p: string) => localize(p, L);
-const ogLocale = { en: 'en_GB', it: 'it_IT', fr: 'fr_FR', de: 'de_DE', es: 'es_ES', pl: 'pl_PL' }[lang] ?? 'en_GB';
+const ogLocale = { en: 'en_GB', it: 'it_IT', fr: 'fr_FR', de: 'de_DE', es: 'es_ES', ru: 'ru_RU', pl: 'pl_PL' }[lang] ?? 'en_GB';
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -78,7 +79,7 @@ const orgSchema = {
 const breadcrumbSchema = breadcrumbs && {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [{ name: { en: 'Home', it: 'Home', fr: 'Accueil', de: 'Startseite', es: 'Inicio' }[lang as 'en'] ?? 'Home', href: lang === 'en' ? '/' : `/${lang}` }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.href, site.url).href })),
+  itemListElement: [{ name: { en: 'Home', it: 'Home', fr: 'Accueil', de: 'Startseite', es: 'Inicio', ru: 'Главная' }[lang as 'en'] ?? 'Home', href: lang === 'en' ? '/' : `/${lang}` }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.href, site.url).href })),
 };
 
 const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : [])].filter(Boolean);
@@ -457,7 +458,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
         if (name === 'PageView') setTimeout(send, 600); else send();
       }
       track('PageView');
-      if (/^\/((it|fr|de|es)\/)?(thank-you|grazie|merci|danke|gracias)$/.test(location.pathname.replace(/\.html$/, ''))) {
+      if (/^\/((it|fr|de|es|ru)\/)?(thank-you|grazie|merci|danke|gracias|spasibo)$/.test(location.pathname.replace(/\.html$/, ''))) {
         track('Lead', { content_name: 'booking-request' });
         gtag('event', 'conversion', { send_to: 'AW-18563595483/DJ2pCN-zzLQdENv555NF' }); // Google Ads: Booking request (website form)
       }
@@ -488,11 +489,9 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
     <!-- Cloudflare Web Analytics (privacy-friendly, no cookies). Token is public by design. -->
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "043b0bff8afd4c0abf6280c0f18dae2f"}'></script>
       <script is:inline>
-      // Booking forms (all languages): no past dates, check-out after check-in, and no more guests than the camp sleeps (26).
+      // Booking forms and the home-page date form (all languages): no past dates, check-out after check-in,
+      // and no more guests than the camp sleeps (26).
       (function () {
-        var f = document.getElementById('booking-form'); if (!f) return;
-        var ci = f.elements.namedItem('checkin'), co = f.elements.namedItem('checkout'), ad = f.elements.namedItem('adults'), ch = f.elements.namedItem('children');
-        if (!ci || !co) return;
         var MAX = 26;
         var lang = (document.documentElement.lang || 'en').slice(0, 2);
         var MSG = {
@@ -501,29 +500,33 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
           fr: ['Choisissez une date de départ postérieure à la date d’arrivée.', 'Le camp accueille jusqu’à 26 personnes. Pour un groupe plus grand, écrivez-nous sur WhatsApp.'],
           de: ['Bitte wählen Sie ein Abreisedatum nach dem Anreisedatum.', 'Das Camp bietet Platz für bis zu 26 Gäste. Für größere Gruppen schreiben Sie uns bitte auf WhatsApp.'],
           es: ['Elija una fecha de salida posterior a la fecha de entrada.', 'El campamento aloja hasta 26 huéspedes. Para un grupo más grande, escríbanos por WhatsApp.'],
-          ru: ['Выберите дату выезда позже даты заезда.', 'Кемп принимает до 26 гостей. Если ваша группа больше, напишите нам в WhatsApp.']
-        }[lang] || null;
-        if (!MSG) MSG = ['Please choose a check-out date after your check-in date.', 'The camp sleeps up to 26 guests. For a larger group, please write to us on WhatsApp.'];
+          ru: ['Выберите дату выезда позже даты заезда.', 'Лагерь вмещает до 26 гостей. Если ваша группа больше, напишите нам в WhatsApp.']
+        }[lang] || ['Please choose a check-out date after your check-in date.', 'The camp sleeps up to 26 guests. For a larger group, please write to us on WhatsApp.'];
         var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
         var today = new Date();
-        ci.min = iso(today);
         var far = new Date(today.getFullYear() + 3, today.getMonth(), today.getDate());
-        ci.max = iso(far); co.max = iso(new Date(far.getFullYear(), far.getMonth() + 1, far.getDate()));
-        if (ad) ad.max = String(MAX);
-        var check = function () {
-          var d = ci.value ? new Date(ci.value + 'T00:00:00') : today;
-          if (isNaN(d)) d = today;
-          var next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-          co.min = iso(next);
-          co.setCustomValidity(ci.value && co.value && co.value <= ci.value ? MSG[0] : '');
-          if (ch) {
-            var kids = parseInt((ch.value.match(/\d+/) || ['0'])[0], 10) || 0;
-            var adults = ad ? parseInt(ad.value, 10) || 0 : 0;
-            ch.setCustomValidity(kids > MAX || adults + kids > MAX ? MSG[1] : '');
-          }
-        };
-        ['input', 'change'].forEach(function (ev) { f.addEventListener(ev, check); });
-        check();
+        ['booking-form', 'hero-form'].forEach(function (id) {
+          var f = document.getElementById(id); if (!f) return;
+          var ci = f.elements.namedItem('checkin'), co = f.elements.namedItem('checkout'), ad = f.elements.namedItem('adults'), ch = f.elements.namedItem('children');
+          if (!ci || !co) return;
+          ci.min = iso(today);
+          ci.max = iso(far); co.max = iso(new Date(far.getFullYear(), far.getMonth() + 1, far.getDate()));
+          if (ad && ad.tagName === 'INPUT') ad.max = String(MAX);
+          var check = function () {
+            var d = ci.value ? new Date(ci.value + 'T00:00:00') : today;
+            if (isNaN(d)) d = today;
+            var next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+            co.min = iso(next);
+            co.setCustomValidity(ci.value && co.value && co.value <= ci.value ? MSG[0] : '');
+            if (ch) {
+              var kids = parseInt((ch.value.match(/\d+/) || ['0'])[0], 10) || 0;
+              var adults = ad ? parseInt(ad.value, 10) || 0 : 0;
+              ch.setCustomValidity(kids > MAX || adults + kids > MAX ? MSG[1] : '');
+            }
+          };
+          ['input', 'change'].forEach(function (ev) { f.addEventListener(ev, check); });
+          check();
+        });
       })();
     </script>
   </body>
