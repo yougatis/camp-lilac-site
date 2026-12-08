@@ -9,7 +9,7 @@ import { rooms } from '../../data/rooms';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive, OFFER_MONTH, OFFER_START, OFFER_END } from '../../data/offers';
-import { L, EN, replyHours, safariDe, offersDe } from '../../data/i18n-de';
+import { L, replyHours, safariDe, offersDe } from '../../data/i18n-de';
 
 const title = 'Aufenthalt oder Safari anfragen | Camp Lilac, Mikumi';
 const description =
@@ -111,7 +111,7 @@ const offerData = offersActive ? offersDe.map((o) => ({ title: o.title, text: o.
           <li>3- oder 4-Tage-Safari: kostenlose Economy-Zugtickets Dar es Salaam → Morogoro (etwa US$10–20 für zwei Personen) + Transfer (nur Hinfahrt)</li>
           <li>Für Safaris, die im November 2026 beginnen und direkt gebucht werden. Reine Übernachtungen enthalten keinen kostenlosen Transfer.</li>
         </ul>
-        <p style="font-size:0.95rem"><a href={L('/offers')} style="border-bottom:1px solid var(--lilac)">So funktionieren die Angebote</a>{EN}</p>
+        <p style="font-size:0.95rem"><a href={L('/offers')} style="border-bottom:1px solid var(--lilac)">So funktionieren die Angebote</a></p>
       </div>}
       <h3>Kinder</h3>
       <p style="font-size:0.95rem">Unter 4 Jahren kostenlos, von 4 bis 11 Jahren halber Preis. Kinder unter 2 Jahren können nicht an Pirschfahrten teilnehmen.</p>

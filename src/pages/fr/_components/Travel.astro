@@ -1,0 +1,30 @@
+---
+// French version of components/TravelOptions.astro (used on /fr/safaris-mikumi and /fr/offres).
+import { lf } from '../../../data/i18n-fr';
+interface Props { heading?: string; tight?: boolean; text?: string }
+const {
+  heading = 'Voyagez comme vous voulez, nous organisons',
+  tight = false,
+  text = 'Chaque safari peut commencer à Dar es Salaam ou à Zanzibar. Choisissez votre façon de voyager et nous nous occupons de tout le trajet : billets, accueil et transferts. Indiquez-le simplement dans le formulaire de réservation.',
+} = Astro.props;
+const options: { title: string; tag?: string; href: string; text: string }[] = [
+  { title: 'Depuis Dar es Salaam en train SGR', tag: 'Recommandé', href: lf('/safari-from-dar-es-salaam'), text: 'Train du matin jusqu’à Morogoro (1,5 h). Notre chauffeur vous attend sur le quai et vous conduit en 2 h jusqu’à Mikumi, soit environ 3,5 h en tout.' },
+  { title: 'Depuis Dar es Salaam en voiture', href: lf('/getting-here#road'), text: 'Une voiture privée depuis votre hôtel ou l’aéroport, porte à porte. Par rapport au train, c’est plus cher, plus long (7 à 8 h au lieu d’environ 3,5 h) et bien plus fatigant ; nous ne le proposons que si les horaires de train ne conviennent pas.' },
+  { title: 'Depuis Zanzibar en ferry', href: lf('/safari-from-zanzibar'), text: 'Ferry rapide de Stone Town à Dar es Salaam (environ 2 h). Nous vous accueillons au terminal des ferries et vous emmenons ensuite en train ou en voiture.' },
+  { title: 'Depuis Zanzibar en avion', href: lf('/safari-from-zanzibar#flight'), text: 'Un vol court jusqu’à Dar es Salaam, puis le train ou la voiture avec nous, ou un petit avion directement jusqu’à la piste de Mikumi. Les vols coûtent 160 à 200 dollars par personne et par trajet selon le jour et la compagnie. Non inclus ; nous les réservons pour vous.' },
+  { title: 'Déjà sur la route', href: lf('/getting-here#south'), text: 'Vous venez de Morogoro, d’Iringa, de Ruaha ou en bus ? Nous venons vous chercher à votre hôtel, à la gare de Morogoro ou dans la ville de Mikumi. Les voyageurs en voiture de location sont également les bienvenus.' },
+];
+---
+<div class={`travel ${tight ? 'travel--tight' : ''}`}>
+  <h2 class="rv">{heading}</h2>
+  <p class="rv rv-d1">{text}</p>
+  <div class="travel-grid">
+    {options.map((o, i) => (
+      <div class={`travel-item rv rv-d${Math.min(i, 3)}`}>
+        <h3><a href={o.href} style="color:inherit">{o.title}</a>{o.tag && <span class="tag">{o.tag}</span>}</h3>
+        <p>{o.text}</p>
+      </div>
+    ))}
+  </div>
+  <p class="anything rv"><strong>Une envie particulière ?</strong> Demandez-nous. Un dîner d’anniversaire, une nuit à Zanzibar en chemin, un guide qui parle votre langue, un autre itinéraire, un séjour plus long : nous l’organisons. N’hésitez jamais à nous dire exactement ce que vous voulez et comment vous souhaitez voyager.</p>
+</div>

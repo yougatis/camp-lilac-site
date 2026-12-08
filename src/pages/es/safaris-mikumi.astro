@@ -9,7 +9,8 @@ import Photo from '../../components/Photo.astro';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { tSafari, es, EN, replyTime, offerMonth, days, travelOptions as travel } from '../../data/i18n-es';
+import { tSafari, es, replyTime, offerMonth, days } from '../../data/i18n-es';
+import Viaje from './_Viaje.astro';
 
 const title = 'Safaris en Mikumi con guías propios | Camp Lilac';
 const description =
@@ -87,19 +88,7 @@ const schema = {
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="travel travel--tight">
-        <h2 class="rv">Viajen a su manera: nosotros lo organizamos</h2>
-        <p class="rv rv-d1">Todos los safaris pueden empezar en Dar es Salaam o en Zanzíbar. Elijan cómo quieren viajar y nosotros organizamos el trayecto completo: billetes, recogidas y traslados. Solo tienen que decírnoslo.</p>
-        <div class="travel-grid">
-          {travel.map((o, i) => (
-            <div class={`travel-item rv rv-d${Math.min(i, 3)}`}>
-              <h3><a href={o.href} style="color:inherit">{o.title}</a>{o.tag && <span class="tag">{o.tag}</span>}</h3>
-              <p>{o.text}</p>
-            </div>
-          ))}
-        </div>
-        <p class="anything rv"><strong>¿Algo más que les apetezca?</strong> Pregúntennos. Una cena de cumpleaños, una noche en Zanzíbar de paso, una ruta distinta, una estancia más larga: lo organizamos. No duden en decirnos exactamente qué quieren y cómo quieren viajar.</p>
-      </div>
+      <Viaje tight text="Todos los safaris pueden empezar en Dar es Salaam o en Zanzíbar. Elijan cómo quieren viajar y nosotros organizamos el trayecto completo: billetes, recogidas y traslados. Solo tienen que decírnoslo." />
     </div>
   </section>
 

@@ -10,7 +10,7 @@ import Cta from './_Cta.astro';
 import { safariBySlug } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { tSafari, es, EN, offerMonth } from '../../data/i18n-es';
+import { tSafari, es, offerMonth } from '../../data/i18n-es';
 
 const s1 = safariBySlug('1-day-mikumi-safari')!, s2 = safariBySlug('2-day-mikumi-safari')!, s3 = safariBySlug('3-day-mikumi-safari')!, s4 = safariBySlug('4-day-mikumi-udzungwa-safari')!;
 const [t1, t2, t3, t4] = [s1, s2, s3, s4].map(tSafari);
@@ -69,7 +69,7 @@ const schema = {
           </tbody>
         </table>
         <p>
-          Los precios son por persona para dos o más personas e incluyen las entradas al parque, un 4×4 privado con un guía nuestro, todas las comidas y las noches en Camp Lilac; quien viaja solo paga más, porque el vehículo es privado. Los billetes de tren y el traslado de regreso a Morogoro (US$75 por vehículo) se pagan aparte, y organizamos ambos.{offersActive && <span data-offer> En {offerMonth}, el traslado a Mikumi es gratis con un safari de dos días o más reservado directamente, y con tres o cuatro días pagamos también sus billetes de tren: vean las <a href="/offers">ofertas</a> {EN}.</span>} Para un presupuesto completo, lean <a href={es('/blog/mikumi-safari-cost')}>cuánto cuesta un safari en Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'es')}.
+          Los precios son por persona para dos o más personas e incluyen las entradas al parque, un 4×4 privado con un guía nuestro, todas las comidas y las noches en Camp Lilac; quien viaja solo paga más, porque el vehículo es privado. Los billetes de tren y el traslado de regreso a Morogoro (US$75 por vehículo) se pagan aparte, y organizamos ambos.{offersActive && <span data-offer> En {offerMonth}, el traslado a Mikumi es gratis con un safari de dos días o más reservado directamente, y con tres o cuatro días pagamos también sus billetes de tren: vean las <a href={es('/offers')}>ofertas</a>.</span>} Para un presupuesto completo, lean <a href={es('/blog/mikumi-safari-cost')}>cuánto cuesta un safari en Mikumi</a>{enTag('/blog/mikumi-safari-cost', 'es')}.
         </p>
 
         <h2 id="fin-de-semana">El fin de semana, hora a hora</h2>

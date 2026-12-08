@@ -9,7 +9,7 @@ import { rooms } from '../../data/rooms';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive, OFFER_MONTH, OFFER_START, OFFER_END } from '../../data/offers';
-import { L, EN, replyHours, safariRu, offersRu } from '../../data/i18n-ru';
+import { L, replyHours, safariRu, offersRu } from '../../data/i18n-ru';
 
 const title = 'Запрос на проживание или сафари | Camp Lilac, Микуми';
 const description =
@@ -111,7 +111,7 @@ const offerData = offersActive ? offersRu.map((o) => ({ title: o.title, text: o.
           <li>Сафари на 3 или 4 дня: бесплатные билеты эконом-класса на поезд Дар-эс-Салам → Морогоро (около US$10–20 на двоих) + трансфер (только в одну сторону)</li>
           <li>Для сафари, которые начинаются в ноябре 2026 года и забронированы напрямую. Проживание без сафари не включает бесплатный трансфер.</li>
         </ul>
-        <p style="font-size:0.95rem"><a href={L('/offers')} style="border-bottom:1px solid var(--lilac)">Как работают предложения</a>{EN}</p>
+        <p style="font-size:0.95rem"><a href={L('/offers')} style="border-bottom:1px solid var(--lilac)">Как работают предложения</a></p>
       </div>}
       <h3>Дети</h3>
       <p style="font-size:0.95rem">До 4 лет — бесплатно, с 4 до 11 лет — за полцены. Дети до 2 лет не могут участвовать в выездах в парк.</p>

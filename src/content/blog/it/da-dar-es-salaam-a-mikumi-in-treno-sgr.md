@@ -25,7 +25,7 @@ Un treno del mattino vi porta a Morogoro in circa un’ora e mezza. Aggiungete l
 
 Il nostro autista vi aspetta sul binario con un cartello di Camp Lilac. La strada va verso ovest attraverso la città di Morogoro, passa accanto ai monti Uluguru ed entra nella savana di Mikumi. L’ultimo tratto attraversa il parco nazionale stesso, quindi tenete pronta la macchina fotografica: giraffe e babbuini a bordo strada sono frequenti.
 
-Il transfer è incluso in alcune delle nostre offerte per chi prenota direttamente (quelle in corso sono nella [pagina delle offerte](/offers), in inglese); altrimenti applichiamo una tariffa fissa: chiedetela al momento della prenotazione.
+Il transfer è incluso in alcune delle nostre offerte per chi prenota direttamente (quelle in corso sono nella [pagina delle offerte](/it/offerte)); altrimenti applichiamo una tariffa fissa: chiedetela al momento della prenotazione.
 
 ## 4. E la stazione di Kilosa?
 
@@ -43,7 +43,7 @@ Il classico fine settimana da Dar es Salaam si svolge così:
 ## Quanto costa
 
 - Biglietto SGR Dar es Salaam–Morogoro: qualche migliaio di scellini in classe economica, di più in business (i prezzi cambiano: controllate l’app della TRC).
-- Transfer Morogoro–campo: una tariffa fissa, oppure incluso in alcune offerte per chi prenota direttamente: vedete le [offerte](/offers) (in inglese).
+- Transfer Morogoro–campo: una tariffa fissa, oppure incluso in alcune offerte per chi prenota direttamente: vedete le [offerte](/it/offerte).
 - Tariffa del Parco di Mikumi: US$30 + 18% di IVA per adulto ogni 24 ore, inclusa in tutti i nostri pacchetti safari.
 - Alloggio: da US$140 a notte per una tenda di lusso, colazione e cena incluse: vedete le [tende di lusso e le cabin](/it/tende-e-cabin).
 - Budget completi, dalla gita di un giorno al viaggio da Zanzibar: [quanto costa un safari a Mikumi](/it/blog/quanto-costa-un-safari-a-mikumi).

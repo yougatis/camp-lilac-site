@@ -35,11 +35,11 @@ const t = ui[L];
 // Cookie banner text (shown only to visitors in the EU/EEA, UK and Switzerland, who must opt in to ad cookies).
 const consentText = {
   en: { msg: 'We use cookies from Google and Meta to see which of our ads bring guests. Is that OK with you?', yes: 'Accept', no: 'No thanks', more: 'Privacy' },
-  it: { msg: 'Usiamo cookie di Google e Meta per capire quali annunci ci portano ospiti. Va bene per voi?', yes: 'Accetto', no: 'No, grazie', more: 'Privacy (in inglese)' },
-  fr: { msg: 'Nous utilisons des cookies de Google et de Meta pour savoir quelles annonces nous amènent des voyageurs. Êtes-vous d’accord ?', yes: 'Accepter', no: 'Non merci', more: 'Confidentialité (en anglais)' },
-  de: { msg: 'Wir nutzen Cookies von Google und Meta, um zu sehen, welche Anzeigen uns Gäste bringen. Sind Sie einverstanden?', yes: 'Akzeptieren', no: 'Nein, danke', more: 'Datenschutz (auf Englisch)' },
-  es: { msg: 'Usamos cookies de Google y Meta para saber qué anuncios nos traen huéspedes. ¿Les parece bien?', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad (en inglés)' },
-  ru: { msg: 'Мы используем файлы cookie Google и Meta, чтобы понимать, какая реклама приводит к нам гостей. Вы согласны?', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность (на английском)' },
+  it: { msg: 'Usiamo cookie di Google e Meta per capire quali annunci ci portano ospiti. Va bene per voi?', yes: 'Accetto', no: 'No, grazie', more: 'Privacy' },
+  fr: { msg: 'Nous utilisons des cookies de Google et de Meta pour savoir quelles annonces nous amènent des voyageurs. Êtes-vous d’accord ?', yes: 'Accepter', no: 'Non merci', more: 'Confidentialité' },
+  de: { msg: 'Wir nutzen Cookies von Google und Meta, um zu sehen, welche Anzeigen uns Gäste bringen. Sind Sie einverstanden?', yes: 'Akzeptieren', no: 'Nein, danke', more: 'Datenschutz' },
+  es: { msg: 'Usamos cookies de Google y Meta para saber qué anuncios nos traen huéspedes. ¿Les parece bien?', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad' },
+  ru: { msg: 'Мы используем файлы cookie Google и Meta, чтобы понимать, какая реклама приводит к нам гостей. Вы согласны?', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность' },
 }[L];
 const versions = versionsOf(cleanPath);
 const langLinks = langs.map((l) => ({ lang: l, name: langNames[l], href: versions ? versions[l] : localize('/', l), current: l === L }));
@@ -211,7 +211,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
           <h4>{t.footerStay}</h4>
           <a href={loc('/rooms')}>{t.links.rooms}</a>
           <a href={loc('/rates')}>{t.links.rates}</a>
-          <a href={loc('/offers')}>{L === 'en' ? (offersActive ? 'Safari deals' : 'Book direct benefits') : t.links.offers + enTag('/offers', L)}</a>
+          <a href={loc('/offers')}>{offersActive ? t.links.offers : t.links.direct}{enTag('/offers', L)}</a>
           <a href={loc('/restaurant')}>{t.links.restaurant}</a>
           <a href={loc('/about')}>{t.links.about}</a>
           <a href={loc('/book')}>{t.links.book}</a>
@@ -245,7 +245,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
       </div>
       <div class="wrap footer-legal">
         <span>© {new Date().getFullYear()} {site.legalName}</span>
-        <span>{t.checkIn} {site.checkIn} · {t.checkOut} {site.checkOut} · <a href="/privacy">{consentText.more.replace(/ \(.*\)$/, '')}</a></span>
+        <span>{t.checkIn} {site.checkIn} · {t.checkOut} {site.checkOut} · <a href={loc('/privacy')}>{consentText.more}</a>{enTag('/privacy', L)}</span>
       </div>
     </footer>
 
@@ -370,7 +370,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
       })();
     </script>
     <div class="cl-consent" id="cl-consent" role="dialog" aria-live="polite" aria-label={consentText.more} hidden>
-      <p>{consentText.msg} <a href="/privacy">{consentText.more}</a></p>
+      <p>{consentText.msg} <a href={loc('/privacy')}>{consentText.more}</a>{enTag('/privacy', L)}</p>
       <div><button type="button" class="btn" data-no>{consentText.no}</button><button type="button" class="btn btn--fill" data-yes>{consentText.yes}</button></div>
     </div>
     <!-- Meta Pixel: PageView on every page, Lead on the thank-you page, Contact on any WhatsApp link. Loads after the page. -->

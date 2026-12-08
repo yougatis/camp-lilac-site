@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { lf, EN } from '../../data/i18n-fr';
+import { lf } from '../../data/i18n-fr';
 
 const title = 'Comment venir à Mikumi depuis Dar es Salaam et Zanzibar';
 const description =
@@ -101,7 +101,7 @@ const schema = {
         <li>Gare SGR de Morogoro ↔ camp : 2 h</li>
         <li>Dar es Salaam ↔ camp : 5 à 6 h par la route</li>
         <li>Accueil à l’aéroport et à la gare (facturé pour les séjours sans safari)</li>
-        {offersActive && <li data-offer>Novembre 2026 — safari de 2 jours : transfert aller Morogoro → Mikumi offert (valeur US$75)</li>}{offersActive && <li data-offer>Novembre 2026 — safari de 3 ou 4 jours : billets de train économiques Dar → Morogoro + transfert offerts (aller simple)</li>}<li><a href="/offers">{offersActive ? 'Voir les offres safari' : 'Pourquoi réserver en direct'}</a>{EN}</li>
+        {offersActive && <li data-offer>Novembre 2026 — safari de 2 jours : transfert aller Morogoro → Mikumi offert (valeur US$75)</li>}{offersActive && <li data-offer>Novembre 2026 — safari de 3 ou 4 jours : billets de train économiques Dar → Morogoro + transfert offerts (aller simple)</li>}<li><a href={lf('/offers')}>{offersActive ? 'Voir les offres safari' : 'Pourquoi réserver en direct'}</a></li>
       </ul>
       <a class="btn btn--fill" href={wa} rel="noopener">Demander un transfert sur WhatsApp</a>
       <p style="margin-top:12px;font-size:0.9rem">ou <a href={lf('/book')}>remplissez le formulaire de demande</a>. Réponse en général sous {replyHours} heures dans la journée.</p>

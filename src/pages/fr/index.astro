@@ -78,7 +78,7 @@ const words = (s: string) => s.split(' ');
     </div>
   </div>
 
-  {offersActive && <a class="deal-bar" href="/offers" data-offer>
+  {offersActive && <a class="deal-bar" href={lf('/offers')} data-offer>
     <span class="wrap deal-bar-in">
       <span class="deal-tag">Offres safari de novembre</span>
       <span class="deal-text">Safari de 2 jours : transfert offert jusqu’à Mikumi <b>(valeur US$75)</b><span class="sep"> · </span>safari de 3 ou 4 jours : billet de train + transfert offerts</span>

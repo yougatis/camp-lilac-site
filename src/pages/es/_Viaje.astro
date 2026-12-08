@@ -1,0 +1,24 @@
+---
+// Spanish version of components/TravelOptions.astro (used on /es/safaris-mikumi and /es/ofertas).
+// Files starting with "_" are not turned into pages by Astro.
+import { travelOptions } from '../../data/i18n-es';
+interface Props { heading?: string; tight?: boolean; text?: string }
+const {
+  heading = 'Viajen a su manera: nosotros lo organizamos',
+  tight = false,
+  text = 'Todos los safaris pueden empezar en Dar es Salaam o en Zanzíbar. Elijan cómo quieren viajar y nosotros organizamos el trayecto completo: billetes, recogidas y traslados. Solo tienen que indicarlo en el formulario de reserva.',
+} = Astro.props;
+---
+<div class={`travel ${tight ? 'travel--tight' : ''}`}>
+  <h2 class="rv">{heading}</h2>
+  <p class="rv rv-d1">{text}</p>
+  <div class="travel-grid">
+    {travelOptions.map((o, i) => (
+      <div class={`travel-item rv rv-d${Math.min(i, 3)}`}>
+        <h3><a href={o.href} style="color:inherit">{o.title}</a>{o.tag && <span class="tag">{o.tag}</span>}</h3>
+        <p>{o.text}</p>
+      </div>
+    ))}
+  </div>
+  <p class="anything rv"><strong>¿Algo más que les apetezca?</strong> Pregúntennos. Una cena de cumpleaños, una noche en Zanzíbar de paso, una ruta distinta, una estancia más larga: lo organizamos. No duden en decirnos exactamente qué quieren y cómo quieren viajar.</p>
+</div>

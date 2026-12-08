@@ -409,7 +409,7 @@ export const offersEs = offers.map((o) => ({ ...o, ...(offerText[o.id] ?? {}), e
 export const offerTerms = `Para safaris de 2 días o más que empiecen en ${offerMonth}, reservados directamente con nosotros. Las estancias de solo alojamiento no incluyen traslados gratuitos.`;
 
 const benefitText: Record<string, { title: string; text: string }> = {
-  'Breakfast and dinner included': { title: 'Desayuno y cena incluidos', text: 'Todas las reservas directas incluyen el desayuno y una cena de tres platos frente a la cordillera de Mikumi. El almuerzo cuesta US$15 por persona.' },
+  'Breakfast and dinner included': { title: 'Desayuno y cena incluidos', text: 'Todas las reservas directas incluyen el desayuno y la cena frente a la cordillera de Mikumi. El almuerzo cuesta US$15 por persona.' },
   'One total price, no booking fees': { title: 'Un único precio total, sin gastos de reserva', text: 'Reciben un solo precio por el alojamiento, el safari y los traslados, y no pagan nada hasta confirmar. Un depósito mediante un enlace seguro de pago con tarjeta reserva su alojamiento.' },
   'The whole journey organised': { title: 'Todo el viaje organizado', text: 'Billetes de tren, recogida en la estación de Morogoro, ferrys y vuelos desde Zanzíbar: dígannos cómo quieren viajar y nosotros lo organizamos.' },
   'Our own guides and 4×4s': { title: 'Nuestros propios guías y 4×4', text: 'Los recorridos de safari salen directamente del campamento en un 4×4 privado de techo abierto con un guía de Camp Lilac, ajustados a su tren o vuelo.' },

@@ -10,7 +10,7 @@ import Wildlife from './_parts/Wildlife.astro';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { L, EN, replyHours, safariDe, days } from '../../data/i18n-de';
+import { L, replyHours, safariDe, days } from '../../data/i18n-de';
 
 const title = 'Mikumi-Safaris ab Dar es Salaam und Sansibar | Camp Lilac';
 const description =
@@ -103,7 +103,7 @@ const schema = {
         <p class="label rv" style="color:var(--lilac-deep);margin-bottom:12px">Angebote im November · bei Direktbuchung</p>
         <h2 class="rv" style="margin-bottom:16px">Direkt gebucht, im <em>November</em> gespart</h2>
         <p class="rv rv-d1">Das Angebot gilt nur für Safaris ab zwei Tagen, die Sie direkt bei uns buchen und die im November 2026 beginnen. Bei der 2-Tage-Safari ist der Transfer vom Bahnhof Morogoro zum Camp kostenlos (im Wert von US$75). Bei der 3- und der 4-Tage-Safari übernehmen wir zusätzlich die Economy-Tickets für den SGR-Zug von Dar es Salaam nach Morogoro. Jeweils nur für die Hinfahrt, die Rückfahrt wird berechnet. Reine Übernachtungen ohne Safari enthalten keinen kostenlosen Transfer.</p>
-        <div class="btn-row rv rv-d2"><a class="link" href={L('/offers')}>So funktionieren die Angebote{EN}</a></div>
+        <div class="btn-row rv rv-d2"><a class="link" href={L('/offers')}>So funktionieren die Angebote</a></div>
       </div>
     </section>
   )}

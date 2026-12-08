@@ -1,7 +1,7 @@
 ---
 // German version of components/Offers.astro: the November deals while they run, the book-direct benefits after.
 import { offersActive } from '../../../data/offers';
-import { offersDe, directBenefitsDe, L, EN } from '../../../data/i18n-de';
+import { offersDe, directBenefitsDe, L } from '../../../data/i18n-de';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
@@ -22,7 +22,7 @@ const { compact = false } = Astro.props;
         ))}
       </div>
       <p class="rv" style="margin:24px 0 0;font-size:0.95rem">Gilt für Safaris ab 2 Tagen, die im November 2026 beginnen und direkt bei uns gebucht werden. Reine Übernachtungen ohne Safari enthalten keinen kostenlosen Transfer.</p>
-      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>So funktionieren die Angebote{EN}</a></div>
+      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>So funktionieren die Angebote</a></div>
     </div>
   </section>
 ) : (
@@ -38,7 +38,7 @@ const { compact = false } = Astro.props;
           </div>
         ))}
       </div>
-      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Alle Vorteile der Direktbuchung{EN}</a></div>
+      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Alle Vorteile der Direktbuchung</a></div>
     </div>
   </section>
 )}

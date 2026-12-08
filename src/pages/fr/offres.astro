@@ -1,0 +1,65 @@
+---
+// French version of /offers: the dated safari deals while they run, the "réserver en direct" benefits otherwise.
+// Layout: src/components/OffersPage.astro. Hand-written; ask a French speaker to read it once.
+import OffersPage, { type OffersText } from '../../components/OffersPage.astro';
+import Crumbs from './_components/Crumbs.astro';
+import Travel from './_components/Travel.astro';
+import CtaBand from './_components/CtaBand.astro';
+import { offers } from '../../data/offers';
+import { site } from '../../data/site';
+import { offerFr, directBenefitsFr, frSafari, frReply } from '../../data/i18n-fr';
+
+const t: OffersText = {
+  lang: 'fr',
+  safariName: (s) => frSafari(s).name,
+  title: { deals: 'Offres safari à Mikumi, novembre 2026 | Camp Lilac', direct: 'Réserver en direct : repas, prix unique, transferts | Camp Lilac' },
+  description: {
+    deals: 'Réservez en direct un safari à Mikumi en novembre 2026 : transfert offert depuis la gare SGR de Morogoro (valeur US$75) avec 2 jours, train offert depuis Dar avec 3–4 jours.',
+    direct: 'Ce que comprend toujours une réservation directe chez Camp Lilac : petit-déjeuner et dîner, un seul prix total sans frais de réservation, tout le voyage organisé, nos guides.',
+  },
+  crumb: { deals: 'Offres safari', direct: 'Réserver en direct' },
+  heroAlt: 'Un 4×4 de safari arrêté près de girafes dans le parc national de Mikumi',
+  h1: { deals: ['Le trajet jusqu’au parc,', 'c’est pour nous'], direct: ['Réservez en direct,', 'vous y gagnez'] },
+  lead: {
+    deals: 'Réservez directement auprès de Camp Lilac un safari à Mikumi qui commence en novembre 2026 et nous prenons en charge le trajet jusqu’au parc : pas de code, pas d’autres conditions que celles de cette page.',
+    direct: 'En réservant directement auprès de Camp Lilac, vous en avez toujours plus pour votre argent : repas compris, un seul prix total, tout le voyage organisé et nos propres guides.',
+  },
+  side: {
+    deals: '<b>Novembre 2026</b>2 jours : transfert offert (US$75)<br />3–4 jours : billet de train + transfert',
+    direct: '<b>Réserver en direct</b>Petit-déjeuner et dîner inclus<br />Un seul prix, sans frais',
+  },
+  benefits: directBenefitsFr,
+  bookBtn: 'Demander une réservation',
+  safarisBtn: 'Formules safari',
+  note: ['De temps en temps, nous proposons de courtes offres pour les réservations directes : suivez-nous sur ', ' ou demandez-nous sur ', ' quand vous choisissez vos dates.'],
+  deals: offers.map((o) => ({ ...o, ...offerFr[o.id] })),
+  appliesTo: 'Valable pour :',
+  claim: 'Profiter de cette offre',
+  stepsH2: { deals: 'Comment en profiter', direct: 'Comment réserver' },
+  step1: {
+    h: 'Demandez votre safari',
+    pre: { deals: 'Cliquez sur « Profiter de cette offre » ou remplissez le ', direct: 'Remplissez le ' },
+    link: 'formulaire de réservation',
+    post: ' : choisissez le safari et votre façon de voyager.',
+  },
+  steps: [
+    { h: 'Nous confirmons', p: { deals: `Nous répondons ${frReply(site.replyTime)} avec les disponibilités et un seul prix total, l’offre déjà déduite.`, direct: `Nous répondons ${frReply(site.replyTime)} avec les disponibilités et un seul prix total pour le séjour, le safari et le trajet.` } },
+    { h: 'Confirmez', p: { deals: 'Réglez l’acompte par notre lien de paiement sécurisé. Nous réservons votre billet de train et vous envoyons tous les détails.', direct: 'Réglez l’acompte par notre lien de paiement sécurisé. Nous réservons votre billet de train et vous envoyons tous les détails.' } },
+    { h: 'Voyagez', p: { deals: 'Notre chauffeur vous attend sur le quai à Morogoro avec une pancarte à votre nom.', direct: 'Notre chauffeur vous attend sur le quai à Morogoro avec une pancarte à votre nom.' } },
+  ],
+  travelHeading: 'Vous venez de Zanzibar ou préférez la route ?',
+  finePrintH2: 'Les conditions',
+  finePrint: [
+    '<strong>Novembre 2026 uniquement.</strong> Pour les safaris qui commencent entre le 1er et le 30 novembre 2026.',
+    '<strong>Uniquement avec un safari de 2 jours ou plus.</strong> Les séjours sans safari (une tente de luxe ou une cabine seule) ne comprennent ni le transfert ni le billet de train offerts.',
+    'Pour les safaris réservés directement auprès de Camp Lilac : sur ce site, par WhatsApp ou par e-mail. Pas pour les réservations faites par d’autres agences ou d’autres sites.',
+    'Aller simple, Dar es Salaam → Morogoro → Mikumi. Le retour est facturé.',
+    'Les billets de train sont en classe économique sur le SGR. La classe affaires est possible : vous payez la différence.',
+    'Vous voyagez plutôt en voiture, en ferry ou en avion ? Dites-nous votre itinéraire et nous chiffrons tout le trajet pour vous.',
+    'Une offre par réservation. Dans la limite des places dans le train et des disponibilités.',
+  ],
+  cta: { deals: 'Réservez votre safari de novembre, le transfert est offert', direct: 'Réservez en direct, nous organisons le reste' },
+};
+---
+
+<OffersPage {t} Crumbs={Crumbs} Travel={Travel} Cta={CtaBand} />

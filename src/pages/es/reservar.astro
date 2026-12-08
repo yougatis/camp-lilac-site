@@ -11,7 +11,7 @@ import { rooms } from '../../data/rooms';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive, OFFER_START, OFFER_END } from '../../data/offers';
-import { tSafari, es, EN, replyTime, offerMonth, offersEs } from '../../data/i18n-es';
+import { tSafari, es, replyTime, offerMonth, offersEs } from '../../data/i18n-es';
 
 const title = 'Reservar una estancia o un safari en Camp Lilac, Mikumi';
 const description =
@@ -131,7 +131,7 @@ const msgs = {
           <li>Safari de 3 o 4 días: billetes de tren en clase económica Dar → Morogoro gratis (un valor de US$10–20 para dos) + traslado (solo ida)</li>
           <li>Para safaris que empiecen en {offerMonth}, reservados directamente. Las estancias de solo alojamiento no incluyen traslados gratuitos.</li>
         </ul>
-        <p style="font-size:0.95rem"><a href="/offers" style="border-bottom:1px solid var(--lilac)">Cómo funcionan las ofertas</a> {EN}</p>
+        <p style="font-size:0.95rem"><a href={es('/offers')} style="border-bottom:1px solid var(--lilac)">Cómo funcionan las ofertas</a></p>
       </div>}
       <h3>Niños</h3>
       <p style="font-size:0.95rem">Los menores de 4 años no pagan; de 4 a 11, la mitad. Los menores de 2 años no pueden participar en los recorridos de safari.</p>

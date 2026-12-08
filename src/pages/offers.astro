@@ -1,109 +1,60 @@
 ---
-import Base from '../layouts/Base.astro';
-import CtaBand from '../components/CtaBand.astro';
-import TravelOptions from '../components/TravelOptions.astro';
-import Crumbs from '../components/Crumbs.astro';
-import { offers, offersActive, directBenefits } from '../data/offers';
-import { safaris } from '../data/safaris';
-import { site } from '../data/site';
-
 // While the November deals run this is the deals page; afterwards the same URL (linked from everywhere) becomes the
 // evergreen "why book direct" page, so nothing 404s and no expired offer is ever shown.
-const title = offersActive ? 'Mikumi Safari Deals, November 2026 | Camp Lilac' : 'Book Direct Benefits: Meals, One Price, Transfers | Camp Lilac';
-const description = offersActive
-  ? 'Book a Mikumi safari direct for November 2026: free Morogoro SGR station transfer (worth US$75) with the 2-day safari, free train tickets from Dar with 3–4 days.'
-  : 'What booking directly with Camp Lilac always includes: breakfast and dinner, one total price with no booking fees, the whole journey organised, our own guides.';
-const qualifying = (id: string) => (id === 'free-transfer' ? safaris.filter((s) => s.days === 2) : safaris.filter((s) => s.days >= 3));
-const crumbs = [{ name: offersActive ? 'Safari deals' : 'Book direct', href: '/offers' }];
+// Layout and switch: src/components/OffersPage.astro (shared with /it/offerte, /fr/offres, /de/angebote, /es/ofertas, /ru/predlozheniya).
+import OffersPage, { type OffersText } from '../components/OffersPage.astro';
+import Crumbs from '../components/Crumbs.astro';
+import TravelOptions from '../components/TravelOptions.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { offers, directBenefits } from '../data/offers';
+import { site } from '../data/site';
+
+const t: OffersText = {
+  lang: 'en',
+  safariName: (s) => s.name,
+  title: { deals: 'Mikumi Safari Deals, November 2026 | Camp Lilac', direct: 'Book Direct Benefits: Meals, One Price, Transfers | Camp Lilac' },
+  description: {
+    deals: 'Book a Mikumi safari direct for November 2026: free Morogoro SGR station transfer (worth US$75) with the 2-day safari, free train tickets from Dar with 3–4 days.',
+    direct: 'What booking directly with Camp Lilac always includes: breakfast and dinner, one total price with no booking fees, the whole journey organised, our own guides.',
+  },
+  crumb: { deals: 'Safari deals', direct: 'Book direct' },
+  heroAlt: 'A safari jeep stopped beside giraffes in Mikumi National Park',
+  h1: { deals: ['Your way in', 'is on us'], direct: ['Book direct,', 'get more'] },
+  lead: {
+    deals: 'Book a Mikumi safari starting in November 2026 directly with Camp Lilac and we cover the journey to the park — no codes, no small print beyond what is on this page.',
+    direct: 'Booking directly with Camp Lilac always gets you the most for your money: meals included, one total price, the whole journey organised, and our own guides.',
+  },
+  side: {
+    deals: '<b>November 2026</b>2 days: free transfer (US$75)<br />3–4 days: train ticket + transfer',
+    direct: '<b>Book direct</b>Breakfast &amp; dinner included<br />One total price, no fees',
+  },
+  benefits: directBenefits,
+  bookBtn: 'Request a booking',
+  safarisBtn: 'Safari packages',
+  note: ['We run short-lived direct-booking deals from time to time — follow us on ', ' or ask on ', ' when you plan your dates.'],
+  deals: offers,
+  appliesTo: 'Applies to:',
+  claim: 'Claim this offer',
+  stepsH2: { deals: 'How to claim', direct: 'How booking works' },
+  step1: { h: 'Request your safari', pre: { deals: 'Press “Claim this offer” or fill in the ', direct: 'Fill in the ' }, link: 'booking form', post: ' — choose the safari and how you want to travel.' },
+  steps: [
+    { h: 'We confirm', p: { deals: `We reply ${site.replyTime} with availability and one total price, with the offer already taken off.`, direct: `We reply ${site.replyTime} with availability and one total price for the stay, the safari and the journey.` } },
+    { h: 'Secure it', p: { deals: 'Pay the deposit through our secure card link. We book your train ticket and send you the details.', direct: 'Pay the deposit through our secure card link. We book your train ticket and send you the details.' } },
+    { h: 'Travel', p: { deals: 'Our driver waits for you on the platform at Morogoro with a name board.', direct: 'Our driver waits for you on the platform at Morogoro with a name board.' } },
+  ],
+  travelHeading: 'Coming from Zanzibar, or prefer the road?',
+  finePrintH2: 'The fine print',
+  finePrint: [
+    '<strong>November 2026 only.</strong> For safaris that start between 1 and 30 November 2026.',
+    '<strong>Only with a safari of 2 days or more.</strong> Room-only stays (a tent or cabin without a safari) don’t include the free transfer or train ticket.',
+    'For safaris booked directly with Camp Lilac — on this website, by WhatsApp or by email. Not for bookings made through other agents or websites.',
+    'One way, Dar es Salaam → Morogoro → Mikumi. The return journey is charged.',
+    'Train tickets are economy class on the SGR. Business class is possible — you pay the difference.',
+    'Travelling by car, ferry or plane instead? Tell us your route and we will price the whole journey for you.',
+    'One offer per booking. Subject to train seats and availability.',
+  ],
+  cta: { deals: 'Book your November safari, claim your free transfer', direct: 'Book direct and we organise the rest' },
+};
 ---
 
-<Base {title} {description} breadcrumbs={crumbs} dark>
-  <section class="hero hero--inner">
-    <div class="hero-media"><img src="/images/wild/jeep-giraffes-1600.webp" srcset="/images/wild/jeep-giraffes-800.webp 800w, /images/wild/jeep-giraffes-1200.webp 1200w, /images/wild/jeep-giraffes-1600.webp 1600w" sizes="100vw" alt="A safari jeep stopped beside giraffes in Mikumi National Park" width="1600" height="1067" fetchpriority="high" /></div>
-    <div class="wrap hero-content">
-      <div>
-        <Crumbs items={crumbs} />
-        {offersActive ? (
-          <>
-            <h1><span class="w"><span>Your way in&nbsp;</span></span><span class="w"><em style="color:#e4d9f7">is on us</em></span></h1>
-            <p class="lead">Book a Mikumi safari starting in November 2026 directly with Camp Lilac and we cover the journey to the park — no codes, no small print beyond what is on this page.</p>
-          </>
-        ) : (
-          <>
-            <h1><span class="w"><span>Book direct,&nbsp;</span></span><span class="w"><em style="color:#e4d9f7">get more</em></span></h1>
-            <p class="lead">Booking directly with Camp Lilac always gets you the most for your money: meals included, one total price, the whole journey organised, and our own guides.</p>
-          </>
-        )}
-      </div>
-      {offersActive ? (
-        <div class="hero-side" data-offer><b>November 2026</b>2 days: free transfer (US$75)<br />3–4 days: train ticket + transfer</div>
-      ) : (
-        <div class="hero-side"><b>Book direct</b>Breakfast &amp; dinner included<br />One total price, no fees</div>
-      )}
-    </div>
-  </section>
-
-  {!offersActive && (
-    <section class="section section--tight">
-      <div class="wrap">
-        <div class="offers">
-          {directBenefits.map((b, i) => (
-            <div class={`offer rv rv-d${(i % 3) + 1}`}>
-              <h2 style="font-size:2rem;margin:0 0 8px">{b.title}</h2>
-              <p>{b.text}</p>
-            </div>
-          ))}
-        </div>
-        <div class="btn-row rv"><a class="btn btn--fill" href="/book">Request a booking</a><a class="btn" href="/safaris">Safari packages</a></div>
-        <p class="rv" style="margin-top:28px">We run short-lived direct-booking deals from time to time — follow us on <a href={site.instagram} rel="noopener">Instagram</a> or ask on <a href={site.whatsapp} rel="noopener">WhatsApp</a> when you plan your dates.</p>
-      </div>
-    </section>
-  )}
-
-  {offersActive && <section class="section section--tight" data-offer>
-    <div class="wrap">
-      <div class="offers">
-        {offers.map((o, i) => (
-          <div class={`offer rv rv-d${i + 1}`}>
-            <p class="label" style="margin:0 0 10px">{o.who}</p>
-            <h2 style="font-size:2rem;margin:0 0 8px">{o.title}</h2>
-            <p class="worth">{o.worth}</p>
-            <p>{o.text}</p>
-            <p class="meta">Applies to: {qualifying(o.id).map((s, j) => <>{j > 0 && ' · '}<a href={`/safaris/${s.slug}`}>{s.name}</a></>)}</p>
-            <a class="btn btn--fill" href={`/book?safari=${o.safari}&offer=${o.id}`}>Claim this offer</a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>}
-
-  <section class="section section--sand section--tight">
-    <div class="wrap">
-      <h2 class="rv" style="margin-bottom:28px">{offersActive ? 'How to claim' : 'How booking works'}</h2>
-      <ol class="offer-steps">
-        <li><h3>Request your safari</h3><p>{offersActive ? 'Press “Claim this offer” or fill in the ' : 'Fill in the '}<a href="/book">booking form</a> — choose the safari and how you want to travel.</p></li>
-        <li><h3>We confirm</h3><p>We reply {site.replyTime} with availability and one total price{offersActive ? ', with the offer already taken off' : ' for the stay, the safari and the journey'}.</p></li>
-        <li><h3>Secure it</h3><p>Pay the deposit through our secure card link. We book your train ticket and send you the details.</p></li>
-        <li><h3>Travel</h3><p>Our driver waits for you on the platform at Morogoro with a name board.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <TravelOptions heading="Coming from Zanzibar, or prefer the road?" tight />
-      {offersActive && <h2 class="rv" style="margin-top:56px" data-offer>The fine print</h2>}
-      {offersActive && <ul class="rv" data-offer>
-        <li><strong>November 2026 only.</strong> For safaris that start between 1 and 30 November 2026.</li>
-        <li><strong>Only with a safari of 2 days or more.</strong> Room-only stays (a tent or cabin without a safari) don’t include the free transfer or train ticket.</li>
-        <li>For safaris booked directly with Camp Lilac — on this website, by WhatsApp or by email. Not for bookings made through other agents or websites.</li>
-        <li>One way, Dar es Salaam → Morogoro → Mikumi. The return journey is charged.</li>
-        <li>Train tickets are economy class on the SGR. Business class is possible — you pay the difference.</li>
-        <li>Travelling by car, ferry or plane instead? Tell us your route and we will price the whole journey for you.</li>
-        <li>One offer per booking. Subject to train seats and availability.</li>
-      </ul>}
-    </div>
-  </section>
-
-  <CtaBand title={offersActive ? 'Book your November safari, claim your free transfer' : 'Book direct and we organise the rest'} />
-</Base>
+<OffersPage {t} Crumbs={Crumbs} Travel={TravelOptions} Cta={CtaBand} />

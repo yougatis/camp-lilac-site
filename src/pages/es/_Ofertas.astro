@@ -1,7 +1,7 @@
 ---
 // Spanish version of components/Offers.astro: the November deals while offersActive, the book-direct benefits after.
 import { offersActive } from '../../data/offers';
-import { offersEs, directBenefitsEs, offerTerms, offerMonth, es, EN } from '../../data/i18n-es';
+import { offersEs, directBenefitsEs, offerTerms, offerMonth, es } from '../../data/i18n-es';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 const month = offerMonth.replace(/ de \d{4}$/, '');
@@ -23,7 +23,7 @@ const month = offerMonth.replace(/ de \d{4}$/, '');
         ))}
       </div>
       <p class="rv" style="margin:24px 0 0;font-size:0.95rem">{offerTerms}</p>
-      <div class="btn-row rv rv-d3"><a class="link" href="/offers">Cómo funcionan las ofertas {EN}</a></div>
+      <div class="btn-row rv rv-d3"><a class="link" href={es('/offers')}>Cómo funcionan las ofertas</a></div>
     </div>
   </section>
 ) : (
@@ -39,7 +39,7 @@ const month = offerMonth.replace(/ de \d{4}$/, '');
           </div>
         ))}
       </div>
-      <div class="btn-row rv rv-d3"><a class="link" href="/offers">Todas las ventajas de reservar directamente {EN}</a></div>
+      <div class="btn-row rv rv-d3"><a class="link" href={es('/offers')}>Todas las ventajas de reservar directamente</a></div>
     </div>
   </section>
 )}

@@ -8,7 +8,7 @@ import { rooms } from '../../data/rooms';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { tRoom, tSafari, es, EN, replyTime, offerMonth } from '../../data/i18n-es';
+import { tRoom, tSafari, es, replyTime, offerMonth } from '../../data/i18n-es';
 
 const minTent = Math.min(...rooms.filter((r) => r.tier === 'tent').map((r) => r.price ?? Infinity));
 const minCabin = Math.min(...rooms.filter((r) => r.tier !== 'tent').map((r) => r.price ?? Infinity));

@@ -10,7 +10,7 @@ import Wildlife from '../_parts/Wildlife.astro';
 import { safaris } from '../../../data/safaris';
 import { site } from '../../../data/site';
 import { offersActive } from '../../../data/offers';
-import { L, EN, safariDe, fromPerson, days } from '../../../data/i18n-de';
+import { L, safariDe, fromPerson, days } from '../../../data/i18n-de';
 
 export function getStaticPaths() {
   return safaris.map((s) => ({ params: { slug: s.slug }, props: { safari: s } }));
@@ -71,7 +71,7 @@ const schema = {
   <section class="section section--tight">
     <div class="wrap split--aside" style="display:grid">
       <div class="article">
-        {offersActive && de.offer && <p class="offer-note" data-offer><strong>Angebot im November 2026:</strong> {de.offer} <a href={`${book}&offer=${offerId}`}>Angebot anfragen</a> · <a href={L('/offers')}>So funktionieren die Angebote</a>{EN}</p>}
+        {offersActive && de.offer && <p class="offer-note" data-offer><strong>Angebot im November 2026:</strong> {de.offer} <a href={`${book}&offer=${offerId}`}>Angebot anfragen</a> · <a href={L('/offers')}>So funktionieren die Angebote</a></p>}
         {de.variants && (
           <>
             <h2>Varianten</h2>

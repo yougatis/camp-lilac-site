@@ -1,0 +1,63 @@
+---
+// Italian version of /offers: the dated safari deals while they run, the "prenotare direttamente" benefits otherwise.
+// Layout: src/components/OffersPage.astro. Hand-written; ask an Italian speaker to read it once.
+import OffersPage, { type OffersText } from '../../components/OffersPage.astro';
+import Crumbs from './_Crumbs.astro';
+import Travel from './_Travel.astro';
+import CtaBand from './_CtaBand.astro';
+import { offersIt, directBenefitsIt, safariIt, replyIt } from '../../data/i18n-it';
+
+const t: OffersText = {
+  lang: 'it',
+  safariName: (s) => safariIt(s).name,
+  title: { deals: 'Offerte safari a Mikumi, novembre 2026 | Camp Lilac', direct: 'Prenotare direttamente: pasti, un solo prezzo, transfer | Camp Lilac' },
+  description: {
+    deals: 'Prenotate direttamente un safari a Mikumi per novembre 2026: transfer gratuito dalla stazione SGR di Morogoro (valore US$75) con 2 giorni, treno gratis da Dar con 3–4 giorni.',
+    direct: 'Cosa include sempre la prenotazione diretta con Camp Lilac: colazione e cena, un solo prezzo totale senza commissioni, tutto il viaggio organizzato, le nostre guide.',
+  },
+  crumb: { deals: 'Offerte safari', direct: 'Prenotare direttamente' },
+  heroAlt: 'Una jeep da safari ferma accanto alle giraffe nel Parco Nazionale di Mikumi',
+  h1: { deals: ['Il viaggio fino al parco', 'lo offriamo noi'], direct: ['Prenotate direttamente,', 'avrete di più'] },
+  lead: {
+    deals: 'Prenotate direttamente con Camp Lilac un safari a Mikumi che inizia a novembre 2026 e il viaggio fino al parco lo paghiamo noi: niente codici, nessuna condizione oltre a quelle scritte in questa pagina.',
+    direct: 'Prenotando direttamente con Camp Lilac ottenete sempre di più per il vostro denaro: pasti inclusi, un solo prezzo totale, tutto il viaggio organizzato e le nostre guide.',
+  },
+  side: {
+    deals: '<b>Novembre 2026</b>2 giorni: transfer gratuito (US$75)<br />3–4 giorni: biglietto del treno + transfer',
+    direct: '<b>Prenotate direttamente</b>Colazione e cena incluse<br />Un solo prezzo, nessuna commissione',
+  },
+  benefits: directBenefitsIt,
+  bookBtn: 'Richiedete una prenotazione',
+  safarisBtn: 'Pacchetti safari',
+  note: ['Di tanto in tanto proponiamo brevi offerte per chi prenota direttamente: seguiteci su ', ' o chiedeteci su ', ' quando scegliete le date.'],
+  deals: offersIt,
+  appliesTo: 'Valida per:',
+  claim: 'Approfittate dell’offerta',
+  stepsH2: { deals: 'Come approfittarne', direct: 'Come funziona la prenotazione' },
+  step1: {
+    h: 'Richiedete il safari',
+    pre: { deals: 'Premete “Approfittate dell’offerta” oppure compilate il ', direct: 'Compilate il ' },
+    link: 'modulo di prenotazione',
+    post: ': scegliete il safari e come volete viaggiare.',
+  },
+  steps: [
+    { h: 'Confermiamo', p: { deals: `Rispondiamo ${replyIt} con la disponibilità e un unico prezzo totale, con l’offerta già scalata.`, direct: `Rispondiamo ${replyIt} con la disponibilità e un unico prezzo totale per il soggiorno, il safari e il viaggio.` } },
+    { h: 'Bloccate la prenotazione', p: { deals: 'Pagate l’acconto con il nostro link sicuro per la carta. Noi prenotiamo il vostro biglietto del treno e vi mandiamo tutti i dettagli.', direct: 'Pagate l’acconto con il nostro link sicuro per la carta. Noi prenotiamo il vostro biglietto del treno e vi mandiamo tutti i dettagli.' } },
+    { h: 'Partite', p: { deals: 'Il nostro autista vi aspetta sul binario a Morogoro con un cartello con il vostro nome.', direct: 'Il nostro autista vi aspetta sul binario a Morogoro con un cartello con il vostro nome.' } },
+  ],
+  travelHeading: 'Arrivate da Zanzibar o preferite la strada?',
+  finePrintH2: 'Le condizioni',
+  finePrint: [
+    '<strong>Solo a novembre 2026.</strong> Per i safari che iniziano tra il 1° e il 30 novembre 2026.',
+    '<strong>Solo con un safari di 2 o più giorni.</strong> Chi prenota solo l’alloggio (una tenda di lusso o una cabin, senza safari) non ha il transfer né il biglietto del treno gratuiti.',
+    'Per i safari prenotati direttamente con Camp Lilac: su questo sito, su WhatsApp o per email. Non per le prenotazioni fatte tramite altre agenzie o altri siti.',
+    'Solo andata: Dar es Salaam → Morogoro → Mikumi. Il viaggio di ritorno si paga.',
+    'I biglietti del treno sono in classe economica sull’SGR. La business class è possibile: pagate voi la differenza.',
+    'Preferite viaggiare in auto, in traghetto o in aereo? Diteci il vostro percorso e vi facciamo il prezzo di tutto il viaggio.',
+    'Un’offerta per prenotazione. Salvo disponibilità di posti sul treno e al campo.',
+  ],
+  cta: { deals: 'Prenotate il safari di novembre, il transfer lo offriamo noi', direct: 'Prenotate direttamente, al resto pensiamo noi' },
+};
+---
+
+<OffersPage {t} Crumbs={Crumbs} Travel={Travel} Cta={CtaBand} />

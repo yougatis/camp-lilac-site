@@ -5,10 +5,11 @@ import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Crumbs from './_components/Crumbs.astro';
+import Travel from './_components/Travel.astro';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { frSafari, lf, EN } from '../../data/i18n-fr';
+import { frSafari, lf } from '../../data/i18n-fr';
 
 const title = 'Safaris à Mikumi : formules et prix | Camp Lilac';
 const description =
@@ -108,33 +109,7 @@ const schema = {
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="travel travel--tight">
-        <h2 class="rv">Voyagez comme vous voulez, nous organisons</h2>
-        <p class="rv rv-d1">Chaque safari peut commencer à Dar es Salaam ou à Zanzibar. Choisissez votre façon de voyager et nous nous occupons de tout le trajet : billets, accueil et transferts.</p>
-        <div class="travel-grid">
-          <div class="travel-item rv rv-d0">
-            <h3><a href={lf('/safari-from-dar-es-salaam')} style="color:inherit">Depuis Dar es Salaam en train SGR</a><span class="tag">Recommandé</span></h3>
-            <p>Train du matin jusqu’à Morogoro (1,5 h). Notre chauffeur vous attend sur le quai et vous conduit en 2 h jusqu’à Mikumi, soit environ 3,5 h en tout.</p>
-          </div>
-          <div class="travel-item rv rv-d1">
-            <h3><a href={lf('/getting-here#road')} style="color:inherit">Depuis Dar es Salaam en voiture</a></h3>
-            <p>Une voiture privée depuis votre hôtel ou l’aéroport, porte à porte. Par rapport au train, c’est plus cher, plus long (7 à 8 h au lieu d’environ 3,5 h) et bien plus fatigant ; nous ne le proposons que si les horaires de train ne conviennent pas.</p>
-          </div>
-          <div class="travel-item rv rv-d2">
-            <h3><a href={lf('/safari-from-zanzibar')} style="color:inherit">Depuis Zanzibar en ferry</a></h3>
-            <p>Ferry rapide de Stone Town à Dar es Salaam (environ 2 h). Nous vous accueillons au terminal des ferries et vous emmenons ensuite en train ou en voiture.</p>
-          </div>
-          <div class="travel-item rv rv-d3">
-            <h3><a href={lf('/safari-from-zanzibar#flight')} style="color:inherit">Depuis Zanzibar en avion</a></h3>
-            <p>Un vol court jusqu’à Dar es Salaam, puis le train ou la voiture avec nous, ou un petit avion directement jusqu’à la piste de Mikumi. Les vols coûtent 160 à 200 dollars par personne et par trajet selon le jour et la compagnie. Non inclus ; nous les réservons pour vous.</p>
-          </div>
-          <div class="travel-item rv rv-d3">
-            <h3><a href={lf('/getting-here#south')} style="color:inherit">Déjà sur la route</a></h3>
-            <p>Vous venez de Morogoro, d’Iringa, de Ruaha ou en bus ? Nous venons vous chercher à votre hôtel, à la gare de Morogoro ou dans la ville de Mikumi. Les voyageurs en voiture de location sont également les bienvenus.</p>
-          </div>
-        </div>
-        <p class="anything rv"><strong>Une envie particulière ?</strong> Demandez-nous. Un dîner d’anniversaire, une nuit à Zanzibar en chemin, un guide qui parle votre langue, un autre itinéraire, un séjour plus long : nous l’organisons. N’hésitez jamais à nous dire exactement ce que vous voulez et comment vous souhaitez voyager.</p>
-      </div>
+      <Travel tight text="Chaque safari peut commencer à Dar es Salaam ou à Zanzibar. Choisissez votre façon de voyager et nous nous occupons de tout le trajet : billets, accueil et transferts." />
     </div>
   </section>
 

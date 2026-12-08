@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { es, EN, replyTime, offerMonth } from '../../data/i18n-es';
+import { es, replyTime, offerMonth } from '../../data/i18n-es';
 
 const title = 'Cómo llegar a Mikumi desde Dar es Salaam y Zanzíbar';
 const description =
@@ -99,7 +99,7 @@ const schema = {
         <li>Estación SGR de Morogoro ↔ campamento: 2 h</li>
         <li>Dar es Salaam ↔ campamento: 5–6 h por carretera</li>
         <li>Recogidas en aeropuerto y estación (con cargo en estancias de solo alojamiento)</li>
-        {offersActive && <li data-offer>Safari de 2 días que empiece en {offerMonth}: traslado de ida gratis Morogoro → Mikumi (valor US$75)</li>}{offersActive && <li data-offer>Safari de 3 o 4 días que empiece en {offerMonth}: billetes de tren en clase económica Dar → Morogoro + traslado gratis (solo ida)</li>}<li><a href="/offers">{offersActive ? 'Ver las ofertas de safari' : 'Por qué reservar directamente'}</a> {EN}</li>
+        {offersActive && <li data-offer>Safari de 2 días que empiece en {offerMonth}: traslado de ida gratis Morogoro → Mikumi (valor US$75)</li>}{offersActive && <li data-offer>Safari de 3 o 4 días que empiece en {offerMonth}: billetes de tren en clase económica Dar → Morogoro + traslado gratis (solo ida)</li>}<li><a href={es('/offers')}>{offersActive ? 'Ver las ofertas de safari' : 'Por qué reservar directamente'}</a></li>
       </ul>
       <a class="btn btn--fill" href={wa} rel="noopener">Solicitar un traslado por WhatsApp</a>
       <p style="margin-top:12px;font-size:0.9rem">o <a href={es('/book')}>rellenen el formulario de solicitud</a>. Respondemos {replyTime}.</p>

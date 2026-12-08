@@ -1,0 +1,63 @@
+---
+// German version of /offers: the dated safari deals while they run, the "direkt buchen" benefits otherwise.
+// Layout: src/components/OffersPage.astro. Hand-written; ask a German speaker to read it once.
+import OffersPage, { type OffersText } from '../../components/OffersPage.astro';
+import Crumbs from './_parts/Crumbs.astro';
+import Travel from './_parts/Travel.astro';
+import CtaBand from './_parts/CtaBand.astro';
+import { offersDe, directBenefitsDe, safariDe, replyHours } from '../../data/i18n-de';
+
+const t: OffersText = {
+  lang: 'de',
+  safariName: (s) => safariDe(s).name,
+  title: { deals: 'Mikumi-Safari-Angebote, November 2026 | Camp Lilac', direct: 'Direkt buchen: Mahlzeiten, ein Preis, Transfers | Camp Lilac' },
+  description: {
+    deals: 'Buchen Sie eine Mikumi-Safari für November 2026 direkt: kostenloser Transfer ab dem SGR-Bahnhof Morogoro (Wert US$75) bei 2 Tagen, kostenlose Zugtickets ab Dar bei 3–4 Tagen.',
+    direct: 'Was eine Direktbuchung bei Camp Lilac immer enthält: Frühstück und Abendessen, einen Gesamtpreis ohne Buchungsgebühren, die ganze Reise organisiert, unsere eigenen Guides.',
+  },
+  crumb: { deals: 'Safari-Angebote', direct: 'Direkt buchen' },
+  heroAlt: 'Ein Safari-Geländewagen hält neben Giraffen im Mikumi-Nationalpark',
+  h1: { deals: ['Die Anreise', 'geht auf uns'], direct: ['Direkt buchen,', 'mehr bekommen'] },
+  lead: {
+    deals: 'Buchen Sie eine Mikumi-Safari mit Beginn im November 2026 direkt bei Camp Lilac, und wir übernehmen die Anreise zum Park: keine Codes, kein Kleingedrucktes außer dem, was auf dieser Seite steht.',
+    direct: 'Wer direkt bei Camp Lilac bucht, bekommt immer am meisten für sein Geld: Mahlzeiten inklusive, ein Gesamtpreis, die ganze Reise organisiert und unsere eigenen Guides.',
+  },
+  side: {
+    deals: '<b>November 2026</b>2 Tage: kostenloser Transfer (US$75)<br />3–4 Tage: Zugticket + Transfer',
+    direct: '<b>Direkt buchen</b>Frühstück und Abendessen inklusive<br />Ein Gesamtpreis, keine Gebühren',
+  },
+  benefits: directBenefitsDe,
+  bookBtn: 'Buchung anfragen',
+  safarisBtn: 'Safari-Pakete',
+  note: ['Ab und zu gibt es kurze Angebote für Direktbuchungen: Folgen Sie uns auf ', ' oder fragen Sie per ', ', wenn Sie Ihre Reisedaten planen.'],
+  deals: offersDe,
+  appliesTo: 'Gilt für:',
+  claim: 'Angebot anfragen',
+  stepsH2: { deals: 'So nutzen Sie das Angebot', direct: 'So funktioniert die Buchung' },
+  step1: {
+    h: 'Safari anfragen',
+    pre: { deals: 'Klicken Sie auf „Angebot anfragen“ oder füllen Sie das ', direct: 'Füllen Sie das ' },
+    link: 'Anfrageformular',
+    post: ' aus und wählen Sie die Safari und Ihre Anreise.',
+  },
+  steps: [
+    { h: 'Wir bestätigen', p: { deals: `Wir antworten tagsüber in der Regel innerhalb von ${replyHours} Stunden mit der Verfügbarkeit und einem Gesamtpreis, in dem das Angebot schon abgezogen ist.`, direct: `Wir antworten tagsüber in der Regel innerhalb von ${replyHours} Stunden mit der Verfügbarkeit und einem Gesamtpreis für Aufenthalt, Safari und Anreise.` } },
+    { h: 'Fest buchen', p: { deals: 'Zahlen Sie die Anzahlung über unseren sicheren Kartenlink. Wir buchen Ihr Zugticket und schicken Ihnen alle Details.', direct: 'Zahlen Sie die Anzahlung über unseren sicheren Kartenlink. Wir buchen Ihr Zugticket und schicken Ihnen alle Details.' } },
+    { h: 'Anreisen', p: { deals: 'Unser Fahrer wartet in Morogoro mit einem Namensschild am Bahnsteig auf Sie.', direct: 'Unser Fahrer wartet in Morogoro mit einem Namensschild am Bahnsteig auf Sie.' } },
+  ],
+  travelHeading: 'Sie kommen von Sansibar oder reisen lieber auf der Straße?',
+  finePrintH2: 'Das Kleingedruckte',
+  finePrint: [
+    '<strong>Nur im November 2026.</strong> Für Safaris mit Beginn zwischen dem 1. und dem 30. November 2026.',
+    '<strong>Nur mit einer Safari von 2 oder mehr Tagen.</strong> Reine Übernachtungen (ein Luxuszelt oder eine Cabin ohne Safari) enthalten weder den kostenlosen Transfer noch das Zugticket.',
+    'Für Safaris, die direkt bei Camp Lilac gebucht werden: auf dieser Website, per WhatsApp oder per E-Mail. Nicht für Buchungen über andere Agenturen oder Websites.',
+    'Nur die Hinfahrt, Dar es Salaam → Morogoro → Mikumi. Die Rückreise wird berechnet.',
+    'Die Zugtickets gelten für die Economy-Klasse im SGR. Business-Klasse ist möglich, Sie zahlen die Differenz.',
+    'Sie reisen lieber mit dem Auto, der Fähre oder dem Flugzeug? Nennen Sie uns Ihre Route, und wir berechnen Ihnen die ganze Anreise.',
+    'Ein Angebot pro Buchung. Solange Plätze im Zug und im Camp frei sind.',
+  ],
+  cta: { deals: 'Buchen Sie Ihre November-Safari, der Transfer geht auf uns', direct: 'Direkt buchen, um den Rest kümmern wir uns' },
+};
+---
+
+<OffersPage {t} Crumbs={Crumbs} Travel={Travel} Cta={CtaBand} />

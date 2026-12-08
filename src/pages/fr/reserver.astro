@@ -9,7 +9,7 @@ import { rooms } from '../../data/rooms';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offers, offersActive, OFFER_MONTH, OFFER_START, OFFER_END } from '../../data/offers';
-import { frRoom, frSafari, offerFr, lf, EN, frReply } from '../../data/i18n-fr';
+import { frRoom, frSafari, offerFr, lf, frReply } from '../../data/i18n-fr';
 
 const title = 'Réserver un séjour ou un safari à Camp Lilac, Mikumi';
 const description =
@@ -112,7 +112,7 @@ const monthFr = OFFER_MONTH.replace('November', 'novembre');
           <li>Safari de 3 ou 4 jours : billets de train en classe économique Dar es Salaam → Morogoro offerts (valeur US$10–20 pour deux) + transfert (aller simple)</li>
           <li>Pour les safaris commençant en novembre 2026, réservés en direct. Les séjours sans safari ne comprennent pas de transfert offert.</li>
         </ul>
-        <p style="font-size:0.95rem"><a href="/offers" style="border-bottom:1px solid var(--lilac)">Comment fonctionnent les offres</a>{EN}</p>
+        <p style="font-size:0.95rem"><a href={lf('/offers')} style="border-bottom:1px solid var(--lilac)">Comment fonctionnent les offres</a></p>
       </div>}
       <h3>Enfants</h3>
       <p style="font-size:0.95rem">Moins de 4 ans gratuit, 4–11 ans moitié prix. Les enfants de moins de 2 ans ne peuvent pas participer aux game drives.</p>

@@ -95,6 +95,6 @@ Safari di 3 giorni US$473 + biglietti del treno + transfer di ritorno. **Totale:
 - **Restate tre giorni, non due.** Il terzo giorno aggiunge più fauna per meno soldi.
 - **Venite nella stagione verde.** Da novembre a febbraio le piste sono più tranquille, il cielo è spettacolare e le tariffe del parco sono le stesse; i prezzi fuori dal parco sono più bassi.
 - **Dormite fuori dal parco.** Evitate la tassa di concessione e l’ingresso nei giorni senza game drive, e potete arrivare tardi in treno.
-- **Prenotate direttamente.** A Camp Lilac la prenotazione diretta include colazione e cena, e vi mandiamo un unico prezzo totale per soggiorno, safari e viaggio. Le offerte in corso sono nella [pagina delle offerte](/offers) (in inglese).
+- **Prenotate direttamente.** A Camp Lilac la prenotazione diretta include colazione e cena, e vi mandiamo un unico prezzo totale per soggiorno, safari e viaggio. Le offerte in corso sono nella [pagina delle offerte](/it/offerte).
 
 Domande su un programma preciso? [Scriveteci su WhatsApp](https://wa.me/255740036915) con le date e il gruppo e vi mandiamo una cifra esatta: chiedere non costa nulla.

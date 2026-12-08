@@ -81,7 +81,7 @@ const words = (s: string) => s.split(' ');
     </div>
   </div>
 
-  {offersActive && <a class="deal-bar" href="/offers" data-offer>
+  {offersActive && <a class="deal-bar" href={es('/offers')} data-offer>
     <span class="wrap deal-bar-in">
       <span class="deal-tag">Ofertas de safari de noviembre</span>
       <span class="deal-text">Safari de 2 días: traslado gratis a Mikumi <b>(valor US$75)</b><span class="sep"> · </span>Safari de 3 o 4 días: billete de tren + traslado gratis</span>

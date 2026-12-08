@@ -9,7 +9,8 @@ import Photo from '../../components/Photo.astro';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { L, safariIt, giorni, replyIt, travelIt, MESE_ANNO } from '../../data/i18n-it';
+import { L, safariIt, giorni, replyIt, MESE_ANNO } from '../../data/i18n-it';
+import Travel from './_Travel.astro';
 
 const title = 'Safari a Mikumi: pacchetti e prezzi | Camp Lilac';
 const description =
@@ -89,19 +90,7 @@ const schema = {
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="travel travel--tight">
-        <h2 class="rv">Viaggiate come preferite: organizziamo noi</h2>
-        <p class="rv rv-d1">Ogni safari può iniziare a Dar es Salaam o a Zanzibar. Scegliete come volete viaggiare e noi organizziamo tutto il tragitto: biglietti, pickup e transfer. Basta dircelo quando prenotate.</p>
-        <div class="travel-grid">
-          {travelIt.map((o, i) => (
-            <div class={`travel-item rv rv-d${Math.min(i, 3)}`}>
-              <h3><a href={o.href} style="color:inherit">{o.title}</a>{o.tag && <span class="tag">{o.tag}</span>}</h3>
-              <p>{o.text}</p>
-            </div>
-          ))}
-        </div>
-        <p class="anything rv"><strong>Desiderate qualcos’altro?</strong> Chiedete. Una cena di compleanno, una notte a Zanzibar lungo la strada, un percorso diverso, un soggiorno più lungo: lo organizziamo noi. Diteci senza timore esattamente cosa volete e come volete viaggiare.</p>
-      </div>
+      <Travel tight text="Ogni safari può iniziare a Dar es Salaam o a Zanzibar. Scegliete come volete viaggiare e noi organizziamo tutto il tragitto: biglietti, pickup e transfer. Basta dircelo quando prenotate." />
     </div>
   </section>
 

@@ -11,7 +11,7 @@ import Cta from '../_Cta.astro';
 import { safaris } from '../../../data/safaris';
 import { site } from '../../../data/site';
 import { offersActive } from '../../../data/offers';
-import { tSafari, es, EN, offerMonth, withPrice, days } from '../../../data/i18n-es';
+import { tSafari, es, offerMonth, withPrice, days } from '../../../data/i18n-es';
 
 export function getStaticPaths() {
   return safaris.map((s) => ({ params: { slug: s.slug }, props: { safari: s } }));
@@ -69,7 +69,7 @@ const schema = {
   <section class="section section--tight">
     <div class="wrap split--aside" style="display:grid">
       <div class="article">
-        {offersActive && safari.offer && <p class="offer-note" data-offer><strong>Oferta de {offerMonth}:</strong> {safari.offer} <a href={`${book}&offer=${offerId}`}>Aprovechar esta oferta</a> · <a href="/offers">Cómo funcionan las ofertas</a> {EN}</p>}
+        {offersActive && safari.offer && <p class="offer-note" data-offer><strong>Oferta de {offerMonth}:</strong> {safari.offer} <a href={`${book}&offer=${offerId}`}>Aprovechar esta oferta</a> · <a href={es('/offers')}>Cómo funcionan las ofertas</a></p>}
         {safari.variants && (
           <>
             <h2>Opciones</h2>

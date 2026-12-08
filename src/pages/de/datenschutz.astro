@@ -1,0 +1,43 @@
+---
+// German version of /privacy. Layout: src/components/PrivacyPage.astro. When the English page changes, change this too.
+import PrivacyPage, { type PrivacyText } from '../../components/PrivacyPage.astro';
+import { site } from '../../data/site';
+
+const t: PrivacyText = {
+  lang: 'de',
+  title: 'Datenschutz und Cookies | Camp Lilac Mikumi',
+  description: 'Wie Camp Lilac Mikumi die Angaben verwendet, die Sie uns senden, welche Cookies die Website für Google- und Meta-Anzeigen nutzt und wie Sie Ihre Wahl ändern.',
+  home: { name: 'Startseite', href: '/de' },
+  crumb: { name: 'Datenschutz', href: '/de/datenschutz' },
+  h1: 'Datenschutz und Cookies',
+  lead: 'Kurz und verständlich: was wir speichern, warum und wie Sie Ihre Meinung ändern können.',
+  sections: [
+    {
+      h: 'Wer wir sind',
+      ps: [`${site.legalName}, Mikumi, Region Morogoro, Tansania. Fragen zu Ihren Daten: <a href="mailto:${site.email}">${site.email}</a> oder WhatsApp ${site.phoneDisplay}.`],
+    },
+    {
+      h: 'Was Sie uns senden',
+      ps: [
+        'Wenn Sie das Anfrageformular nutzen, erhalten wir Ihren Namen, Ihre E-Mail-Adresse, Ihre WhatsApp-Nummer, Ihr Land, Ihre Reisedaten, die Zahl der Gäste und Ihre Nachricht. Diese Angaben werden in unserer Buchungsliste (Google Workspace) gespeichert und per E-Mail an unser Team geschickt, und wir verwenden sie nur, um Ihre Anfrage zu beantworten und Ihren Aufenthalt oder Ihre Safari zu organisieren. Wenn Sie uns per WhatsApp oder E-Mail schreiben, gilt dasselbe für diese Nachrichten.',
+        'Bei einer Buchungsanfrage vermerken wir auch, wie Sie uns gefunden haben, zum Beispiel Google Ads, Meta-Anzeigen, Google-Suche oder Instagram, mit der Werbekampagne oder dem Suchbegriff, falls es einen gab, und der Seite, auf der Sie angekommen sind. Die Website speichert das nur in Ihrem geöffneten Browser-Tab, bis Sie das Formular absenden, und ohne jede Kennung. Besucher aus der Europäischen Union, dem EWR, dem Vereinigten Königreich und der Schweiz: nur wenn Sie Cookies akzeptieren.',
+        'Kartenzahlungen für Anzahlungen laufen über die sichere Zahlungsseite von DPO Pay. Ihre vollständige Kartennummer sehen und speichern wir nie.',
+        'Wir bewahren Buchungsdaten so lange auf, wie wir sie für Ihren Aufenthalt und für unsere buchhalterischen und gesetzlichen Pflichten brauchen. Sie können uns jederzeit bitten, die Daten, die wir über Sie haben, einzusehen, zu berichtigen oder zu löschen.',
+      ],
+    },
+    {
+      h: 'Cookies und Werbung',
+      ps: [
+        'Besuche messen wir mit Cloudflare Web Analytics, das keine Cookies verwendet und Sie nicht identifiziert.',
+        'Wir werben bei Google und bei Meta (Facebook und Instagram). Um zu sehen, welche Anzeigen uns Gäste bringen, nutzt die Website das Google-Tag und das Meta-Pixel, die Cookies setzen können, und schickt Meta eine kurze Meldung, wenn jemand eine Buchungsanfrage sendet oder auf WhatsApp tippt. Besucher aus der Europäischen Union, dem EWR, dem Vereinigten Königreich und der Schweiz werden vorher gefragt, und für sie bleiben diese Werkzeuge ausgeschaltet, solange sie nicht zustimmen.',
+        '[reset]',
+        'Sie können die Personalisierung von Anzeigen auch in Ihren <a href="https://adssettings.google.com" rel="noopener">Google-Anzeigeneinstellungen</a> und Ihren <a href="https://www.facebook.com/adpreferences" rel="noopener">Meta-Werbepräferenzen</a> einschränken.',
+      ],
+    },
+    { h: 'Änderungen', ps: ['Wenn wir ändern, wie wir Daten verwenden, aktualisieren wir diese Seite. Zuletzt aktualisiert: November 2026.'] },
+  ],
+  reset: 'Meine Cookie-Auswahl ändern',
+  note: 'Diese Seite ist eine Übersetzung der <a href="/privacy">englischen Fassung</a>; bei Abweichungen gilt die englische Fassung.',
+};
+---
+<PrivacyPage {t} />

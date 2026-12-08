@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { L, EN, replyHours, safariDe } from '../../data/i18n-de';
+import { L, replyHours, safariDe } from '../../data/i18n-de';
 import { safariBySlug } from '../../data/safaris';
 
 const title = 'Anreise nach Mikumi: Zug, Auto, Fähre | Camp Lilac';
@@ -102,7 +102,7 @@ const schema = {
         <li>SGR-Bahnhof Morogoro ↔ Camp: {site.driveHours} h</li>
         <li>Dar es Salaam ↔ Camp: 5–6 h mit dem Auto</li>
         <li>Abholung am Flughafen und am Bahnhof (bei reiner Übernachtung kostenpflichtig)</li>
-        {offersActive && <li data-offer>November 2026, 2-Tage-Safari: kostenloser Transfer Morogoro → Mikumi für die Hinfahrt (im Wert von US$75)</li>}{offersActive && <li data-offer>November 2026, 3- oder 4-Tage-Safari: kostenlose Economy-Zugtickets Dar es Salaam → Morogoro + Transfer (Hinfahrt)</li>}<li><a href={L('/offers')}>{offersActive ? 'Zu den Safari-Angeboten' : 'Warum direkt buchen'}</a>{EN}</li>
+        {offersActive && <li data-offer>November 2026, 2-Tage-Safari: kostenloser Transfer Morogoro → Mikumi für die Hinfahrt (im Wert von US$75)</li>}{offersActive && <li data-offer>November 2026, 3- oder 4-Tage-Safari: kostenlose Economy-Zugtickets Dar es Salaam → Morogoro + Transfer (Hinfahrt)</li>}<li><a href={L('/offers')}>{offersActive ? 'Zu den Safari-Angeboten' : 'Warum direkt buchen'}</a></li>
       </ul>
       <a class="btn btn--fill" href={wa} rel="noopener">Transfer auf WhatsApp anfragen</a>
       <p style="margin-top:12px;font-size:0.9rem">Wir antworten tagsüber in der Regel innerhalb von {replyHours} Stunden. Oder <a href={L('/book')}>Anfrageformular</a>.</p>

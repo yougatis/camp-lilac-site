@@ -1,7 +1,7 @@
 ---
 // Russian version of components/Offers.astro: the November deals while they run, the book-direct benefits after.
 import { offersActive } from '../../../data/offers';
-import { offersRu, directBenefitsRu, L, EN } from '../../../data/i18n-ru';
+import { offersRu, directBenefitsRu, L } from '../../../data/i18n-ru';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
@@ -22,7 +22,7 @@ const { compact = false } = Astro.props;
         ))}
       </div>
       <p class="rv" style="margin:24px 0 0;font-size:0.95rem">Действует для сафари от 2 дней, которые начинаются в ноябре 2026 года и забронированы напрямую у нас. Проживание без сафари не включает бесплатный трансфер.</p>
-      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Как работают предложения{EN}</a></div>
+      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Как работают предложения</a></div>
     </div>
   </section>
 ) : (
@@ -38,7 +38,7 @@ const { compact = false } = Astro.props;
           </div>
         ))}
       </div>
-      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Все преимущества прямого бронирования{EN}</a></div>
+      <div class="btn-row rv rv-d3"><a class="link" href={L('/offers')}>Все преимущества прямого бронирования</a></div>
     </div>
   </section>
 )}

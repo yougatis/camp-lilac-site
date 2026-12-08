@@ -104,7 +104,7 @@ const schema = {
         <li>Dar es Salaam ↔ campo: 5–6 h in auto</li>
         <li>Zanzibar → Dar es Salaam: traghetto 2 h o volo 20 min</li>
         <li>Pickup in aeroporto e in stazione (a pagamento se prenotate solo l’alloggio)</li>
-        {offersActive && <li data-offer>{MESE_ANNO}, safari di 2 giorni: transfer gratuito all’andata Morogoro → Mikumi (valore US$75)</li>}{offersActive && <li data-offer>{MESE_ANNO}, safari di 3 o 4 giorni: biglietti del treno in economica Dar → Morogoro + transfer gratuiti (solo andata)</li>}<li><a href={L('/offers')}>{offersActive ? 'Le offerte sui safari' : 'Perché prenotare direttamente'}</a> (in inglese)</li>
+        {offersActive && <li data-offer>{MESE_ANNO}, safari di 2 giorni: transfer gratuito all’andata Morogoro → Mikumi (valore US$75)</li>}{offersActive && <li data-offer>{MESE_ANNO}, safari di 3 o 4 giorni: biglietti del treno in economica Dar → Morogoro + transfer gratuiti (solo andata)</li>}<li><a href={L('/offers')}>{offersActive ? 'Le offerte sui safari' : 'Perché prenotare direttamente'}</a></li>
       </ul>
       <a class="btn btn--fill" href={wa} rel="noopener">Richiedete un transfer su WhatsApp</a>
       <p style="margin-top:12px;font-size:0.9rem">Rispondiamo {replyIt}. Oppure <a href={L('/book')}>compilate il modulo di richiesta</a>.</p>

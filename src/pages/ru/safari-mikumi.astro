@@ -10,7 +10,7 @@ import Wildlife from './_parts/Wildlife.astro';
 import { safaris } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { L, EN, replyHours, safariRu, days } from '../../data/i18n-ru';
+import { L, replyHours, safariRu, days } from '../../data/i18n-ru';
 
 const title = 'Сафари в Микуми из Дар-эс-Салама и с Занзибара | Camp Lilac';
 const description =
@@ -103,7 +103,7 @@ const schema = {
         <p class="label rv" style="color:var(--lilac-deep);margin-bottom:12px">Предложения в ноябре · при прямом бронировании</p>
         <h2 class="rv" style="margin-bottom:16px">Бронируйте напрямую и экономьте в <em>ноябре</em></h2>
         <p class="rv rv-d1">Предложение действует только для сафари от двух дней, которые вы бронируете напрямую у нас и которые начинаются в ноябре 2026 года. При сафари на 2 дня трансфер от вокзала в Морогоро до лагеря бесплатный (стоимостью US$75). При сафари на 3 и 4 дня мы дополнительно оплачиваем билеты эконом-класса на поезд SGR из Дар-эс-Салама в Морогоро. В обоих случаях только в одну сторону, обратная дорога оплачивается. Проживание без сафари не включает бесплатный трансфер.</p>
-        <div class="btn-row rv rv-d2"><a class="link" href={L('/offers')}>Как работают предложения{EN}</a></div>
+        <div class="btn-row rv rv-d2"><a class="link" href={L('/offers')}>Как работают предложения</a></div>
       </div>
     </section>
   )}

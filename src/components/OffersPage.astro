@@ -1,0 +1,123 @@
+---
+// The /offers page in every language (English: src/pages/offers.astro; translations: /it/offerte, /fr/offres, …).
+// While the dated deals run (offersActive, src/data/offers.ts) it is the deals page; afterwards the same URL, linked
+// from everywhere, is the evergreen "why book direct" page, so nothing 404s and no expired offer is ever shown.
+// Each language passes its words in `t` and its own breadcrumb, travel-options and call-to-action components.
+import Base from '../layouts/Base.astro';
+import { offersActive } from '../data/offers';
+import { safaris, type Safari } from '../data/safaris';
+import { site } from '../data/site';
+import { localize, type Lang } from '../data/i18n';
+
+type Pair = { deals: string; direct: string };
+export interface OffersText {
+  lang: Lang;
+  safariName: (s: Safari) => string;
+  title: Pair;
+  description: Pair;
+  crumb: Pair;
+  heroAlt: string;
+  h1: { deals: [string, string]; direct: [string, string] }; // plain words, then the words in lilac italics
+  lead: Pair;
+  side: Pair; // HTML: <b>label</b>line<br />line
+  benefits: { title: string; text: string }[];
+  bookBtn: string;
+  safarisBtn: string;
+  note: [string, string, string]; // text before the Instagram link, between the two links, after the WhatsApp link
+  deals: { id: string; safari: string; who: string; title: string; worth: string; text: string }[];
+  appliesTo: string;
+  claim: string;
+  stepsH2: Pair;
+  step1: { h: string; pre: Pair; link: string; post: string };
+  steps: { h: string; p: Pair }[]; // steps 2–4
+  travelHeading: string;
+  finePrintH2: string;
+  finePrint: string[]; // HTML
+  cta: Pair;
+}
+interface Props {
+  t: OffersText;
+  Crumbs: any;
+  Travel: any;
+  Cta: any;
+}
+const { t, Crumbs, Travel, Cta } = Astro.props;
+const loc = (p: string) => localize(p, t.lang);
+const v = offersActive ? 'deals' : 'direct';
+const qualifying = (id: string) => (id === 'free-transfer' ? safaris.filter((s) => s.days === 2) : safaris.filter((s) => s.days >= 3));
+const crumbs = [{ name: t.crumb[v], href: loc('/offers') }];
+---
+
+<Base title={t.title[v]} description={t.description[v]} breadcrumbs={crumbs} dark lang={t.lang}>
+  <section class="hero hero--inner">
+    <div class="hero-media"><img src="/images/wild/jeep-giraffes-1600.webp" srcset="/images/wild/jeep-giraffes-800.webp 800w, /images/wild/jeep-giraffes-1200.webp 1200w, /images/wild/jeep-giraffes-1600.webp 1600w" sizes="100vw" alt={t.heroAlt} width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="wrap hero-content">
+      <div>
+        <Crumbs items={crumbs} />
+        <h1><span class="w"><span>{t.h1[v][0]}&nbsp;</span></span><span class="w"><em style="color:#e4d9f7">{t.h1[v][1]}</em></span></h1>
+        <p class="lead">{t.lead[v]}</p>
+      </div>
+      {offersActive ? (
+        <div class="hero-side" data-offer set:html={t.side.deals} />
+      ) : (
+        <div class="hero-side" set:html={t.side.direct} />
+      )}
+    </div>
+  </section>
+
+  {!offersActive && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="offers">
+          {t.benefits.map((b, i) => (
+            <div class={`offer rv rv-d${(i % 3) + 1}`}>
+              <h2 style="font-size:2rem;margin:0 0 8px">{b.title}</h2>
+              <p>{b.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="btn-row rv"><a class="btn btn--fill" href={loc('/book')}>{t.bookBtn}</a><a class="btn" href={loc('/safaris')}>{t.safarisBtn}</a></div>
+        <p class="rv" style="margin-top:28px">{t.note[0]}<a href={site.instagram} rel="noopener">Instagram</a>{t.note[1]}<a href={site.whatsapp} rel="noopener">WhatsApp</a>{t.note[2]}</p>
+      </div>
+    </section>
+  )}
+
+  {offersActive && <section class="section section--tight" data-offer>
+    <div class="wrap">
+      <div class="offers">
+        {t.deals.map((o, i) => (
+          <div class={`offer rv rv-d${i + 1}`}>
+            <p class="label" style="margin:0 0 10px">{o.who}</p>
+            <h2 style="font-size:2rem;margin:0 0 8px">{o.title}</h2>
+            <p class="worth">{o.worth}</p>
+            <p>{o.text}</p>
+            <p class="meta">{t.appliesTo} {qualifying(o.id).map((s, j) => <>{j > 0 && ' · '}<a href={loc(`/safaris/${s.slug}`)}>{t.safariName(s)}</a></>)}</p>
+            <a class="btn btn--fill" href={`${loc('/book')}?safari=${o.safari}&offer=${o.id}`}>{t.claim}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>}
+
+  <section class="section section--sand section--tight">
+    <div class="wrap">
+      <h2 class="rv" style="margin-bottom:28px">{t.stepsH2[v]}</h2>
+      <ol class="offer-steps">
+        <li><h3>{t.step1.h}</h3><p>{t.step1.pre[v]}<a href={loc('/book')}>{t.step1.link}</a>{t.step1.post}</p></li>
+        {t.steps.map((s) => <li><h3>{s.h}</h3><p>{s.p[v]}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <Travel heading={t.travelHeading} tight />
+      {offersActive && <h2 class="rv" style="margin-top:56px" data-offer>{t.finePrintH2}</h2>}
+      {offersActive && <ul class="rv" data-offer>
+        {t.finePrint.map((x) => <li set:html={x} />)}
+      </ul>}
+    </div>
+  </section>
+
+  <Cta title={t.cta[v]} />
+</Base>

@@ -1,0 +1,24 @@
+---
+// Italian version of components/TravelOptions.astro (used on /it/safari-mikumi and /it/offerte).
+// Underscore file: not a page.
+import { travelIt } from '../../data/i18n-it';
+interface Props { heading?: string; tight?: boolean; text?: string }
+const {
+  heading = 'Viaggiate come preferite: organizziamo noi',
+  tight = false,
+  text = 'Ogni safari può iniziare a Dar es Salaam o a Zanzibar. Scegliete come volete viaggiare e noi organizziamo tutto il tragitto: biglietti, pickup e transfer. Basta dircelo nel modulo di prenotazione.',
+} = Astro.props;
+---
+<div class={`travel ${tight ? 'travel--tight' : ''}`}>
+  <h2 class="rv">{heading}</h2>
+  <p class="rv rv-d1">{text}</p>
+  <div class="travel-grid">
+    {travelIt.map((o, i) => (
+      <div class={`travel-item rv rv-d${Math.min(i, 3)}`}>
+        <h3>{o.href ? <a href={o.href} style="color:inherit">{o.title}</a> : o.title}{o.tag && <span class="tag">{o.tag}</span>}</h3>
+        <p>{o.text}</p>
+      </div>
+    ))}
+  </div>
+  <p class="anything rv"><strong>Desiderate qualcos’altro?</strong> Chiedete. Una cena di compleanno, una notte a Zanzibar lungo la strada, un percorso diverso, un soggiorno più lungo: lo organizziamo noi. Diteci senza timore esattamente cosa volete e come volete viaggiare.</p>
+</div>

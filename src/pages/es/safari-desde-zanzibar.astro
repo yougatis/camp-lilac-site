@@ -7,7 +7,7 @@ import Photo from '../../components/Photo.astro';
 import { safariBySlug } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { tSafari, es, EN, replyTime, offerMonth, wildAltOf } from '../../data/i18n-es';
+import { tSafari, es, replyTime, offerMonth, wildAltOf } from '../../data/i18n-es';
 
 // Wildlife grid written inline (the Wildlife component has English captions baked in); alt texts from i18n-es.ts.
 const wild = ['elephants-walk', 'giraffes-dusk', 'lions-tree', 'zebras-hills', 'hippo-calf', 'buffalo-herd'].map((k) => ({ k, alt: wildAltOf(k) }));

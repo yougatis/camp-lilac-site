@@ -25,7 +25,7 @@ Un tren de la mañana le lleva a Morogoro en hora y media aproximadamente. Sume 
 
 Nuestro conductor le espera en el andén con un cartel de Camp Lilac. La carretera va hacia el oeste atravesando la ciudad de Morogoro, pasa junto a los montes Uluguru y entra en la sabana de Mikumi. El último tramo cruza el propio parque nacional, así que tenga la cámara a mano: jirafas y babuinos junto a la carretera son habituales.
 
-El traslado está incluido en algunas de nuestras ofertas por reserva directa (las vigentes están en la [página de ofertas](/offers), en inglés); si no, cobramos una tarifa fija: pregúntela al reservar.
+El traslado está incluido en algunas de nuestras ofertas por reserva directa (las vigentes están en la [página de ofertas](/es/ofertas)); si no, cobramos una tarifa fija: pregúntela al reservar.
 
 ## 4. ¿Y la estación de Kilosa?
 
@@ -43,7 +43,7 @@ Es el [safari en Mikumi de 2 días](/es/safaris-mikumi/2-day-mikumi-safari) de n
 ## Cuánto cuesta
 
 - Billete SGR Dar es Salaam–Morogoro: unos miles de chelines en clase económica, más en business (los precios cambian: consulte la aplicación de TRC).
-- Traslado Morogoro–campamento: una tarifa fija, o incluido en algunas ofertas por reserva directa: vea las [ofertas](/offers) (en inglés).
+- Traslado Morogoro–campamento: una tarifa fija, o incluido en algunas ofertas por reserva directa: vea las [ofertas](/es/ofertas).
 - Entrada al parque de Mikumi: US$30 + 18 % de IVA por adulto cada 24 horas, incluida en todos nuestros paquetes de safari.
 - Alojamiento: desde US$140 por noche en una tienda de lujo, con desayuno y cena incluidos: vea las [tiendas de lujo y cabañas](/es/tiendas-y-cabanas).
 - Presupuestos completos, de la excursión de un día al viaje desde Zanzíbar: [cuánto cuesta un safari en Mikumi](/es/blog/cuanto-cuesta-un-safari-en-mikumi).

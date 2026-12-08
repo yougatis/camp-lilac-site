@@ -95,6 +95,6 @@ Budget B plus die Schnellfähre hin und zurück (US$70–140). **Insgesamt: etwa
 - **Bleiben Sie drei Tage statt zwei.** Der dritte Tag bringt die meisten Tiere für das wenigste Geld.
 - **Kommen Sie in der grünen Saison.** Von November bis Februar sind die Pisten ruhiger, der Himmel ist dramatisch und die Parkgebühren sind gleich; die Preise außerhalb des Parks sind niedriger.
 - **Übernachten Sie außerhalb des Parks.** So sparen Sie die Konzessionsgebühr und den Eintritt an Tagen ohne Pirschfahrt, und Sie können spät mit dem Zug ankommen.
-- **Buchen Sie direkt.** Im Camp Lilac enthält eine Direktbuchung Frühstück und Abendessen, und Sie bekommen von uns einen Gesamtpreis für Aufenthalt, Safari und Anreise. Aktuelle Angebote finden Sie auf der [Angebotsseite](/offers) (auf Englisch).
+- **Buchen Sie direkt.** Im Camp Lilac enthält eine Direktbuchung Frühstück und Abendessen, und Sie bekommen von uns einen Gesamtpreis für Aufenthalt, Safari und Anreise. Aktuelle Angebote finden Sie auf der [Angebotsseite](/de/angebote).
 
 Fragen zu einer bestimmten Reise? [Schreiben Sie uns auf WhatsApp](https://wa.me/255740036915) mit Ihren Reisedaten und Ihrer Gruppe, und wir schicken Ihnen einen genauen Betrag; die Anfrage kostet nichts.

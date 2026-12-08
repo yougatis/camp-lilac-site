@@ -1,0 +1,45 @@
+---
+// The privacy page in every language (English: src/pages/privacy.astro; translations: /it/privacy, /fr/confidentialite, …).
+// Each language passes its words in `t`. Paragraphs are HTML (for the email and ad-settings links); the paragraph
+// '[reset]' is where the "change my cookie choice" button goes. Translations add `note`, a line that points to the
+// English version, which applies if the two ever differ.
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../data/i18n';
+
+export interface PrivacyText {
+  lang: Lang;
+  title: string;
+  description: string;
+  home: { name: string; href: string };
+  crumb: { name: string; href: string };
+  h1: string;
+  lead: string;
+  sections: { h: string; ps: string[] }[];
+  reset: string;
+  note?: string;
+}
+interface Props { t: PrivacyText }
+const { t } = Astro.props;
+---
+<Base title={t.title} description={t.description} breadcrumbs={[t.crumb]} lang={t.lang}>
+  <div class="wrap page-head">
+    <p class="crumbs"><a href={t.home.href}>{t.home.name}</a> / {t.crumb.name}</p>
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+  <div class="wrap prose" style="max-width:760px;padding-bottom:var(--section)">
+    {t.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.ps.map((p) => (p === '[reset]' ? <p><button type="button" class="btn" id="cl-reset">{t.reset}</button></p> : <p set:html={p} />))}
+      </>
+    ))}
+    {t.note && <p class="meta" set:html={t.note} />}
+  </div>
+  <script is:inline>
+    document.getElementById('cl-reset').addEventListener('click', function () {
+      try { localStorage.removeItem('cl-consent'); } catch (e) {}
+      location.reload();
+    });
+  </script>
+</Base>

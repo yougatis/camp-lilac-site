@@ -8,7 +8,7 @@ import { rooms } from '../../data/rooms';
 import { safaris, safariBySlug } from '../../data/safaris';
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
-import { L, EN, replyHours, roomRu, safariRu } from '../../data/i18n-ru';
+import { L, replyHours, roomRu, safariRu } from '../../data/i18n-ru';
 
 const minOf = (list: (number | null)[]) => Math.min(...list.map((p) => p ?? Infinity));
 const minTent = minOf(rooms.filter((r) => r.tier === 'tent').map((r) => r.price));

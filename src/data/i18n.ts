@@ -1,6 +1,6 @@
 // Languages of the website and the URL of every translated page.
 // The layout (Base.astro) uses this for the language switcher, the hreflang tags and the translated nav/footer.
-// English-only pages (offers, privacy, untranslated blog posts…) have no entry: switching language there goes to that language's home page.
+// English-only pages (untranslated blog posts, the payment pages…) have no entry: switching language there goes to that language's home page.
 
 export const langs = ['en', 'it', 'fr', 'de', 'es', 'ru'] as const;
 export type Lang = (typeof langs)[number];
@@ -25,6 +25,9 @@ const pages: Record<Lang, string>[] = [
   { en: '/luxury-safari', it: '/it/safari-di-lusso', fr: '/fr/safari-de-luxe', de: '/de/luxus-safari', es: '/es/safari-de-lujo', ru: '/ru/safari-lyuks' },
   { en: '/mikumi-national-park', it: '/it/parco-nazionale-mikumi', fr: '/fr/parc-national-mikumi', de: '/de/mikumi-nationalpark', es: '/es/parque-nacional-mikumi', ru: '/ru/nacionalnyj-park-mikumi' },
   { en: '/where-to-stay-in-mikumi', it: '/it/dove-dormire-a-mikumi', fr: '/fr/ou-dormir-a-mikumi', de: '/de/unterkuenfte-in-mikumi', es: '/es/donde-dormir-en-mikumi', ru: '/ru/gde-ostanovitsya-v-mikumi' },
+  // The deals page: dated safari deals while they run, the "book direct" benefits otherwise (src/components/OffersPage.astro).
+  { en: '/offers', it: '/it/offerte', fr: '/fr/offres', de: '/de/angebote', es: '/es/ofertas', ru: '/ru/predlozheniya' },
+  { en: '/privacy', it: '/it/privacy', fr: '/fr/confidentialite', de: '/de/datenschutz', es: '/es/privacidad', ru: '/ru/konfidencialnost' },
   // Blog: the list and every translated post (src/content/blog/<lang>/<slug>.md). An English post without a row stays English-only.
   { en: '/blog', it: '/it/blog', fr: '/fr/blog', de: '/de/blog', es: '/es/blog', ru: '/ru/blog' },
   { en: '/blog/best-time-to-visit-mikumi', it: '/it/blog/periodo-migliore-per-visitare-mikumi', fr: '/fr/blog/meilleure-periode-pour-visiter-mikumi', de: '/de/blog/beste-reisezeit-fuer-mikumi', es: '/es/blog/mejor-epoca-para-visitar-mikumi', ru: '/ru/blog/luchshee-vremya-dlya-poezdki-v-mikumi' },
@@ -87,7 +90,7 @@ export const ui: Record<Lang, {
   nav: { stay: string; safaris: string; rates: string; mikumi: string; gettingHere: string; contact: string };
   cta: string; reviews: string; skip: string; menu: string; whatsappAria: string; language: string;
   footerTagline: string; footerStay: string; footerMikumi: string; footerContact: string; footerReviews: string; footerLangs: string;
-  links: { rooms: string; rates: string; restaurant: string; about: string; book: string; faq: string; safaris: string; fromDar: string; fromZanzibar: string; park: string; whereToStay: string; gettingHere: string; blog: string; offers: string };
+  links: { rooms: string; rates: string; restaurant: string; about: string; book: string; faq: string; safaris: string; fromDar: string; fromZanzibar: string; park: string; whereToStay: string; gettingHere: string; blog: string; offers: string; direct: string };
   checkIn: string; checkOut: string; englishOnly: string;
 }> = {
   en: {
@@ -95,7 +98,7 @@ export const ui: Record<Lang, {
     cta: 'Plan my stay', reviews: 'reviews', skip: 'Skip to content', menu: 'Menu', whatsappAria: 'WhatsApp us', language: 'Language',
     footerTagline: 'Luxury tented safari camp just outside Mikumi National Park, Morogoro Region, Tanzania.',
     footerStay: 'Stay', footerMikumi: 'Mikumi', footerContact: 'Contact', footerReviews: 'Reviews', footerLangs: 'Languages',
-    links: { rooms: 'Tents & cabins', rates: 'Rates', restaurant: 'Restaurant & bar', about: 'About the camp', book: 'Check availability', faq: 'Questions', safaris: 'Safari packages', fromDar: 'Safari from Dar es Salaam', fromZanzibar: 'Safari from Zanzibar', park: 'Mikumi National Park guide', whereToStay: 'Where to stay in Mikumi', gettingHere: 'Getting here', blog: 'Blog', offers: 'Safari deals' },
+    links: { rooms: 'Tents & cabins', rates: 'Rates', restaurant: 'Restaurant & bar', about: 'About the camp', book: 'Check availability', faq: 'Questions', safaris: 'Safari packages', fromDar: 'Safari from Dar es Salaam', fromZanzibar: 'Safari from Zanzibar', park: 'Mikumi National Park guide', whereToStay: 'Where to stay in Mikumi', gettingHere: 'Getting here', blog: 'Blog', offers: 'Safari deals', direct: 'Book direct benefits' },
     checkIn: 'Check-in', checkOut: 'Check-out', englishOnly: '',
   },
   it: {
@@ -103,7 +106,7 @@ export const ui: Record<Lang, {
     cta: 'Prenota', reviews: 'recensioni', skip: 'Vai al contenuto', menu: 'Menu', whatsappAria: 'Scriveteci su WhatsApp', language: 'Lingua',
     footerTagline: 'Campo tendato di lusso appena fuori dal Parco Nazionale di Mikumi, regione di Morogoro, Tanzania.',
     footerStay: 'Soggiorno', footerMikumi: 'Mikumi', footerContact: 'Contatti', footerReviews: 'Recensioni', footerLangs: 'Lingue',
-    links: { rooms: 'Tende di lusso e cabin', rates: 'Prezzi', restaurant: 'Ristorante e bar', about: 'Chi siamo', book: 'Verifica disponibilità', faq: 'Domande frequenti', safaris: 'Pacchetti safari', fromDar: 'Safari da Dar es Salaam', fromZanzibar: 'Safari da Zanzibar', park: 'Guida al parco', whereToStay: 'Dove dormire a Mikumi', gettingHere: 'Come arrivare', blog: 'Blog', offers: 'Offerte safari' },
+    links: { rooms: 'Tende di lusso e cabin', rates: 'Prezzi', restaurant: 'Ristorante e bar', about: 'Chi siamo', book: 'Verifica disponibilità', faq: 'Domande frequenti', safaris: 'Pacchetti safari', fromDar: 'Safari da Dar es Salaam', fromZanzibar: 'Safari da Zanzibar', park: 'Guida al parco', whereToStay: 'Dove dormire a Mikumi', gettingHere: 'Come arrivare', blog: 'Blog', offers: 'Offerte safari', direct: 'Vantaggi della prenotazione diretta' },
     checkIn: 'Check-in', checkOut: 'Check-out', englishOnly: 'Questa pagina è disponibile solo in inglese.',
   },
   fr: {
@@ -111,7 +114,7 @@ export const ui: Record<Lang, {
     cta: 'Réserver', reviews: 'avis', skip: 'Aller au contenu', menu: 'Menu', whatsappAria: 'Écrivez-nous sur WhatsApp', language: 'Langue',
     footerTagline: 'Camp de tentes de luxe juste à l’extérieur du parc national de Mikumi, région de Morogoro, Tanzanie.',
     footerStay: 'Séjourner', footerMikumi: 'Mikumi', footerContact: 'Contact', footerReviews: 'Avis', footerLangs: 'Langues',
-    links: { rooms: 'Tentes de luxe et cabines', rates: 'Tarifs', restaurant: 'Restaurant et bar', about: 'Le camp', book: 'Disponibilités', faq: 'Questions fréquentes', safaris: 'Formules safari', fromDar: 'Safari depuis Dar es Salaam', fromZanzibar: 'Safari depuis Zanzibar', park: 'Guide du parc', whereToStay: 'Où dormir à Mikumi', gettingHere: 'Comment venir', blog: 'Blog', offers: 'Offres safari' },
+    links: { rooms: 'Tentes de luxe et cabines', rates: 'Tarifs', restaurant: 'Restaurant et bar', about: 'Le camp', book: 'Disponibilités', faq: 'Questions fréquentes', safaris: 'Formules safari', fromDar: 'Safari depuis Dar es Salaam', fromZanzibar: 'Safari depuis Zanzibar', park: 'Guide du parc', whereToStay: 'Où dormir à Mikumi', gettingHere: 'Comment venir', blog: 'Blog', offers: 'Offres safari', direct: 'Avantages de la réservation directe' },
     checkIn: 'Arrivée', checkOut: 'Départ', englishOnly: 'Cette page n’existe qu’en anglais.',
   },
   de: {
@@ -119,7 +122,7 @@ export const ui: Record<Lang, {
     cta: 'Anfragen', reviews: 'Bewertungen', skip: 'Zum Inhalt', menu: 'Menü', whatsappAria: 'Schreiben Sie uns auf WhatsApp', language: 'Sprache',
     footerTagline: 'Luxus-Zeltcamp knapp außerhalb des Mikumi-Nationalparks, Region Morogoro, Tansania.',
     footerStay: 'Unterkunft', footerMikumi: 'Mikumi', footerContact: 'Kontakt', footerReviews: 'Bewertungen', footerLangs: 'Sprachen',
-    links: { rooms: 'Luxuszelte und Cabins', rates: 'Preise', restaurant: 'Restaurant und Bar', about: 'Über uns', book: 'Verfügbarkeit anfragen', faq: 'Häufige Fragen', safaris: 'Safari-Pakete', fromDar: 'Safari ab Dar es Salaam', fromZanzibar: 'Safari von Sansibar', park: 'Parkführer', whereToStay: 'Unterkünfte in Mikumi', gettingHere: 'Anreise', blog: 'Blog', offers: 'Safari-Angebote' },
+    links: { rooms: 'Luxuszelte und Cabins', rates: 'Preise', restaurant: 'Restaurant und Bar', about: 'Über uns', book: 'Verfügbarkeit anfragen', faq: 'Häufige Fragen', safaris: 'Safari-Pakete', fromDar: 'Safari ab Dar es Salaam', fromZanzibar: 'Safari von Sansibar', park: 'Parkführer', whereToStay: 'Unterkünfte in Mikumi', gettingHere: 'Anreise', blog: 'Blog', offers: 'Safari-Angebote', direct: 'Vorteile der Direktbuchung' },
     checkIn: 'Check-in', checkOut: 'Check-out', englishOnly: 'Diese Seite gibt es nur auf Englisch.',
   },
   es: {
@@ -127,7 +130,7 @@ export const ui: Record<Lang, {
     cta: 'Reservar', reviews: 'opiniones', skip: 'Ir al contenido', menu: 'Menú', whatsappAria: 'Escríbanos por WhatsApp', language: 'Idioma',
     footerTagline: 'Campamento de tiendas de lujo justo fuera del Parque Nacional de Mikumi, región de Morogoro, Tanzania.',
     footerStay: 'Alojamiento', footerMikumi: 'Mikumi', footerContact: 'Contacto', footerReviews: 'Opiniones', footerLangs: 'Idiomas',
-    links: { rooms: 'Tiendas de lujo y cabañas', rates: 'Precios', restaurant: 'Restaurante y bar', about: 'Sobre nosotros', book: 'Consultar disponibilidad', faq: 'Preguntas frecuentes', safaris: 'Paquetes de safari', fromDar: 'Safari desde Dar es Salaam', fromZanzibar: 'Safari desde Zanzíbar', park: 'Guía del parque', whereToStay: 'Dónde dormir en Mikumi', gettingHere: 'Cómo llegar', blog: 'Blog', offers: 'Ofertas de safari' },
+    links: { rooms: 'Tiendas de lujo y cabañas', rates: 'Precios', restaurant: 'Restaurante y bar', about: 'Sobre nosotros', book: 'Consultar disponibilidad', faq: 'Preguntas frecuentes', safaris: 'Paquetes de safari', fromDar: 'Safari desde Dar es Salaam', fromZanzibar: 'Safari desde Zanzíbar', park: 'Guía del parque', whereToStay: 'Dónde dormir en Mikumi', gettingHere: 'Cómo llegar', blog: 'Blog', offers: 'Ofertas de safari', direct: 'Ventajas de reservar directamente' },
     checkIn: 'Entrada', checkOut: 'Salida', englishOnly: 'Esta página solo está disponible en inglés.',
   },
   ru: {
@@ -135,7 +138,7 @@ export const ui: Record<Lang, {
     cta: 'Забронировать', reviews: 'отзыва', skip: 'Перейти к содержанию', menu: 'Меню', whatsappAria: 'Написать нам в WhatsApp', language: 'Язык',
     footerTagline: 'Палаточный сафари-лагерь класса люкс у границы национального парка Микуми, регион Морогоро, Танзания.',
     footerStay: 'Проживание', footerMikumi: 'Микуми', footerContact: 'Контакты', footerReviews: 'Отзывы', footerLangs: 'Языки',
-    links: { rooms: 'Палатки люкс и домики', rates: 'Цены', restaurant: 'Ресторан и бар', about: 'О лагере', book: 'Узнать о наличии мест', faq: 'Вопросы и ответы', safaris: 'Сафари-программы', fromDar: 'Сафари из Дар-эс-Салама', fromZanzibar: 'Сафари с Занзибара', park: 'Путеводитель по парку', whereToStay: 'Где остановиться в Микуми', gettingHere: 'Как добраться', blog: 'Блог', offers: 'Предложения' },
+    links: { rooms: 'Палатки люкс и домики', rates: 'Цены', restaurant: 'Ресторан и бар', about: 'О лагере', book: 'Узнать о наличии мест', faq: 'Вопросы и ответы', safaris: 'Сафари-программы', fromDar: 'Сафари из Дар-эс-Салама', fromZanzibar: 'Сафари с Занзибара', park: 'Путеводитель по парку', whereToStay: 'Где остановиться в Микуми', gettingHere: 'Как добраться', blog: 'Блог', offers: 'Предложения на сафари', direct: 'Преимущества прямого бронирования' },
     checkIn: 'Заезд', checkOut: 'Выезд', englishOnly: 'Эта страница доступна только на английском языке.',
   },
 };
