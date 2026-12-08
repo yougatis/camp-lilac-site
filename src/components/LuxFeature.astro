@@ -1,0 +1,20 @@
+---
+// Featured block for the 3-Day Mikumi Luxury Safari at the top of the safaris page, in every language.
+interface Props { href: string; tag: string; name: string; text: string; price: string }
+const { href, tag, name, text, price } = Astro.props;
+---
+<a class="lux-feature rv" href={href}>
+  <span class="lux-feature-tag">{tag}</span>
+  <span class="lux-feature-name">{name}</span>
+  <span class="lux-feature-text">{text}</span>
+  <span class="lux-feature-price">{price}</span>
+</a>
+
+<style>
+  .lux-feature { display: block; color: inherit; border: 1px solid rgba(16, 38, 58, 0.18); border-left: 4px solid var(--lilac); background: rgba(179, 157, 219, 0.12); padding: 28px 32px; margin-bottom: 64px; }
+  .lux-feature span { display: block; }
+  .lux-feature-tag { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--lilac-deep); font-weight: 600; margin-bottom: 8px; }
+  .lux-feature-name { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; margin-bottom: 10px; }
+  .lux-feature-text { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
+  .lux-feature-price { font-weight: 500; border-bottom: 1px solid var(--lilac-deep); display: inline-block !important; }
+</style>

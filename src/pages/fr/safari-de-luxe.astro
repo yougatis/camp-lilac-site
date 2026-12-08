@@ -1,0 +1,240 @@
+---
+// French version of /luxury-safari (3-Day Mikumi Luxury Safari). Layout and photos: src/components/LuxurySafari.astro.
+// Hand-written; ask a French speaker to read it once before promoting it.
+import LuxurySafari from '../../components/LuxurySafari.astro';
+import { LX_PRICE as PRICE, LX_SLUG as SLUG, type LxText } from '../../data/luxury-safari';
+import { lf, frReply } from '../../data/i18n-fr';
+import { site } from '../../data/site';
+
+const name = 'Safari de luxe à Mikumi, 3 jours';
+const path = lf('/luxury-safari');
+const reply = frReply(site.replyTime);
+
+const t: LxText = {
+  lang: 'fr',
+  path,
+  title: 'Safari de luxe à Mikumi, 3 jours tout compris | Camp Lilac',
+  description:
+    'Trois jours, deux nuits, US$790 par personne tout compris : train, voiture privée, votre 4×4 et votre guide, un déjeuner à une table sous un arbre dans le parc et toutes les boissons au camp.',
+  name,
+  crumbs: [{ name: 'Safaris', href: lf('/safaris') }, { name, href: path }],
+  bookHref: `${lf('/book')}?safari=${SLUG}&adults=2`,
+  waText: 'Bonjour Camp Lilac, le safari de luxe de 3 jours à Mikumi m’intéresse. Mes dates : ',
+  heroAlt: 'Des éléphants paissent dans la plaine ouverte au pied des montagnes',
+  kicker: 'Parc national de Mikumi · Tanzanie',
+  h1: ['Trois jours en pleine nature,', 'dans les règles de l’art'],
+  heroSub: 'Le safari de luxe de 3 jours à Mikumi. Votre guide, votre 4×4, un déjeuner à une table sous un arbre, et chaque détail pris en charge.',
+  requestDates: 'Demandez vos dates',
+  heroPrice: 'par personne · tout compris',
+  minTwo: 'Minimum deux personnes',
+  openKicker: 'Un safari unique dans une vie',
+  statement:
+    'Certains voyages ne se font qu’une fois. À celui-ci, il devrait être facile de dire oui. Un train le matin, une voiture privée, et dès l’après-midi vous regardez les éléphants traverser la plaine, un verre bien frais à la main, <em>sans plus rien à organiser</em>.',
+  glance: [
+    { k: 'Durée', v: '3 jours, 2 nuits' },
+    { k: 'En safari', v: 'Votre 4×4 et votre guide' },
+    { k: 'Depuis Dar es Salaam', v: '3 h 30, de porte à porte' },
+    { k: 'Prix', v: `US$${PRICE} par personne, à partir de deux` },
+  ],
+  daysKicker: 'Vos trois jours',
+  daysH2: 'Sans hâte, en privé, <em>et à votre rythme</em>',
+  daysLede: 'Voici comment les journées se déroulent en général. Rien n’est figé : dites-nous comment vous aimez voyager et nous adaptons le programme.',
+  dayWord: 'Jour',
+  days: [
+    {
+      title: 'L’arrivée, et tout de suite la nature',
+      alt: 'Un véhicule de safari de Camp Lilac au milieu des zèbres dans le parc national de Mikumi',
+      moments: [
+        { t: 'Matin', d: 'Votre chauffeur vous attend à la gare de Morogoro avec une serviette rafraîchissante. Dans la voiture : boissons fraîches, café chaud et de quoi grignoter. Deux heures tranquilles plus tard, vous êtes à Mikumi.' },
+        { t: 'Midi', d: 'Ce moment-là, nous l’organisons selon vous. Si vous arrivez tôt, votre premier déjeuner est un pique-nique dans le parc. Ou passez d’abord au camp : une chanson de bienvenue, un mimosa bien frais, le temps de vous changer, et un déjeuner face aux monts Mikumi.' },
+        { t: 'Après-midi', d: 'Votre premier game drive, dans le meilleur véhicule de safari de Mikumi, rien que pour vous. Des éléphants dans la plaine inondable, des girafes dans les acacias, une boisson fraîche à la main.' },
+        { t: 'Soir', d: 'Dîner au camp, un verre de vin et le calme de la brousse. Pas de route, pas de ville, seulement les bruits de la nuit.' },
+      ],
+    },
+    {
+      title: 'Une journée entière à Mikumi',
+      alt: 'Des lions endormis à l’ombre d’un arbre dans le parc national de Mikumi',
+      moments: [
+        { t: 'Tôt', d: 'Le café ou le thé vous est apporté dans votre chambre, ou vous le prenez au restaurant pendant que la lumière se lève sur les monts Mikumi. Puis le petit-déjeuner.' },
+        { t: 'Matin', d: 'Direction la plaine du Mkata avec votre guide. Restez une heure avec les lions si vous le souhaitez. Quand une observation devient trop fréquentée, votre guide vous en trouve une plus calme.' },
+        { t: 'Midi', d: 'Une table vous attend sous un arbre, dans l’un des coins les plus beaux et les plus calmes du parc. Une nappe, de vraies assiettes et de vrais verres, et un déjeuner préparé par notre chef.' },
+        { t: 'Après-midi', d: 'Encore du parc, ou la visite d’un village massaï si vous le souhaitez. Elle est incluse, et c’est vous qui choisissez.' },
+        { t: 'Soir', d: 'Une serviette rafraîchissante et un verre dès que vous descendez du véhicule. Si vous le souhaitez, votre table est dressée près du feu.' },
+      ],
+    },
+    {
+      title: 'Une matinée tranquille, puis le retour',
+      alt: 'Vue du matin sur la brousse et les monts Mikumi depuis une terrasse de Camp Lilac',
+      moments: [
+        { t: 'Matin', d: 'Pas de réveil. Le café où vous le voulez, et un petit-déjeuner sans hâte.' },
+        { t: 'Ensuite', d: 'Votre voiture privée vous ramène à la gare de Morogoro, avec boissons et en-cas pour la route. Vos billets de train sont déjà réservés.' },
+      ],
+    },
+  ],
+  driveKicker: 'Votre véhicule et votre guide',
+  driveH2: 'La meilleure place de Mikumi, <em>et le guide qui va avec</em>',
+  driveLede: 'Un safari ne vaut que par le véhicule dans lequel vous êtes assis et la personne qui le conduit. C’est là que se joue l’essentiel de la différence, et c’est pourquoi ce safari coûte plus cher qu’un safari classique.',
+  vehicle: {
+    k: 'Le véhicule',
+    h: 'Le meilleur véhicule de safari de Mikumi',
+    p: [
+      'Beaucoup de véhicules de safari à Mikumi sont rudimentaires. Pas le vôtre. Pour ce safari, nous prenons notre meilleur véhicule : un vrai 4×4 à toit ouvrant, propre, confortable et bien entretenu, avec de la place pour se tenir debout, une vue dégagée depuis chaque siège et des boissons fraîches à portée de main.',
+      'Il est à vous seuls pendant les deux jours. Personne d’autre à bord, et personne d’autre ne décide où il va.',
+    ],
+  },
+  guide: {
+    k: 'Le guide',
+    h: 'Nos guides les plus expérimentés',
+    p: [
+      'Les guides qui mènent ce safari sont nos meilleurs. Ils connaissent Mikumi de près : où les lions se reposent à la chaleur, quelle piste les éléphants prennent pour aller boire, et quand attendre en silence plutôt que de repartir.',
+      'Ils vous expliquent ce que vous voyez, répondent à toutes vos questions et règlent le rythme de la journée selon vos envies.',
+    ],
+  },
+  careKicker: 'Notre façon de faire',
+  careH2: 'Choyés, <em>dès la première minute</em>',
+  careAria: 'Comment nous prenons soin de vous',
+  care: [
+    { t: 'Une voiture qui vous attend, une serviette fraîche à la main', d: 'Personne ne cherche de taxi. Votre chauffeur vous accueille à l’arrivée, et les boissons sont déjà fraîches.' },
+    { t: 'Un accueil en chanson', d: 'L’équipe vous accueille au camp avec une chanson et un mimosa bien frais, ou un jus frais si vous préférez.' },
+    { t: 'Le meilleur véhicule, rien que pour vous', d: 'Notre meilleur véhicule de safari et l’un de nos meilleurs guides. Pas d’inconnus, pas d’itinéraire imposé, pas de précipitation.' },
+    { t: 'Un déjeuner à une table sous un arbre', d: 'Pas une boîte repas sur les genoux. Une table dressée, au milieu du parc.' },
+    { t: 'Toutes les boissons comprises', d: 'Au camp, tout le bar est à vous : café, boissons fraîches, bière, vin et plus encore. Dans le véhicule, boissons fraîches, bière et vin. Rien à signer.' },
+    { t: 'Un dîner au coin du feu', d: 'Le soir de votre choix, nous dressons votre table à côté du foyer.' },
+    { t: 'Le café où vous le voulez', d: 'Apporté dans votre chambre le matin, ou prêt au restaurant.' },
+    { t: 'Un programme pensé pour vous', d: 'Votre heure d’arrivée, votre rythme, votre occasion. Dites-le-nous, et nous organisons les journées en conséquence.' },
+  ],
+  people:
+    'Notre chef a passé 15 ans dans les cuisines des lodges du Serengeti, et notre directeur de camp 10 ans dans les hôtels du Serengeti. Ils mènent ces trois jours comme ils l’ont appris là-bas.',
+  bandAlt: 'Le restaurant ouvert de Camp Lilac au crépuscule, sous un ciel rose au-dessus des monts Mikumi',
+  band: 'Le soir, votre table fait face <em>aux monts Mikumi</em>.',
+  bandCap: 'Le restaurant de Camp Lilac',
+  stayKicker: 'Où vous dormez',
+  stayH2: 'Deux nuits face <em>aux monts Mikumi</em>',
+  stayLede:
+    'Vous logez dans la Mountain View Cabin ou dans une Luxury Mountain View Tent, les deux meilleurs hébergements du camp. Parquet, lit king size ou deux lits simples, salle de bain privée, climatisation, et une terrasse où l’on n’entend que la brousse. Le camp se trouve juste à l’extérieur du parc, à deux kilomètres de la route principale, et il est merveilleusement calme.',
+  galleryAria: 'Photos de la Mountain View Cabin et de la Luxury Mountain View Tent',
+  stay: [
+    { alt: 'La baignoire îlot de la Mountain View Cabin de Camp Lilac, avec les monts Mikumi par la fenêtre', cap: 'Mountain View Cabin : la baignoire près de la fenêtre' },
+    { alt: 'Lit king size dans une Luxury Mountain View Tent de Camp Lilac, ouverte sur sa terrasse en bois', cap: 'Luxury Mountain View Tent' },
+    { alt: 'La chambre de la Mountain View Cabin de Camp Lilac, avec des fenêtres sur deux côtés', cap: 'Mountain View Cabin : la chambre' },
+    { alt: 'Fauteuil et terrasse d’une Luxury Mountain View Tent de Camp Lilac dans la lumière du soir', cap: 'Lumière du soir dans la tente de luxe' },
+    { alt: 'La longue terrasse en bois de la Mountain View Cabin, avec vue sur la plaine jusqu’aux monts Mikumi', cap: 'Votre terrasse privée' },
+    { alt: 'Salle de bain privée avec miroir rond et vasque en pierre dans une Luxury Mountain View Tent', cap: 'Une salle de bain privée dans chaque hébergement' },
+  ],
+  inclKicker: 'Un seul prix',
+  priceSub: 'par personne · trois jours · tout compris',
+  priceMin: 'Pour deux personnes ou plus voyageant ensemble. Vous voyagez seul ? Demandez-nous le prix pour une personne.',
+  promise: 'Du billet de train au dernier verre de vin, tout est compris. Il n’y a rien à payer au camp.',
+  included: [
+    {
+      h: 'Le trajet',
+      items: [
+        'Billets de train SGR entre Dar es Salaam et Morogoro, réservés pour vous',
+        'Billets de ferry entre Zanzibar et Dar es Salaam, si vous partez de Zanzibar',
+        'Une voiture privée depuis Dar es Salaam à la place du train, si vous préférez',
+        'Votre chauffeur qui vous attend à la gare de Morogoro',
+        'Voiture privée de la gare jusqu’à Mikumi',
+        'Transfert privé retour à la gare le jour 3',
+        'Une serviette rafraîchissante à l’arrivée',
+        'Boissons fraîches, café chaud et en-cas dans la voiture, à l’aller et au retour',
+      ],
+    },
+    {
+      h: 'En safari',
+      items: [
+        'Notre meilleur 4×4 de safari à toit ouvrant, privé, pour votre groupe uniquement',
+        'L’un de nos guides les plus expérimentés, anglophone, avec vous pendant les deux jours',
+        'Game drive l’après-midi du jour 1',
+        'Game drive toute la journée le jour 2',
+        'Droits d’entrée du parc national de Mikumi pour les deux jours de safari',
+        'Droits du parc pour le véhicule et le guide',
+        'Boissons fraîches, bière et vin dans le véhicule',
+        'Café, fruits et en-cas à chaque sortie',
+        'Jumelles à bord',
+        'La visite d’un village massaï le jour 2, si vous le souhaitez',
+      ],
+    },
+    {
+      h: 'Au camp',
+      items: [
+        'Deux nuits dans la Mountain View Cabin ou une Luxury Mountain View Tent',
+        'Lit king size, ou deux lits simples',
+        'Salle de bain privée',
+        'Climatisation',
+        'Terrasse privée face aux monts Mikumi',
+        'Une chanson de bienvenue et un mimosa bien frais, ou un jus frais',
+        'Café ou thé apporté dans votre chambre chaque matin',
+        'Une serviette rafraîchissante et un verre après le game drive',
+        'Réception ouverte jour et nuit',
+        'Wi-Fi au restaurant',
+      ],
+    },
+    {
+      h: 'Repas et boissons',
+      items: [
+        'Le déjeuner du jour 1, en pique-nique dans le parc ou au camp',
+        'Le jour 2, un déjeuner du chef à une table dressée sous un arbre dans le parc',
+        'Le dîner des deux soirs',
+        'Un dîner au coin du feu, le soir de votre choix',
+        'Le petit-déjeuner des jours 2 et 3',
+        'Toutes les boissons au camp : boissons fraîches, bière, vin et le bar',
+        'Café, thé et eau potable toute la journée',
+        'Votre régime pris en compte par le chef : prévenez-nous à l’avance',
+        'Toutes les taxes',
+      ],
+    },
+  ],
+  exclH: 'Non compris',
+  excluded: [
+    'Les vols, si vous choisissez de venir en avion depuis Zanzibar : environ US$150 à 270 par personne et par trajet. C’est le seul transport qui n’est pas compris dans le prix.',
+    'Les pourboires pour votre guide et l’équipe du camp, si vous souhaitez en laisser.',
+    'L’assurance voyage, les frais de visa et les achats personnels.',
+  ],
+  note: `Demander ne coûte rien. Nous répondons ${reply}. Le prix de US$${PRICE} par personne s’applique à partir de deux personnes voyageant ensemble.`,
+  wayKicker: 'Comment venir',
+  wayH2: 'Le chemin le plus simple <em>vers un vrai safari</em>',
+  wayLede: 'Depuis Dar es Salaam, comptez trois heures et demie, et le train est compris dans le prix.',
+  steps: [
+    { t: 'Un train le matin depuis Dar es Salaam', d: 'Un train électrique moderne, 1 h 30 jusqu’à Morogoro. Nous réservons vos places et vous envoyons les billets.' },
+    { t: 'Une voiture privée jusqu’à Mikumi', d: 'Votre chauffeur vous attend sur le quai. Deux heures de route, avec boissons fraîches et café à bord.' },
+    { t: 'En safari le jour même', d: 'Pas de petit avion, pas de journée perdue sur la route. Vous êtes parmi les éléphants le jour même où vous quittez la ville.' },
+  ],
+  zanKicker: 'Depuis Zanzibar',
+  zanH3: 'Trois façons de passer de la plage <em>à la brousse</em>',
+  routes: [
+    { k: 'Le plus rapide', t: 'En avion depuis Zanzibar', d: 'Un vol court en petit avion, et nous vous attendons à l’atterrissage. Le tarif dépend de l’heure du vol.', p: 'Environ US$150 à 270 par personne et par trajet, en plus du forfait' },
+    { k: 'Compris', t: 'Le ferry, puis le train', d: 'Le ferry du matin jusqu’à Dar es Salaam, puis le train électrique jusqu’à Morogoro, où votre voiture privée vous attend.', p: 'Les billets de ferry et de train sont compris dans le forfait' },
+    { k: 'Compris', t: 'Le ferry, puis une voiture privée', d: 'Le ferry jusqu’à Dar es Salaam, où une voiture privée vous prend en charge et vous conduit jusqu’à Mikumi.', p: 'Les billets de ferry et la voiture privée sont compris dans le forfait' },
+  ],
+  wayNote: 'Dites-nous où vous logez et nous organisons chaque étape, quelle que soit la formule choisie.',
+  guestsKicker: 'Les hôtes de Camp Lilac',
+  guestsH2: (score, count) => `${String(score).replace('.', ',')} sur 5, sur ${count} avis`,
+  reviewsNote: 'Avis cités dans leur version originale en anglais.',
+  readAll: 'Lisez tous les avis sur',
+  and: 'et',
+  faqKicker: 'Bon à savoir',
+  faqH2: 'Vos questions, <em>nos réponses</em>',
+  faqs: [
+    { q: 'Que verrons-nous ?', a: 'Mikumi est réputé pour ses éléphants, girafes, zèbres, buffles, hippopotames et lions, avec des impalas et des gnous dans les plaines ouvertes. Des léopards et des lycaons y vivent aussi, mais ils sont rares, alors nous ne les promettons jamais.' },
+    { q: 'Le prix est-il vraiment tout compris ?', a: `Oui. US$${PRICE} par personne, à partir de deux personnes, couvrent le train, le ferry depuis Zanzibar, les transferts, l’hébergement, tous les repas, toutes les boissons au camp, le véhicule privé avec son guide et tous les droits du parc. La courte liste de ce qui n’est pas compris figure plus haut.` },
+    { q: 'Nous séjournons à Zanzibar. Est-ce possible ?', a: 'Oui, et de trois façons. En avion depuis Zanzibar, pour environ US$150 à 270 par personne et par trajet en plus du forfait, selon l’heure du vol. En ferry jusqu’à Dar es Salaam, puis en train. Ou en ferry, puis en voiture privée depuis Dar es Salaam. Le ferry, le train et la voiture sont compris dans le prix du forfait ; seul l’avion est en supplément. Nous organisons la formule que vous choisissez.' },
+    { q: 'Quel hébergement aurons-nous ?', a: 'La Mountain View Cabin ou une Luxury Mountain View Tent, selon les disponibilités à vos dates. Les deux font face aux monts Mikumi et disposent d’une salle de bain privée, de la climatisation et d’une terrasse privée.' },
+    { q: 'Pouvons-nous modifier le programme ?', a: 'Oui. Les trois jours décrits sont un point de départ. Un départ plus tôt, une matinée plus lente, une surprise pour un anniversaire ou un voyage de noces : dites-le-nous et nous construisons les journées autour de vous.' },
+    { q: 'Quelle est la meilleure période ?', a: 'De juin à octobre, c’est la saison sèche : l’herbe est rase et les animaux se regroupent près de l’eau. De novembre à février, c’est plus vert et plus calme, avec les jeunes animaux. De mars à mai, ce sont les grandes pluies.' },
+    { q: 'Comment réserver, et pour les enfants ou une personne seule ?', a: `Envoyez-nous vos dates. Nous répondons ${reply} avec les disponibilités, et un acompte bloque votre hébergement. Le prix de US$${PRICE} nécessite au moins deux personnes voyageant ensemble. Pour une personne seule, le prix est différent : demandez-le-nous et nous vous l’envoyons. Il en va de même pour les enfants.` },
+  ],
+  closeAlt: 'Des girafes parmi les acacias au crépuscule',
+  closeKicker: 'Le safari de luxe de 3 jours à Mikumi',
+  closeH2: 'Donnez-nous vos dates. <em>Nous nous occupons du reste.</em>',
+  closeText: `US$${PRICE} par personne à partir de deux personnes, tout compris. Demander ne coûte rien, et nous répondons ${reply}.`,
+  askWa: 'Écrivez-nous sur WhatsApp',
+  barPer: 'par personne',
+  barName: 'Safari de luxe à Mikumi · 3 jours · ',
+  barRest: 'tout compris · min. 2 pers.',
+  barCta: 'Demander mes dates',
+  touristType: ['Safari animalier', 'Couples', 'Voyage de noces'],
+  unitText: 'par personne, minimum deux personnes, tout compris',
+};
+---
+
+<LuxurySafari {t} />

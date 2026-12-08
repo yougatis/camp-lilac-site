@@ -2,6 +2,7 @@
 // French version of /book. Same form, same field names, same honeypot, same API.
 // The request is read by the English-speaking team: room, safari, arrival and the deal title are sent in ENGLISH,
 // and the message is prefixed with "[French website] ". The WhatsApp fallback uses the English page's labels.
+import { LX_SLUG, LX_NAME_EN } from '../../data/luxury-safari';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_components/Crumbs.astro';
 import { rooms } from '../../data/rooms';
@@ -19,7 +20,7 @@ const thankYou = lf('/thank-you');
 
 // English labels (exactly as on the English form) for the team and the WhatsApp text.
 const roomEn: Record<string, string> = { '': 'Let us suggest', ...Object.fromEntries(rooms.map((r) => [r.slug, `${r.name}${r.price ? ` — from US$${r.price}/night` : ''}`])) };
-const safariEn: Record<string, string> = { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])) };
+const safariEn: Record<string, string> = { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])), [LX_SLUG]: LX_NAME_EN };
 const arrivals = [
   { en: 'From Dar es Salaam by SGR train (please collect me in Morogoro)', fr: 'Depuis Dar es Salaam en train SGR (merci de venir me chercher à Morogoro)' },
   { en: 'From Dar es Salaam by car (please arrange it)', fr: 'Depuis Dar es Salaam en voiture (merci de l’organiser)' },
@@ -83,6 +84,7 @@ const monthFr = OFFER_MONTH.replace('November', 'novembre');
         <select name="safari">
           <option value="none">Pas de safari, séjour seulement</option>
           {safaris.map((safari) => <option value={safari.slug}>{frSafari(safari).name}</option>)}
+          <option value={LX_SLUG}>Safari de luxe à Mikumi, 3 jours : US$790 par personne (minimum 2 personnes), tout compris</option>
           <option value="custom">Sur mesure — je le décris ci-dessous</option>
         </select>
       </label>

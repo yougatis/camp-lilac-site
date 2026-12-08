@@ -1,5 +1,6 @@
 ---
 // Italian version of /safaris. Hand-written; ask an Italian speaker to read it once before promoting it.
+import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_Crumbs.astro';
 import Wildlife from './_Wildlife.astro';
@@ -43,6 +44,7 @@ const schema = {
 
   <section class="section">
     <div class="wrap">
+      <LuxFeature href={L('/luxury-safari')} tag="Novità · tutto incluso" name="Safari di lusso a Mikumi, 3 giorni" text="Biglietti del treno, auto privata, la vostra guida e il vostro 4×4, pranzo a un tavolo sotto un albero nel parco, birra e vino, e due notti nella Mountain View Cabin o in una Luxury Mountain View Tent." price="US$790 a persona, minimo due persone · Scoprite il pacchetto" />
       <ul class="room-rows">
         {safaris.map((s) => (
           <li class="room-row">

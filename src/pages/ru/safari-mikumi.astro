@@ -1,5 +1,6 @@
 ---
 // Russian version of /safaris (safari packages overview). Hand-written; ask a Russian speaker to read it once before promoting it.
+import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Crumbs from './_parts/Crumbs.astro';
@@ -41,6 +42,7 @@ const schema = {
   <section class="section">
     <div class="wrap">
       <p class="meta"><a href="/safaris">Читать эту страницу на английском</a> · Другие страницы на русском: <a href={L('/safari-from-dar-es-salaam')}>Сафари из Дар-эс-Салама</a> · <a href={L('/safari-from-zanzibar')}>Сафари с Занзибара</a> · <a href={L('/rooms')}>Палатки люкс и домики</a> · <a href={L('/rates')}>Цены</a> · <a href={L('/getting-here')}>Как добраться</a></p>
+      <LuxFeature href={L('/luxury-safari')} tag="Новинка · всё включено" name="Сафари класса люкс в Микуми, 3 дня" text="Билеты на поезд, машина с водителем, свой гид и джип, обед за столом под деревом в парке, пиво и вино и две ночи в Mountain View Cabin или в палатке Luxury Mountain View Tent." price="US$790 с человека, минимум два человека · Подробнее о программе" />
       <ul class="room-rows">
         {safaris.map((s) => (
           <li class="room-row">

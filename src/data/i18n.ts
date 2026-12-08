@@ -22,6 +22,7 @@ const pages: Record<Lang, string>[] = [
   { en: '/about', it: '/it/chi-siamo', fr: '/fr/a-propos', de: '/de/ueber-uns', es: '/es/sobre-nosotros', ru: '/ru/o-nas' },
   { en: '/safari-from-zanzibar', it: '/it/safari-da-zanzibar', fr: '/fr/safari-depuis-zanzibar', de: '/de/safari-ab-sansibar', es: '/es/safari-desde-zanzibar', ru: '/ru/safari-s-zanzibara' },
   { en: '/safari-from-dar-es-salaam', it: '/it/safari-da-dar-es-salaam', fr: '/fr/safari-depuis-dar-es-salaam', de: '/de/safari-ab-dar-es-salaam', es: '/es/safari-desde-dar-es-salaam', ru: '/ru/safari-iz-dar-es-salama' },
+  { en: '/luxury-safari', it: '/it/safari-di-lusso', fr: '/fr/safari-de-luxe', de: '/de/luxus-safari', es: '/es/safari-de-lujo', ru: '/ru/safari-lyuks' },
 ];
 
 // Room and safari detail pages keep the English slug under the translated section path,

@@ -1,0 +1,111 @@
+// Facts shared by every language version of the 3-Day Mikumi Luxury Safari page.
+// The layout and styling live in src/components/LuxurySafari.astro; the words of each language live in the page files:
+// src/pages/luxury-safari.astro (English) and src/pages/{it,fr,de,es,ru}/… (see the luxury row in src/data/i18n.ts).
+// Package facts come from Gatis (3–4 Dec 2026). Price lowered from US$890 to US$790 on 4 Dec 2026.
+import type { Lang } from './i18n';
+
+export const LX_PRICE = 790;
+/** Value the booking forms send for this package. */
+export const LX_SLUG = '3-day-luxury-safari';
+/** English name the team sees in booking requests from every language. */
+export const LX_NAME_EN = '3-Day Mikumi Luxury Safari';
+/** Guest reviews quoted on the page (shown in their original English). */
+export const LX_REVIEW_PICKS = ['Nassima & Karim', 'Famille C.', 'Ursina'];
+
+/** Photos, in page order. Every photo exists as -800 / -1200 / -1600 (some -2000) .webp */
+export const lxPhotos = {
+  days: [
+    { img: '/images/wild/safari-hero', w: 1536, h: 1024 },
+    { img: '/images/wild/lions-tree', w: 1300, h: 866 },
+    { img: '/images/rooms/hero-deck', w: 1600, h: 900 },
+  ],
+  stay: ['/images/rooms/mv-cabin-1', '/images/rooms/mv-tent-1', '/images/rooms/mv-cabin-2', '/images/rooms/mv-tent-2', '/images/rooms/mv-cabin-5', '/images/rooms/mv-tent-8'],
+};
+
+/** Every word on the page, for one language. Strings marked (HTML) may contain <em>. */
+export interface LxText {
+  lang: Lang;
+  /** URL path of this language version, e.g. /it/safari-di-lusso */
+  path: string;
+  title: string;
+  description: string;
+  /** Package name in this language. */
+  name: string;
+  crumbs: { name: string; href: string }[];
+  /** Booking page of this language with ?safari=3-day-luxury-safari&adults=2 */
+  bookHref: string;
+  /** Text that opens in WhatsApp. */
+  waText: string;
+  heroAlt: string;
+  kicker: string;
+  /** Two lines of the main heading; the second is set in italics. */
+  h1: [string, string];
+  heroSub: string;
+  requestDates: string;
+  /** After "US$790" in the hero, e.g. "per person · everything included". */
+  heroPrice: string;
+  minTwo: string;
+  openKicker: string;
+  statement: string; // (HTML)
+  glance: { k: string; v: string }[];
+  daysKicker: string;
+  daysH2: string; // (HTML)
+  daysLede: string;
+  /** "Day", for screen readers and the itinerary data. */
+  dayWord: string;
+  days: { title: string; alt: string; moments: { t: string; d: string }[] }[];
+  driveKicker: string;
+  driveH2: string; // (HTML)
+  driveLede: string;
+  vehicle: { k: string; h: string; p: string[] };
+  guide: { k: string; h: string; p: string[] };
+  careKicker: string;
+  careH2: string; // (HTML)
+  careAria: string;
+  care: { t: string; d: string }[];
+  people: string;
+  bandAlt: string;
+  band: string; // (HTML)
+  bandCap: string;
+  stayKicker: string;
+  stayH2: string; // (HTML)
+  stayLede: string;
+  galleryAria: string;
+  stay: { alt: string; cap: string }[];
+  inclKicker: string;
+  priceSub: string;
+  priceMin: string;
+  promise: string;
+  included: { h: string; items: string[] }[];
+  exclH: string;
+  excluded: string[];
+  note: string;
+  wayKicker: string;
+  wayH2: string; // (HTML)
+  wayLede: string;
+  steps: { t: string; d: string }[];
+  zanKicker: string;
+  zanH3: string; // (HTML)
+  routes: { k: string; t: string; d: string; p: string }[];
+  wayNote: string;
+  guestsKicker: string;
+  guestsH2: (score: number, count: number) => string;
+  /** Shown before the review links when the quotes are not in the page language. */
+  reviewsNote?: string;
+  readAll: string;
+  and: string;
+  faqKicker: string;
+  faqH2: string; // (HTML)
+  faqs: { q: string; a: string }[];
+  closeAlt: string;
+  closeKicker: string;
+  closeH2: string; // (HTML)
+  closeText: string;
+  askWa: string;
+  barPer: string;
+  barName: string;
+  barRest: string;
+  barCta: string;
+  touristType: string[];
+  unitText: string;
+}

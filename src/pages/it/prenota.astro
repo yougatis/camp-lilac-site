@@ -2,6 +2,7 @@
 // Italian version of /book. Same form, field names, honeypot and API as the English page.
 // The request is read by the English-speaking team, so room, safari, arrival and the deal title go to /api/booking in
 // English, and the message is prefixed with "[Italian website] ". Hand-written; ask an Italian speaker to read it once.
+import { LX_SLUG, LX_NAME_EN } from '../../data/luxury-safari';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_Crumbs.astro';
 import { rooms } from '../../data/rooms';
@@ -19,7 +20,7 @@ const thanks = L('/thank-you');
 
 // English names for the team, by slug (the selects keep the slugs as values, like the English page).
 const roomEn: Record<string, string> = { '': 'Let us suggest', ...Object.fromEntries(rooms.map((r) => [r.slug, r.name])) };
-const safariEn: Record<string, string> = { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])) };
+const safariEn: Record<string, string> = { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])), [LX_SLUG]: LX_NAME_EN };
 // "Arriving by": the option value is the English text of the English page, so the request arrives in English.
 const arrivals: { en: string; it: string }[] = [
   { en: 'From Dar es Salaam by SGR train (please collect me in Morogoro)', it: 'Da Dar es Salaam in treno SGR (venite a prenderci a Morogoro)' },
@@ -83,6 +84,7 @@ const offersData = offersActive ? offersIt.map((o, i) => ({ en: offers[i].title,
         <select name="safari">
           <option value="none">Nessun safari, solo soggiorno</option>
           {safaris.map((s) => <option value={s.slug}>{safariIt(s).name}</option>)}
+          <option value={LX_SLUG}>Safari di lusso a Mikumi, 3 giorni: US$790 a persona (minimo 2 persone), tutto incluso</option>
           <option value="custom">Su misura: lo descrivo qui sotto</option>
         </select>
       </label>

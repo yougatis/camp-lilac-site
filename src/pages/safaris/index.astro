@@ -1,4 +1,5 @@
 ---
+import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Price from '../../components/Price.astro';
@@ -39,12 +40,7 @@ const schema = {
 
   <section class="section">
     <div class="wrap">
-      <a class="lux-feature rv" href="/luxury-safari">
-        <span class="lux-feature-tag">New · everything included</span>
-        <span class="lux-feature-name">3-Day Mikumi Luxury Safari</span>
-        <span class="lux-feature-text">Train tickets, a private car, your own guide and 4×4, lunch at a table under a tree in the park, beer and wine, and two nights in the Mountain View Cabin or a Luxury Mountain View Tent.</span>
-        <span class="lux-feature-price">US$790 per person, minimum two guests · See the package</span>
-      </a>
+      <LuxFeature href="/luxury-safari" tag="New · everything included" name="3-Day Mikumi Luxury Safari" text="Train tickets, a private car, your own guide and 4×4, lunch at a table under a tree in the park, beer and wine, and two nights in the Mountain View Cabin or a Luxury Mountain View Tent." price="US$790 per person, minimum two guests · See the package" />
       <ul class="room-rows">
         {safaris.map((s) => (
           <li class="room-row">
@@ -93,11 +89,3 @@ const schema = {
   <CtaBand title="Book a safari with your stay" text={offersActive ? 'Tell us your dates and group size. We reply the same day with a quote, including the direct-booking deals.' : 'Tell us your dates and group size. We reply the same day with one total price for the stay, the safari and the journey.'} />
 </Base>
 
-<style>
-  .lux-feature { display: block; color: inherit; border: 1px solid rgba(16, 38, 58, 0.18); border-left: 4px solid var(--lilac); background: rgba(179, 157, 219, 0.12); padding: 28px 32px; margin-bottom: 64px; }
-  .lux-feature span { display: block; }
-  .lux-feature-tag { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--lilac-deep); font-weight: 600; margin-bottom: 8px; }
-  .lux-feature-name { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; margin-bottom: 10px; }
-  .lux-feature-text { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
-  .lux-feature-price { font-weight: 500; border-bottom: 1px solid var(--lilac-deep); display: inline-block !important; }
-</style>

@@ -2,6 +2,7 @@
 // Russian version of /book. Same form, field names and API as the English page; the request that reaches the team
 // is in English (English room/safari names, English "arriving by" text, "[Russian website]" in front of the message).
 // Hand-written; ask a Russian speaker to read it once before promoting it.
+import { LX_SLUG, LX_NAME_EN } from '../../data/luxury-safari';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_parts/Crumbs.astro';
 import { rooms } from '../../data/rooms';
@@ -30,7 +31,7 @@ const arrivals = [
 ];
 // English labels for the request, as on the English form.
 const roomEn: Record<string, string> = { '': 'Let us suggest', ...Object.fromEntries(rooms.map((r) => [r.slug, r.name])) };
-const safariEn: Record<string, string> = { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])) };
+const safariEn: Record<string, string> = { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])), [LX_SLUG]: LX_NAME_EN };
 const offerData = offersActive ? offersRu.map((o) => ({ title: o.title, text: o.text, en: o.enTitle })) : [];
 ---
 
@@ -82,6 +83,7 @@ const offerData = offersActive ? offersRu.map((o) => ({ title: o.title, text: o.
         <select name="safari">
           <option value="none">Без сафари, только проживание</option>
           {safaris.map((s) => <option value={s.slug}>{safariRu(s).name}</option>)}
+          <option value={LX_SLUG}>Сафари класса люкс в Микуми, 3 дня: US$790 с человека (минимум 2 человека), всё включено</option>
           <option value="custom">Индивидуально, опишу ниже</option>
         </select>
       </label>

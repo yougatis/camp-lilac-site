@@ -1,5 +1,6 @@
 ---
 // German version of /safaris (safari packages overview). Hand-written; ask a German speaker to read it once before promoting it.
+import LuxFeature from '../../components/LuxFeature.astro';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Crumbs from './_parts/Crumbs.astro';
@@ -41,6 +42,7 @@ const schema = {
   <section class="section">
     <div class="wrap">
       <p class="meta"><a href="/safaris">Diese Seite auf Englisch lesen</a> · Unsere anderen Seiten auf Deutsch: <a href={L('/safari-from-dar-es-salaam')}>Safari ab Dar es Salaam</a> · <a href={L('/safari-from-zanzibar')}>Safari von Sansibar</a> · <a href={L('/rooms')}>Luxuszelte und Cabins</a> · <a href={L('/rates')}>Preise</a> · <a href={L('/getting-here')}>Anreise</a></p>
+      <LuxFeature href={L('/luxury-safari')} tag="Neu · alles inklusive" name="Mikumi-Luxussafari, 3 Tage" text="Zugtickets, ein Privatwagen, Ihr eigener Guide und Geländewagen, Mittagessen an einem Tisch unter einem Baum im Park, Bier und Wein und zwei Nächte in der Mountain View Cabin oder einem Luxury Mountain View Tent." price="US$790 pro Person, mindestens zwei Personen · Zum Paket" />
       <ul class="room-rows">
         {safaris.map((s) => (
           <li class="room-row">

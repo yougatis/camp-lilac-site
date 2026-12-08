@@ -4,6 +4,7 @@
 // safari names, the ENGLISH "arriving by" text (the option values below) and "[Spanish website] " in front of the
 // message; the WhatsApp fallback uses the same English labels as the English page.
 // Hand-written; ask a native Spanish speaker to read it once.
+import { LX_SLUG, LX_NAME_EN } from '../../data/luxury-safari';
 import Base from '../../layouts/Base.astro';
 import Migas from './_Migas.astro';
 import { rooms } from '../../data/rooms';
@@ -24,7 +25,7 @@ const BOOKING_API = '/api/booking';
 // English names for the team (looked up by slug in the browser).
 const names = {
   room: { '': 'Let us suggest', ...Object.fromEntries(rooms.map((r) => [r.slug, r.name])) },
-  safari: { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])) },
+  safari: { none: 'No safari, stay only', custom: 'Custom', ...Object.fromEntries(safaris.map((s) => [s.slug, s.name])), [LX_SLUG]: LX_NAME_EN },
 };
 
 // "Arriving by": value = the English text of the English page (sent as is), label in Spanish.
@@ -102,6 +103,7 @@ const msgs = {
         <select name="safari">
           <option value="none">Sin safari, solo alojamiento</option>
           {safaris.map((s) => <option value={s.slug}>{tSafari(s).name}</option>)}
+          <option value={LX_SLUG}>Safari de lujo en Mikumi, 3 días: US$790 por persona (mínimo 2 personas), todo incluido</option>
           <option value="custom">A medida: lo describimos abajo</option>
         </select>
       </label>
