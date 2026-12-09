@@ -4,7 +4,13 @@
 // Package facts come from Gatis (3–4 Dec 2026). Price lowered from US$890 to US$790 on 4 Dec 2026.
 import type { Lang } from './i18n';
 
-export const LX_PRICE = 790;
+/** Dollar price (English and Russian pages). Gatis, 9 Dec 2026: US$776, to match £595. Was US$790. */
+export const LX_PRICE = 776;
+/** Euro price (Italian, French, German and Spanish pages). Gatis, 9 Dec 2026. */
+export const LX_PRICE_EUR = 695;
+/** Optional flight from Zanzibar, per person each way (Gatis: US$150–270). */
+export const LX_FLIGHT_USD = { from: 150, to: 270 };
+export const LX_FLIGHT_EUR = { from: 135, to: 240 };
 /** Price in pounds for the UK ad page (Gatis, 8 Dec 2026). */
 export const LX_PRICE_GBP = 595;
 /** Optional flight from Zanzibar, per person each way: US$150–270 (Gatis), shown to UK visitors as about £115–£205. */

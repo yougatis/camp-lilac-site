@@ -24,13 +24,24 @@ const set = (p: string, ws: number[]) => ws.map((w) => `${p}-${w}.webp ${w}w`).j
 const picks = t.reviewPicks.map((n) => reviews.find((r) => r.name === n)).filter(Boolean) as typeof reviews;
 const inclCount = t.inclGroups.reduce((n, g) => n + g.items.length, 0);
 const days = t.days.map((d, i) => ({ ...d, ...lxPhotos.days[i], n: String(i + 1).padStart(2, '0') }));
+const money = t.curAfter ? `${t.price} ${t.cur}` : `${t.cur}${t.price}`;
+const schema = t.index ? [
+  {
+    '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.description, inLanguage: t.lang,
+    image: new URL('/images/wild/elephants-plain-1600.webp', site.url).href, url: `${site.url}${t.path}`, touristType: t.touristType,
+    itinerary: { '@type': 'ItemList', itemListElement: days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.dayWord} ${i + 1}: ${d.title}`, description: d.moments.map((m) => m.d).join(' ') })) },
+    provider: { '@id': `${site.url}/#camp` },
+    offers: { '@type': 'Offer', price: t.price, priceCurrency: t.currency, availability: 'https://schema.org/InStock', url: `${site.url}${t.path}#dates`, priceSpecification: { '@type': 'UnitPriceSpecification', price: t.price, priceCurrency: t.currency, unitText: t.unitText } },
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: t.lang, mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+] : undefined;
 const today = new Date().toISOString().slice(0, 10);
 // Browsers compile `pattern` with the v flag: ( ) and - must be escaped inside the class, or the whole pattern is ignored.
 const PHONE_RE = '\\+?[0-9 \\(\\)\\-]{7,20}';
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.6c.3 2.9 2.5 5.3 5.6 6.2l1.3-1.4-2-1-.9.8c-1-.5-1.8-1.3-2.3-2.3l.8-.9-1-2Z" fill="currentColor"/></svg>';
 ---
 
-<Base title={t.title} description={t.description} lang={t.lang} noindex landing siteHeader dark ogImage="/images/wild/elephants-plain-1600.webp">
+<Base title={t.title} description={t.description} lang={t.lang} noindex={!t.index} landing={!t.index} siteHeader dark schema={schema} breadcrumbs={t.index ? t.crumbs : undefined} ogImage="/images/wild/elephants-plain-1600.webp">
   <script is:inline>
     // Which ad brought the visitor (utm_content a/b/c/d): set before the first screen is drawn, so the matching
     // hook and photo show at once, with no flicker.
@@ -53,7 +64,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         </h1>
         <ul class="lp-pills lp-in lp-in-3">{t.pills.map((p) => <li>{p}</li>)}</ul>
         <div class="lp-hero-row lp-in lp-in-4">
-          <p class="lp-pbox"><small>{t.priceLabel}</small><b>{t.cur}{t.price}<i>{t.per}</i></b></p>
+          <p class="lp-pbox"><small>{t.priceLabel}</small><b>{money}<i>{t.per}</i></b></p>
           <div class="lp-ctas">
             <a class="btn btn--fill" href="#dates">{t.ctaDates}</a>
             <a class="btn btn--light lp-wa" href={waDefault} data-wa rel="noopener"><Fragment set:html={waIcon} />{t.ctaWa}</a>
@@ -73,7 +84,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
       <div class="lp-wrap">
         <header class="lp-head lp-head--center">
           <p class="lp-kick rv">{t.inclKicker}</p>
-          <p class="lp-price rv rv-d1"><span>{t.cur}</span>{t.price}</p>
+          <p class={`lp-price rv rv-d1${t.curAfter ? ' lp-price--after' : ''}`}>{t.curAfter ? <>{t.price}<span>{t.cur}</span></> : <><span>{t.cur}</span>{t.price}</>}</p>
           <p class="lp-price-sub rv rv-d2">{t.per} · {t.priceLabel}</p>
           <h2 class="lp-promise rv rv-d2">{t.inclPromise}</h2>
         </header>
@@ -215,7 +226,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         </header>
         <div class="lp-quotes">
           {picks.map((r, i) => (
-            <blockquote class={`rv rv-d${i + 1}`}><p>“{r.text}”</p><footer>{r.name}{r.country && `, ${r.country}`}<span>{r.platform} · {r.date}</span></footer></blockquote>
+            <blockquote class={`rv rv-d${i + 1}`} lang={t.lang === 'en' ? undefined : 'en'}><p>“{r.text}”</p><footer>{r.name}{r.country && `, ${r.country}`}<span>{r.platform} · {r.date}</span></footer></blockquote>
           ))}
         </div>
         <p class="lp-sources rv">{t.readAll} {sources.map((s, i) => <>{i > 0 && (i === sources.length - 1 ? ` ${t.and} ` : ', ')}<a href={s.url} rel="noopener" target="_blank">{s.platform} {s.score}/5</a></>)}.</p>
@@ -306,14 +317,14 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
 
   <!-- BAR: stays at the bottom of the screen after the first screen, hidden while the form or the closing is on screen -->
   <div class="lp-bar" data-lp-bar>
-    <p><b>{t.cur}{t.price} <small>{t.barPer}</small></b><span>{t.barRest}<i> · </i><em>{t.barMin}</em></span></p>
+    <p><b>{money} <small>{t.barPer}</small></b><span>{t.barRest}<i> · </i><em>{t.barMin}</em></span></p>
     <div>
       <a class="lp-bar-wa" href={waDefault} data-wa rel="noopener" aria-label={t.ctaWa}><Fragment set:html={waIcon} /></a>
       <a class="btn btn--fill" href="#dates">{t.barCta}</a>
     </div>
   </div>
 
-  <script is:inline define:vars={{ wa: site.whatsapp, waText: t.waText, adPrefix: t.adPrefix, team: t.team, fSend: t.fSend, fSending: t.fSending, fErr: t.fErr, fDateMsg: t.fDateMsg, phonePrefill: t.phonePrefill, cur: t.cur, price: t.price }}>
+  <script is:inline define:vars={{ wa: site.whatsapp, waText: t.waText, adPrefix: t.adPrefix, team: t.team, fSend: t.fSend, fSending: t.fSending, fErr: t.fErr, fDateMsg: t.fDateMsg, phonePrefill: t.phonePrefill, thanks: t.thanks }}>
     (function () {
       // WhatsApp links carry the ad (e.g. "UK-A"), so the team can see which ad started the chat.
       var ad = document.documentElement.getAttribute('data-ad');
@@ -368,7 +379,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
       var CC = [['44', 'United Kingdom'], ['353', 'Ireland'], ['1', 'United States or Canada'], ['255', 'Tanzania'], ['254', 'Kenya'], ['39', 'Italy'], ['33', 'France'], ['49', 'Germany'], ['34', 'Spain'], ['31', 'Netherlands'], ['32', 'Belgium'], ['41', 'Switzerland'], ['43', 'Austria'], ['45', 'Denmark'], ['46', 'Sweden'], ['47', 'Norway'], ['48', 'Poland'], ['351', 'Portugal'], ['371', 'Latvia'], ['7', 'Russia'], ['971', 'United Arab Emirates'], ['27', 'South Africa'], ['61', 'Australia'], ['64', 'New Zealand'], ['91', 'India']];
       var country = function (phone) {
         var d = phone.replace(/[^0-9+]/g, '');
-        if (d.indexOf('+') !== 0 && d.indexOf('00') !== 0) return d.indexOf('07') === 0 ? 'United Kingdom' : '';
+        if (d.indexOf('+') !== 0 && d.indexOf('00') !== 0) return d.indexOf('07') === 0 && phonePrefill.indexOf('+44') === 0 ? 'United Kingdom' : '';
         d = d.replace(/^\+|^00/, '');
         var hit = CC.filter(function (c) { return d.indexOf(c[0]) === 0; }).sort(function (a, b) { return b[0].length - a[0].length; })[0];
         return hit ? hit[1] : '';
@@ -380,14 +391,14 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         if (!valid(s2)) return;
         var fd = new FormData(form);
         var g = function (k) { return String(fd.get(k) || '').trim(); };
-        if (g('website')) { location.href = '/thank-you'; return; } // honeypot: bots get a fake success
+        if (g('website')) { location.href = thanks; return; } // honeypot: bots get a fake success
         var guests = g('guests') || '2', route = g('route') || 'unsure', flex = !!fd.get('flexible');
-        var notes = [flex ? team.flexible : '', guests === '5+' ? team.five : '', team.from].filter(Boolean).join(' ');
+        var notes = team.prefix + [flex ? team.flexible : '', guests === '5+' ? team.five : '', team.from].filter(Boolean).join(' ');
         var L = team.labels;
         var text = team.waIntro + '\n' + L.name + ': ' + g('name') + '\n' + L.email + ': ' + g('email') + '\n' + L.wa + ': ' + g('phone') + '\n' + L.arrive + ': ' + g('checkin') + '\n' + L.guests + ': ' + guests + '\n' + L.safari + ': ' + team.safari + '\n' + L.route + ': ' + team.routes[route] + '\n' + L.flex + ': ' + (flex ? L.yes : L.no) + '\n' + L.ad + ': ' + code;
         try { sessionStorage.setItem('cl-wa-text', text); } catch (err) {}
         var payload = {
-          name: g('name'), email: g('email'), phone: g('phone'), country: country(g('phone')) || 'Not given (UK ad page)',
+          name: g('name'), email: g('email'), phone: g('phone'), country: country(g('phone')) || team.noCountry,
           checkin: g('checkin'), checkout: addDays(g('checkin'), 2), adults: guests === '5+' ? '5' : guests, children: '',
           room: team.room, safari: team.safari, offer: '', arrival: team.routes[route], message: notes,
           source: g('source'), source_detail: g('source_detail'), website: ''
@@ -398,7 +409,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
           var res = await fetch(form.getAttribute('data-api'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
           var out = await res.json().catch(function () { return {}; });
           if (!res.ok || !out.ok) throw new Error(out.error || String(res.status));
-          location.href = '/thank-you';
+          location.href = thanks;
         } catch (err) {
           btn.disabled = false; btn.textContent = fSend;
           status.hidden = false;
@@ -414,6 +425,9 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
 <style>
   /* ---- page furniture ---- */
   :global(.site-footer.lp-foot) { padding-top: 0; padding-bottom: 96px; }
+  /* main pages (full footer): the bottom bar replaces the floating WhatsApp button */
+  :global(.wa-float) { display: none !important; }
+  :global(.site-footer) { padding-bottom: 96px; }
   :global(.lp-foot .footer-legal) { padding-block: 22px; }
   /* compact cookie banner, so it never hides the buttons on a phone */
   :global(html body .cl-consent) { padding: 10px 12px; gap: 10px; font-size: 0.78rem; line-height: 1.4; left: 8px; right: 8px; bottom: 8px; }
@@ -515,6 +529,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-incl { padding-top: clamp(56px, 8vw, 120px); }
   .lp-price { font-family: var(--font-display); font-weight: 300; font-size: clamp(5rem, 15vw, 11.5rem); line-height: 0.9; margin: 0; letter-spacing: -0.02em; }
   .lp-price span { font-size: 0.34em; vertical-align: 0.95em; margin-right: 0.1em; color: var(--lilac); letter-spacing: 0.02em; }
+  .lp-price--after span { margin: 0 0 0 0.12em; }
   .lp-price-sub { font-size: 0.74rem; letter-spacing: 0.28em; text-transform: uppercase; margin: 22px 0 0; opacity: 0.8; }
   .lp-head h2.lp-promise { font-style: italic; font-size: clamp(1.35rem, 2.3vw, 1.95rem); line-height: 1.35; margin: 30px auto 0; max-width: 26em; color: var(--lilac-soft); }
   .lp-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(28px, 3.4vw, 56px); }

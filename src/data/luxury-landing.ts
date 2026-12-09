@@ -1,12 +1,24 @@
 // Every word on the luxury safari ad landing page (src/components/LuxuryLanding.astro), for one language and currency.
-// English UK: src/pages/luxury-safari-uk.astro. Strings marked (HTML) may contain <em> or <b>.
+// English (UK and main page): src/data/luxury-landing-en.ts; other languages: src/data/luxury-landing-<lang>.ts. Strings marked (HTML) may contain <em> or <b>.
 export interface LpText {
   lang: string;
   path: string;
   title: string;
   description: string;
-  cur: string; // currency sign shown before the price, e.g. '£'
+  cur: string; // currency sign, e.g. '£', 'US$', '€'
+  /** true = the sign goes after the number with a space (695 €), as French, German, Spanish and Italian write it. */
+  curAfter?: boolean;
   price: number;
+  /** ISO code for the price in structured data: GBP, USD, EUR. */
+  currency: string;
+  /** Thank-you page of this language (where the form sends the guest). */
+  thanks: string;
+  /** true = a main page: shown to Google, with structured data, breadcrumbs and the full footer. false = an ad page (noindex). */
+  index: boolean;
+  name: string;
+  crumbs: { name: string; href: string }[];
+  unitText: string;
+  touristType: string;
   /** Text that opens in WhatsApp; {ad} becomes e.g. "UK-A" (prefix + the ad letter from utm_content). */
   waText: string;
   adPrefix: string;
@@ -102,6 +114,10 @@ export interface LpText {
     flexible: string;
     five: string;
     from: string;
+    /** Country sent to the sheet when the phone number has no country code. */
+    noCountry: string;
+    /** Put in front of the message, e.g. '[Italian website] ' ('' for English). */
+    prefix: string;
     waIntro: string; // first line of the WhatsApp copy of the request
     labels: { name: string; email: string; wa: string; arrive: string; guests: string; safari: string; route: string; flex: string; ad: string; yes: string; no: string };
   };
@@ -120,4 +136,24 @@ export interface LpText {
   /** Shown after barRest on wide screens, on its own line on phones. */
   barMin: string;
   barCta: string;
+}
+
+/** Text of one translation: every visible string; photos, animal files and the team's (English) strings come from the English page. */
+export type LpWords = Omit<LpText, 'photos' | 'animals' | 'team' | 'cur' | 'curAfter' | 'price' | 'currency' | 'index' | 'adPrefix' | 'reviewPicks' | 'phonePrefill'> & {
+  photoText: { alt: string; cap: string }[];
+  animalText: { label: string; alt: string }[];
+};
+
+/** Build a translated page from the English one (same market settings) and the translated words. `site` is the English name
+ *  of the language, e.g. 'Italian': requests reach the team in English, marked "[Italian website]". */
+export function localize(en: LpText, w: LpWords, site: string, adPrefix: string): LpText {
+  const { photoText, animalText, ...words } = w;
+  return {
+    ...en,
+    ...words,
+    adPrefix,
+    photos: en.photos.map((p, i) => ({ ...p, ...photoText[i] })),
+    animals: en.animals.map((a, i) => ({ ...a, ...animalText[i] })),
+    team: { ...en.team, prefix: `[${site} website] `, noCountry: `Not given (${site} luxury page)`, waIntro: `${en.team.waIntro} [${site} website]` },
+  };
 }
