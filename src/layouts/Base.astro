@@ -549,5 +549,32 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
         });
       })();
     </script>
+    <script is:inline>
+      // Booking forms: no past check-in dates, check-out after check-in, sensible guest numbers.
+      (function () {
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+        document.querySelectorAll('form').forEach(function (f) {
+          var ci = f.querySelector('input[type="date"][name="checkin"]');
+          var co = f.querySelector('input[type="date"][name="checkout"]');
+          if (!ci) return;
+          if (!ci.min) ci.min = iso(new Date());
+          var kids = f.querySelector('input[type="number"][name="children"]');
+          if (kids && !kids.max) kids.max = '10';
+          var ad = f.querySelector('input[type="number"][name="adults"]');
+          if (ad && !ad.max) ad.max = '30';
+          if (!co) return;
+          var sync = function () {
+            var base = ci.value || ci.min;
+            var d = new Date(base + 'T12:00:00');
+            d.setDate(d.getDate() + 1);
+            co.min = iso(d);
+            if (co.value && co.value < co.min) co.value = '';
+          };
+          sync();
+          ci.addEventListener('change', sync);
+        });
+      })();
+    </script>
   </body>
 </html>
