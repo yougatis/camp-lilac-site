@@ -54,6 +54,8 @@ export interface LpText {
   /** Four animal photos from the website, one each: elephants, lions, giraffes, zebras. img = file stem in /images/wild (square tile `<img>-sq-480.webp`). */
   animalsH: string;
   animals: { img: string; label: string; alt: string }[];
+  /** Text tile after the photos: animals we have no photo of. */
+  animalsMore: string;
   /** AI picture of the day-2 lunch table in the park; the caption must say it was made with AI. */
   lunchAlt: string;
   /** Big line over the lunch picture (HTML) and its small caption (must say the picture was made with AI). */

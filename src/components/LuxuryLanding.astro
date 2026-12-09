@@ -173,6 +173,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
             {t.animals.map((a, i) => (
               <li class={`rv rv-d${i % 4}`}><img src={`/images/wild/${a.img}-sq-480.webp`} alt={a.alt} width="480" height="480" loading="lazy" decoding="async" /><span>{a.label}</span></li>
             ))}
+            <li class="lp-animals-more rv"><p>{t.animalsMore}</p></li>
           </ul>
         </div>
       </div>
@@ -577,12 +578,14 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-dayrow li span { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lilac); padding-top: 6px; }
   .lp-dayrow li p { margin: 0; font-weight: 300; line-height: 1.7; font-size: 1.04rem; opacity: 0.92; }
   .lp-seen { padding-top: clamp(44px, 6vw, 84px); border-top: 1px solid var(--rule-d); }
-  .lp-animals { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.4vw, 18px); }
+  .lp-animals { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.4vw, 18px); }
   .lp-animals li { position: relative; overflow: hidden; }
   .lp-animals img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; transition: transform 1.4s var(--ease); }
   .lp-animals li:hover img { transform: scale(1.06); }
   .lp-animals span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; font-family: var(--font-display); font-style: italic; font-size: clamp(1.15rem, 1.8vw, 1.5rem); color: var(--paper); background: linear-gradient(rgba(10, 24, 37, 0), rgba(10, 24, 37, 0.8)); }
 
+  .lp-animals-more { display: grid; place-items: center; border: 1px solid var(--rule-d); padding: 14px; text-align: center; }
+  .lp-animals-more p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.35; color: var(--lilac-soft); }
   /* ---- photo band ---- */
   .lp-band { position: relative; height: min(92vh, 860px); overflow: hidden; color: var(--paper); display: grid; align-items: end; background: var(--ink); }
   .lp-band img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }
