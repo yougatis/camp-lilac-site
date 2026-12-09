@@ -56,7 +56,9 @@ const t: LpText = {
     { img: '/images/rooms/mv-tent-1', w: 1200, h: 1600, alt: 'King-size bed in a Luxury Mountain View Tent, opening onto its wooden deck', cap: 'Luxury Mountain View Tent' },
     { img: '/images/rooms/restaurant-dusk', w: 1200, h: 819, alt: 'The open restaurant at Camp Lilac at dusk, with a pink sky over the Mikumi Mountains', cap: 'Dinner faces the Mikumi Mountains' },
   ],
-  inclAll: (n) => `See the full list (${n} things)`,
+  inclAll: (n) => `See all ${n} things included`,
+  inclAllHint: 'Tap to open the full list',
+  inclPromise: 'Every meal, every drink, every game drive. No extras at the camp.',
   inclGroups: [
     {
       h: 'Getting here',
@@ -154,22 +156,43 @@ const t: LpText = {
       'Guests often mention them by name in their reviews. Ask them anything: that is what they are there for.',
     ],
   },
-  vehAlt: {
-    main: 'Picture made with AI from photos of our Land Rover: the vehicle parked on dry grass among acacia trees, seen from the front corner, with its canvas roof and rows of raised seats',
-    side: 'Real photo: Camp Lilac’s open-sided Land Rover on dry grass, with raised rows of seats under a canvas roof',
-    front: 'Real photo: the Land Rover from the front, with its seats under the canvas roof',
-  },
-  vehCap: {
-    main: 'Your Land Rover for both days. This picture was made with AI from our photos of the vehicle.',
-    real: 'The real vehicle, in our own photos.',
-  },
+  vehAlt: 'Picture made with AI from photos of our Land Rover: the vehicle parked on dry grass among acacia trees, seen from the front corner, with its canvas roof and rows of raised seats',
+  vehCap: 'Your Land Rover for both days. This picture was made with AI from our photos of the vehicle.',
 
   daysKicker: 'Your three days',
   daysH2: 'Unhurried, private, <em>and yours</em>',
+  daysLede: 'This is how the days usually unfold. Nothing here is fixed: tell us how you like to travel and we move things around.',
+  dayWord: 'Day',
   days: [
-    { t: 'Day 1 · Into the wild', d: 'Your driver meets you with a cold towel and fresh juice. A welcome song at the camp, lunch, then your first game drive in the afternoon. Dinner at the camp.' },
-    { t: 'Day 2 · A full day in the park', d: 'Out with your guide all day, at your pace. Lunch from our chef at a set table in the park. A Maasai village visit if you would like one, then dinner at the camp.' },
-    { t: 'Day 3 · A slow morning', d: 'No alarm. Coffee where you want it, an unhurried breakfast, then your private car back. We arrange the whole journey to Zanzibar.' },
+    {
+      title: 'From the beach, straight into the wild',
+      alt: 'A Camp Lilac safari vehicle among zebras in Mikumi National Park',
+      moments: [
+        { t: 'Morning', d: 'The ferry and the train from Zanzibar, or a short flight. Your driver is waiting with a cold towel and fresh juice. In the car: cold drinks, hot coffee and something to eat.' },
+        { t: 'Midday', d: 'We plan this part around you. Arrive early and your first lunch is a picnic inside the park. Or come to the camp first: a welcome song, time to change, and lunch facing the Mikumi Mountains.' },
+        { t: 'Afternoon', d: 'Your first game drive, in a Land Rover that is yours alone. Elephants on the floodplain, giraffes in the acacias, a cold drink in your hand.' },
+        { t: 'Evening', d: 'Dinner at the camp, a glass of wine, and the quiet of the bush. No road, no town, only the night sounds.' },
+      ],
+    },
+    {
+      title: 'A full day in Mikumi',
+      alt: 'Lions asleep in the shade of a tree in Mikumi National Park',
+      moments: [
+        { t: 'Early', d: 'Coffee or tea comes to your room, or you take it in the restaurant as the light arrives over the Mikumi Mountains. Then breakfast.' },
+        { t: 'Morning', d: 'Out onto the Mkata floodplain with your guide. Stay with the lions for an hour if you like. When a sighting gets busy, your guide finds you a quiet one.' },
+        { t: 'Midday', d: 'A table is waiting under a tree, in a quiet corner of the park. A tablecloth, real plates and glasses, and a lunch made by our chef.' },
+        { t: 'Afternoon', d: 'More of the park, or a visit to a Maasai village if you would like one. It is included, and it is your choice.' },
+        { t: 'Evening', d: 'A cold towel and a drink as you step out of the vehicle, then dinner at the camp.' },
+      ],
+    },
+    {
+      title: 'A slow morning, and back to the beach',
+      alt: 'Morning view over the bush to the Mikumi Mountains from a deck at Camp Lilac',
+      moments: [
+        { t: 'Morning', d: 'No alarm. Coffee where you want it, and an unhurried breakfast.' },
+        { t: 'Later', d: 'Your private car takes you back, with drinks and snacks for the road. We arrange the whole journey to Zanzibar.' },
+      ],
+    },
   ],
   animalsH: 'What you can see in Mikumi',
   animals: [
@@ -179,7 +202,8 @@ const t: LpText = {
     { img: 'zebra-herd', label: 'Zebras', alt: 'A group of zebras standing close together in dry grass' },
   ],
   lunchAlt: 'Picture made with AI: a lunch table for two with a white cloth and wooden safari chairs in the shade of an acacia tree, with zebras and giraffes on the green plain behind',
-  lunchCap: 'Day 2: lunch from our chef at a set table in the park. This picture was made with AI to show how we set it.',
+  lunchLine: 'Lunch at a set table, <em>in the middle of the park</em>',
+  lunchCap: 'Day 2 · This picture was made with AI to show how we set it',
 
   zanKicker: 'From Zanzibar',
   zanH2: 'Three ways from the beach <em>to the bush</em>',
@@ -258,7 +282,10 @@ const t: LpText = {
     { q: 'What will we see?', a: 'Mikumi is known for elephants, giraffes, zebras, buffalo, hippos and lions, with impala and wildebeest on the open plains. Leopards and wild dogs live here too, but they are rare, so we never promise them.' },
     { q: 'What about one guest, or children?', a: `£${P} is the price per person when two or more guests travel together. For one guest, or for children, ask us and we will send you the price.` },
   ],
+  endKicker: 'Your dates',
   endH2: 'Three private days. <em>Everything included.</em>',
+  endText: 'Send us your dates and we reply within 4 hours. Nothing to pay to ask.',
+  endAlt: 'Giraffes on the plain at dusk in Mikumi National Park',
   barPer: 'per person',
   barRest: '3 days · all included · min. 2 guests',
   barCta: 'Check dates',

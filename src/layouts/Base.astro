@@ -19,9 +19,10 @@ interface Props {
   lang?: string; // page language (default 'en'); translated pages pass 'it', 'fr', …
   alternates?: { lang: string; href: string }[]; // hreflang set for translated pages (include the page itself; 'en' is x-default)
   landing?: boolean; // ad landing page: logo + the page's own header slot only, no menu, no floating WhatsApp, short footer
+  siteHeader?: boolean; // with `landing`: keep the normal site header (menu, language switch) instead of the logo-only one
 }
 
-const { title, description, canonical, ogImage = site.defaultOgImage, ogType = 'website', schema, noindex = false, breadcrumbs, dark = false, lang = 'en', alternates, landing = false } = Astro.props;
+const { title, description, canonical, ogImage = site.defaultOgImage, ogType = 'website', schema, noindex = false, breadcrumbs, dark = false, lang = 'en', alternates, landing = false, siteHeader = false } = Astro.props;
 
 // With build.format 'file', Astro.url.pathname ends in ".html" at build time; Cloudflare serves the clean
 // URL and redirects the .html one, so the canonical must always be the clean path.
@@ -166,7 +167,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
     </div>}
 
     <a class="skip" href="#main">{t.skip}</a>
-    {landing ? (
+    {landing && !siteHeader ? (
     <header class="site-header on-light lp-head" id="site-header">
       <div class="wrap header-inner">
         <span class="brand"><img class="wide" src="/images/logo-wide.png" alt="Camp Lilac" width="156" height="44" /></span>

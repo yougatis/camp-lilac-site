@@ -43,16 +43,21 @@ export interface LpText {
   vehicle: { k: string; h: string; p: string[] };
   guide: { k: string; h: string; p: string[] };
   /** main = the AI picture made from the real photos (its caption must say so); side and front = the real photos. */
-  vehAlt: { main: string; side: string; front: string };
-  vehCap: { main: string; real: string };
+  vehAlt: string;
+  vehCap: string;
   daysKicker: string;
   daysH2: string; // (HTML)
-  days: { t: string; d: string }[];
+  daysLede: string;
+  dayWord: string;
+  /** Day photos come from lxPhotos.days (same as the main luxury page). */
+  days: { title: string; alt: string; moments: { t: string; d: string }[] }[];
   /** Four animal photos from the website, one each: elephants, lions, giraffes, zebras. img = file stem in /images/wild (square tile `<img>-sq-480.webp`). */
   animalsH: string;
   animals: { img: string; label: string; alt: string }[];
   /** AI picture of the day-2 lunch table in the park; the caption must say it was made with AI. */
   lunchAlt: string;
+  /** Big line over the lunch picture (HTML) and its small caption (must say the picture was made with AI). */
+  lunchLine: string;
   lunchCap: string;
   zanKicker: string;
   zanH2: string; // (HTML)
@@ -103,6 +108,11 @@ export interface LpText {
   faqH2: string; // (HTML)
   faqs: { q: string; a: string }[];
   endH2: string; // (HTML)
+  endKicker: string;
+  endText: string;
+  endAlt: string;
+  inclPromise: string;
+  inclAllHint: string;
   barPer: string;
   barRest: string;
   barCta: string;
