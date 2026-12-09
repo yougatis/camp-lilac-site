@@ -584,7 +584,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-animals li:hover img { transform: scale(1.06); }
   .lp-animals span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; font-family: var(--font-display); font-style: italic; font-size: clamp(1.15rem, 1.8vw, 1.5rem); color: var(--paper); background: linear-gradient(rgba(10, 24, 37, 0), rgba(10, 24, 37, 0.8)); }
 
-  .lp-animals-more { display: grid; place-items: center; border: 1px solid var(--rule-d); padding: 14px; text-align: center; }
+  .lp-animals-more { grid-column: 1 / -1; border: 0; padding: 14px 0 0; text-align: center; }
   .lp-animals-more p { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.35; color: var(--lilac-soft); }
   /* ---- photo band ---- */
   .lp-band { position: relative; height: min(92vh, 860px); overflow: hidden; color: var(--paper); display: grid; align-items: end; background: var(--ink); }
