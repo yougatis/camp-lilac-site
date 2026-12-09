@@ -181,7 +181,11 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
 
     <!-- PHOTO BAND: the lunch table (AI picture, said so in the caption) -->
     <section class="lp-band">
-      <img src="/images/wild/lunch-park-800.webp" srcset="/images/wild/lunch-park-800.webp 800w, /images/wild/lunch-park-1348.webp 1348w" sizes="100vw" alt={t.lunchAlt} width="1348" height="896" loading="lazy" decoding="async" />
+      <!-- Sharper 2x version (upscaled 9 Dec 2026); phones get a tall crop, so the picture is not stretched -->
+      <picture>
+        <source media="(max-width: 820px)" srcset="/images/wild/lunch-park-tall-1150.webp" width="1150" height="1792" />
+        <img src="/images/wild/lunch-park-1800.webp" srcset="/images/wild/lunch-park-1348.webp 1348w, /images/wild/lunch-park-1800.webp 1800w, /images/wild/lunch-park-2696.webp 2696w" sizes="130vw" alt={t.lunchAlt} width="2696" height="1792" loading="lazy" decoding="async" />
+      </picture>
       <div class="lp-band-text">
         <p class="rv" set:html={t.lunchLine} />
         <span class="rv rv-d1">{t.lunchCap}</span>
