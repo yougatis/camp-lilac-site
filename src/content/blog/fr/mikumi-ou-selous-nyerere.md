@@ -15,7 +15,7 @@ Si vous êtes à Dar es Salaam ou à Zanzibar et voulez faire un safari sans tra
 |---|---|---|
 | Depuis Dar es Salaam | 3 h 30 en train SGR + transfert, ou 5–6 h par la route | 45 minutes de vol, ou 6–8 h de mauvaise route |
 | Depuis Zanzibar | Ferry ou 20 minutes de vol jusqu’à Dar, puis comme ci-dessus | Vols directs en petit avion, ou via Dar |
-| Droit d’entrée, adulte non résident | US$35,40 par 24 h (US$30 + TVA) | US$82,60 par 24 h (US$70 + TVA) |
+| Droit d’entrée, adulte non résident | US$35,40 par jour (US$30 + TVA) | US$82,60 par jour (US$70 + TVA) |
 | Superficie | 3 230 km² | Environ 30 000 km² : l’un des plus grands parcs d’Afrique |
 | Paysage | La plaine ouverte du Mkata avec baobabs et acacias ; forêt de miombo au sud | Le fleuve Rufiji, lacs et chenaux, palmeraies, forêts |
 | Faune emblématique | Éléphants, lions (parfois dans les arbres), girafes, zèbres, buffles, gnous, élands, hippopotames, plus de 400 espèces d’oiseaux | Éléphants, lions, hippopotames, crocodiles, lycaons, hippotragues noirs, girafes (secteur nord), une avifaune immense |

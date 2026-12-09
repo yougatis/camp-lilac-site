@@ -15,7 +15,7 @@ Wenn Sie in Dar es Salaam oder auf Sansibar sind und eine Safari möchten, ohne 
 |---|---|---|
 | Ab Dar es Salaam | 3,5 h mit SGR-Zug + Transfer oder 5–6 h auf der Straße | 45 Minuten Flug oder 6–8 h auf holprigen Straßen |
 | Ab Sansibar | Fähre oder 20 Minuten Flug nach Dar, dann wie oben | Direktflüge mit Kleinflugzeugen oder über Dar |
-| Parkgebühr, Erwachsene ohne Wohnsitz in Ostafrika | US$35,40 pro 24 h (US$30 + MwSt.) | US$82,60 pro 24 h (US$70 + MwSt.) |
+| Parkgebühr, Erwachsene ohne Wohnsitz in Ostafrika | US$35,40 pro Tag (US$30 + MwSt.) | US$82,60 pro Tag (US$70 + MwSt.) |
 | Fläche | 3.230 km² | Etwa 30.000 km², einer der größten Parks Afrikas |
 | Landschaft | Offene Mkata-Ebene mit Baobabs und Akazien; Miombo-Wald im Süden | Der Rufiji, Seen und Flussarme, Palmenwälder, Wald |
 | Typische Tiere | Elefanten, Löwen (manchmal auf Bäumen), Giraffen, Zebras, Büffel, Gnus, Elenantilopen, Flusspferde, über 400 Vogelarten | Elefanten, Löwen, Flusspferde, Krokodile, Wildhunde, Rappenantilopen, Giraffen (nördlicher Teil), riesige Vogellisten |

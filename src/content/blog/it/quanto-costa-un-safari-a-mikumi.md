@@ -22,9 +22,9 @@ Chi viaggia da solo paga di più per lo stesso viaggio, perché veicolo e guida 
 
 ## 1. Le tariffe del parco (TANAPA, 2026/27)
 
-L’ingresso al Parco Nazionale di Mikumi si paga a persona ogni 24 ore, e la Tanzania aggiunge il 18% di IVA a ogni tariffa. Mikumi è nella fascia di prezzo più bassa del TANAPA: la stessa di Ruaha, e molto meno della metà di quanto chiede Nyerere (Selous).
+L’ingresso al Parco Nazionale di Mikumi si paga a persona al giorno, e la Tanzania aggiunge il 18% di IVA a ogni tariffa. Mikumi è nella fascia di prezzo più bassa del TANAPA: la stessa di Ruaha, e molto meno della metà di quanto chiede Nyerere (Selous).
 
-| Chi | Tariffa ogni 24 ore |
+| Chi | Tariffa al giorno |
 |---|---|
 | Adulto non residente (16+) | US$30 + 18% di IVA = **US$35,40** |
 | Bambino non residente (5–15) | US$10 + 18% di IVA = **US$11,80** |
@@ -32,7 +32,7 @@ L’ingresso al Parco Nazionale di Mikumi si paga a persona ogni 24 ore, e la Ta
 | Cittadini e residenti dell’Africa orientale | Tariffe più basse, in scellini tanzaniani |
 | Veicolo | Una tariffa giornaliera a parte per veicolo, più IVA |
 
-Due cose colgono di sorpresa. La prima è la regola delle 24 ore: un safari di 2 giorni che entra nel parco il sabato pomeriggio ed esce la domenica pomeriggio è un solo periodo di 24 ore, ma se il game drive della domenica finisce più tardi i periodi diventano due. Le nostre guide organizzano i giri in modo da restare in uno, quando è possibile. La seconda: se dormite *dentro* il parco, pagate l’ingresso per ogni 24 ore che ci passate, che usciate o no, più una tassa di concessione a persona per notte; è il motivo principale dei prezzi dei lodge nel parco. Camp Lilac è fuori dal parco, quindi pagate le tariffe solo nei giorni di game drive.
+Due cose colgono di sorpresa. La prima è che la tariffa è al giorno, non ogni 24 ore: con una tariffa potete entrare e uscire dal parco quante volte volete in quel giorno, e un nuovo giorno significa una nuova tariffa. Un safari di 2 giorni con un’uscita il sabato pomeriggio e un’altra la domenica mattina paga quindi due giorni di ingresso. Nei nostri pacchetti ogni giorno di parco è già compreso nel prezzo. La seconda: se dormite *dentro* il parco, pagate l’ingresso per ogni giorno che ci passate, che usciate o no, più una tassa di concessione a persona per notte; è il motivo principale dei prezzi dei lodge nel parco. Camp Lilac è fuori dal parco, quindi pagate le tariffe solo nei giorni di game drive.
 
 Le tariffe si pagano all’ingresso con carta o mobile money, non in contanti. Tutti i nostri pacchetti safari le includono, quindi all’ingresso non dovete occuparvi di nulla.
 

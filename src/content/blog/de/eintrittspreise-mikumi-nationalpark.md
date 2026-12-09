@@ -53,7 +53,7 @@ Die Konzessionsgebühr wird oft übersehen. Wenn Sie in einer Lodge oder einem C
 
 ## Wie lange gilt der Eintritt?
 
-Eine Gebühr gilt für einen Tag im Park. Für Tagesbesucher sind das die Stunden mit Tageslicht: Die Tore öffnen etwa bei Sonnenaufgang und schließen etwa bei Sonnenuntergang. Wer im Park übernachtet, zahlt pro 24 Stunden. Wenn Sie den Park verlassen und an einem anderen Tag wiederkommen, zahlen Sie erneut.
+Eine Gebühr gilt für einen Kalendertag. An diesem Tag können Sie beliebig oft in den Park hinein- und wieder hinausfahren. Am nächsten Tag zahlen Sie eine neue Gebühr, auch wenn Sie erst am späten Nachmittag davor zum ersten Mal hineingefahren sind. Die Tore öffnen etwa bei Sonnenaufgang und schließen etwa bei Sonnenuntergang.
 
 ## So zahlen Sie
 

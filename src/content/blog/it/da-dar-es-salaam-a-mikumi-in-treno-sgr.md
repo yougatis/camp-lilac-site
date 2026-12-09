@@ -44,7 +44,7 @@ Il classico fine settimana da Dar es Salaam si svolge così:
 
 - Biglietto SGR Dar es Salaam–Morogoro: qualche migliaio di scellini in classe economica, di più in business (i prezzi cambiano: controllate l’app della TRC).
 - Transfer Morogoro–campo: una tariffa fissa, oppure incluso in alcune offerte per chi prenota direttamente: vedete le [offerte](/it/offerte).
-- Tariffa del Parco di Mikumi: US$30 + 18% di IVA per adulto ogni 24 ore, inclusa in tutti i nostri pacchetti safari.
+- Tariffa del Parco di Mikumi: US$30 + 18% di IVA per adulto al giorno, inclusa in tutti i nostri pacchetti safari.
 - Alloggio: da US$140 a notte per una tenda di lusso, colazione e cena incluse: vedete le [tende di lusso e le cabin](/it/tende-e-cabin).
 - Budget completi, dalla gita di un giorno al viaggio da Zanzibar: [quanto costa un safari a Mikumi](/it/blog/quanto-costa-un-safari-a-mikumi).
 

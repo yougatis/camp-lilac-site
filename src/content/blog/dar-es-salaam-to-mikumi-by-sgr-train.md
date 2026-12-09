@@ -45,7 +45,7 @@ That is the [2-Day Mikumi Safari](/safaris/2-day-mikumi-safari) on our safaris p
 
 - SGR ticket Dar es Salaam–Morogoro: a few thousand shillings in economy, more in business class (prices change — check the TRC app).
 - Transfer Morogoro–camp: a flat fee, or included with some direct-booking deals — see [offers](/offers).
-- Mikumi park fee: US$30 + 18% VAT per adult per 24 hours — included in all our safari packages.
+- Mikumi park fee: US$30 + 18% VAT per adult per day — included in all our safari packages.
 - Accommodation: from US$140 per night for a luxury tent, breakfast and dinner included — see [rooms](/rooms).
 - Full worked budgets, from a day trip to a trip from Zanzibar: [how much a Mikumi safari costs](/blog/mikumi-safari-cost).
 

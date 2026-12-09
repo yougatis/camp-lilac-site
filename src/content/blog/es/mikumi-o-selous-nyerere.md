@@ -15,7 +15,7 @@ Si está en Dar es Salaam o en Zanzíbar y quiere hacer un safari sin cruzar el 
 |---|---|---|
 | Desde Dar es Salaam | 3,5 h en tren SGR + traslado, o 5–6 h por carretera | 45 minutos de vuelo, o 6–8 h por carreteras en mal estado |
 | Desde Zanzíbar | Ferri o 20 minutos de vuelo hasta Dar, luego como arriba | Vuelos directos en avioneta, o vía Dar |
-| Entrada, adulto no residente | US$35,40 cada 24 h (US$30 + IVA) | US$82,60 cada 24 h (US$70 + IVA) |
+| Entrada, adulto no residente | US$35,40 por día (US$30 + IVA) | US$82,60 por día (US$70 + IVA) |
 | Superficie | 3230 km² | Unos 30 000 km²: uno de los parques más grandes de África |
 | Paisaje | La llanura abierta del Mkata con baobabs y acacias; bosque de miombo al sur | El río Rufiji, lagos y canales, palmerales, bosque |
 | Fauna emblemática | Elefantes, leones (a veces en los árboles), jirafas, cebras, búfalos, ñus, elands, hipopótamos, más de 400 especies de aves | Elefantes, leones, hipopótamos, cocodrilos, licaones, antílopes sable, jirafas (sector norte), una enorme lista de aves |

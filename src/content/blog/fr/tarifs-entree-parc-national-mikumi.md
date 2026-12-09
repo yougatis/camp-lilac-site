@@ -53,7 +53,7 @@ La taxe de concession est celle qu’on oublie. Si vous dormez dans un lodge ou 
 
 ## Combien de temps l’entrée est-elle valable ?
 
-Un droit couvre une journée dans le parc. Pour les visiteurs à la journée, cela correspond aux heures de jour : les portes ouvrent vers le lever du soleil et ferment vers le coucher. Les visiteurs qui dorment dans le parc paient par tranche de 24 heures. Si vous sortez du parc et revenez un autre jour, vous payez de nouveau.
+Un droit couvre un jour calendaire. Ce jour-là, vous pouvez entrer et sortir du parc autant de fois que vous voulez. Le lendemain, vous payez un nouveau droit, même si vous n’êtes entré pour la première fois qu’en fin d’après-midi la veille. Les portes ouvrent vers le lever du soleil et ferment vers le coucher.
 
 ## Comment payer
 

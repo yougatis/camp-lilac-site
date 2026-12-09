@@ -53,7 +53,7 @@ The concession fee is the one people miss. If you sleep in a lodge or camp insid
 
 ## How long is the fee valid?
 
-One fee covers one day in the park. For day visitors that means the daylight hours of that day: the gates open around sunrise and close around sunset. Visitors who sleep inside the park pay per 24 hours. If you leave the park and come back on another day, you pay again.
+One fee covers one calendar day. On that day you can go in and out of the park as many times as you like. When the next day comes, you pay a new fee, even if you first entered late the afternoon before. The gates open around sunrise and close around sunset.
 
 ## How to pay
 

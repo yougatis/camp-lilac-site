@@ -53,7 +53,7 @@ La tassa di concessione è quella che sfugge più spesso. Se dormite in un lodge
 
 ## Quanto dura la validità?
 
-Una tariffa copre un giorno nel parco. Per chi visita in giornata significa le ore di luce di quel giorno: i cancelli aprono verso l'alba e chiudono verso il tramonto. Chi dorme dentro il parco paga ogni 24 ore. Se uscite e tornate un altro giorno, pagate di nuovo.
+Una tariffa copre un giorno di calendario. In quel giorno potete entrare e uscire dal parco quante volte volete. Il giorno dopo pagate una nuova tariffa, anche se siete entrati per la prima volta solo nel tardo pomeriggio precedente. I cancelli aprono verso l'alba e chiudono verso il tramonto.
 
 ## Come si paga
 

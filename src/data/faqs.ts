@@ -82,7 +82,7 @@ export const faqs: Faq[] = [
   {
     group: 'Safaris',
     q: 'How much is the Mikumi National Park entrance fee?',
-    a: 'Mikumi is one of Tanzania’s lower-priced parks: US$30 per adult plus 18% VAT per 24 hours for non-residents (US$10 plus VAT for children aged 5–15). Park fees are included in all Camp Lilac safari packages. If you enter the park independently, fees are paid to TANAPA at the gate by card, not cash.',
+    a: 'Mikumi is one of Tanzania’s lower-priced parks: US$30 per adult plus 18% VAT per day for non-residents (US$10 plus VAT for children aged 5–15). Park fees are included in all Camp Lilac safari packages. If you enter the park independently, fees are paid to TANAPA at the gate by card, not cash.',
     links: [{ text: 'Mikumi National Park guide: fees and wildlife', href: '/mikumi-national-park' }, { text: 'What a Mikumi safari costs', href: '/blog/mikumi-safari-cost' }],
   },
   {

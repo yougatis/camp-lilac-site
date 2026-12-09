@@ -53,7 +53,7 @@ La tasa de concesión es la que más se pasa por alto. Si duerme en un lodge o c
 
 ## ¿Cuánto dura la validez?
 
-Una tasa cubre un día en el parque. Para quien visita en el día, eso significa las horas de luz de ese día: las puertas abren hacia el amanecer y cierran hacia la puesta de sol. Quien duerme dentro del parque paga por cada 24 horas. Si sale del parque y vuelve otro día, paga de nuevo.
+Una tasa cubre un día natural. Ese día puede entrar y salir del parque tantas veces como quiera. Al día siguiente paga una tasa nueva, aunque haya entrado por primera vez a última hora de la tarde anterior. Las puertas abren hacia el amanecer y cierran hacia la puesta de sol.
 
 ## Cómo se paga
 

@@ -22,9 +22,9 @@ Une personne seule paie plus cher pour le même voyage, car le véhicule et le g
 
 ## 1. Les droits d’entrée (TANAPA, 2026/27)
 
-L’entrée dans le parc national de Mikumi se paie par personne et par tranche de 24 heures, et la Tanzanie ajoute 18 % de TVA à chaque droit. Mikumi fait partie de la catégorie de prix la plus basse de TANAPA : la même que Ruaha, et bien moins de la moitié de ce que demande Nyerere (Selous).
+L’entrée dans le parc national de Mikumi se paie par personne et par jour, et la Tanzanie ajoute 18 % de TVA à chaque droit. Mikumi fait partie de la catégorie de prix la plus basse de TANAPA : la même que Ruaha, et bien moins de la moitié de ce que demande Nyerere (Selous).
 
-| Qui | Droit par 24 heures |
+| Qui | Droit par jour |
 |---|---|
 | Adulte non résident (16 ans et plus) | US$30 + 18 % de TVA = **US$35,40** |
 | Enfant non résident (5–15 ans) | US$10 + 18 % de TVA = **US$11,80** |
@@ -32,7 +32,7 @@ L’entrée dans le parc national de Mikumi se paie par personne et par tranche 
 | Citoyens et résidents d’Afrique de l’Est | Tarifs plus bas, en shillings tanzaniens |
 | Véhicule | Un droit journalier séparé par véhicule, plus TVA |
 
-Deux choses surprennent souvent. D’abord, la règle des 24 heures : un safari de 2 jours qui entre dans le parc le samedi après-midi et en sort le dimanche après-midi compte pour une seule tranche de 24 heures, mais si la sortie du dimanche se prolonge, cela en fait deux. Nos guides organisent les sorties pour s’en tenir à une seule quand c’est possible. Ensuite, si vous dormez *dans* le parc, vous payez l’entrée pour chaque tranche de 24 heures passée à l’intérieur, que vous sortiez ou non, plus une redevance de concession par personne et par nuit ; c’est la principale raison du prix des lodges du parc. Camp Lilac est hors du parc : vous ne payez les droits que les jours de game drive.
+Deux choses surprennent souvent. D’abord, le droit se paie par jour, et non par tranche de 24 heures : avec un droit, vous entrez et sortez du parc autant de fois que vous voulez ce jour-là, et un nouveau jour signifie un nouveau droit. Un safari de 2 jours avec une sortie le samedi après-midi et une autre le dimanche matin paie donc deux jours d’entrée. Dans nos formules, chaque jour de parc est déjà compris dans le prix. Ensuite, si vous dormez *dans* le parc, vous payez l’entrée pour chaque jour passé à l’intérieur, que vous sortiez ou non, plus une redevance de concession par personne et par nuit ; c’est la principale raison du prix des lodges du parc. Camp Lilac est hors du parc : vous ne payez les droits que les jours de game drive.
 
 Les droits se paient à l’entrée par carte ou par mobile money, pas en espèces. Toutes nos formules safari les incluent, vous n’avez donc rien à régler à l’entrée.
 

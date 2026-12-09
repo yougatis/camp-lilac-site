@@ -22,9 +22,9 @@ Wer allein reist, zahlt für dieselbe Reise mehr, weil Fahrzeug und Guide privat
 
 ## 1. Parkgebühren (TANAPA, 2026/27)
 
-Der Eintritt in den Mikumi-Nationalpark wird pro Person und 24 Stunden berechnet, und Tansania schlägt auf jede Gebühr 18 % Mehrwertsteuer auf. Mikumi gehört zur niedrigsten Preisstufe von TANAPA, derselben wie Ruaha und deutlich unter der Hälfte dessen, was Nyerere (Selous) verlangt.
+Der Eintritt in den Mikumi-Nationalpark wird pro Person und Tag berechnet, und Tansania schlägt auf jede Gebühr 18 % Mehrwertsteuer auf. Mikumi gehört zur niedrigsten Preisstufe von TANAPA, derselben wie Ruaha und deutlich unter der Hälfte dessen, was Nyerere (Selous) verlangt.
 
-| Wer | Gebühr pro 24 Stunden |
+| Wer | Gebühr pro Tag |
 |---|---|
 | Erwachsene ohne Wohnsitz in Ostafrika (ab 16) | US$30 + 18 % MwSt. = **US$35,40** |
 | Kinder ohne Wohnsitz in Ostafrika (5–15) | US$10 + 18 % MwSt. = **US$11,80** |
@@ -32,7 +32,7 @@ Der Eintritt in den Mikumi-Nationalpark wird pro Person und 24 Stunden berechnet
 | Bürger und Einwohner Ostafrikas | Niedrigere Preise, in Tansania-Schilling |
 | Fahrzeug | Eine eigene Tagesgebühr pro Fahrzeug, zuzüglich MwSt. |
 
-Zwei Dinge überraschen viele. Erstens die 24-Stunden-Regel: Eine 2-Tage-Safari, die am Samstagnachmittag in den Park fährt und ihn am Sonntagnachmittag verlässt, ist ein einziger 24-Stunden-Zeitraum; dauert die Pirschfahrt am Sonntag länger, werden es zwei. Unsere Guides planen die Fahrten so, dass es möglichst bei einem bleibt. Zweitens: Wenn Sie *im* Park übernachten, zahlen Sie den Eintritt für jede 24 Stunden, die Sie dort sind, ob Sie hinausfahren oder nicht, dazu eine Konzessionsgebühr pro Person und Nacht. Das ist der Hauptgrund für die Preise der Lodges im Park. Camp Lilac liegt außerhalb des Parks, Sie zahlen Gebühren also nur an Tagen mit Pirschfahrt.
+Zwei Dinge überraschen viele. Erstens gilt die Gebühr pro Tag, nicht pro 24 Stunden: Mit einer Gebühr können Sie an diesem Tag beliebig oft in den Park hinein- und wieder hinausfahren, und ein neuer Tag bedeutet eine neue Gebühr. Eine 2-Tage-Safari mit einer Fahrt am Samstagnachmittag und einer am Sonntagmorgen zahlt also zwei Tage Eintritt. In unseren Paketen ist jeder Parktag bereits im Preis enthalten. Zweitens: Wenn Sie *im* Park übernachten, zahlen Sie den Eintritt für jeden Tag, den Sie dort sind, ob Sie hinausfahren oder nicht, dazu eine Konzessionsgebühr pro Person und Nacht. Das ist der Hauptgrund für die Preise der Lodges im Park. Camp Lilac liegt außerhalb des Parks, Sie zahlen Gebühren also nur an Tagen mit Pirschfahrt.
 
 Bezahlt wird am Tor mit Karte oder Mobile Money, nicht bar. Alle unsere Safaripakete enthalten die Gebühren, Sie müssen sich am Tor also um nichts kümmern.
 

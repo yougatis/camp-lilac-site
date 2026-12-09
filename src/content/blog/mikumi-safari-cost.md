@@ -23,9 +23,9 @@ One person travelling alone pays more for the same trip, because the vehicle and
 
 ## 1. Park fees (TANAPA, 2026/27)
 
-Entry to Mikumi National Park is charged per person per 24 hours, and Tanzania adds 18% VAT to every fee. Mikumi is in TANAPA’s lowest price band — the same as Ruaha, and well under half of what Nyerere (Selous) charges.
+Entry to Mikumi National Park is charged per person per day, and Tanzania adds 18% VAT to every fee. Mikumi is in TANAPA’s lowest price band — the same as Ruaha, and well under half of what Nyerere (Selous) charges.
 
-| Who | Fee per 24 hours |
+| Who | Fee per day |
 |---|---|
 | Non-resident adult (16+) | US$30 + 18% VAT = **US$35.40** |
 | Non-resident child (5–15) | US$10 + 18% VAT = **US$11.80** |
@@ -33,7 +33,7 @@ Entry to Mikumi National Park is charged per person per 24 hours, and Tanzania a
 | East African citizens and residents | Lower rates, paid in Tanzanian shillings |
 | Vehicle | A separate daily fee per vehicle, plus VAT |
 
-Two things catch people out. First, the 24-hour rule: a 2-day safari that enters the park on Saturday afternoon and leaves on Sunday afternoon is one 24-hour period, but push the Sunday drive later and it becomes two. Our guides time drives to keep it to one where possible. Second, if you sleep *inside* the park you pay entry fees for every 24 hours you are there, whether or not you go out, plus a concession fee per person per night — that is the main reason in-park lodges cost what they do. Camp Lilac is outside the park, so you pay fees only for game-drive days.
+Two things catch people out. First, the fee is per day, not per 24 hours: one fee lets you go in and out of the park as often as you like that day, and a new day means a new fee. A 2-day safari with a drive on Saturday afternoon and another on Sunday morning pays two days of entry. In our packages every park day is already in the price. Second, if you sleep *inside* the park you pay entry fees for every day you are there, whether or not you go out, plus a concession fee per person per night — that is the main reason in-park lodges cost what they do. Camp Lilac is outside the park, so you pay fees only for game-drive days.
 
 Fees are paid at the gate by card or mobile money, not cash. All our safari packages include them, so you never deal with the gate yourself.
 
