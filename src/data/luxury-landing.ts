@@ -117,5 +117,7 @@ export interface LpText {
   inclAllHint: string;
   barPer: string;
   barRest: string;
+  /** Shown after barRest on wide screens, on its own line on phones. */
+  barMin: string;
   barCta: string;
 }
