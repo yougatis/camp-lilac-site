@@ -41,7 +41,7 @@ Las tarifas se pagan en la entrada con tarjeta o dinero móvil, no en efectivo. 
 | Trayecto | Coste (2026/27) | Notas |
 |---|---|---|
 | Tren SGR Dar es Salaam → Morogoro, clase económica | Unos pocos dólares por persona | Aproximadamente 1,5 horas; la clase business cuesta más y es más amplia |
-| Traslado estación de Morogoro → Camp Lilac | US$120 por vehículo y trayecto | Unas 2 horas; se reparte entre todos los del coche |
+| Traslado estación de Morogoro → Camp Lilac | US$95–115 por vehículo solo ida, US$155–175 ida y vuelta | Unas 2 horas; se reparte entre todos los del coche |
 | Coche privado Dar es Salaam → Mikumi | Más caro que el tren; precio a consultar | 7–8 horas puerta a puerta; solo lo recomendamos si los horarios del tren no encajan |
 | Ferri rápido Zanzíbar → Dar es Salaam | Unos US$35–70 por persona y trayecto | 1,5–2 horas; la salida de las 07:00 encaja con un tren a media mañana |
 | Vuelo Zanzíbar → Dar es Salaam | US$160–200 por persona y trayecto | 20 minutos; el precio depende del día y de la compañía |

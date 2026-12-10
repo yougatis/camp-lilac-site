@@ -13,7 +13,7 @@ Il modo più semplice per andare da Zanzibar al Parco Nazionale di Mikumi è il 
 
 | Percorso | Da porta a porta | Costo a persona, sola andata | Adatto a |
 |---|---|---|---|
-| Traghetto + treno SGR + transfer | Circa 8–9 ore | Circa 45–85 US$, più una quota dell'auto del transfer (120 US$) | Quasi tutti; il percorso comodo più economico |
+| Traghetto + treno SGR + transfer | Circa 8–9 ore | Circa 45–85 US$, più una quota dell'auto del transfer (95–115 US$) | Quasi tutti; il percorso comodo più economico |
 | Volo per Dar + treno SGR + transfer | Circa 6–7 ore | Circa 165–205 US$, più una quota dell'auto del transfer | Viaggi brevi e il ritorno sull'isola |
 | Traghetto o volo + auto privata fino a Mikumi | Circa 10–11 ore | Più del treno; prezzo su richiesta | Solo se gli orari del treno non vanno bene |
 | Piccolo aereo diretto alla pista di Mikumi | Circa 1 ora di volo | Diverse centinaia di dollari | Escursioni in giornata in aereo e gruppi che noleggiano l'aereo |
@@ -46,7 +46,7 @@ Il terminal dei traghetti e la stazione SGR sono entrambi nel centro di Dar es S
 
 ## Tappa 3: da Morogoro a Mikumi su strada
 
-Dalla stazione di Morogoro sono circa 2 ore sulla strada asfaltata. L'ultimo tratto attraversa il parco nazionale, quindi le prime giraffe e i primi elefanti si vedono spesso prima dell'arrivo. Il nostro autista vi aspetta sul binario con un cartello Camp Lilac; il transfer costa 120 US$ per veicolo a tratta, da dividere tra chi è in auto.
+Dalla stazione di Morogoro sono circa 2 ore sulla strada asfaltata. L'ultimo tratto attraversa il parco nazionale, quindi le prime giraffe e i primi elefanti si vedono spesso prima dell'arrivo. Il nostro autista vi aspetta sul binario con un cartello Camp Lilac; il transfer costa 95–115 US$ per veicolo a tratta, da dividere tra chi è in auto.
 
 ## Com'è una giornata tipo
 

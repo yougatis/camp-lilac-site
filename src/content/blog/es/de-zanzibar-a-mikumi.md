@@ -13,7 +13,7 @@ La forma más fácil de ir de Zanzíbar al Parque Nacional de Mikumi es el ferry
 
 | Ruta | De puerta a puerta | Coste por persona, solo ida | Para quién |
 |---|---|---|---|
-| Ferry + tren SGR + traslado | Unas 8–9 horas | Unos 45–85 US$, más una parte del coche del traslado (120 US$) | La mayoría de los viajeros; la ruta cómoda más barata |
+| Ferry + tren SGR + traslado | Unas 8–9 horas | Unos 45–85 US$, más una parte del coche del traslado (95–115 US$) | La mayoría de los viajeros; la ruta cómoda más barata |
 | Vuelo a Dar + tren SGR + traslado | Unas 6–7 horas | Unos 165–205 US$, más una parte del coche del traslado | Viajes cortos y la vuelta a la isla |
 | Ferry o vuelo + coche privado hasta Mikumi | Unas 10–11 horas | Más caro que el tren; precio a consultar | Solo si los horarios del tren no encajan |
 | Avioneta directa a la pista de Mikumi | Alrededor de 1 hora de vuelo | Varios cientos de dólares | Excursiones de un día en avioneta y grupos que fletan el avión |
@@ -46,7 +46,7 @@ La terminal del ferry y la estación del SGR están en el centro de Dar es Salaa
 
 ## Paso 3: de Morogoro a Mikumi por carretera
 
-Desde la estación de Morogoro son unas 2 horas por la carretera asfaltada. El último tramo atraviesa el propio parque nacional, así que las primeras jirafas y los primeros elefantes suelen aparecer antes de llegar. Nuestro conductor le espera en el andén con un cartel de Camp Lilac; el traslado cuesta 120 US$ por vehículo y trayecto, a repartir entre quienes viajan en el coche.
+Desde la estación de Morogoro son unas 2 horas por la carretera asfaltada. El último tramo atraviesa el propio parque nacional, así que las primeras jirafas y los primeros elefantes suelen aparecer antes de llegar. Nuestro conductor le espera en el andén con un cartel de Camp Lilac; el traslado cuesta 95–115 US$ por vehículo y trayecto, a repartir entre quienes viajan en el coche.
 
 ## Cómo es un día típico
 

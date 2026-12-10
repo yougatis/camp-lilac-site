@@ -13,7 +13,7 @@ The easiest way from Zanzibar to Mikumi National Park is the morning ferry or a 
 
 | Route | Door to door | Cost per person, one way | Good for |
 |---|---|---|---|
-| Ferry + SGR train + transfer | About 8–9 hours | About US$45–85, plus a share of the US$120 transfer car | Most travellers; the cheapest comfortable route |
+| Ferry + SGR train + transfer | About 8–9 hours | About US$45–85, plus a share of the US$95–115 transfer car | Most travellers; the cheapest comfortable route |
 | Flight to Dar + SGR train + transfer | About 6–7 hours | About US$165–205, plus a share of the transfer car | Short trips, and the journey back to the island |
 | Ferry or flight + private car all the way | About 10–11 hours | More than the train; price on request | Only when the train times do not fit |
 | Light aircraft straight to the Mikumi airstrip | About 1 hour in the air | Several hundred US dollars | Fly-in day trips and groups who charter |
@@ -46,7 +46,7 @@ The ferry terminal and the SGR station are both in the centre of Dar es Salaam, 
 
 ## Step 3: Morogoro to Mikumi by road
 
-From Morogoro station it is about 2 hours on the tarred highway. The last part of the road runs through the national park itself, so the first giraffes and elephants often appear before you arrive. Our driver waits on the platform with a Camp Lilac sign; the transfer costs US$120 per vehicle each way, shared by everyone in the car.
+From Morogoro station it is about 2 hours on the tarred highway. The last part of the road runs through the national park itself, so the first giraffes and elephants often appear before you arrive. Our driver waits on the platform with a Camp Lilac sign; the transfer costs US$95–115 per vehicle each way, shared by everyone in the car.
 
 ## What a typical day looks like
 

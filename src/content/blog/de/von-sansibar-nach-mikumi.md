@@ -13,7 +13,7 @@ Der einfachste Weg von Sansibar in den Mikumi-Nationalpark: morgens mit der Fäh
 
 | Route | Von Tür zu Tür | Kosten pro Person, einfache Strecke | Geeignet für |
 |---|---|---|---|
-| Fähre + SGR-Zug + Transfer | Etwa 8–9 Stunden | Etwa 45–85 US$, dazu ein Anteil am Transferwagen (120 US$) | Die meisten Reisenden; die günstigste bequeme Route |
+| Fähre + SGR-Zug + Transfer | Etwa 8–9 Stunden | Etwa 45–85 US$, dazu ein Anteil am Transferwagen (95–115 US$) | Die meisten Reisenden; die günstigste bequeme Route |
 | Flug nach Dar + SGR-Zug + Transfer | Etwa 6–7 Stunden | Etwa 165–205 US$, dazu ein Anteil am Transferwagen | Kurze Reisen und die Rückfahrt auf die Insel |
 | Fähre oder Flug + Privatwagen bis Mikumi | Etwa 10–11 Stunden | Teurer als der Zug; Preis auf Anfrage | Nur, wenn die Zugzeiten nicht passen |
 | Kleinflugzeug direkt zur Landepiste in Mikumi | Etwa 1 Stunde Flug | Mehrere hundert US-Dollar | Tagesausflüge mit Flug und Gruppen, die chartern |
@@ -46,7 +46,7 @@ Fährterminal und SGR-Bahnhof liegen beide im Zentrum von Dar es Salaam, eine ku
 
 ## Schritt 3: Von Morogoro nach Mikumi auf der Straße
 
-Vom Bahnhof Morogoro sind es etwa 2 Stunden auf der asphaltierten Fernstraße. Das letzte Stück führt durch den Nationalpark selbst, deshalb sehen Sie die ersten Giraffen und Elefanten oft schon vor der Ankunft. Unser Fahrer wartet mit einem Camp-Lilac-Schild am Bahnsteig; der Transfer kostet 120 US$ pro Fahrzeug und Strecke, geteilt durch alle im Wagen.
+Vom Bahnhof Morogoro sind es etwa 2 Stunden auf der asphaltierten Fernstraße. Das letzte Stück führt durch den Nationalpark selbst, deshalb sehen Sie die ersten Giraffen und Elefanten oft schon vor der Ankunft. Unser Fahrer wartet mit einem Camp-Lilac-Schild am Bahnsteig; der Transfer kostet 95–115 US$ pro Fahrzeug und Strecke, geteilt durch alle im Wagen.
 
 ## So sieht ein typischer Tag aus
 

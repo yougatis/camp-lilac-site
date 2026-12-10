@@ -42,7 +42,7 @@ Fees are paid at the gate by card or mobile money, not cash. All our safari pack
 | Leg | Cost (2026/27) | Notes |
 |---|---|---|
 | SGR train Dar es Salaam → Morogoro, economy | A few US dollars per person | About 1.5 hours; business class costs more and has more space |
-| Transfer Morogoro station → Camp Lilac | US$120 per vehicle each way | About 2 hours; shared by everyone in the car |
+| Transfer Morogoro station → Camp Lilac | US$95–115 per vehicle one way, US$155–175 there and back | About 2 hours; shared by everyone in the car |
 | Private car Dar es Salaam → Mikumi | More than the train; price on request | 7–8 hours door to door; we recommend it only when train times do not fit |
 | Fast ferry Zanzibar → Dar es Salaam | About US$35–70 per person each way | 1.5–2 hours; the 07:00 sailing suits a late-morning train |
 | Flight Zanzibar → Dar es Salaam | US$160–200 per person each way | 20 minutes; the price depends on the day and the airline |

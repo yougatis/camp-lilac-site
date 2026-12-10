@@ -41,7 +41,7 @@ Bezahlt wird am Tor mit Karte oder Mobile Money, nicht bar. Alle unsere Safaripa
 | Strecke | Kosten (2026/27) | Hinweise |
 |---|---|---|
 | SGR-Zug Dar es Salaam → Morogoro, Economy | Wenige US-Dollar pro Person | Etwa 1,5 Stunden; die Business-Klasse kostet mehr und bietet mehr Platz |
-| Transfer Bahnhof Morogoro → Camp Lilac | US$120 pro Fahrzeug und Strecke | Etwa 2 Stunden; geteilt durch alle im Auto |
+| Transfer Bahnhof Morogoro → Camp Lilac | US$95–115 pro Fahrzeug für eine Strecke, US$155–175 hin und zurück | Etwa 2 Stunden; geteilt durch alle im Auto |
 | Privatwagen Dar es Salaam → Mikumi | Teurer als der Zug; Preis auf Anfrage | 7–8 Stunden von Tür zu Tür; wir empfehlen ihn nur, wenn die Zugzeiten nicht passen |
 | Schnellfähre Sansibar → Dar es Salaam | Etwa US$35–70 pro Person und Strecke | 1,5–2 Stunden; die Fähre um 07:00 Uhr passt zu einem Zug am späten Vormittag |
 | Flug Sansibar → Dar es Salaam | US$160–200 pro Person und Strecke | 20 Minuten; der Preis hängt vom Tag und der Fluggesellschaft ab |
