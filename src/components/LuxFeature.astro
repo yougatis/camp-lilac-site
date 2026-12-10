@@ -1,20 +1,68 @@
 ---
 // Featured block for the 3-Day Mikumi Luxury Safari at the top of the safaris page, in every language.
-interface Props { href: string; tag: string; name: string; text: string; price: string }
-const { href, tag, name, text, price } = Astro.props;
+// Dark navy card with a photo, gold frame and pills, borrowed from the luxury safari page.
+interface Props { href: string; tag: string; name: string; text: string; price: string; pills?: string[]; alt?: string }
+const { href, tag, name, text, price, pills = [], alt = 'A leopard on a sandy track, watching a safari vehicle' } = Astro.props;
+// "US$776 per person, minimum two guests · See the package" -> price line + button label
+const cut = price.lastIndexOf(' · ');
+const priceLine = cut > 0 ? price.slice(0, cut) : price;
+const cta = cut > 0 ? price.slice(cut + 3) : '';
 ---
 <a class="lux-feature rv" href={href}>
-  <span class="lux-feature-tag">{tag}</span>
-  <span class="lux-feature-name">{name}</span>
-  <span class="lux-feature-text">{text}</span>
-  <span class="lux-feature-price">{price}</span>
+  <span class="lux-feature-media">
+    <img
+      src="/images/wild/leopard-vehicle-1280.webp"
+      srcset="/images/wild/leopard-vehicle-800.webp 800w, /images/wild/leopard-vehicle-1280.webp 1280w, /images/wild/leopard-vehicle-1920.webp 1920w"
+      sizes="(min-width: 900px) 56vw, 100vw"
+      alt={alt}
+      width="1280"
+      height="853"
+      loading="lazy"
+      decoding="async"
+    />
+  </span>
+  <span class="lux-feature-body">
+    <span class="lux-feature-tag">{tag}</span>
+    <span class="lux-feature-name">{name}</span>
+    {pills.length > 0 && <span class="lux-feature-pills">{pills.map((p) => <span>{p}</span>)}</span>}
+    <span class="lux-feature-text">{text}</span>
+    <span class="lux-feature-rule" aria-hidden="true"></span>
+    <span class="lux-feature-price">{priceLine}</span>
+    {cta && <span class="lux-feature-cta">{cta} <span aria-hidden="true">→</span></span>}
+  </span>
 </a>
 
 <style>
-  .lux-feature { display: block; color: inherit; border: 1px solid rgba(16, 38, 58, 0.18); border-left: 4px solid var(--lilac); background: rgba(179, 157, 219, 0.12); padding: 28px 32px; margin-bottom: 64px; }
+  .lux-feature {
+    --lux-gold: #c9b182;
+    position: relative; display: grid; grid-template-columns: 1fr; color: #f4efe6; background: #0a1825;
+    margin-bottom: 72px; overflow: hidden; text-decoration: none;
+    box-shadow: 0 30px 60px -30px rgba(10, 24, 37, 0.55);
+  }
+  /* thin gold frame set in from the edge, as on the luxury page */
+  .lux-feature::after { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(201, 177, 130, 0.55); pointer-events: none; }
   .lux-feature span { display: block; }
-  .lux-feature-tag { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--lilac-deep); font-weight: 600; margin-bottom: 8px; }
-  .lux-feature-name { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; margin-bottom: 10px; }
-  .lux-feature-text { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
-  .lux-feature-price { font-weight: 500; border-bottom: 1px solid var(--lilac-deep); display: inline-block !important; }
+  .lux-feature-media { position: relative; overflow: hidden; aspect-ratio: 3 / 2; }
+  .lux-feature-media img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; transition: transform 1.6s cubic-bezier(0.2, 0.6, 0.2, 1); }
+  .lux-feature:hover .lux-feature-media img, .lux-feature:focus-visible .lux-feature-media img { transform: scale(1.05); }
+  .lux-feature-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 24, 37, 0) 55%, rgba(10, 24, 37, 0.7) 100%); }
+  .lux-feature-body { position: relative; padding: 30px 30px 40px; }
+  .lux-feature-tag { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.7rem; color: var(--lux-gold); font-weight: 600; margin-bottom: 14px; }
+  .lux-feature-name { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.05; margin-bottom: 18px; color: #fff; }
+  .lux-feature-pills { display: flex !important; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .lux-feature-pills span { border: 1px solid rgba(201, 177, 130, 0.7); border-radius: 999px; padding: 5px 11px; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: #efe6d2; }
+  .lux-feature-text { color: rgba(244, 239, 230, 0.82); max-width: 52ch; }
+  .lux-feature-rule { width: 56px; height: 1px; background: var(--lux-gold); margin: 22px 0 18px; }
+  .lux-feature-price { font-family: var(--font-display); font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.25; color: #fff; margin-bottom: 20px; }
+  .lux-feature-cta { display: inline-block !important; border: 1px solid var(--lux-gold); color: #0a1825; background: var(--lux-gold); padding: 12px 22px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; transition: background 0.3s, color 0.3s; }
+  .lux-feature-cta span { display: inline !important; }
+  .lux-feature:hover .lux-feature-cta, .lux-feature:focus-visible .lux-feature-cta { background: transparent; color: var(--lux-gold); }
+
+  @media (min-width: 900px) {
+    .lux-feature { grid-template-columns: 1.25fr 1fr; align-items: stretch; }
+    .lux-feature-media { aspect-ratio: auto; min-height: 460px; }
+    .lux-feature-media::after { background: linear-gradient(90deg, rgba(10, 24, 37, 0) 60%, rgba(10, 24, 37, 0.85) 100%); }
+    .lux-feature-body { padding: 54px 52px 54px 44px; align-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lux-feature-media img { transition: none; } }
 </style>
