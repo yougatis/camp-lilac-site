@@ -75,7 +75,7 @@ export interface LpText {
   lunchCap: string;
   zanKicker: string;
   zanH2: string; // (HTML)
-  routes: { k: string; t: string; d: string; p: string }[];
+  routes: { k: string; t: string; d: string; p?: string }[];
   zanNote: string;
   revKicker: string;
   revH2: (score: number, count: number) => string;
@@ -136,6 +136,19 @@ export interface LpText {
   /** Shown after barRest on wide screens, on its own line on phones. */
   barMin: string;
   barCta: string;
+  // ---- optional: used by the standard safari pages (src/data/safari-landing-en.ts), which share this layout ----
+  /** Own first-screen photo: tall = phones (9:16 crop), wide = laptops, wide2x = sharp screens. Without it: the luxury photos. */
+  hero?: { tall: string; wide: string; wide2x?: string; pos?: string; posTall?: string };
+  /** Photos of the day-by-day plan (file stem with -800/-1200/-1600.webp). Without it: the luxury page's photos. */
+  dayPhotos?: { img: string; w: number; h: number }[];
+  /** Picture shown when the page is shared, and in structured data. */
+  ogImage?: string;
+  /** Guest-number buttons in the form. Default 2, 3, 4, 5+. */
+  guestOpts?: string[];
+  /** Nights at the camp (sets the check-out date sent with the request). Default 2. */
+  nights?: number;
+  /** Links under the questions (other safaris, travel pages). */
+  links?: { h: string; items: { href: string; label: string }[] };
 }
 
 /** Text of one translation: every visible string; photos, animal files and the team's (English) strings come from the English page. */

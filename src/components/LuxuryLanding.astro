@@ -23,12 +23,14 @@ const waDefault = `${site.whatsapp}?text=${encodeURIComponent(t.waText.replace('
 const set = (p: string, ws: number[]) => ws.map((w) => `${p}-${w}.webp ${w}w`).join(', ');
 const picks = t.reviewPicks.map((n) => reviews.find((r) => r.name === n)).filter(Boolean) as typeof reviews;
 const inclCount = t.inclGroups.reduce((n, g) => n + g.items.length, 0);
-const days = t.days.map((d, i) => ({ ...d, ...lxPhotos.days[i], n: String(i + 1).padStart(2, '0') }));
+const days = t.days.map((d, i) => ({ ...d, ...(t.dayPhotos ?? lxPhotos.days)[i], n: String(i + 1).padStart(2, '0') }));
+const og = t.ogImage ?? '/images/wild/elephants-plain-1600.webp';
+const heroStyle = t.hero ? `--h-tall:url(${t.hero.tall});--h-wide:url(${t.hero.wide});--h-wide2x:url(${t.hero.wide2x ?? t.hero.wide});--h-pos:${t.hero.pos ?? '50% 50%'};--h-pos-tall:${t.hero.posTall ?? '50% 50%'}` : undefined;
 const money = t.curAfter ? `${t.price} ${t.cur}` : `${t.cur}${t.price}`;
 const schema = t.index ? [
   {
     '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.description, inLanguage: t.lang,
-    image: new URL('/images/wild/elephants-plain-1600.webp', site.url).href, url: `${site.url}${t.path}`, touristType: t.touristType,
+    image: new URL(og, site.url).href, url: `${site.url}${t.path}`, touristType: t.touristType,
     itinerary: { '@type': 'ItemList', itemListElement: days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.dayWord} ${i + 1}: ${d.title}`, description: d.moments.map((m) => m.d).join(' ') })) },
     provider: { '@id': `${site.url}/#camp` },
     offers: { '@type': 'Offer', price: t.price, priceCurrency: t.currency, availability: 'https://schema.org/InStock', url: `${site.url}${t.path}#dates`, priceSpecification: { '@type': 'UnitPriceSpecification', price: t.price, priceCurrency: t.currency, unitText: t.unitText } },
@@ -41,7 +43,7 @@ const PHONE_RE = '\\+?[0-9 \\(\\)\\-]{7,20}';
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.6c.3 2.9 2.5 5.3 5.6 6.2l1.3-1.4-2-1-.9.8c-1-.5-1.8-1.3-2.3-2.3l.8-.9-1-2Z" fill="currentColor"/></svg>';
 ---
 
-<Base title={t.title} description={t.description} lang={t.lang} noindex={!t.index} landing={!t.index} siteHeader dark schema={schema} breadcrumbs={t.index ? t.crumbs : undefined} ogImage="/images/wild/elephants-plain-1600.webp">
+<Base title={t.title} description={t.description} lang={t.lang} noindex={!t.index} landing={!t.index} siteHeader dark schema={schema} breadcrumbs={t.index ? t.crumbs : undefined} ogImage={og}>
   <script is:inline>
     // Which ad brought the visitor (utm_content a/b/c/d): set before the first screen is drawn, so the matching
     // hook and photo show at once, with no flicker.
@@ -52,7 +54,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
     <!-- FIRST SCREEN: the same words, pills and price as the ad, over a full-screen photo -->
     <section class="lp-hero" data-lp-hero>
       <div class="lp-photo" role="img" aria-label={t.heroAlt.a}>
-        <span class="lp-ph-a"></span><span class="lp-ph-c"></span><span class="lp-ph-d"></span>
+        {t.hero ? <span class="lp-ph-a lp-ph-own" style={heroStyle}></span> : <><span class="lp-ph-a"></span><span class="lp-ph-c"></span><span class="lp-ph-d"></span></>}
       </div>
       <div class="lp-hero-inner">
         <p class="lp-kick lp-hook lp-in lp-in-1">
@@ -107,6 +109,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
     </section>
 
     <!-- WHERE YOU SLEEP: photo strip -->
+    {t.photos.length > 0 && (
     <section class="lp-stay">
       <ul class="lp-strip" aria-label={t.inclKicker}>
         {t.photos.map((p) => (
@@ -114,8 +117,10 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         ))}
       </ul>
     </section>
+    )}
 
     <!-- WHY IT COSTS MORE -->
+    {t.cmpRows.length > 0 && (
     <section class="lp-sec lp-sand lp-cmp" id="compare">
       <div class="lp-wrap">
         <header class="lp-head">
@@ -134,6 +139,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         <div class="lp-center rv"><a class="btn btn--fill" href="#dates">{t.ctaDates}</a></div>
       </div>
     </section>
+    )}
 
     <!-- VEHICLE AND GUIDE -->
     <section class="lp-sec lp-vg">
@@ -142,10 +148,12 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
           <p class="lp-kick rv">{t.vgKicker}</p>
           <h2 class="rv rv-d1" set:html={t.vgH2} />
         </header>
+        {t.vehCap && (
         <div class="lp-veh">
           <figure class="lp-reveal"><img src="/images/wild/vehicle-corner-800.webp" srcset="/images/wild/vehicle-corner-800.webp 800w, /images/wild/vehicle-corner-1346.webp 1346w" sizes="(max-width: 1100px) 100vw, 1080px" alt={t.vehAlt} width="1346" height="896" loading="lazy" decoding="async" /></figure>
           <p class="lp-cap">{t.vehCap}</p>
         </div>
+        )}
         <div class="lp-duo">
           {[t.vehicle, t.guide].map((x, i) => (
             <div class={`rv rv-d${i}`}><span class="lp-duo-k">{x.k}</span><h3>{x.h}</h3>{x.p.map((p) => <p>{p}</p>)}</div>
@@ -191,6 +199,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
     </section>
 
     <!-- PHOTO BAND: the lunch table (AI picture, said so in the caption) -->
+    {t.lunchLine && (
     <section class="lp-band">
       <!-- Sharper 2x version (upscaled 9 Dec 2026); phones get a tall crop, so the picture is not stretched -->
       <picture>
@@ -202,6 +211,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         <span class="rv rv-d1">{t.lunchCap}</span>
       </div>
     </section>
+    )}
 
     <!-- FROM ZANZIBAR -->
     <section class="lp-sec lp-sand lp-zan">
@@ -210,8 +220,8 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
           <p class="lp-kick rv">{t.zanKicker}</p>
           <h2 class="rv rv-d1" set:html={t.zanH2} />
         </header>
-        <ul class="lp-routes">
-          {t.routes.map((r, i) => (<li class={`rv rv-d${i + 1}`}><span>{r.k}</span><h3>{r.t}</h3><p>{r.d}</p><b>{r.p}</b></li>))}
+        <ul class={`lp-routes${t.routes.length === 4 ? ' lp-routes--4' : ''}`}>
+          {t.routes.map((r, i) => (<li class={`rv rv-d${i + 1}`}><span>{r.k}</span><h3>{r.t}</h3><p>{r.d}</p>{r.p && <b>{r.p}</b>}</li>))}
         </ul>
         <p class="lp-note rv">{t.zanNote}</p>
       </div>
@@ -261,7 +271,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
             <label class="lp-field"><span>{t.fDate}</span><input type="date" name="checkin" required min={today} /></label>
             <label class="lp-check"><input type="checkbox" name="flexible" value="yes" /><span>{t.fFlex}</span></label>
             <div class="lp-field" role="radiogroup" aria-labelledby="lp-g-l"><span id="lp-g-l">{t.fGuests}</span>
-              <div class="lp-seg">{['2', '3', '4', '5+'].map((g) => (<label><input type="radio" name="guests" value={g} checked={g === '2'} /><span>{g}</span></label>))}</div>
+              <div class="lp-seg">{(t.guestOpts ?? ['2', '3', '4', '5+']).map((g) => (<label><input type="radio" name="guests" value={g} checked={g === '2'} /><span>{g}</span></label>))}</div>
             </div>
             <div class="lp-field" role="radiogroup" aria-labelledby="lp-r-l"><span id="lp-r-l">{t.fRoute}</span>
               <div class="lp-chips">{t.routeOpts.map((o, i) => (<label><input type="radio" name="route" value={o.v} checked={i === t.routeOpts.length - 1} /><span>{o.l}</span></label>))}</div>
@@ -297,6 +307,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         <div class="lp-faq-list">
           {t.faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
         </div>
+        {t.links && <p class="lp-links">{t.links.h} {t.links.items.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p>}
       </div>
     </section>
 
@@ -324,7 +335,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
     </div>
   </div>
 
-  <script is:inline define:vars={{ wa: site.whatsapp, waText: t.waText, adPrefix: t.adPrefix, team: t.team, fSend: t.fSend, fSending: t.fSending, fErr: t.fErr, fDateMsg: t.fDateMsg, phonePrefill: t.phonePrefill, thanks: t.thanks }}>
+  <script is:inline define:vars={{ wa: site.whatsapp, waText: t.waText, adPrefix: t.adPrefix, team: t.team, fSend: t.fSend, fSending: t.fSending, fErr: t.fErr, fDateMsg: t.fDateMsg, phonePrefill: t.phonePrefill, thanks: t.thanks, nights: t.nights ?? 2 }}>
     (function () {
       // WhatsApp links carry the ad (e.g. "UK-A"), so the team can see which ad started the chat.
       var ad = document.documentElement.getAttribute('data-ad');
@@ -399,7 +410,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         try { sessionStorage.setItem('cl-wa-text', text); } catch (err) {}
         var payload = {
           name: g('name'), email: g('email'), phone: g('phone'), country: country(g('phone')) || team.noCountry,
-          checkin: g('checkin'), checkout: addDays(g('checkin'), 2), adults: guests === '5+' ? '5' : guests, children: '',
+          checkin: g('checkin'), checkout: addDays(g('checkin'), nights), adults: guests === '5+' ? '5' : guests, children: '',
           room: team.room, safari: team.safari, offer: '', arrival: team.routes[route], message: notes,
           source: g('source'), source_detail: g('source_detail'), website: ''
         };
@@ -479,6 +490,10 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-ph-c { background-image: url(/images/wild/lioness-tall.webp); background-position: 50% 50% !important; }
   .lp-ph-d { background-image: url(/images/wild/giraffe-face-tall.webp); background-position: 50% 50% !important; }
   :global(html[data-ad='c']) .lp-ph-a, :global(html[data-ad='d']) .lp-ph-a { display: none !important; }
+  /* Pages with their own first-screen photo (the standard safaris): one photo, whatever ad the visitor came from. */
+  .lp-photo .lp-ph-a.lp-ph-own, :global(html[data-ad]) .lp-photo .lp-ph-a.lp-ph-own { display: block !important; background-image: var(--h-tall); background-position: var(--h-pos-tall) !important; }
+  @media (min-width: 900px) { .lp-photo .lp-ph-a.lp-ph-own { background-image: var(--h-wide); background-position: var(--h-pos) !important; } }
+  @media (min-width: 900px) and (min-resolution: 1.5dppx), (min-width: 1700px) { .lp-photo .lp-ph-a.lp-ph-own { background-image: var(--h-wide2x); } }
   :global(html[data-ad='c']) .lp-ph-c, :global(html[data-ad='d']) .lp-ph-d { display: block; }
   @media (min-width: 900px) {
     .lp-ph-a { background-image: url(/images/wild/elephants-plain-1600.webp); background-position: 50% 62% !important; }
@@ -627,6 +642,9 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
 
   /* ---- from Zanzibar ---- */
   .lp-routes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); }
+  @media (min-width: 900px) { .lp-routes--4 { grid-template-columns: repeat(2, 1fr); } }
+  .lp-links { margin: 34px 0 0; font-weight: 300; line-height: 1.8; color: var(--ink-soft); }
+  .lp-links a { border-bottom: 1px solid var(--lilac); }
   .lp-routes li { background: rgba(244, 240, 232, 0.6); border: 1px solid var(--rule); padding: 30px 28px 32px; display: flex; flex-direction: column; }
   .lp-routes span { font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lilac-deep); margin-bottom: 16px; }
   .lp-routes h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.1vw, 1.9rem); font-weight: 400; line-height: 1.14; margin: 0 0 12px; }
