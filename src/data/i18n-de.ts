@@ -483,7 +483,6 @@ export const wildAlt: Record<string, string> = {
   'elephants-storm': 'Elefanten im grünen Gras unter Gewitterwolken in Mikumi',
   'buffalo-herd': 'Eine Herde Kaffernbüffel in Mikumi',
   'lions-tree': 'Löwen schlafen unter einem Baum in Mikumi',
-  'cheetahs': 'Zwei Geparde ruhen auf einem Baumstamm',
   'zebras-hills': 'Zebras grasen vor den Hügeln von Mikumi',
   'elephants-walk': 'Eine Elefantenfamilie zieht in einer Reihe durch Mikumi',
   'jeep-giraffes': 'Ein Safari-Geländewagen mit Giraffen und Impalas',
