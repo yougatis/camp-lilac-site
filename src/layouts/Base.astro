@@ -487,7 +487,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
         if (a) {
           track('Contact', { content_name: 'whatsapp' });
           // Luxury safari pages: a WhatsApp tap also counts as a Lead, so Meta ads can learn from forms and WhatsApp together.
-          if (/^\/(luxury-safari(-uk)?|it\/safari-di-lusso|fr\/safari-de-luxe|de\/luxus-safari|es\/safari-de-lujo|ru\/safari-lyuks)$/.test(location.pathname.replace(/\.html$/, ''))) track('Lead', { content_name: 'whatsapp' });
+          if (/^\/(luxury-safari(-uk)?|3-day-safari-uk|it\/safari-di-lusso|fr\/safari-de-luxe|de\/luxus-safari|es\/safari-de-lujo|ru\/safari-lyuks)$/.test(location.pathname.replace(/\.html$/, ''))) track('Lead', { content_name: 'whatsapp' });
           gtag('event', 'conversion', { send_to: 'AW-18563595483/hNMpCOKzzLQdENv555NF' }); // Google Ads: WhatsApp click
         }
       }, true);

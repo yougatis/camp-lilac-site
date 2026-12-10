@@ -1,8 +1,8 @@
 // English words of the four standard safari pages (/safaris/<slug>). Builder and rules: src/data/safari-landing.ts.
 import type { LpText } from './luxury-landing';
 import { enLanding } from './luxury-landing-en';
-import { LX_FLIGHT_USD, LX_PRICE } from './luxury-safari';
-import { travelOptions, type Safari } from './safaris';
+import { LX_FLIGHT_GBP, LX_FLIGHT_USD, LX_PRICE, LX_PRICE_GBP } from './luxury-safari';
+import { safaris, travelOptions, type Safari } from './safaris';
 import { buildSafariLanding, type SafariUi } from './safari-landing';
 
 const num = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
@@ -150,4 +150,41 @@ export function safariLanding(s: Safari): LpText {
     travel: [travelOptions[0], travelOptions[2], travelOptions[3], travelOptions[4]],
     luxPrice: `US$${LX_PRICE}`,
   });
+}
+
+// UK ad landing page for the 3-day safari (/3-day-safari-uk), in pounds. Built 10 Dec 2026 for the UK Meta video ads
+// A, B and C (utm_content a / b / c), which show "£385 per person, two guests" and "£319 per person, four guests".
+// £385 and £319 are Gatis's prices. The other pound prices are the dollar prices converted at the same rate
+// (about 0.77) and rounded: NOT yet confirmed by Gatis.
+export const S3_GBP: Record<number, number> = { 850: 655, 495: 385, 460: 355, 415: 319, 395: 305 };
+
+export function safariLandingUk(): LpText {
+  const s = safaris.find((x) => x.slug === '3-day-mikumi-safari')!;
+  const path = '/3-day-safari-uk';
+  const gbp = (t: string) => t
+    .replace('Flights cost US$160–200 per person each way', 'Flights cost about £125–£155 per person each way')
+    .replace('guideline US$10 per person per day', 'guideline about £8 per person per day');
+  const page = buildSafariLanding({
+    s,
+    w: { ...s, excluded: s.excluded.map(gbp) },
+    ui: safariUiEn,
+    base: enLanding({ variant: 'main', path, cur: '£', currency: 'GBP', price: S3_GBP[s.price!], flight: LX_FLIGHT_GBP }),
+    path,
+    href: (p) => p,
+    nameOf: (o) => o.name,
+    travel: [travelOptions[0], travelOptions[2], travelOptions[3], travelOptions[4]].map((o) => ({ ...o, text: gbp(o.text) })),
+    luxPrice: `£${LX_PRICE_GBP}`,
+    market: {
+      cur: '£',
+      currency: 'GBP',
+      prices: S3_GBP,
+      tag: 'UK',
+      hooks: { a: 'Going to Zanzibar?', b: 'All the way to Africa, and no safari?', c: 'What does £385 buy on safari?', d: 'Going to Zanzibar?' },
+      h1: ['3-Day Private Safari', 'from Zanzibar or Dar es Salaam'],
+      title: '3-Day Private Safari in Tanzania, £385 per person | Camp Lilac',
+      description: 'Three private days in Mikumi National Park from Zanzibar or Dar es Salaam: your own jeep and guide, park fees, meals and two nights in a luxury tent or cabin. £385 per person for two guests, £319 each for four.',
+      waText: 'Hello Camp Lilac, I saw your 3-day private safari for £385 per person ({ad}). Our dates: ',
+    },
+  });
+  return { ...page, phonePrefill: '+44 ', fPhonePh: '+44 7700 900123' };
 }

@@ -125,20 +125,43 @@ export interface SafariPageOpts {
   travel: { title: string; text: string }[];
   /** Price of the luxury safari as shown in this language, e.g. "US$776" or "695 €". */
   luxPrice: string;
+  /** Ad landing page in another currency (UK page, 10 Dec 2026). Without it the page shows US dollars. */
+  market?: {
+    cur: string; // '£'
+    currency: string; // 'GBP'
+    /** Dollar price -> price shown on this page, for every price of the package. */
+    prices: Record<number, number>;
+    tag: string; // short code in messages to the team, e.g. 'UK'
+    /** Ad pages are hidden from Google and carry no links away from the page. */
+    hooks: { a: string; b: string; c: string; d: string };
+    h1?: [string, string];
+    title?: string;
+    description?: string;
+    waText?: string;
+    luxHref?: string;
+  };
 }
 
-export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel, luxPrice }: SafariPageOpts): LpText {
+export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel, luxPrice, market }: SafariPageOpts): LpText {
   const L = look[s.slug];
   const P = s.price ?? 0;
-  const M = `US$${P}`;
+  const cur = market?.cur ?? 'US$';
+  /** A package price in the page's currency. */
+  const pr = (usd: number) => {
+    if (!market) return `US$${usd}`;
+    const v = market.prices[usd];
+    if (v === undefined) throw new Error(`No ${market.currency} price for US$${usd} (${s.slug})`);
+    return `${cur}${v}`;
+  };
+  const M = pr(P);
   const nights = s.days - 1;
   const solo = s.tiers?.find((t) => /^1 /.test(t.people))?.price;
   // Group prices: when the package has a price for each group size (not just "1" and "2 or more").
   const group = (s.tiers?.length ?? 0) > 2;
   const tierOf = (n: number) => s.tiers?.find((t) => t.people.startsWith(`${n} `));
   const orMore = (n: number) => /more$/.test(tierOf(n)?.people ?? '');
-  const groupLine = group ? [3, 4, 5, 6].filter((n) => tierOf(n)).map((n) => ui.each(n, orMore(n), `US$${tierOf(n)!.price}`)).join(', ') : '';
-  const groupLineEn = group ? [3, 4, 5, 6].filter((n) => tierOf(n)).map((n) => `${n}${orMore(n) ? '+' : ''}: US$${tierOf(n)!.price}`).join(', ') : '';
+  const groupLine = group ? [3, 4, 5, 6].filter((n) => tierOf(n)).map((n) => ui.each(n, orMore(n), pr(tierOf(n)!.price))).join(', ') : '';
+  const groupLineEn = group ? [3, 4, 5, 6].filter((n) => tierOf(n)).map((n) => `${n}${orMore(n) ? '+' : ''}: ${pr(tierOf(n)!.price)}`).join(', ') : '';
   const excluded = w.excluded.filter((i) => !/November 2026|novembre 2026|noviembre de 2026|ноябр/i.test(i));
 
   const days: LpText['days'] = s.days === 1
@@ -179,30 +202,30 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
   return {
     ...base,
     path,
-    title: w.metaTitle ?? `${w.name} | Camp Lilac`,
-    description: w.metaDescription ?? w.summary,
-    cur: 'US$',
+    title: market?.title ?? w.metaTitle ?? `${w.name} | Camp Lilac`,
+    description: market?.description ?? w.metaDescription ?? w.summary,
+    cur,
     curAfter: false,
-    currency: 'USD',
-    price: P,
-    index: true,
+    currency: market?.currency ?? 'USD',
+    price: market ? market.prices[P] : P,
+    index: !market,
     name: w.name,
     crumbs: [{ name: base.crumbs[0].name, href: href('/safaris') }, { name: w.name, href: path }],
     unitText: group ? ui.unitGroup : ui.unit,
     touristType: ui.touristType,
-    waText: ui.waText(w.name, M),
-    adPrefix: `S${s.days}${base.lang === 'en' ? '' : `-${base.lang.toUpperCase()}`}`,
-    hooks: { a: ui.hook, b: ui.hook, c: ui.hook, d: ui.hook },
+    waText: market?.waText ?? ui.waText(w.name, M),
+    adPrefix: `S${s.days}${market ? `-${market.tag}` : base.lang === 'en' ? '' : `-${base.lang.toUpperCase()}`}`,
+    hooks: market?.hooks ?? { a: ui.hook, b: ui.hook, c: ui.hook, d: ui.hook },
     heroAlt: { a: w.imageAlt, c: w.imageAlt, d: w.imageAlt },
     hero: { tall: `${W}${L.key}-tall.webp`, wide: `${W}${L.key}-1600.webp`, wide2x: `${W}${L.key}-3200.webp`, pos: L.pos },
     ogImage: s.image,
-    h1: ui.h1[s.slug],
+    h1: market?.h1 ?? ui.h1[s.slug],
     pills: [ui.pills.jeep, ui.pills.guide, ui.pills.fees, nights > 0 ? ui.pills.nights(nights) : ui.pills.lunch],
     priceLabel: group ? ui.priceLabelTwo : ui.priceLabelTwoPlus,
-    heroFine: `${group && tierOf(4) ? `${ui.four(`US$${tierOf(4)!.price}`)} ` : ''}${solo ? `${ui.solo(`US$${solo}`)} ` : ''}${nights > 0 ? ui.fineTickets : ui.fineRoom}`,
+    heroFine: `${group && tierOf(4) ? `${ui.four(pr(tierOf(4)!.price))} ` : ''}${solo ? `${ui.solo(pr(solo))} ` : ''}${nights > 0 ? ui.fineTickets : ui.fineRoom}`,
     tiers: group ? {
       h: ui.tiersH,
-      rows: s.tiers!.map((t) => ({ people: ui.guests(parseInt(t.people, 10), /more$/.test(t.people)), price: `US$${t.price}` })),
+      rows: s.tiers!.map((t) => ({ people: ui.guests(parseInt(t.people, 10), /more$/.test(t.people)), price: pr(t.price) })),
       note: `${ui.tiersNote}${s.tiers!.some((t) => /more$/.test(t.people)) ? '' : ` ${ui.tiersNote7}`}`,
     } : undefined,
     promises: [ui.promises[0], ui.promises[1], base.promises[2]],
@@ -253,7 +276,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
     nights,
     team: {
       ...base.team,
-      safari: group ? `${en.name} — ${M} per person for 2 guests (${groupLineEn}; 1 guest US$${solo})` : `${en.name} — from ${M} per person (2 or more guests)`,
+      safari: group ? `${en.name} — ${M} per person for 2 guests (${groupLineEn}; 1 guest ${solo ? pr(solo) : ''})${market ? ` [${market.tag} ad page, prices in ${market.currency}]` : ''}` : `${en.name} — from ${M} per person (2 or more guests)`,
       room: nights > 0 ? 'Luxury tent or cabin (part of the safari)' : 'No room (day safari)',
       routes: {
         train: 'From Dar es Salaam by SGR train',
@@ -262,17 +285,17 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
         road: 'Already on the road (Morogoro, Iringa, self-drive)',
         unsure: 'Not sure how yet',
       },
-      from: group ? `Sent from the ${en.name} page (prices shown: ${M} per person for 2 guests; ${groupLineEn}; 1 guest US$${solo}).` : `Sent from the ${en.name} page (price shown: ${M} per person for 2 or more).`,
+      from: group ? `Sent from the ${en.name} ${market ? `${market.tag} ad page` : 'page'} (prices shown: ${M} per person for 2 guests; ${groupLineEn}; 1 guest ${solo ? pr(solo) : ''}).` : `Sent from the ${en.name} page (price shown: ${M} per person for 2 or more).`,
       noCountry: base.team.noCountry.replace(/luxury (safari )?page/, 'safari page'),
-      waIntro: `Booking request from camp-lilac.com (${en.name})${base.lang === 'en' ? '' : ` [${base.lang.toUpperCase()} website]`}`,
+      waIntro: `Booking request from camp-lilac.com (${en.name}${market ? `, ${market.tag} page` : ''})${base.lang === 'en' ? '' : ` [${base.lang.toUpperCase()} website]`}`,
     },
 
     faqs: [
       { q: ui.faq.inclQ, a: ui.faq.inclA(M, group, w.included.join('; ')) },
       { q: ui.faq.exclQ, a: `${excluded.join('; ')}.` },
       ...(group
-        ? [{ q: ui.faq.groupQ, a: ui.faq.groupA(M, groupLine, `US$${solo}`) }]
-        : solo ? [{ q: ui.faq.soloQ, a: ui.faq.soloA(`US$${solo}`, M) }] : []),
+        ? [{ q: ui.faq.groupQ, a: ui.faq.groupA(M, groupLine, pr(solo!)) }]
+        : solo ? [{ q: ui.faq.soloQ, a: ui.faq.soloA(pr(solo), M) }] : []),
       ...(w.variants ? [{ q: ui.faq.waysQ, a: w.variants.map((v) => `${v.name}${v.price ? ` (${v.price})` : ''}: ${v.text}`).join(' ') }] : []),
       { q: ui.faq.getQ, a: ui.faq.getA },
       ...(nights > 0 ? [{ q: ui.faq.sleepQ, a: ui.faq.sleepA }] : []),
@@ -282,7 +305,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
       { q: ui.faq.bookQ, a: ui.faq.bookA },
       { q: ui.faq.luxQ, a: ui.faq.luxA.replace('{price}', luxPrice) },
     ],
-    links: {
+    links: market ? undefined : {
       h: ui.links.h,
       items: [
         { href: href('/luxury-safari'), label: ui.links.lux },
@@ -296,6 +319,6 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
 
     endH2: ui.endH2(s.days),
     barRest: ui.barRest(s.days),
-    barMin: group && tierOf(4) ? ui.barMinGroup(`US$${tierOf(4)!.price}`) : ui.barMin,
+    barMin: group && tierOf(4) ? ui.barMinGroup(pr(tierOf(4)!.price)) : ui.barMin,
   };
 }

@@ -1,0 +1,9 @@
+---
+// UK ad landing page for the standard 3-Day Mikumi Safari, in pounds: £385 per person for two guests, £319 each for four
+// (Gatis, 10 Dec 2026). Built for the UK Meta video ads A, B and C (utm_content a / b / c); hidden from Google (noindex).
+// Words and pound prices: src/data/safari-landing-en.ts (safariLandingUk). Layout: src/components/LuxuryLanding.astro.
+import LuxuryLanding from '../components/LuxuryLanding.astro';
+import { safariLandingUk } from '../data/safari-landing-en';
+---
+
+<LuxuryLanding t={safariLandingUk()} />
