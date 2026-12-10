@@ -20,6 +20,7 @@ export const safariUiDe: SafariUi = {
     '4-day-mikumi-udzungwa-safari': ['4 Tage Mikumi und Udzungwa', 'Safari und Wasserfälle'],
   },
   pills: { jeep: 'Privater Geländewagen', guide: 'Unser eigener Guide', fees: 'Parkgebühren inklusive', lunch: 'Warmes Mittagessen', nights: (n) => `${n} ${n === 1 ? 'Nacht' : 'Nächte'} im Camp` },
+  pills3: ['Alle Mahlzeiten der Safari und Parkgebühren inklusive', '2 Nächte im Luxus-Zeltcamp'],
   fineRoom: 'Eine Unterkunft ist nicht enthalten: Hängen Sie gern eine Nacht im Camp an.',
   fineTickets: 'SGR-Zugtickets sind nicht enthalten. Wir organisieren sie für Sie.',
   solo: (p) => `Alleinreisende: ${p}.`,

@@ -31,6 +31,8 @@ export interface SafariUi {
   /** Short two-line heading per safari slug. */
   h1: Record<string, [string, string]>;
   pills: { jeep: string; guide: string; fees: string; lunch: string; nights: (n: number) => string };
+  /** 3-day safari only (Gatis, 10 Dec 2026): [meals on safari and park fees included, two nights at a luxury tented camp]. */
+  pills3: [string, string];
   fineRoom: string; // 1-day: a room is not included
   fineTickets: string; // 2-4 days: train tickets are not included
   solo: (price: string) => string; // "One guest travelling alone: US$850."
@@ -221,7 +223,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
     hero: { tall: `${W}${L.key}-tall.webp`, wide: `${W}${L.key}-1600.webp`, wide2x: `${W}${L.key}-3200.webp`, pos: L.pos },
     ogImage: s.image,
     h1: market?.h1 ?? ui.h1[s.slug],
-    pills: market?.pills ?? [ui.pills.jeep, ui.pills.guide, ui.pills.fees, nights > 0 ? ui.pills.nights(nights) : ui.pills.lunch],
+    pills: market?.pills ?? (s.slug === '3-day-mikumi-safari' ? [ui.pills.jeep, ui.pills.guide, ...ui.pills3] : [ui.pills.jeep, ui.pills.guide, ui.pills.fees, nights > 0 ? ui.pills.nights(nights) : ui.pills.lunch]),
     priceLabel: group ? ui.priceLabelTwo : ui.priceLabelTwoPlus,
     heroFine: `${group && tierOf(4) ? `${ui.four(pr(tierOf(4)!.price))} ` : ''}${solo ? `${ui.solo(pr(solo))} ` : ''}${nights > 0 ? ui.fineTickets : ui.fineRoom}`,
     tiers: group ? {

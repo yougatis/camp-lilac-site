@@ -17,6 +17,7 @@ export const safariUiEn: SafariUi = {
     '4-day-mikumi-udzungwa-safari': ['4-Day Mikumi & Udzungwa', 'Waterfalls Safari'],
   },
   pills: { jeep: 'Private jeep', guide: 'Our own guide', fees: 'Park fees included', lunch: 'Hot lunch', nights: (n) => `${n} ${n === 1 ? 'night' : 'nights'} at the camp` },
+  pills3: ['All meals on safari & park fees included', '2 nights at a luxury tented camp'],
   fineRoom: 'A room is not included: add a night at the camp if you like.',
   fineTickets: 'SGR train tickets are not included. We organise them for you.',
   solo: (p) => `One guest travelling alone: ${p}.`,
@@ -181,9 +182,6 @@ export function safariLandingUk(): LpText {
       tag: 'UK',
       hooks: { a: 'Going to Zanzibar?', b: 'All the way to Africa, and no safari?', c: 'What does £385 buy on safari?', d: 'Going to Zanzibar?' },
       h1: ['3-Day Private Safari', 'from Zanzibar or Dar es Salaam'],
-      // Gatis, 10 Dec 2026: say meals and park fees are included, and two nights at a luxury tented camp.
-      // "on safari" because dinner on day 3 (after the safari ends) is not included.
-      pills: ['Private jeep', 'Our own guide', 'All meals on safari & park fees included', '2 nights at a luxury tented camp'],
       title: '3-Day Private Safari in Tanzania, £385 per person | Camp Lilac',
       description: 'Three private days in Mikumi National Park from Zanzibar or Dar es Salaam: your own jeep and guide, park fees, meals and two nights in a luxury tent or cabin. £385 per person for two guests, £319 each for four.',
       waText: 'Hello Camp Lilac, I saw your 3-day private safari for £385 per person ({ad}). Our dates: ',
