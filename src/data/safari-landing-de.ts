@@ -1,0 +1,157 @@
+// German words of the four standard safari pages (/de/mikumi-safaris/<slug>). Builder and rules: src/data/safari-landing.ts.
+// Translation by Claude (10 Dec 2026); not yet read by a native speaker.
+import type { LpText } from './luxury-landing';
+import { deLanding } from './luxury-landing-de';
+import { LX_PRICE_EUR } from './luxury-safari';
+import type { Safari } from './safaris';
+import { L, safariDe, travelOptionsDe } from './i18n-de';
+import { buildSafariLanding, type SafariUi } from './safari-landing';
+
+const num = ['', 'Eine', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs'];
+const tage = (n: number) => (n === 1 ? '1 Tag' : `${n} Tage`);
+const naechte = (n: number) => `${num[n]} ${n === 1 ? 'Nacht' : 'Nächte'}`;
+
+export const safariUiDe: SafariUi = {
+  hook: 'Mikumi-Nationalpark · Tansania',
+  h1: {
+    '1-day-mikumi-safari': ['Tagessafari Mikumi', 'ab Morogoro oder Dar es Salaam'],
+    '2-day-mikumi-safari': ['Mikumi-Safari, 2 Tage', 'ab Dar es Salaam oder Sansibar'],
+    '3-day-mikumi-safari': ['Mikumi-Safari, 3 Tage', 'ab Dar es Salaam oder Sansibar'],
+    '4-day-mikumi-udzungwa-safari': ['4 Tage Mikumi und Udzungwa', 'Safari und Wasserfälle'],
+  },
+  pills: { jeep: 'Privater Geländewagen', guide: 'Unser eigener Guide', fees: 'Parkgebühren inklusive', lunch: 'Warmes Mittagessen', nights: (n) => `${n} ${n === 1 ? 'Nacht' : 'Nächte'} im Camp` },
+  fineRoom: 'Eine Unterkunft ist nicht enthalten: Hängen Sie gern eine Nacht im Camp an.',
+  fineTickets: 'SGR-Zugtickets sind nicht enthalten. Wir organisieren sie für Sie.',
+  solo: (p) => `Alleinreisende: ${p}.`,
+  four: (p) => `Zu viert: ${p} pro Person.`,
+  priceLabelTwo: 'Für zwei Personen',
+  priceLabelTwoPlus: 'Ab zwei Personen',
+  promises: ['Anfragen kostet nichts', 'Eine Anzahlung sichert Ihre Termine'],
+  inclKicker: 'Ein Preis',
+  inclPromiseStay: 'Privater Geländewagen, Ihr eigener Guide, Parkgebühren, Mahlzeiten und Ihre Nächte im Camp, in einem Preis.',
+  inclPromiseDay: 'Privater Geländewagen, Ihr eigener Guide, Parkgebühren und ein warmes Mittagessen, in einem Preis.',
+  incl: {
+    carT: 'Privater Geländewagen und Guide', carD: 'Ein Safari-Geländewagen mit offenem Dach und ein professioneller, englischsprachiger Fahrer-Guide, nur für Ihre Gruppe.',
+    nightsT: (n) => `${naechte(n)} im Camp Lilac`, nightsD: 'Im Luxuszelt oder in einer Cabin, knapp außerhalb des Parks.',
+    feesT: 'Parkgebühren', feesD: 'Eintrittsgebühren für den Mikumi-Nationalpark für Nichtansässige.', feesD4: 'Eintrittsgebühren für den Mikumi-Nationalpark, dazu der Eintritt in den Udzungwa-Mountains-Nationalpark und die Wanderung mit Ranger.',
+    mealsT: 'Mahlzeiten auf Safari', mealsD: 'Alle Mahlzeiten wie Tag für Tag angegeben, mit Wasser und Softdrinks.', mealsD4: 'Alle Mahlzeiten wie Tag für Tag angegeben, mit Wasser.',
+    transT: 'Transfers', transD: 'Privater Transfer vom SGR-Bahnhof Morogoro nach Mikumi und am letzten Tag zurück nach Morogoro.', transD1: 'Abholung in Morogoro oder im Camp, die Fahrt zum Park und die Rückfahrt.',
+    taxT: 'Steuern', taxD: 'Alle Steuern und die Mehrwertsteuer.',
+  },
+  roomPhotos: [
+    { alt: 'Kingsize-Bett mit Moskitonetz in einem Luxury Jungle Tent im Camp Lilac, Holzboden und Terrasse im Hintergrund', cap: 'Luxury Jungle Tent' },
+    { alt: 'Ein Luxury Jungle Tent im Camp Lilac, die Zeltfront offen zur Terrasse und zum Busch', cap: 'Das Zelt, offen zur Terrasse' },
+    { alt: 'Kingsize-Bett in der Jungle Cabin im Camp Lilac, die Türen offen zur umlaufenden Terrasse und zu den Bäumen', cap: 'Jungle Cabin' },
+    { alt: 'Die umlaufende Terrasse der Jungle Cabin unter dem Strohdach, mit Blick in den Busch', cap: 'Die Terrasse der Cabin' },
+    { alt: 'Das offene Restaurant im Camp Lilac in der Abenddämmerung, mit rosa Himmel über den Mikumi-Bergen', cap: 'Abendessen mit Blick auf die Mikumi-Berge' },
+  ],
+  groups: { getting: 'Anreise', safari: 'Auf Safari', camp: 'Im Camp', food: 'Essen und Steuern' },
+  items: {
+    pickup1: 'Abholung an Ihrem Hotel in Morogoro, am SGR-Bahnhof oder im Camp',
+    driveTo1: 'Die Fahrt zum Haupttor von Mikumi, etwa 2 Stunden ab Morogoro',
+    driveBack1: 'Die Rückfahrt am Abend nach Morogoro, zu Ihrem Hotel oder ins Camp',
+    darTransfers: 'Transfers in Dar es Salaam zum und vom SGR-Bahnhof',
+    driverPlatform: 'Ihr Fahrer-Guide erwartet Sie am Bahnsteig des SGR-Bahnhofs Morogoro',
+    toMikumi: 'Privater Transfer von Morogoro nach Mikumi, etwa 2 Stunden',
+    backMorogoro: 'Privater Transfer von Mikumi zurück nach Morogoro am letzten Tag',
+    jeep: 'Ein privater Safari-Geländewagen mit offenem Dach, nur für Ihre Gruppe',
+    guide: 'Ein professioneller, englischsprachiger Fahrer-Guide aus unserem eigenen Team',
+    fees: 'Eintrittsgebühren für den Mikumi-Nationalpark (Nichtansässige)',
+    nights: (n) => `${naechte(n)} im Camp Lilac im Luxuszelt oder in einer Cabin`,
+    campOutside: 'Das Camp liegt knapp außerhalb des Parks, nahe dem Haupttor',
+    reception: 'Rezeption Tag und Nacht besetzt',
+    wifi: 'WLAN im Restaurant',
+    dayMeals: (d, m) => `Tag ${d}: ${m}`,
+    taxes: 'Alle Steuern und die Mehrwertsteuer',
+  },
+  drives: {
+    '1-day-mikumi-safari': ['Pirschfahrt am Vormittag auf der Mkata-Ebene', 'Pirschfahrt am Nachmittag zu den Flusspferd-Tümpeln und den Wasserstellen, bis etwa 16:30 Uhr'],
+    '2-day-mikumi-safari': ['Tag 1: Pirschfahrt am späten Vormittag, bis in den Nachmittag', 'Tag 1: Pirschfahrt vom Nachmittag bis zum Abend', 'Tag 2: Pirschfahrt am frühen Morgen, bis in den frühen Nachmittag'],
+    '3-day-mikumi-safari': ['Tag 1: Pirschfahrt über die Ebene zu den Flusspferd-Tümpeln, bis Sonnenuntergang', 'Tag 2: ganztägige Pirschfahrt auf der Mkata-Ebene, bis Sonnenuntergang', 'Tag 3: eine letzte Fahrt durch den Park auf dem Rückweg', 'Auf Wunsch am zweiten Tag der Besuch eines Maasai-Bomas oder eines Dorfes statt eines Teils der Pirschfahrt'],
+    '4-day-mikumi-udzungwa-safari': ['Tag 1: Besuch eines Maasai-Bomas nahe dem Park', 'Tag 2: ganztägige Pirschfahrt in Mikumi, von 06:30 Uhr bis Sonnenuntergang', 'Tag 3: Eintritt in den Udzungwa-Mountains-Nationalpark', 'Tag 3: Wanderung mit Ranger zum Sanje-Wasserfall', 'Tag 4: am Morgen zurück durch den Mikumi-Nationalpark'],
+  },
+  dayAlts: {
+    'elephants-walk': 'Eine Elefantenfamilie, die in einer Reihe läuft',
+    'safari-hero': 'Ein Safari-Geländewagen von Camp Lilac mit Gästen zwischen Zebras',
+    'lions-tree': 'Löwen schlafen unter einem Baum in Mikumi',
+    'jeep-giraffes': 'Ein Safari-Geländewagen mit Giraffen und Impalas',
+    'elephants-storm': 'Elefanten im grünen Gras unter Gewitterwolken in Mikumi',
+    'own-giraffes': 'Giraffen unter blauem Himmel, gesehen auf einer Safari von Camp Lilac',
+    'road-sunset': 'Sonnenuntergang über der Straße durch den Mikumi-Nationalpark',
+    'sanje-waterfall': 'Der Sanje-Wasserfall stürzt die Felswände der Udzungwa-Berge hinab',
+    'own-giraffe': 'Eine Giraffe auf der grünen Ebene, gesehen auf einer Safari von Camp Lilac',
+  },
+  vg: {
+    h2: 'Unsere eigenen Geländewagen, <em>und unsere eigenen Guides</em>',
+    vh: 'Ein privater Geländewagen mit offenem Dach',
+    vp: 'Ein Safari-Geländewagen mit offenem Dach, nur für Ihre Gruppe. Niemand sonst steigt zu, der Tag richtet sich also nach Ihnen.',
+    gh: 'Einer unserer eigenen Guides',
+    gp1: 'Wir geben Sie nicht an einen fremden Veranstalter weiter. Camp Lilac hat eigene englischsprachige Fahrer-Guides, und einer von ihnen begleitet Sie auf jeder Pirschfahrt.',
+    gp2: 'Die Zeiten passen wir an Ihren Zug oder Flug und an die Jahreszeit an.',
+  },
+  daysKicker: (n) => (n === 1 ? 'Ihr Tag' : `Ihre ${num[n].toLowerCase()} Tage`),
+  daysH2: 'Der Ablauf, <em>Tag für Tag</em>',
+  daysLede: 'Die Zeiten passen wir an Ihren Zug oder Flug und an die Jahreszeit an. Die Termine sind flexibel: Sagen Sie uns, wann Sie kommen möchten.',
+  fullDayTitle: 'Ein ganzer Tag im Mikumi-Nationalpark',
+  mDay: 'Der Tag',
+  mMeals: 'Mahlzeiten',
+  mNight: 'Nacht',
+  getKicker: 'Anreise',
+  getH2: 'Von Dar es Salaam oder Sansibar <em>nach Mikumi</em>',
+  getTags: ['Empfohlen', 'Ab Sansibar', 'Ab Sansibar', 'Auf der Straße'],
+  getNote: 'Wir organisieren die ganze Reise: Tickets, Abholungen, Fähren und Flüge. Sagen Sie uns einfach, wie Sie reisen möchten.',
+  bookH2: 'Einfach zu buchen, <em>anfragen kostet nichts</em>',
+  step3: { t: 'Eine Anzahlung sichert Ihre Termine', d: 'Sie zahlen online per Karte, über einen sicheren Zahlungslink, den wir Ihnen schicken. Im Camp nehmen wir Bargeld und Karten.' },
+  step4: { t: 'Wir organisieren die Reise', d: 'Zugtickets, Abholungen, Fähren und Flüge: Sagen Sie uns, wie Sie reisen möchten, und wir kümmern uns darum.' },
+  routeOpts: ['Mit dem Zug ab Dar es Salaam', 'Mit der Fähre ab Sansibar', 'Mit dem Flugzeug ab Sansibar (extra)', 'Wir sind schon unterwegs', 'Weiß ich noch nicht'],
+  tiersH: 'Preis pro Person nach Gruppengröße',
+  tiersNote: 'Geländewagen und Guide sind bei jeder Gruppengröße privat für Ihre Gruppe.',
+  tiersNote7: 'Sieben oder mehr Personen: Fragen Sie uns nach dem Preis.',
+  guests: (n, more) => (n === 1 ? '1 Person' : `${n}${more ? ' oder mehr' : ''} Personen`),
+  each: (n, more, p) => `${n}${more ? ' oder mehr' : ''} Personen je ${p}`,
+  faq: {
+    inclQ: 'Was ist im Preis enthalten?',
+    inclA: (M, group, list) => `${M} pro Person${group ? ' bei zwei Personen (größere Gruppen zahlen pro Person weniger)' : ', ab zwei gemeinsam reisenden Personen,'} umfassen: ${list}.`,
+    exclQ: 'Was ist nicht enthalten?',
+    groupQ: 'Was kostet es pro Person für unsere Gruppe?',
+    groupA: (M, line, solo) => `Zu zweit zahlen Sie ${M} pro Person. Größere Gruppen, pro Person: ${line}. Alleinreisende zahlen ${solo}. Fahrzeug und Guide sind bei jeder Gruppengröße privat für Ihre Gruppe.`,
+    soloQ: 'Was kostet es für eine Person allein?',
+    soloA: (solo, M) => `${solo} für Alleinreisende und ${M} pro Person, wenn zwei oder mehr zusammen reisen. Fahrzeug und Guide sind in beiden Fällen privat für Ihre Gruppe.`,
+    waysQ: 'Gibt es verschiedene Varianten dieser Safari?',
+    getQ: 'Wie kommen wir nach Mikumi?',
+    getA: 'Jede Safari kann in Dar es Salaam oder auf Sansibar beginnen. Am schnellsten und bequemsten ist der SGR-Zug von Dar es Salaam nach Morogoro (etwa 1,5 Stunden) und unser Transfer von 2 Stunden ins Camp. Ab Sansibar kommt die Morgenfähre oder ein kurzer Flug nach Dar es Salaam dazu. Wir organisieren die ganze Reise.',
+    sleepQ: 'Wo übernachten wir?',
+    sleepA: 'Im Camp Lilac, im Luxuszelt oder in einer Cabin, knapp außerhalb des Parks.',
+    kidsQ: 'Können Kinder mitkommen?',
+    kidsA: 'Ja. Kinder unter 2 Jahren können nicht an Pirschfahrten teilnehmen. Nennen Sie uns bei der Anfrage das Alter, dann schicken wir Ihnen den Preis.',
+    bookQ: 'Wie läuft die Buchung ab?',
+    bookA: 'Anfragen kostet nichts. Wir antworten tagsüber innerhalb von 4 Stunden, auf Englisch, mit der Verfügbarkeit und einem Gesamtpreis. Eine Anzahlung über einen sicheren Kartenzahlungslink bestätigt dann Ihre Buchung.',
+    luxQ: 'Gibt es eine luxuriösere Variante?',
+    luxA: 'Ja: die Mikumi-Luxussafari, 3 Tage, für {price} pro Person ab zwei Personen, alles inklusive. Sie finden sie auf der Safari-Seite.',
+  },
+  links: { h: 'Mehr:', lux: 'Mikumi-Luxussafari, 3 Tage', dar: 'Safari ab Dar es Salaam', zan: 'Safari ab Sansibar', train: 'SGR-Zug: Anleitung', getting: 'Alle Wege zu uns' },
+  endH2: (n) => `${tage(n)} in Mikumi. <em>Geländewagen und Guide nur für Sie.</em>`,
+  barRest: (n) => `${tage(n)} · privater Geländewagen`,
+  barMin: 'Ab 2 Personen',
+  barMinGroup: (p) => `${p} pro Person zu viert`,
+  unit: 'pro Person, Parkgebühren inklusive',
+  unitGroup: 'pro Person bei zwei Personen, Parkgebühren inklusive',
+  touristType: 'Wildtiersafari, Familien, Paare',
+  waText: (name, M) => `Hallo Camp Lilac, ich interessiere mich für die ${name} ab ${M} pro Person ({ad}). Unsere Termine: `,
+};
+
+export function safariLandingDe(s: Safari): LpText {
+  const path = L(`/safaris/${s.slug}`);
+  const tv = travelOptionsDe;
+  return buildSafariLanding({
+    s,
+    w: safariDe(s),
+    ui: safariUiDe,
+    base: deLanding(),
+    path,
+    href: L,
+    nameOf: (o) => safariDe(o).name,
+    travel: [tv[0], tv[2], tv[3], tv[4]],
+    luxPrice: `${LX_PRICE_EUR} €`,
+  });
+}
