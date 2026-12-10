@@ -41,7 +41,7 @@ Les droits se paient à l’entrée par carte ou par mobile money, pas en espèc
 | Trajet | Coût (2026/27) | Remarques |
 |---|---|---|
 | Train SGR Dar es Salaam → Morogoro, classe économique | Quelques dollars par personne | Environ 1 h 30 ; la classe affaires coûte plus et offre plus d’espace |
-| Transfert gare de Morogoro → Camp Lilac | US$75 par véhicule et par trajet | Environ 2 heures ; partagé entre tous les passagers |
+| Transfert gare de Morogoro → Camp Lilac | US$95–115 par véhicule l’aller simple, US$155–175 l’aller-retour | Environ 2 heures ; partagé entre tous les passagers |
 | Voiture privée Dar es Salaam → Mikumi | Plus cher que le train ; prix sur demande | 7–8 heures de porte à porte ; nous ne la conseillons que si les horaires du train ne conviennent pas |
 | Ferry rapide Zanzibar → Dar es Salaam | Environ US$35–70 par personne et par trajet | 1 h 30–2 h ; le départ de 7 h s’enchaîne avec un train en fin de matinée |
 | Vol Zanzibar → Dar es Salaam | US$160–200 par personne et par trajet | 20 minutes ; le prix dépend du jour et de la compagnie |
