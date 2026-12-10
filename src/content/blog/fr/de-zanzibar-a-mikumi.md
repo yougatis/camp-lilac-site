@@ -13,7 +13,7 @@ Le moyen le plus simple d’aller de Zanzibar au parc national de Mikumi est le 
 
 | Itinéraire | De porte à porte | Coût par personne, aller simple | Pour qui |
 |---|---|---|---|
-| Ferry + train SGR + transfert | Environ 8 à 9 heures | Environ 45 à 85 US$, plus une part de la voiture de transfert (75 US$) | La plupart des voyageurs ; l’itinéraire confortable le moins cher |
+| Ferry + train SGR + transfert | Environ 8 à 9 heures | Environ 45 à 85 US$, plus une part de la voiture de transfert (120 US$) | La plupart des voyageurs ; l’itinéraire confortable le moins cher |
 | Vol pour Dar + train SGR + transfert | Environ 6 à 7 heures | Environ 165 à 205 US$, plus une part de la voiture de transfert | Les séjours courts et le retour sur l’île |
 | Ferry ou vol + voiture privée jusqu’à Mikumi | Environ 10 à 11 heures | Plus cher que le train ; prix sur demande | Seulement si les horaires du train ne conviennent pas |
 | Petit avion direct jusqu’à la piste de Mikumi | Environ 1 heure de vol | Plusieurs centaines de dollars | Les excursions d’une journée en avion et les groupes qui affrètent |
@@ -46,7 +46,7 @@ Le terminal des ferries et la gare SGR sont tous deux dans le centre de Dar es S
 
 ## Étape 3 : de Morogoro à Mikumi par la route
 
-Depuis la gare de Morogoro, il faut environ 2 heures sur la route goudronnée. Le dernier tronçon traverse le parc national lui-même : les premières girafes et les premiers éléphants apparaissent souvent avant l’arrivée. Notre chauffeur vous attend sur le quai avec un panneau Camp Lilac ; le transfert coûte 75 US$ par véhicule et par trajet, à partager entre les passagers.
+Depuis la gare de Morogoro, il faut environ 2 heures sur la route goudronnée. Le dernier tronçon traverse le parc national lui-même : les premières girafes et les premiers éléphants apparaissent souvent avant l’arrivée. Notre chauffeur vous attend sur le quai avec un panneau Camp Lilac ; le transfert coûte 120 US$ par véhicule et par trajet, à partager entre les passagers.
 
 ## À quoi ressemble une journée type
 

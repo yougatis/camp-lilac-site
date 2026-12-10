@@ -21,7 +21,7 @@ Wenn Sie in Dar es Salaam oder auf Sansibar sind und eine Safari möchten, ohne 
 | Typische Tiere | Elefanten, Löwen (manchmal auf Bäumen), Giraffen, Zebras, Büffel, Gnus, Elenantilopen, Flusspferde, über 400 Vogelarten | Elefanten, Löwen, Flusspferde, Krokodile, Wildhunde, Rappenantilopen, Giraffen (nördlicher Teil), riesige Vogellisten |
 | Aktivitäten | Pirschfahrten im privaten offenen Geländewagen; Nachtpirsch nur von Lodges im Park | Pirschfahrten, Bootssafaris auf dem Rufiji, Fußsafaris, Fly-Camping |
 | Typische Reise | 1–3 Tage | 3–4 Tage |
-| Budget für zwei Tage pro Person | Etwa US$440 ab Dar mit dem Zug, alles inklusive | Ein Vielfaches davon, wegen Flügen und Gebühren |
+| Budget für zwei Tage pro Person | Etwa US$400 ab Dar mit dem Zug, alles inklusive | Ein Vielfaches davon, wegen Flügen und Gebühren |
 | Beste Monate | Juni–Oktober; grün und ruhig von November bis Februar; ganzjährig geöffnet | Juni–Oktober; manche Camps schließen in der großen Regenzeit (April–Mai) |
 | Kinder | Einfach: kurze Fahrten, offenes Gelände, keine Flüge | Gut für ältere Kinder; Bootssafaris sind ein Höhepunkt |
 

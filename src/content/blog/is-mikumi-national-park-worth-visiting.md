@@ -45,7 +45,7 @@ From Dar es Salaam it is 1.5 hours on the SGR train and 2 hours by road. From Za
 
 ### 2. It costs much less
 
-Park entry is US$35.40 per adult per day, against US$82.60 for Nyerere. A 2-day safari from Dar es Salaam with a private vehicle, a guide, meals and a night in a luxury tent is about US$440 per person for two people, all-in. A northern-circuit safari of the same standard usually costs several times that. The numbers are in [what a Mikumi safari costs](/blog/mikumi-safari-cost).
+Park entry is US$35.40 per adult per day, against US$82.60 for Nyerere. A 2-day safari from Dar es Salaam with a private vehicle, a guide, meals and a night in a luxury tent is about US$400 per person for two people, all-in. A northern-circuit safari of the same standard usually costs several times that. The numbers are in [what a Mikumi safari costs](/blog/mikumi-safari-cost).
 
 ### 3. It is quiet
 

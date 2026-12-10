@@ -21,7 +21,7 @@ If you are in Dar es Salaam or on Zanzibar and want a safari without crossing th
 | Signature wildlife | Elephant, lion (sometimes in trees), giraffe, zebra, buffalo, wildebeest, eland, hippo, 400+ birds | Elephant, lion, hippo, crocodile, wild dog, sable, giraffe (northern sector), huge bird lists |
 | Activities | Game drives in a private open 4×4; night drives only from inside-park lodges | Game drives, boat safaris on the Rufiji, walking safaris, fly-camping |
 | Typical trip | 1–3 days | 3–4 days |
-| Budget for two days, per person | About US$440 from Dar by train, all-in | Several times that, because of flights and fees |
+| Budget for two days, per person | About US$400 from Dar by train, all-in | Several times that, because of flights and fees |
 | Best months | June–October; green and quiet November–February; open all year | June–October; some camps close in the long rains (April–May) |
 | Children | Easy: short drives, open country, no flights | Older children do well; boat safaris are a highlight |
 

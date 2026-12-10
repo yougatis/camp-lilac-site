@@ -14,9 +14,9 @@ Mikumi è il safari con grandi mammiferi più economico della Tanzania che si po
 Per due o più persone che viaggiano insieme, nella stagione 2026/27 potete contare su circa:
 
 - **Un giorno nel parco da Morogoro o dal campo:** da US$214 a persona, con tutto ciò che si fa nel parco incluso.
-- **Un fine settimana da Dar es Salaam in treno (2 giorni, 1 notte):** circa US$440 a persona tutto compreso, di cui US$394 per il pacchetto.
-- **Lo stesso fine settimana da Zanzibar con il traghetto:** circa US$520–600 a persona; aggiungete US$320–400 se volate all’andata e al ritorno.
-- **Tre giorni e due notti da Dar es Salaam:** circa US$520 a persona tutto compreso.
+- **Un fine settimana da Dar es Salaam in treno (2 giorni, 1 notte):** circa US$400 a persona tutto compreso, di cui US$394 per il pacchetto.
+- **Lo stesso fine settimana da Zanzibar con il traghetto:** circa US$470–540 a persona; aggiungete US$320–400 se volate all’andata e al ritorno.
+- **Tre giorni e due notti da Dar es Salaam:** circa US$480 a persona tutto compreso.
 
 Chi viaggia da solo paga di più per lo stesso viaggio, perché veicolo e guida sono privati e il costo non si divide. A Camp Lilac i bambini sotto i 4 anni viaggiano gratis e dai 4 agli 11 anni pagano la metà.
 
@@ -41,7 +41,7 @@ Le tariffe si pagano all’ingresso con carta o mobile money, non in contanti. T
 | Tratta | Costo (2026/27) | Note |
 |---|---|---|
 | Treno SGR Dar es Salaam → Morogoro, classe economica | Pochi dollari a persona | Circa 1,5 ore; la business costa di più e ha più spazio |
-| Transfer stazione di Morogoro → Camp Lilac | US$75 a veicolo per tratta | Circa 2 ore; si divide tra tutti quelli in auto |
+| Transfer stazione di Morogoro → Camp Lilac | US$120 a veicolo per tratta | Circa 2 ore; si divide tra tutti quelli in auto |
 | Auto privata Dar es Salaam → Mikumi | Più del treno; prezzo su richiesta | 7–8 ore porta a porta; la consigliamo solo quando gli orari del treno non vanno bene |
 | Traghetto veloce Zanzibar → Dar es Salaam | Circa US$35–70 a persona per tratta | 1,5–2 ore; la partenza delle 07:00 si combina con un treno a fine mattinata |
 | Volo Zanzibar → Dar es Salaam | US$160–200 a persona per tratta | 20 minuti; il prezzo dipende dal giorno e dalla compagnia |
@@ -80,13 +80,13 @@ Tutte le cifre sono a persona, per due persone che condividono veicolo e tenda, 
 Safari a Mikumi di 1 giorno US$214. Aggiungete una notte a Camp Lilac prima o dopo (da US$70 a persona in una tenda di lusso condivisa, colazione e cena incluse) se non volete tornare a Morogoro la sera stessa. **Totale: US$214–290.**
 
 **B. Il fine settimana da Dar es Salaam in treno**
-Safari di 2 giorni US$394 + biglietti del treno andata e ritorno (pochi dollari ciascuno) + transfer di ritorno a Morogoro (US$75 per auto, quindi circa US$38 a testa). **Totale: circa US$440.** Il ritiro in hotel, in aeroporto o al traghetto a Dar es Salaam è già nel pacchetto.
+Safari di 2 giorni US$394 + biglietti del treno andata e ritorno (pochi dollari ciascuno). **Totale: circa US$400.** Il ritiro in hotel, in aeroporto o al traghetto a Dar es Salaam è già nel pacchetto.
 
 **C. Il fine settimana da Zanzibar**
-Il budget B più il traghetto veloce andata e ritorno (US$70–140). **Totale: circa US$520–600.** Preferite volare? Sostituite il traghetto con voli da US$160–200 a tratta: circa US$780–840.
+Il budget B più il traghetto veloce andata e ritorno (US$70–140). **Totale: circa US$470–540.** Preferite volare? Sostituite il traghetto con voli da US$160–200 a tratta: circa US$720–800.
 
 **D. Tre giorni da Dar es Salaam**
-Safari di 3 giorni US$473 + biglietti del treno + transfer di ritorno. **Totale: circa US$520.** Per giornata nel parco è il più conveniente dei quattro, perché la giornata intera centrale vi costa solo la notte e i pasti in più.
+Safari di 3 giorni US$473 + biglietti del treno. **Totale: circa US$480.** Per giornata nel parco è il più conveniente dei quattro, perché la giornata intera centrale vi costa solo la notte e i pasti in più.
 
 ## 6. Come spendere meno senza un safari peggiore
 

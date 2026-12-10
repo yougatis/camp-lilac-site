@@ -7,13 +7,13 @@ coverAlt: "A giraffe on the open plain of Mikumi National Park"
 tags: ["Zanzibar", "planning", "safari packages"]
 ---
 
-If you have one free day on Zanzibar, a fly-in day trip to Mikumi works, at about US$450–700 per person. If you can spare two days, an overnight safari costs about the same in total, US$520–600 per person, and gives you the two best game drives of the day instead of the midday one. With three days the journey stops feeling rushed. Prices were checked in December 2026.
+If you have one free day on Zanzibar, a fly-in day trip to Mikumi works, at about US$450–700 per person. If you can spare two days, an overnight safari costs about the same in total, US$470–540 per person, and gives you the two best game drives of the day instead of the midday one. With three days the journey stops feeling rushed. Prices were checked in December 2026.
 
 ## The three options side by side
 
 | | 1 day, by light aircraft | 2 days, 1 night | 3 days, 2 nights |
 |---|---|---|---|
-| Total per person, from Zanzibar | About US$450–700 | About US$520–600 | About US$600–680 |
+| Total per person, from Zanzibar | About US$450–700 | About US$470–540 | About US$550–620 |
 | How you travel | Light aircraft both ways | Ferry or flight, SGR train, car | Ferry or flight, SGR train, car |
 | Time in the park | About 6 hours, late morning to mid-afternoon | An afternoon drive and a dawn drive | A sunset drive, a full day and a last morning drive |
 | Vehicle | Usually shared | Private, for your group only | Private, for your group only |
@@ -34,7 +34,7 @@ What you give up is the time of day. Animals are most active at dawn and in the 
 
 The overnight route goes by sea and rail: the 07:00 ferry to Dar es Salaam, the SGR train to Morogoro (1.5 hours) and a 2-hour drive. You are in the park by mid-afternoon for a game drive that runs into the golden hour, then dinner at the camp facing the Mikumi Mountains and a night in a luxury tent with a private bathroom. The next morning you are back in the park at dawn, and on the train after lunch.
 
-For two people the whole trip comes to about US$520–600 each: our [2-Day Mikumi Safari](/safaris/2-day-mikumi-safari) from US$394 per person, plus the ferry, the train and the transfer back to the station. That is the price range of the day trip, with a private vehicle, two game drives at the right times of day, and a night in the bush.
+For two people the whole trip comes to about US$470–540 each: our [2-Day Mikumi Safari](/safaris/2-day-mikumi-safari) from US$394 per person, plus the ferry, the train and the transfer back to the station. That is the price range of the day trip, with a private vehicle, two game drives at the right times of day, and a night in the bush.
 
 The return needs a little planning. The afternoon train reaches Dar es Salaam after the last ferry has usually left, so most guests take an evening flight back to the island or sleep in Dar es Salaam. The routes are explained in [Zanzibar to Mikumi: flight, ferry and train compared](/blog/zanzibar-to-mikumi).
 
@@ -62,7 +62,7 @@ No. The journey takes 8–9 hours each way, so you need at least one night.
 Yes, for a first safari. You get an afternoon drive and a dawn drive, which gives you a good chance of seeing the main animals. Two nights is more relaxed.
 
 **Which costs more, the day trip or two days?**
-They cost about the same: US$450–700 for the day trip by plane, US$520–600 for two days with the ferry.
+They cost about the same: US$450–700 for the day trip by plane, US$470–540 for two days with the ferry.
 
 **Can I leave my luggage on Zanzibar?**
 Yes. Most hotels store bags for free, and a small bag is enough for two or three days.

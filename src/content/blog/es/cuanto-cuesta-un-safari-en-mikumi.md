@@ -14,9 +14,9 @@ Mikumi es el safari con grandes mamíferos más barato de Tanzania entre los que
 Para dos o más personas que viajan juntas, en la temporada 2026/27 puede contar aproximadamente con:
 
 - **Un día en el parque desde Morogoro o desde el campamento:** desde US$214 por persona, con todo lo del parque incluido.
-- **Un fin de semana desde Dar es Salaam en tren (2 días, 1 noche):** unos US$440 por persona en total, de los que US$394 son el paquete.
-- **El mismo fin de semana desde Zanzíbar en ferri:** unos US$520–600 por persona; sume US$320–400 si vuela a la ida y a la vuelta.
-- **Tres días y dos noches desde Dar es Salaam:** unos US$520 por persona en total.
+- **Un fin de semana desde Dar es Salaam en tren (2 días, 1 noche):** unos US$400 por persona en total, de los que US$394 son el paquete.
+- **El mismo fin de semana desde Zanzíbar en ferri:** unos US$470–540 por persona; sume US$320–400 si vuela a la ida y a la vuelta.
+- **Tres días y dos noches desde Dar es Salaam:** unos US$480 por persona en total.
 
 Quien viaja solo paga más por el mismo viaje, porque el vehículo y el guía son privados y el coste no se reparte. En Camp Lilac los niños menores de 4 años viajan gratis y los de 4 a 11 pagan la mitad.
 
@@ -41,7 +41,7 @@ Las tarifas se pagan en la entrada con tarjeta o dinero móvil, no en efectivo. 
 | Trayecto | Coste (2026/27) | Notas |
 |---|---|---|
 | Tren SGR Dar es Salaam → Morogoro, clase económica | Unos pocos dólares por persona | Aproximadamente 1,5 horas; la clase business cuesta más y es más amplia |
-| Traslado estación de Morogoro → Camp Lilac | US$75 por vehículo y trayecto | Unas 2 horas; se reparte entre todos los del coche |
+| Traslado estación de Morogoro → Camp Lilac | US$120 por vehículo y trayecto | Unas 2 horas; se reparte entre todos los del coche |
 | Coche privado Dar es Salaam → Mikumi | Más caro que el tren; precio a consultar | 7–8 horas puerta a puerta; solo lo recomendamos si los horarios del tren no encajan |
 | Ferri rápido Zanzíbar → Dar es Salaam | Unos US$35–70 por persona y trayecto | 1,5–2 horas; la salida de las 07:00 encaja con un tren a media mañana |
 | Vuelo Zanzíbar → Dar es Salaam | US$160–200 por persona y trayecto | 20 minutos; el precio depende del día y de la compañía |
@@ -80,13 +80,13 @@ Todas las cifras son por persona, para dos personas que comparten vehículo y ti
 Safari de 1 día en Mikumi US$214. Añada una noche en Camp Lilac antes o después (desde US$70 por persona en una tienda de lujo compartida, con desayuno y cena incluidos) si no quiere volver a Morogoro esa misma noche. **Total: US$214–290.**
 
 **B. El fin de semana desde Dar es Salaam en tren**
-Safari de 2 días US$394 + billetes de tren de ida y vuelta (unos pocos dólares cada uno) + traslado de vuelta a Morogoro (US$75 por coche, es decir, unos US$38 cada uno). **Total: unos US$440.** La recogida en su hotel, en el aeropuerto o en el ferri en Dar es Salaam ya está incluida en el paquete.
+Safari de 2 días US$394 + billetes de tren de ida y vuelta (unos pocos dólares cada uno). **Total: unos US$400.** La recogida en su hotel, en el aeropuerto o en el ferri en Dar es Salaam ya está incluida en el paquete.
 
 **C. El fin de semana desde Zanzíbar**
-El presupuesto B más el ferri rápido de ida y vuelta (US$70–140). **Total: unos US$520–600.** ¿Prefiere volar? Cambie el ferri por vuelos de US$160–200 por trayecto: unos US$780–840.
+El presupuesto B más el ferri rápido de ida y vuelta (US$70–140). **Total: unos US$470–540.** ¿Prefiere volar? Cambie el ferri por vuelos de US$160–200 por trayecto: unos US$720–800.
 
 **D. Tres días desde Dar es Salaam**
-Safari de 3 días US$473 + billetes de tren + traslado de vuelta. **Total: unos US$520.** Por día en el parque es el más económico de los cuatro, porque el día completo del medio solo le cuesta la noche y las comidas adicionales.
+Safari de 3 días US$473 + billetes de tren. **Total: unos US$480.** Por día en el parque es el más económico de los cuatro, porque el día completo del medio solo le cuesta la noche y las comidas adicionales.
 
 ## 6. Cómo gastar menos sin un safari peor
 

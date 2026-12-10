@@ -14,9 +14,9 @@ Mikumi est le safari de grande faune le moins cher de Tanzanie parmi ceux qu’o
 Pour deux personnes ou plus voyageant ensemble, en saison 2026/27, comptez environ :
 
 - **Une journée dans le parc depuis Morogoro ou le camp :** à partir de US$214 par personne, tout ce qui se passe dans le parc compris.
-- **Un week-end depuis Dar es Salaam en train (2 jours, 1 nuit) :** environ US$440 par personne tout compris, dont US$394 pour la formule.
-- **Le même week-end depuis Zanzibar avec le ferry :** environ US$520–600 par personne ; ajoutez US$320–400 si vous prenez l’avion à l’aller et au retour.
-- **Trois jours et deux nuits depuis Dar es Salaam :** environ US$520 par personne tout compris.
+- **Un week-end depuis Dar es Salaam en train (2 jours, 1 nuit) :** environ US$400 par personne tout compris, dont US$394 pour la formule.
+- **Le même week-end depuis Zanzibar avec le ferry :** environ US$470–540 par personne ; ajoutez US$320–400 si vous prenez l’avion à l’aller et au retour.
+- **Trois jours et deux nuits depuis Dar es Salaam :** environ US$480 par personne tout compris.
 
 Une personne seule paie plus cher pour le même voyage, car le véhicule et le guide sont privés et le coût n’est pas partagé. À Camp Lilac, les enfants de moins de 4 ans voyagent gratuitement et ceux de 4 à 11 ans paient moitié prix.
 
@@ -80,13 +80,13 @@ Tous les montants sont par personne, pour deux personnes partageant un véhicule
 Safari Mikumi d’une journée US$214. Ajoutez une nuit à Camp Lilac avant ou après (à partir de US$70 par personne en tente de luxe partagée, petit-déjeuner et dîner compris) si vous ne voulez pas rentrer à Morogoro le soir même. **Total : US$214–290.**
 
 **B. Le week-end depuis Dar es Salaam en train**
-Safari de 2 jours US$394 + billets de train aller et retour (quelques dollars chacun) + transfert retour vers Morogoro (US$75 par voiture, soit environ US$38 chacun). **Total : environ US$440.** La prise en charge à votre hôtel, à l’aéroport ou au ferry à Dar es Salaam est déjà comprise dans la formule.
+Safari de 2 jours US$394 + billets de train aller et retour (quelques dollars chacun). **Total : environ US$400.** La prise en charge à votre hôtel, à l’aéroport ou au ferry à Dar es Salaam est déjà comprise dans la formule.
 
 **C. Le week-end depuis Zanzibar**
-Le budget B plus le ferry rapide aller et retour (US$70–140). **Total : environ US$520–600.** Vous préférez l’avion ? Remplacez le ferry par des vols à US$160–200 le trajet : environ US$780–840.
+Le budget B plus le ferry rapide aller et retour (US$70–140). **Total : environ US$470–540.** Vous préférez l’avion ? Remplacez le ferry par des vols à US$160–200 le trajet : environ US$720–800.
 
 **D. Trois jours depuis Dar es Salaam**
-Safari de 3 jours US$473 + billets de train + transfert retour. **Total : environ US$520.** Rapporté au nombre de jours dans le parc, c’est le plus avantageux des quatre, car la journée complète du milieu ne vous coûte que la nuit et les repas supplémentaires.
+Safari de 3 jours US$473 + billets de train. **Total : environ US$480.** Rapporté au nombre de jours dans le parc, c’est le plus avantageux des quatre, car la journée complète du milieu ne vous coûte que la nuit et les repas supplémentaires.
 
 ## 6. Dépenser moins sans sacrifier le safari
 

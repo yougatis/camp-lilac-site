@@ -14,9 +14,9 @@ Mikumi ist die günstigste Großwild-Safari Tansanias, die Sie ohne Flug erreich
 Für zwei oder mehr Personen, die zusammen reisen, können Sie in der Saison 2026/27 ungefähr rechnen mit:
 
 - **Einem Tag im Park ab Morogoro oder ab dem Camp:** ab US$214 pro Person, alles im Park inklusive.
-- **Einem Wochenende ab Dar es Salaam mit dem Zug (2 Tage, 1 Nacht):** etwa US$440 pro Person insgesamt, davon US$394 für das Paket.
-- **Demselben Wochenende ab Sansibar mit der Fähre:** etwa US$520–600 pro Person; rechnen Sie US$320–400 dazu, wenn Sie in beide Richtungen fliegen.
-- **Drei Tagen und zwei Nächten ab Dar es Salaam:** etwa US$520 pro Person insgesamt.
+- **Einem Wochenende ab Dar es Salaam mit dem Zug (2 Tage, 1 Nacht):** etwa US$400 pro Person insgesamt, davon US$394 für das Paket.
+- **Demselben Wochenende ab Sansibar mit der Fähre:** etwa US$470–540 pro Person; rechnen Sie US$320–400 dazu, wenn Sie in beide Richtungen fliegen.
+- **Drei Tagen und zwei Nächten ab Dar es Salaam:** etwa US$480 pro Person insgesamt.
 
 Wer allein reist, zahlt für dieselbe Reise mehr, weil Fahrzeug und Guide privat sind und sich die Kosten nicht teilen. Im Camp Lilac reisen Kinder unter 4 Jahren kostenlos, Kinder von 4 bis 11 Jahren zahlen die Hälfte.
 
@@ -41,7 +41,7 @@ Bezahlt wird am Tor mit Karte oder Mobile Money, nicht bar. Alle unsere Safaripa
 | Strecke | Kosten (2026/27) | Hinweise |
 |---|---|---|
 | SGR-Zug Dar es Salaam → Morogoro, Economy | Wenige US-Dollar pro Person | Etwa 1,5 Stunden; die Business-Klasse kostet mehr und bietet mehr Platz |
-| Transfer Bahnhof Morogoro → Camp Lilac | US$75 pro Fahrzeug und Strecke | Etwa 2 Stunden; geteilt durch alle im Auto |
+| Transfer Bahnhof Morogoro → Camp Lilac | US$120 pro Fahrzeug und Strecke | Etwa 2 Stunden; geteilt durch alle im Auto |
 | Privatwagen Dar es Salaam → Mikumi | Teurer als der Zug; Preis auf Anfrage | 7–8 Stunden von Tür zu Tür; wir empfehlen ihn nur, wenn die Zugzeiten nicht passen |
 | Schnellfähre Sansibar → Dar es Salaam | Etwa US$35–70 pro Person und Strecke | 1,5–2 Stunden; die Fähre um 07:00 Uhr passt zu einem Zug am späten Vormittag |
 | Flug Sansibar → Dar es Salaam | US$160–200 pro Person und Strecke | 20 Minuten; der Preis hängt vom Tag und der Fluggesellschaft ab |
@@ -80,13 +80,13 @@ Alle Beträge pro Person, für zwei Personen, die sich ein Fahrzeug und ein Zelt
 Mikumi-Tagessafari US$214. Rechnen Sie eine Nacht im Camp Lilac davor oder danach dazu (ab US$70 pro Person im geteilten Luxuszelt, Frühstück und Abendessen inklusive), wenn Sie nicht am selben Abend nach Morogoro zurückfahren möchten. **Insgesamt: US$214–290.**
 
 **B. Das Wochenende ab Dar es Salaam mit dem Zug**
-2-Tage-Safari US$394 + Zugtickets hin und zurück (je ein paar Dollar) + Rücktransfer nach Morogoro (US$75 pro Auto, also etwa US$38 pro Person). **Insgesamt: etwa US$440.** Die Abholung an Ihrem Hotel, am Flughafen oder an der Fähre in Dar es Salaam ist schon im Paket enthalten.
+2-Tage-Safari US$394 + Zugtickets hin und zurück (je ein paar Dollar). **Insgesamt: etwa US$400.** Die Abholung an Ihrem Hotel, am Flughafen oder an der Fähre in Dar es Salaam ist schon im Paket enthalten.
 
 **C. Das Wochenende ab Sansibar**
-Budget B plus die Schnellfähre hin und zurück (US$70–140). **Insgesamt: etwa US$520–600.** Lieber fliegen? Ersetzen Sie die Fähre durch Flüge zu US$160–200 pro Strecke: etwa US$780–840.
+Budget B plus die Schnellfähre hin und zurück (US$70–140). **Insgesamt: etwa US$470–540.** Lieber fliegen? Ersetzen Sie die Fähre durch Flüge zu US$160–200 pro Strecke: etwa US$720–800.
 
 **D. Drei Tage ab Dar es Salaam**
-3-Tage-Safari US$473 + Zugtickets + Rücktransfer. **Insgesamt: etwa US$520.** Pro Tag im Park ist das das günstigste der vier Budgets, weil Sie der ganze mittlere Tag nur die zusätzliche Nacht und die Mahlzeiten kostet.
+3-Tage-Safari US$473 + Zugtickets. **Insgesamt: etwa US$480.** Pro Tag im Park ist das das günstigste der vier Budgets, weil Sie der ganze mittlere Tag nur die zusätzliche Nacht und die Mahlzeiten kostet.
 
 ## 6. Weniger ausgeben, ohne an der Safari zu sparen
 

@@ -13,7 +13,7 @@ The easiest way from Zanzibar to Mikumi National Park is the morning ferry or a 
 
 | Route | Door to door | Cost per person, one way | Good for |
 |---|---|---|---|
-| Ferry + SGR train + transfer | About 8–9 hours | About US$45–85, plus a share of the US$75 transfer car | Most travellers; the cheapest comfortable route |
+| Ferry + SGR train + transfer | About 8–9 hours | About US$45–85, plus a share of the US$120 transfer car | Most travellers; the cheapest comfortable route |
 | Flight to Dar + SGR train + transfer | About 6–7 hours | About US$165–205, plus a share of the transfer car | Short trips, and the journey back to the island |
 | Ferry or flight + private car all the way | About 10–11 hours | More than the train; price on request | Only when the train times do not fit |
 | Light aircraft straight to the Mikumi airstrip | About 1 hour in the air | Several hundred US dollars | Fly-in day trips and groups who charter |
@@ -46,7 +46,7 @@ The ferry terminal and the SGR station are both in the centre of Dar es Salaam, 
 
 ## Step 3: Morogoro to Mikumi by road
 
-From Morogoro station it is about 2 hours on the tarred highway. The last part of the road runs through the national park itself, so the first giraffes and elephants often appear before you arrive. Our driver waits on the platform with a Camp Lilac sign; the transfer costs US$75 per vehicle each way, shared by everyone in the car.
+From Morogoro station it is about 2 hours on the tarred highway. The last part of the road runs through the national park itself, so the first giraffes and elephants often appear before you arrive. Our driver waits on the platform with a Camp Lilac sign; the transfer costs US$120 per vehicle each way, shared by everyone in the car.
 
 ## What a typical day looks like
 
@@ -75,7 +75,7 @@ You can hire a car with a driver from Dar es Salaam to Mikumi. It is about 300 k
 
 ## What the whole trip costs
 
-For two people travelling together, a 2-day safari from Zanzibar comes to about US$520–600 per person with the ferry both ways. That covers the park fees, the private safari vehicle and guide, one night in a luxury tent, meals, the ferry, the train and the transfers. Flying both ways adds about US$320–400 per person. The line-by-line version is in [what a Mikumi safari costs](/blog/mikumi-safari-cost).
+For two people travelling together, a 2-day safari from Zanzibar comes to about US$470–540 per person with the ferry both ways. That covers the park fees, the private safari vehicle and guide, one night in a luxury tent, meals, the ferry, the train and the transfers. Flying both ways adds about US$320–400 per person. The line-by-line version is in [what a Mikumi safari costs](/blog/mikumi-safari-cost).
 
 If you can spare a third day, take it. The [3-Day Mikumi Safari](/safaris/3-day-mikumi-safari) adds a full day in the park for US$79 more per person, and the journey feels much less rushed.
 

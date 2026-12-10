@@ -45,7 +45,7 @@ Ab Dar es Salaam sind es 1,5 Stunden mit dem SGR-Zug und 2 Stunden auf der Stra�
 
 ### 2. Es kostet viel weniger
 
-Der Parkeintritt beträgt 35,40 US$ pro Erwachsenem und Tag, in Nyerere 82,60 US$. Eine 2-Tage-Safari ab Dar es Salaam mit privatem Fahrzeug, Guide, Mahlzeiten und einer Nacht im Luxuszelt kostet für zwei Personen etwa 440 US$ pro Person, alles inklusive. Eine Safari gleichen Standards im Norden kostet meist ein Mehrfaches. Die Zahlen stehen in [Was kostet eine Mikumi-Safari?](/de/blog/was-kostet-eine-mikumi-safari).
+Der Parkeintritt beträgt 35,40 US$ pro Erwachsenem und Tag, in Nyerere 82,60 US$. Eine 2-Tage-Safari ab Dar es Salaam mit privatem Fahrzeug, Guide, Mahlzeiten und einer Nacht im Luxuszelt kostet für zwei Personen etwa 400 US$ pro Person, alles inklusive. Eine Safari gleichen Standards im Norden kostet meist ein Mehrfaches. Die Zahlen stehen in [Was kostet eine Mikumi-Safari?](/de/blog/was-kostet-eine-mikumi-safari).
 
 ### 3. Es ist ruhig
 

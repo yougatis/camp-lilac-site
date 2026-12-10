@@ -21,7 +21,7 @@ Si está en Dar es Salaam o en Zanzíbar y quiere hacer un safari sin cruzar el 
 | Fauna emblemática | Elefantes, leones (a veces en los árboles), jirafas, cebras, búfalos, ñus, elands, hipopótamos, más de 400 especies de aves | Elefantes, leones, hipopótamos, cocodrilos, licaones, antílopes sable, jirafas (sector norte), una enorme lista de aves |
 | Actividades | Recorridos de safari en un 4×4 privado y abierto; safaris nocturnos solo desde los lodges dentro del parque | Recorridos de safari, safaris en barca por el Rufiji, safaris a pie, fly-camping |
 | Viaje típico | 1–3 días | 3–4 días |
-| Presupuesto para dos días, por persona | Unos US$440 desde Dar en tren, todo incluido | Varias veces más, por los vuelos y las tarifas |
+| Presupuesto para dos días, por persona | Unos US$400 desde Dar en tren, todo incluido | Varias veces más, por los vuelos y las tarifas |
 | Mejores meses | Junio–octubre; verde y tranquilo de noviembre a febrero; abierto todo el año | Junio–octubre; algunos campamentos cierran con las lluvias largas (abril–mayo) |
 | Niños | Fácil: trayectos cortos, terreno abierto, sin vuelos | Bien para niños mayores; los safaris en barca son lo mejor |
 

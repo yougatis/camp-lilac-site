@@ -15,9 +15,9 @@ Mikumi is the cheapest big-game safari in Tanzania that you can reach without fl
 For two or more people travelling together, in the 2026/27 season you can expect to pay roughly:
 
 - **A day in the park from Morogoro or the camp:** from US$214 per person, everything in the park included.
-- **A weekend from Dar es Salaam by train (2 days, 1 night):** about US$440 per person all-in, of which US$394 is the package.
-- **The same weekend from Zanzibar with the ferry:** about US$520–600 per person; add US$320–400 if you fly both ways.
-- **Three days, two nights from Dar es Salaam:** about US$520 per person all-in.
+- **A weekend from Dar es Salaam by train (2 days, 1 night):** about US$400 per person all-in, of which US$394 is the package.
+- **The same weekend from Zanzibar with the ferry:** about US$470–540 per person; add US$320–400 if you fly both ways.
+- **Three days, two nights from Dar es Salaam:** about US$480 per person all-in.
 
 One person travelling alone pays more for the same trip, because the vehicle and guide are private and the cost is not shared. Children under 4 travel free and 4–11 pay half at Camp Lilac.
 
@@ -42,7 +42,7 @@ Fees are paid at the gate by card or mobile money, not cash. All our safari pack
 | Leg | Cost (2026/27) | Notes |
 |---|---|---|
 | SGR train Dar es Salaam → Morogoro, economy | A few US dollars per person | About 1.5 hours; business class costs more and has more space |
-| Transfer Morogoro station → Camp Lilac | US$75 per vehicle each way | About 2 hours; shared by everyone in the car |
+| Transfer Morogoro station → Camp Lilac | US$120 per vehicle each way | About 2 hours; shared by everyone in the car |
 | Private car Dar es Salaam → Mikumi | More than the train; price on request | 7–8 hours door to door; we recommend it only when train times do not fit |
 | Fast ferry Zanzibar → Dar es Salaam | About US$35–70 per person each way | 1.5–2 hours; the 07:00 sailing suits a late-morning train |
 | Flight Zanzibar → Dar es Salaam | US$160–200 per person each way | 20 minutes; the price depends on the day and the airline |
@@ -81,13 +81,13 @@ All figures per person, for two people sharing a vehicle and a tent, in the 2026
 1-Day Mikumi Safari US$214. Add a night at Camp Lilac before or after (from US$70 per person in a shared luxury tent, breakfast and dinner included) if you do not want to return to Morogoro the same evening. **Total: US$214–290.**
 
 **B. The weekend from Dar es Salaam by train**
-2-Day safari US$394 + train tickets both ways (a few dollars each) + return transfer to Morogoro (US$75 per car, so about US$38 each). **Total: about US$440.** Pickup at your hotel, the airport or the ferry in Dar es Salaam is already in the package.
+2-Day safari US$394 + train tickets both ways (a few dollars each). **Total: about US$400.** Pickup at your hotel, the airport or the ferry in Dar es Salaam is already in the package.
 
 **C. The weekend from Zanzibar**
-Budget B plus the fast ferry both ways (US$70–140). **Total: about US$520–600.** Prefer to fly? Replace the ferry with flights at US$160–200 each way: about US$780–840.
+Budget B plus the fast ferry both ways (US$70–140). **Total: about US$470–540.** Prefer to fly? Replace the ferry with flights at US$160–200 each way: about US$720–800.
 
 **D. Three days from Dar es Salaam**
-3-Day safari US$473 + train tickets + return transfer. **Total: about US$520.** Per day in the park this is the best value of the four, because the full middle day costs you only the extra night and meals.
+3-Day safari US$473 + train tickets. **Total: about US$480.** Per day in the park this is the best value of the four, because the full middle day costs you only the extra night and meals.
 
 ## 6. How to spend less without a worse safari
 
