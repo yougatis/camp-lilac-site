@@ -70,7 +70,7 @@ tags: ["цены", "сборы парка", "планирование"]
 | [Сафари в Микуми на 1 день](/ru/safari-mikumi/1-day-mikumi-safari) | От US$214 | US$394 |
 | [Сафари в Микуми: 2 дня, 1 ночь](/ru/safari-mikumi/2-day-mikumi-safari) | US$394 | US$619 |
 | [Сафари в Микуми: 3 дня, 2 ночи](/ru/safari-mikumi/3-day-mikumi-safari) | US$495 | US$850 |
-| [Микуми и водопады Удзунгва: 4 дня, 3 ночи](/ru/safari-mikumi/4-day-mikumi-udzungwa-safari) | US$619 | US$844 |
+| [Микуми и водопады Удзунгва: 4 дня, 3 ночи](/ru/safari-mikumi/4-day-mikumi-udzungwa-safari) | US$619 | US$895 |
 
 ## 5. Четыре рассчитанных бюджета
 

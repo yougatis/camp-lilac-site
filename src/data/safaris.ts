@@ -178,9 +178,13 @@ export const safaris: Safari[] = [
     name: '4-Day, 3-Night Mikumi & Udzungwa Waterfalls Safari',
     days: 4,
     price: 619,
-    tiers: [
-      { people: '1 person', price: 844 },
-      { people: '2 or more', price: 619 },
+    tiers: [ // Gatis, 10 Dec 2026; 2 and 3 people as on SafariBookings
+      { people: '1 person', price: 895 },
+      { people: '2 people', price: 619 },
+      { people: '3 people', price: 557 },
+      { people: '4 people', price: 475 },
+      { people: '5 people', price: 450 },
+      { people: '6 people', price: 450 },
     ],
     image: '/images/wild/pkg-4-1600.jpg',
     imageAlt: 'A lion walking through tall grass in front of a safari jeep',

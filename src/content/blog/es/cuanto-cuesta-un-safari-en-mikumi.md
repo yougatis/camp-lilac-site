@@ -70,7 +70,7 @@ Nuestros paquetes tienen un precio por persona a partir de dos personas e incluy
 | [Safari de 1 día en Mikumi](/es/safaris-mikumi/1-day-mikumi-safari) | Desde US$214 | US$394 |
 | [Safari en Mikumi de 2 días y 1 noche](/es/safaris-mikumi/2-day-mikumi-safari) | US$394 | US$619 |
 | [Safari en Mikumi de 3 días y 2 noches](/es/safaris-mikumi/3-day-mikumi-safari) | US$495 | US$850 |
-| [Safari de 4 días y 3 noches, Mikumi y cascadas de Udzungwa](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari) | US$619 | US$844 |
+| [Safari de 4 días y 3 noches, Mikumi y cascadas de Udzungwa](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari) | US$619 | US$895 |
 
 ## 5. Cuatro presupuestos de ejemplo
 

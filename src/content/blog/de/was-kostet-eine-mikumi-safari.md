@@ -70,7 +70,7 @@ Unsere Pakete haben einen Preis pro Person ab zwei Personen und enthalten alles 
 | [Mikumi-Tagessafari](/de/mikumi-safaris/1-day-mikumi-safari) | Ab US$214 | US$394 |
 | [Mikumi-Safari, 2 Tage, 1 Nacht](/de/mikumi-safaris/2-day-mikumi-safari) | US$394 | US$619 |
 | [Mikumi-Safari, 3 Tage, 2 Nächte](/de/mikumi-safaris/3-day-mikumi-safari) | US$495 | US$850 |
-| [Safari Mikumi und Udzungwa-Wasserfälle, 4 Tage, 3 Nächte](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari) | US$619 | US$844 |
+| [Safari Mikumi und Udzungwa-Wasserfälle, 4 Tage, 3 Nächte](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari) | US$619 | US$895 |
 
 ## 5. Vier durchgerechnete Budgets
 
