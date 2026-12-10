@@ -353,7 +353,7 @@ const safariText: Record<string, SafariText> = {
   },
 };
 
-const people: Record<string, string> = { '1 person': '1 persona', '2 or more': '2 o más', '2 people': '2 personas', '3 people': '3 personas', '4 people': '4 personas', '5 people': '5 personas', '6 people': '6 personas' };
+const people: Record<string, string> = { '1 person': '1 persona', '2 or more': '2 o más', '2 people': '2 personas', '3 people': '3 personas', '4 people': '4 personas', '5 people': '5 personas', '6 people': '6 personas', '6 or more': '6 o más' };
 /** "from US$214 per person" -> "desde US$214 por persona" (amount taken from the English string). */
 const variantPrice = (p?: string) => {
   if (!p) return undefined;

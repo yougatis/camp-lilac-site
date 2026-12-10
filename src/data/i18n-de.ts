@@ -369,7 +369,7 @@ const phrases: Record<string, string> = {
   'Camp Lilac — luxury tent or cabin, just outside the park': 'Camp Lilac: Luxuszelt oder Cabin, knapp außerhalb des Parks',
   '1 person': '1 Person',
   '2 or more': '2 oder mehr Personen',
-  '2 people': '2 Personen', '3 people': '3 Personen', '4 people': '4 Personen', '5 people': '5 Personen', '6 people': '6 Personen',
+  '2 people': '2 Personen', '3 people': '3 Personen', '4 people': '4 Personen', '5 people': '5 Personen', '6 people': '6 Personen', '6 or more': '6 oder mehr Personen',
 };
 export const tr = (s: string) => phrases[s] ?? s;
 

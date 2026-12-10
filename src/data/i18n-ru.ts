@@ -325,7 +325,7 @@ const phrases: Record<string, string> = {
   'Camp Lilac — luxury tent or cabin, just outside the park': 'Camp Lilac: палатка класса люкс или домик, сразу за границей парка',
   '1 person': '1 человек',
   '2 or more': '2 человека и больше',
-  '2 people': '2 человека', '3 people': '3 человека', '4 people': '4 человека', '5 people': '5 человек', '6 people': '6 человек',
+  '2 people': '2 человека', '3 people': '3 человека', '4 people': '4 человека', '5 people': '5 человек', '6 people': '6 человек', '6 or more': '6 человек и больше',
 };
 export const tr = (s: string) => phrases[s] ?? s;
 

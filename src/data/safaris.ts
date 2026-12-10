@@ -94,9 +94,13 @@ export const safaris: Safari[] = [
     name: '2-Day, 1-Night Mikumi Safari',
     days: 2,
     price: 394,
-    tiers: [
+    tiers: [ // Gatis, 10 Dec 2026
       { people: '1 person', price: 619 },
-      { people: '2 or more', price: 394 },
+      { people: '2 people', price: 394 },
+      { people: '3 people', price: 394 },
+      { people: '4 people', price: 360 },
+      { people: '5 people', price: 360 },
+      { people: '6 or more', price: 340 },
     ],
     image: '/images/wild/pkg-2-1600.jpg',
     imageAlt: 'A guest watching elephants up close from a safari jeep',

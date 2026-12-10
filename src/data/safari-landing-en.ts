@@ -75,7 +75,7 @@ export function safariLanding(s: Safari): LpText {
   // Group prices: when the package has a price for each group size (not just "1" and "2 or more").
   const group = (s.tiers?.length ?? 0) > 2;
   const tier = (n: number) => s.tiers?.find((t) => t.people.startsWith(`${n} `))?.price;
-  const groupLine = group ? [3, 4, 5, 6].filter((n) => tier(n)).map((n) => `${n} guests US$${tier(n)} each`).join(', ') : '';
+  const groupLine = group ? [3, 4, 5, 6].filter((n) => tier(n)).map((n) => `${n}${n === 6 && s.tiers!.some((t) => /^6 or more/.test(t.people)) ? ' or more' : ''} guests US$${tier(n)} each`).join(', ') : '';
   const path = `/safaris/${s.slug}`;
   // Shared strings (form labels, reviews, animals) come from the English luxury page; everything about the package is replaced below.
   const base = enLanding({ variant: 'main', path, cur: 'US$', currency: 'USD', price: P, flight: LX_FLIGHT_USD });
@@ -155,8 +155,8 @@ export function safariLanding(s: Safari): LpText {
     heroFine: `${group && tier(4) ? `Four guests: US$${tier(4)} each. ` : ''}${solo ? `One guest travelling alone: US$${solo}. ` : ''}${L.fine}`,
     tiers: group ? {
       h: 'Price per person, by group size',
-      rows: s.tiers!.map((t) => ({ people: t.people.replace('person', 'guest').replace('people', 'guests'), price: `US$${t.price}` })),
-      note: 'The jeep and the guide are private for your group at every size. Seven or more guests: ask us for the price.',
+      rows: s.tiers!.map((t) => ({ people: /more$/.test(t.people) ? `${t.people} guests` : t.people.replace('person', 'guest').replace('people', 'guests'), price: `US$${t.price}` })),
+      note: `The jeep and the guide are private for your group at every size.${s.tiers!.some((t) => /more$/.test(t.people)) ? '' : ' Seven or more guests: ask us for the price.'}`,
     } : undefined,
     promises: ['Nothing to pay to ask', 'A deposit holds your dates', 'Reply within 4 hours'],
 
