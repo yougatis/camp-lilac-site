@@ -135,6 +135,7 @@ export interface SafariPageOpts {
     /** Ad pages are hidden from Google and carry no links away from the page. */
     hooks: { a: string; b: string; c: string; d: string };
     h1?: [string, string];
+    pills?: string[];
     title?: string;
     description?: string;
     waText?: string;
@@ -220,7 +221,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
     hero: { tall: `${W}${L.key}-tall.webp`, wide: `${W}${L.key}-1600.webp`, wide2x: `${W}${L.key}-3200.webp`, pos: L.pos },
     ogImage: s.image,
     h1: market?.h1 ?? ui.h1[s.slug],
-    pills: [ui.pills.jeep, ui.pills.guide, ui.pills.fees, nights > 0 ? ui.pills.nights(nights) : ui.pills.lunch],
+    pills: market?.pills ?? [ui.pills.jeep, ui.pills.guide, ui.pills.fees, nights > 0 ? ui.pills.nights(nights) : ui.pills.lunch],
     priceLabel: group ? ui.priceLabelTwo : ui.priceLabelTwoPlus,
     heroFine: `${group && tierOf(4) ? `${ui.four(pr(tierOf(4)!.price))} ` : ''}${solo ? `${ui.solo(pr(solo))} ` : ''}${nights > 0 ? ui.fineTickets : ui.fineRoom}`,
     tiers: group ? {
