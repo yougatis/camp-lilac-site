@@ -260,7 +260,7 @@ export function safariLanding(s: Safari): LpText {
       { q: 'What does the price include?', a: `${M} per person${group ? ' for two guests (less per person for bigger groups)' : ', for two or more guests travelling together,'} covers: ${s.included.join('; ')}.` },
       { q: 'What is not included?', a: `${s.excluded.filter((i) => !/November 2026/.test(i)).join('; ')}.` },
       ...(group
-        ? [{ q: 'How much is it per person for our group?', a: `Two guests pay ${M} each. Bigger groups pay less per person: ${groupLine}. One guest travelling alone pays US$${solo}. The vehicle and guide are private for your group at every size.` }]
+        ? [{ q: 'How much is it per person for our group?', a: `Two guests pay ${M} each. For bigger groups, per person: ${groupLine}. One guest travelling alone pays US$${solo}. The vehicle and guide are private for your group at every size.` }]
         : solo ? [{ q: 'How much is it for one guest?', a: `US$${solo} for one guest travelling alone, and ${M} per person when two or more travel together. The vehicle and guide are private for your group either way.` }] : []),
       ...(s.variants ? [{ q: 'Are there different ways to do this safari?', a: s.variants.map((v) => `${v.name}${v.price ? ` (${v.price})` : ''}: ${v.text}`).join(' ') }] : []),
       { q: 'How do we get to Mikumi?', a: 'Every safari can start in Dar es Salaam or Zanzibar. The quickest comfortable way is the SGR train from Dar es Salaam to Morogoro (about 1.5 hours) and our 2-hour transfer to the camp. From Zanzibar you add the morning ferry or a short flight to Dar es Salaam. We organise the whole journey.' },
