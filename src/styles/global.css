@@ -226,6 +226,27 @@ a .ph:hover img, .ph.zoom:hover img { transform: scale(1.04); }
 .room-row .meta { margin-bottom: 4px; }
 @media (max-width: 860px) { .room-row, .room-row:nth-child(even) .room-row-media { grid-template-columns: 1fr; order: 0; } }
 
+/* Safaris page: each safari as a card (photo + text), a plainer relative of the navy luxury block above it */
+.room-rows--cards { gap: clamp(28px, 4vw, 48px); }
+.room-rows--cards .room-row { grid-template-columns: 1.25fr 1fr; gap: 0; align-items: stretch; background: #fbf9f4; border: 1px solid rgba(16, 38, 58, 0.12); box-shadow: 0 24px 48px -34px rgba(16, 38, 58, 0.4); overflow: hidden; }
+.room-rows--cards .room-row:nth-child(even) .room-row-media { order: 0; }
+.room-rows--cards .room-row-media { display: block; position: relative; min-height: 380px; }
+.room-rows--cards .room-row-media .ph { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; }
+.room-rows--cards .room-row-media .ph::after { display: none; }
+.room-rows--cards .room-row:hover .ph img { transform: scale(1.04); }
+.room-rows--cards .room-row > div { padding: clamp(28px, 3.6vw, 48px) clamp(26px, 3.6vw, 50px); align-self: center; }
+.room-rows--cards .room-row h2 { font-size: clamp(1.8rem, 2.8vw, 2.4rem); line-height: 1.08; margin: 0 0 12px; }
+.room-rows--cards .room-row .meta { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.7rem; color: var(--lilac-deep); font-weight: 600; margin-bottom: 0; }
+.room-rows--cards .room-row .price { font-size: 1.45rem; margin: 12px 0 14px; padding-bottom: 16px; position: relative; }
+.room-rows--cards .room-row .price::after { content: ''; position: absolute; left: 0; bottom: 0; width: 56px; height: 1px; background: var(--lilac-deep); }
+.room-rows--cards .room-row .link { margin-top: 10px; border: 1px solid var(--ink); color: var(--ink); padding: 11px 20px; font-size: 0.74rem; letter-spacing: 0.14em; font-weight: 600; transition: background 0.3s, color 0.3s; }
+.room-rows--cards .room-row .link::after { display: none; }
+.room-rows--cards .room-row .link:hover { background: var(--ink); color: var(--paper); }
+@media (max-width: 860px) {
+  .room-rows--cards .room-row { grid-template-columns: 1fr; }
+  .room-rows--cards .room-row-media { min-height: 0; aspect-ratio: 3 / 2; }
+}
+
 /* ── Tiles (home rooms, safaris, journal) ────────────────────── */
 .tiles { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
 .tiles .tile:first-child { grid-row: span 1; }

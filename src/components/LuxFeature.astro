@@ -36,7 +36,7 @@ const cta = cut > 0 ? price.slice(cut + 3) : '';
   .lux-feature {
     --lux-gold: #c9b182;
     position: relative; display: grid; grid-template-columns: 1fr; color: #f4efe6; background: #0a1825;
-    margin-bottom: 72px; overflow: hidden; text-decoration: none;
+    margin-bottom: clamp(28px, 4vw, 48px); overflow: hidden; text-decoration: none;
     box-shadow: 0 30px 60px -30px rgba(10, 24, 37, 0.55);
   }
   /* thin gold frame set in from the edge, as on the luxury page */

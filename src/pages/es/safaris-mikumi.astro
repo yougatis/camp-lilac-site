@@ -44,7 +44,7 @@ const schema = {
     <div class="wrap">
       <p class="meta" style="margin-bottom:28px"><a href="/safaris">Leer esta página en inglés</a> · Más en español: <a href={es('/safari-from-dar-es-salaam')}>Safari desde Dar es Salaam</a> · <a href={es('/safari-from-zanzibar')}>Safari desde Zanzíbar</a> · <a href={es('/rooms')}>Tiendas de lujo y cabañas</a></p>
       <LuxFeature pills={["Vehículo privado", "Guía privado", "Todo incluido", "Suite de lujo"]} alt="Un leopardo en una pista de arena observa un vehículo de safari" href={es('/luxury-safari')} tag="Novedad · todo incluido" name="Safari de lujo en Mikumi, 3 días" text="Billetes de tren, coche privado, su propio guía y 4×4, almuerzo en una mesa bajo un árbol en el parque, cerveza y vino, y dos noches en la Mountain View Cabin o en una Luxury Mountain View Tent." price="695 € por persona, mínimo dos personas · Ver el paquete" />
-      <ul class="room-rows">
+      <ul class="room-rows room-rows--cards">
         {safaris.map((s) => {
           const t = tSafari(s);
           return (

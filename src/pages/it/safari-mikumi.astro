@@ -47,7 +47,7 @@ const schema = {
   <section class="section">
     <div class="wrap">
       <LuxFeature pills={["Veicolo privato", "Guida privata", "Tutto incluso", "Suite di lusso"]} alt="Un leopardo su una pista sabbiosa osserva un veicolo da safari" href={L('/luxury-safari')} tag="Novità · tutto incluso" name="Safari di lusso a Mikumi, 3 giorni" text="Biglietti del treno, auto privata, la vostra guida e il vostro 4×4, pranzo a un tavolo sotto un albero nel parco, birra e vino, e due notti nella Mountain View Cabin o in una Luxury Mountain View Tent." price="695 € a persona, minimo due persone · Scoprite il pacchetto" />
-      <ul class="room-rows">
+      <ul class="room-rows room-rows--cards">
         {safaris.map((s) => (
           <li class="room-row">
             <a class="room-row-media rv" href={L(`/safaris/${s.slug}`)}><Photo src={s.image} alt={t(s).imageAlt} caption={giorni(s.days)} /></a>
