@@ -17,7 +17,7 @@ For two or more people travelling together, in the 2026/27 season you can expect
 - **A day in the park from Morogoro or the camp:** from US$214 per person, everything in the park included.
 - **A weekend from Dar es Salaam by train (2 days, 1 night):** about US$400 per person all-in, of which US$394 is the package.
 - **The same weekend from Zanzibar with the ferry:** about US$470–540 per person; add US$320–400 if you fly both ways.
-- **Three days, two nights from Dar es Salaam:** about US$480 per person all-in.
+- **Three days, two nights from Dar es Salaam:** about US$500 per person all-in.
 
 One person travelling alone pays more for the same trip, because the vehicle and guide are private and the cost is not shared. Children under 4 travel free and 4–11 pay half at Camp Lilac.
 
@@ -70,7 +70,7 @@ Our packages are priced per person for two or more people and include everything
 |---|---|---|
 | [1-Day Mikumi Safari](/safaris/1-day-mikumi-safari) | From US$214 | US$394 |
 | [2-Day, 1-Night Mikumi Safari](/safaris/2-day-mikumi-safari) | US$394 | US$619 |
-| [3-Day, 2-Night Mikumi Safari](/safaris/3-day-mikumi-safari) | US$473 | US$675 |
+| [3-Day, 2-Night Mikumi Safari](/safaris/3-day-mikumi-safari) | US$495 | US$850 |
 | [4-Day, 3-Night Mikumi & Udzungwa Waterfalls Safari](/safaris/4-day-mikumi-udzungwa-safari) | US$619 | US$844 |
 
 ## 5. Four worked budgets
@@ -87,7 +87,7 @@ All figures per person, for two people sharing a vehicle and a tent, in the 2026
 Budget B plus the fast ferry both ways (US$70–140). **Total: about US$470–540.** Prefer to fly? Replace the ferry with flights at US$160–200 each way: about US$720–800.
 
 **D. Three days from Dar es Salaam**
-3-Day safari US$473 + train tickets. **Total: about US$480.** Per day in the park this is the best value of the four, because the full middle day costs you only the extra night and meals.
+3-Day safari US$495 + train tickets. **Total: about US$500.** Per day in the park this is the best value of the four, because the full middle day costs you only the extra night and meals.
 
 ## 6. How to spend less without a worse safari
 

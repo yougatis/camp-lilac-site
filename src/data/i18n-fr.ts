@@ -416,7 +416,7 @@ export const safariFr: Record<string, SafariFr> = {
   },
 };
 
-const tierPeople: Record<string, string> = { '1 person': '1 personne', '2 or more': '2 personnes ou plus' };
+const tierPeople: Record<string, string> = { '1 person': '1 personne', '2 or more': '2 personnes ou plus', '2 people': '2 personnes', '3 people': '3 personnes', '4 people': '4 personnes', '5 people': '5 personnes', '6 people': '6 personnes' };
 
 /** French view of a safari, falling back to the English text for anything not translated. */
 export function frSafari(s: Safari) {

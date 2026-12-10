@@ -16,7 +16,7 @@ Per due o più persone che viaggiano insieme, nella stagione 2026/27 potete cont
 - **Un giorno nel parco da Morogoro o dal campo:** da US$214 a persona, con tutto ciò che si fa nel parco incluso.
 - **Un fine settimana da Dar es Salaam in treno (2 giorni, 1 notte):** circa US$400 a persona tutto compreso, di cui US$394 per il pacchetto.
 - **Lo stesso fine settimana da Zanzibar con il traghetto:** circa US$470–540 a persona; aggiungete US$320–400 se volate all’andata e al ritorno.
-- **Tre giorni e due notti da Dar es Salaam:** circa US$480 a persona tutto compreso.
+- **Tre giorni e due notti da Dar es Salaam:** circa US$500 a persona tutto compreso.
 
 Chi viaggia da solo paga di più per lo stesso viaggio, perché veicolo e guida sono privati e il costo non si divide. A Camp Lilac i bambini sotto i 4 anni viaggiano gratis e dai 4 agli 11 anni pagano la metà.
 
@@ -69,7 +69,7 @@ I nostri pacchetti hanno un prezzo a persona per due o più persone e includono 
 |---|---|---|
 | [Safari a Mikumi di 1 giorno](/it/safari-mikumi/1-day-mikumi-safari) | Da US$214 | US$394 |
 | [Safari a Mikumi di 2 giorni e 1 notte](/it/safari-mikumi/2-day-mikumi-safari) | US$394 | US$619 |
-| [Safari a Mikumi di 3 giorni e 2 notti](/it/safari-mikumi/3-day-mikumi-safari) | US$473 | US$675 |
+| [Safari a Mikumi di 3 giorni e 2 notti](/it/safari-mikumi/3-day-mikumi-safari) | US$495 | US$850 |
 | [Safari di 4 giorni e 3 notti, Mikumi e cascate di Udzungwa](/it/safari-mikumi/4-day-mikumi-udzungwa-safari) | US$619 | US$844 |
 
 ## 5. Quattro budget di esempio
@@ -86,7 +86,7 @@ Safari di 2 giorni US$394 + biglietti del treno andata e ritorno (pochi dollari 
 Il budget B più il traghetto veloce andata e ritorno (US$70–140). **Totale: circa US$470–540.** Preferite volare? Sostituite il traghetto con voli da US$160–200 a tratta: circa US$720–800.
 
 **D. Tre giorni da Dar es Salaam**
-Safari di 3 giorni US$473 + biglietti del treno. **Totale: circa US$480.** Per giornata nel parco è il più conveniente dei quattro, perché la giornata intera centrale vi costa solo la notte e i pasti in più.
+Safari di 3 giorni US$495 + biglietti del treno. **Totale: circa US$500.** Per giornata nel parco è il più conveniente dei quattro, perché la giornata intera centrale vi costa solo la notte e i pasti in più.
 
 ## 6. Come spendere meno senza un safari peggiore
 

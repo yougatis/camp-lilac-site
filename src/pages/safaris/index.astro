@@ -48,7 +48,8 @@ const schema = {
             <div>
               <h2 class="rv"><a href={`/safaris/${s.slug}`} style="color:inherit">{s.name}</a></h2>
               <p class="meta rv rv-d1">{s.days} {s.days === 1 ? 'day' : 'days'} · {s.bestFor}</p>
-              <p class="price rv rv-d1"><Price price={s.price} unit="person" /></p>
+              <p class="price rv rv-d1">{s.tiers && s.tiers.length > 2 ? <span>US${s.price} <small>per person for two</small></span> : <Price price={s.price} unit="person" />}</p>
+              {s.tiers && s.tiers.length > 2 && <p class="group-price rv rv-d1">Groups pay less: {[4, 6].map((n) => s.tiers!.find((t) => t.people.startsWith(`${n} `))).filter(Boolean).map((t, i) => <>{i > 0 && ' · '}<b>US${t!.price}</b> each for {t!.people.split(' ')[0] === '4' ? 'four' : 'six'}</>)}</p>}
               <p>{s.summary}</p>
               {offersActive && s.offer && <p data-offer><strong>November offer:</strong> {s.offer}</p>}
               <a class="link rv rv-d2" href={`/safaris/${s.slug}`}>Itinerary &amp; what’s included</a>

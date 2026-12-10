@@ -72,6 +72,10 @@ export function safariLanding(s: Safari): LpText {
   const M = `US$${P}`;
   const solo = s.tiers?.find((t) => /^1 /.test(t.people))?.price;
   const nights = s.days - 1;
+  // Group prices: when the package has a price for each group size (not just "1" and "2 or more").
+  const group = (s.tiers?.length ?? 0) > 2;
+  const tier = (n: number) => s.tiers?.find((t) => t.people.startsWith(`${n} `))?.price;
+  const groupLine = group ? [3, 4, 5, 6].filter((n) => tier(n)).map((n) => `${n} guests US$${tier(n)} each`).join(', ') : '';
   const path = `/safaris/${s.slug}`;
   // Shared strings (form labels, reviews, animals) come from the English luxury page; everything about the package is replaced below.
   const base = enLanding({ variant: 'main', path, cur: 'US$', currency: 'USD', price: P, flight: LX_FLIGHT_USD });
@@ -136,7 +140,7 @@ export function safariLanding(s: Safari): LpText {
     index: true,
     name: s.name,
     crumbs: [{ name: 'Safaris', href: '/safaris' }, { name: s.name, href: path }],
-    unitText: 'per person, park fees included',
+    unitText: group ? 'per person for two guests, park fees included' : 'per person, park fees included',
     touristType: 'Wildlife safari, families, couples',
     waText: `Hello Camp Lilac, I am interested in the ${s.name} from ${M} per person ({ad}). Our dates: `,
     adPrefix: `S${s.days}`,
@@ -146,9 +150,14 @@ export function safariLanding(s: Safari): LpText {
     ogImage: s.image,
     h1: L.h1,
     pills: L.pills,
-    priceLabel: 'For two or more guests',
+    priceLabel: group ? 'For two guests' : 'For two or more guests',
     per: 'per person',
-    heroFine: `${solo ? `One guest travelling alone: US$${solo}. ` : ''}${L.fine}`,
+    heroFine: `${group && tier(4) ? `Four guests: US$${tier(4)} each. ` : ''}${solo ? `One guest travelling alone: US$${solo}. ` : ''}${L.fine}`,
+    tiers: group ? {
+      h: 'Price per person, by group size',
+      rows: s.tiers!.map((t) => ({ people: t.people.replace('person', 'guest').replace('people', 'guests'), price: `US$${t.price}` })),
+      note: 'The jeep and the guide are private for your group at every size. Seven or more guests: ask us for the price.',
+    } : undefined,
     promises: ['Nothing to pay to ask', 'A deposit holds your dates', 'Reply within 4 hours'],
 
     inclKicker: 'One price',
@@ -233,7 +242,7 @@ export function safariLanding(s: Safari): LpText {
     nights,
     team: {
       ...base.team,
-      safari: `${s.name} — from ${M} per person (2 or more guests)`,
+      safari: group ? `${s.name} — ${M} per person for 2 guests (${groupLine}; 1 guest US$${solo})` : `${s.name} — from ${M} per person (2 or more guests)`,
       room: nights > 0 ? 'Luxury tent or cabin (part of the safari)' : 'No room (day safari)',
       routes: {
         train: 'From Dar es Salaam by SGR train',
@@ -242,15 +251,17 @@ export function safariLanding(s: Safari): LpText {
         road: 'Already on the road (Morogoro, Iringa, self-drive)',
         unsure: 'Not sure how yet',
       },
-      from: `Sent from the ${s.name} page (price shown: ${M} per person for 2 or more).`,
+      from: group ? `Sent from the ${s.name} page (prices shown: ${M} per person for 2 guests; ${groupLine}; 1 guest US$${solo}).` : `Sent from the ${s.name} page (price shown: ${M} per person for 2 or more).`,
       noCountry: 'Not given (safari page)',
       waIntro: `Booking request from camp-lilac.com (${s.name})`,
     },
 
     faqs: [
-      { q: 'What does the price include?', a: `${M} per person, for two or more guests travelling together, covers: ${s.included.join('; ')}.` },
+      { q: 'What does the price include?', a: `${M} per person${group ? ' for two guests (less per person for bigger groups)' : ', for two or more guests travelling together,'} covers: ${s.included.join('; ')}.` },
       { q: 'What is not included?', a: `${s.excluded.filter((i) => !/November 2026/.test(i)).join('; ')}.` },
-      ...(solo ? [{ q: 'How much is it for one guest?', a: `US$${solo} for one guest travelling alone, and ${M} per person when two or more travel together. The vehicle and guide are private for your group either way.` }] : []),
+      ...(group
+        ? [{ q: 'How much is it per person for our group?', a: `Two guests pay ${M} each. Bigger groups pay less per person: ${groupLine}. One guest travelling alone pays US$${solo}. The vehicle and guide are private for your group at every size.` }]
+        : solo ? [{ q: 'How much is it for one guest?', a: `US$${solo} for one guest travelling alone, and ${M} per person when two or more travel together. The vehicle and guide are private for your group either way.` }] : []),
       ...(s.variants ? [{ q: 'Are there different ways to do this safari?', a: s.variants.map((v) => `${v.name}${v.price ? ` (${v.price})` : ''}: ${v.text}`).join(' ') }] : []),
       { q: 'How do we get to Mikumi?', a: 'Every safari can start in Dar es Salaam or Zanzibar. The quickest comfortable way is the SGR train from Dar es Salaam to Morogoro (about 1.5 hours) and our 2-hour transfer to the camp. From Zanzibar you add the morning ferry or a short flight to Dar es Salaam. We organise the whole journey.' },
       ...(nights > 0 ? [{ q: 'Where do we sleep?', a: 'At Camp Lilac, in a luxury tent or a cabin, just outside the park.' }] : []),
@@ -277,6 +288,6 @@ export function safariLanding(s: Safari): LpText {
     endText: 'Send us your dates and we reply within 4 hours. Nothing to pay to ask.',
     barPer: 'per person',
     barRest: `${dayWords(s.days)} · private jeep`,
-    barMin: '2 or more guests',
+    barMin: group && tier(4) ? `US$${tier(4)} each for four` : '2 or more guests',
   };
 }

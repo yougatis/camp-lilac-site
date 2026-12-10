@@ -147,6 +147,8 @@ export interface LpText {
   guestOpts?: string[];
   /** Nights at the camp (sets the check-out date sent with the request). Default 2. */
   nights?: number;
+  /** Price per person by group size, shown under the big price (standard safaris with group prices). */
+  tiers?: { h: string; rows: { people: string; price: string }[]; note?: string };
   /** Links under the questions (other safaris, travel pages). */
   links?: { h: string; items: { href: string; label: string }[] };
 }

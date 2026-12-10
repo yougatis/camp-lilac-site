@@ -89,6 +89,13 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
           <p class={`lp-price rv rv-d1${t.curAfter ? ' lp-price--after' : ''}`}>{t.curAfter ? <>{t.price}<span>{t.cur}</span></> : <><span>{t.cur}</span>{t.price}</>}</p>
           <p class="lp-price-sub rv rv-d2">{t.per} · {t.priceLabel}</p>
           <h2 class="lp-promise rv rv-d2">{t.inclPromise}</h2>
+          {t.tiers && (
+            <div class="lp-tiers rv">
+              <p class="lp-tiers-h">{t.tiers.h}</p>
+              <ul>{t.tiers.rows.map((r) => <li><b>{r.price}</b><span>{r.people}</span></li>)}</ul>
+              {t.tiers.note && <p class="lp-tiers-note">{t.tiers.note}</p>}
+            </div>
+          )}
         </header>
         <ol class="lp-list">
           {t.incl.map((x, i) => (
@@ -545,6 +552,15 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-price { font-family: var(--font-display); font-weight: 300; font-size: clamp(5rem, 15vw, 11.5rem); line-height: 0.9; margin: 0; letter-spacing: -0.02em; }
   .lp-price span { font-size: 0.34em; vertical-align: 0.95em; margin-right: 0.1em; color: var(--lilac); letter-spacing: 0.02em; }
   .lp-price--after span { margin: 0 0 0 0.12em; }
+  .lp-tiers { margin: clamp(34px, 4vw, 52px) auto 0; max-width: 860px; }
+  .lp-tiers-h { font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lilac); margin: 0 0 16px; }
+  .lp-tiers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--rule-d); }
+  .lp-tiers li { padding: 18px 8px 16px; border-left: 1px solid var(--rule-d); display: flex; flex-direction: column; gap: 6px; }
+  .lp-tiers li:first-child { border-left: 0; }
+  .lp-tiers b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1; }
+  .lp-tiers span { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; }
+  .lp-tiers-note { margin: 14px 0 0; font-weight: 300; font-size: 0.9rem; opacity: 0.8; }
+  @media (max-width: 700px) { .lp-tiers ul { grid-template-columns: repeat(3, 1fr); } .lp-tiers li:nth-child(4) { border-left: 0; } .lp-tiers li:nth-child(n + 4) { border-top: 1px solid var(--rule-d); } }
   .lp-price-sub { font-size: 0.74rem; letter-spacing: 0.28em; text-transform: uppercase; margin: 22px 0 0; opacity: 0.8; }
   .lp-head h2.lp-promise { font-style: italic; font-size: clamp(1.35rem, 2.3vw, 1.95rem); line-height: 1.35; margin: 30px auto 0; max-width: 26em; color: var(--lilac-soft); }
   .lp-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(28px, 3.4vw, 56px); }

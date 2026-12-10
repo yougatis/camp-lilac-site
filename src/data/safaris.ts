@@ -125,13 +125,17 @@ export const safaris: Safari[] = [
   {
     slug: '3-day-mikumi-safari',
     metaTitle: '3-Day Mikumi Safari from Dar es Salaam | Camp Lilac',
-    metaDescription: 'Three days, two nights: SGR train from Dar es Salaam, sunset game drive on arrival, a full day on the Mikumi floodplain, two nights in a luxury tent. From US$473.',
+    metaDescription: 'Three days, two nights: SGR train from Dar es Salaam, sunset game drive on arrival, a full day on the Mikumi floodplain, two nights in a luxury tent. From US$495.',
     name: '3-Day, 2-Night Mikumi Safari',
     days: 3,
-    price: 473,
+    price: 495, // per person for two guests (Gatis, 10 Dec 2026); bigger groups pay less, see tiers
     tiers: [
-      { people: '1 person', price: 675 },
-      { people: '2 or more', price: 473 },
+      { people: '1 person', price: 850 },
+      { people: '2 people', price: 495 },
+      { people: '3 people', price: 460 },
+      { people: '4 people', price: 415 },
+      { people: '5 people', price: 415 },
+      { people: '6 people', price: 395 },
     ],
     variants: [
       { name: 'Classic', text: 'Two full days of game drives, two nights at Camp Lilac.' },

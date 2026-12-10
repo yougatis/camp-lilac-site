@@ -16,7 +16,7 @@ Para dos o más personas que viajan juntas, en la temporada 2026/27 puede contar
 - **Un día en el parque desde Morogoro o desde el campamento:** desde US$214 por persona, con todo lo del parque incluido.
 - **Un fin de semana desde Dar es Salaam en tren (2 días, 1 noche):** unos US$400 por persona en total, de los que US$394 son el paquete.
 - **El mismo fin de semana desde Zanzíbar en ferri:** unos US$470–540 por persona; sume US$320–400 si vuela a la ida y a la vuelta.
-- **Tres días y dos noches desde Dar es Salaam:** unos US$480 por persona en total.
+- **Tres días y dos noches desde Dar es Salaam:** unos US$500 por persona en total.
 
 Quien viaja solo paga más por el mismo viaje, porque el vehículo y el guía son privados y el coste no se reparte. En Camp Lilac los niños menores de 4 años viajan gratis y los de 4 a 11 pagan la mitad.
 
@@ -69,7 +69,7 @@ Nuestros paquetes tienen un precio por persona a partir de dos personas e incluy
 |---|---|---|
 | [Safari de 1 día en Mikumi](/es/safaris-mikumi/1-day-mikumi-safari) | Desde US$214 | US$394 |
 | [Safari en Mikumi de 2 días y 1 noche](/es/safaris-mikumi/2-day-mikumi-safari) | US$394 | US$619 |
-| [Safari en Mikumi de 3 días y 2 noches](/es/safaris-mikumi/3-day-mikumi-safari) | US$473 | US$675 |
+| [Safari en Mikumi de 3 días y 2 noches](/es/safaris-mikumi/3-day-mikumi-safari) | US$495 | US$850 |
 | [Safari de 4 días y 3 noches, Mikumi y cascadas de Udzungwa](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari) | US$619 | US$844 |
 
 ## 5. Cuatro presupuestos de ejemplo
@@ -86,7 +86,7 @@ Safari de 2 días US$394 + billetes de tren de ida y vuelta (unos pocos dólares
 El presupuesto B más el ferri rápido de ida y vuelta (US$70–140). **Total: unos US$470–540.** ¿Prefiere volar? Cambie el ferri por vuelos de US$160–200 por trayecto: unos US$720–800.
 
 **D. Tres días desde Dar es Salaam**
-Safari de 3 días US$473 + billetes de tren. **Total: unos US$480.** Por día en el parque es el más económico de los cuatro, porque el día completo del medio solo le cuesta la noche y las comidas adicionales.
+Safari de 3 días US$495 + billetes de tren. **Total: unos US$500.** Por día en el parque es el más económico de los cuatro, porque el día completo del medio solo le cuesta la noche y las comidas adicionales.
 
 ## 6. Cómo gastar menos sin un safari peor
 

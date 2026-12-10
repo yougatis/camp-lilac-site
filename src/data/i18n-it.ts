@@ -442,7 +442,7 @@ export function safariIt(s: Safari): SafariIt {
     metaDescription: t?.metaDescription ?? t?.summary ?? s.summary,
   };
 }
-export const peopleIt = (p: string) => ({ '1 person': '1 persona', '2 or more': '2 o più persone' } as Record<string, string>)[p] ?? p;
+export const peopleIt = (p: string) => ({ '1 person': '1 persona', '2 or more': '2 o più persone', '2 people': '2 persone', '3 people': '3 persone', '4 people': '4 persone', '5 people': '5 persone', '6 people': '6 persone' } as Record<string, string>)[p] ?? p;
 
 // ---------- Travel options (Italian version of travelOptions in safaris.ts) ----------
 

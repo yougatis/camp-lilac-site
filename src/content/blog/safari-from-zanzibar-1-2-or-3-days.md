@@ -13,7 +13,7 @@ If you have one free day on Zanzibar, a fly-in day trip to Mikumi works, at abou
 
 | | 1 day, by light aircraft | 2 days, 1 night | 3 days, 2 nights |
 |---|---|---|---|
-| Total per person, from Zanzibar | About US$450–700 | About US$470–540 | About US$550–620 |
+| Total per person, from Zanzibar | About US$450–700 | About US$470–540 | About US$570–640 |
 | How you travel | Light aircraft both ways | Ferry or flight, SGR train, car | Ferry or flight, SGR train, car |
 | Time in the park | About 6 hours, late morning to mid-afternoon | An afternoon drive and a dawn drive | A sunset drive, a full day and a last morning drive |
 | Vehicle | Usually shared | Private, for your group only | Private, for your group only |
