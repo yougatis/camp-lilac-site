@@ -118,8 +118,8 @@ export const safaris: Safari[] = [
         meals: 'Breakfast and lunch, water and soft drinks',
       },
     ],
-    included: ['One night at Camp Lilac in a luxury tent or cabin', ...commonIncluded, 'Transfers in Dar es Salaam to and from the SGR station'],
-    excluded: ['SGR train tickets Dar es Salaam ↔ Morogoro', 'Return transfer from Mikumi to Morogoro SGR station', 'Dinner on day 2', ...commonExcluded],
+    included: ['One night at Camp Lilac in a luxury tent or cabin', 'Transfers between Morogoro SGR station and the camp', ...commonIncluded, 'Transfers in Dar es Salaam to and from the SGR station'],
+    excluded: ['SGR train tickets Dar es Salaam ↔ Morogoro', 'Dinner on day 2', ...commonExcluded],
     keywords: '2 day Mikumi safari from Dar es Salaam by train',
   },
   {
@@ -164,7 +164,7 @@ export const safaris: Safari[] = [
       },
     ],
     included: ['Two nights at Camp Lilac in a luxury tent or cabin', 'Transfers between Morogoro SGR station and the camp', ...commonIncluded],
-    excluded: ['Return SGR train ticket and return transfer to Morogoro', 'Dinner on day 3', ...commonExcluded],
+    excluded: ['SGR train tickets Dar es Salaam ↔ Morogoro', 'Dinner on day 3', ...commonExcluded],
     keywords: '3 day Mikumi safari from Dar es Salaam',
   },
   {
@@ -211,7 +211,7 @@ export const safaris: Safari[] = [
       },
     ],
     included: ['Three nights at Camp Lilac in a luxury tent or cabin', 'Transfers between Morogoro SGR station and the camp', 'Udzungwa Mountains park entry and ranger-guided hike', ...commonIncluded],
-    excluded: ['Return SGR train ticket and return transfer to Morogoro', 'Dinner on day 4', ...commonExcluded],
+    excluded: ['SGR train tickets Dar es Salaam ↔ Morogoro', 'Dinner on day 4', ...commonExcluded],
     keywords: 'Mikumi Udzungwa safari 4 days',
   },
 ];
