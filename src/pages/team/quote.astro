@@ -49,6 +49,8 @@ const data = {
         <label class="qt-wide">Safari<select id="f-product"></select></label>
         <label>Guests<input id="f-guests" type="number" min="1" max="40" value="2" /></label>
         <label>Currency<select id="f-cur"></select></label>
+        <label>Price per person<input id="f-pp" type="number" min="0" step="any" inputmode="decimal" /><small id="f-pp-note"></small></label>
+        <label>Deposit %<input id="f-dep" type="number" min="0" max="100" step="any" inputmode="decimal" /><small id="f-dep-note"></small></label>
         <label>First day<input id="f-from" type="date" /></label>
         <label>Last day<input id="f-to" type="date" /></label>
         <label class="qt-wide">Dates as the guest sees them (leave empty to use the two dates)<input id="f-dates" placeholder="e.g. between 7 and 24 August 2027, to be agreed" /></label>
@@ -141,6 +143,8 @@ const data = {
     try { const o = localStorage.getItem('cl-quote-organiser'); if (o) $('f-organiser').value = o; } catch {}
     try { const p = sessionStorage.getItem('cl-quote-pin'); if (p) $('qt-pin').value = p; } catch {}
     let refTouched = false;
+    let ppTouched = false;
+    let depTouched = false;
     let msgTouched = false;
     let questions: string[] = [];
     let aiOn = false;
@@ -161,7 +165,7 @@ const data = {
         : `<option value="free">${free}</option><option value="nonref">The deposit is non-refundable</option>`;
     }
 
-    type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; pp: number; total: number; deposit: number; balance: number;
+    type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; pp: number; total: number; deposit: number; depPct: number; balance: number;
       cancel: string; dates: string; name: string; first: string; route: string };
     function calc(): Calc {
       const p = product();
@@ -179,8 +183,25 @@ const data = {
         if (below === undefined) { ok = false; warn.push('No price for this group size: ask Gatis.'); }
         else { pp = table[below]; if (!p.openEnded) warn.push(`No set price for ${guests} guests. Using the price for ${below}: check with Gatis.`); }
       }
-      const total = pp * guests;
-      const deposit = Math.round(total * p.depositPct) / 100;
+      // The website price is filled in automatically; staff can type another price or deposit % over it.
+      const autoPp = pp;
+      const ppEl = $('f-pp'); const depEl = $('f-dep');
+      const sign = cur === 'USD' ? 'US$' : cur === 'GBP' ? '£' : '€';
+      if (!ppTouched) { if (document.activeElement !== ppEl) ppEl.value = autoPp ? String(autoPp) : ''; }
+      else {
+        const typed = parseFloat(ppEl.value);
+        if (typed > 0) {
+          pp = Math.round(typed * 100) / 100; ok = true; warn.length = 0;
+          if (pp !== autoPp) warn.push(autoPp ? `Price typed by hand. The website price is ${sign}${autoPp} per person.` : 'Price typed by hand. There is no website price for this group size.');
+        } else { ok = false; warn.push('Type a price per person, or press "Use website price".'); }
+      }
+      let depPct = p.depositPct;
+      if (!depTouched) { if (document.activeElement !== depEl) depEl.value = String(p.depositPct); }
+      else { const d = parseFloat(depEl.value); if (d >= 0 && d <= 100) { depPct = d; if (d !== p.depositPct) warn.push(`Deposit typed by hand. The usual deposit is ${p.depositPct}%.`); } }
+      $('f-pp-note').innerHTML = ppTouched ? '<a href="#" id="f-pp-reset">Use website price</a>' : 'From the website. You can change it.';
+      $('f-dep-note').innerHTML = depTouched ? '<a href="#" id="f-dep-reset">Use the usual deposit</a>' : '';
+      const total = Math.round(pp * guests * 100) / 100;
+      const deposit = Math.round(total * depPct) / 100;
       const from = parseIso($('f-from').value);
       const to = parseIso($('f-to').value);
       if (from && to) {
@@ -195,7 +216,7 @@ const data = {
       const cancel = $<HTMLSelectElement>('f-cancel').value === 'nonref'
         ? 'The deposit is non-refundable'
         : `Free cancellation up to ${p.freeCancelDays} days before arrival`;
-      return { ok, warn, p, cur, guests, pp, total, deposit, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route };
+      return { ok, warn, p, cur, guests, pp, total, deposit, depPct, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route };
     }
 
     function notIncluded(c: Calc) {
@@ -213,7 +234,7 @@ const data = {
         : `\n\nNot in the price: train tickets${c.route.startsWith('zanzibar') ? ' and the ferry or flight from Zanzibar' : ''}. We book them for you.`;
       const hasDates = !!($('f-from').value && $('f-to').value) && !$('f-dates').value.trim();
       const close = hasDates ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best? I will check them straight away.';
-      return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}.\n${money(c.cur, c.pp)} per person. ${money(c.cur, c.total)} in total.\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${p.depositPct}% deposit (${money(c.cur, c.deposit)}) by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
+      return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}.\n${money(c.cur, c.pp)} per person. ${money(c.cur, c.total)} in total.\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${c.depPct}% deposit (${money(c.cur, c.deposit)}) by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
     }
 
     // ---------- the quote document ----------
@@ -257,7 +278,7 @@ const data = {
         </div><div>
           <div class="qd-price"><small>Price per person</small><div class="qd-big">${money(c.cur, c.pp)}</div><small class="qd-sub">${p.kind === 'luxury' ? 'everything included' : `for ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}`}</small>
             <div class="qd-rowp"><span>${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}, total</span><b>${money(c.cur, c.total)}</b></div>
-            <div class="qd-rowp"><span>Deposit to book (${p.depositPct}%)</span><b>${money(c.cur, c.deposit)}</b></div>
+            <div class="qd-rowp"><span>Deposit to book (${c.depPct}%)</span><b>${money(c.cur, c.deposit)}</b></div>
             <div class="qd-rowp"><span>Balance, on arrival</span><b>${money(c.cur, c.balance)}</b></div></div>
           <div class="qd-book"><h2>How to book</h2>
             <p class="qd-step"><i>1</i>Reply “yes” to ${esc(organiser.split(/\s+/)[0])}.</p>
@@ -275,7 +296,7 @@ const data = {
           <p class="qd-note">This is how the days usually run. Tell us how you like to travel and we can move things around.</p>
         </div>${foot}</div>`;
       const terms = `<div class="qd-terms"><h2>Booking terms</h2>
-            <p><b>Deposit:</b> ${p.depositPct}% (${money(c.cur, c.deposit)}) by card, through a secure payment link, holds your dates.</p>
+            <p><b>Deposit:</b> ${c.depPct}% (${money(c.cur, c.deposit)}) by card, through a secure payment link, holds your dates.</p>
             <p><b>Cancellation:</b> ${c.cancel.charAt(0).toLowerCase()}${c.cancel.slice(1)}.</p>
             <p><b>Balance:</b> ${money(c.cur, c.balance)} on arrival, by card or payment link.</p>
             <p><b>Price:</b> fixed for this quote${valid ? ` until ${longDate(valid)}` : ''}. It can change only if government park fees or taxes change before your trip.</p></div>`;
@@ -301,7 +322,7 @@ const data = {
       }
       const box = $<HTMLDivElement>('qt-price');
       box.innerHTML = c.ok
-        ? `<div><span>Per person</span><b>${money(c.cur, c.pp)}</b></div><div><span>Total, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}</span><b>${money(c.cur, c.total)}</b></div><div><span>Deposit ${c.p.depositPct}%</span><b>${money(c.cur, c.deposit)}</b></div><div><span>Balance</span><b>${money(c.cur, c.balance)}</b></div>`
+        ? `<div><span>Per person</span><b>${money(c.cur, c.pp)}</b></div><div><span>Total, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}</span><b>${money(c.cur, c.total)}</b></div><div><span>Deposit ${c.depPct}%</span><b>${money(c.cur, c.deposit)}</b></div><div><span>Balance</span><b>${money(c.cur, c.balance)}</b></div>`
         : '<div><span>Price</span><b>Not set</b></div>';
       const w = $<HTMLParagraphElement>('qt-warn');
       w.hidden = c.warn.length === 0;
@@ -330,6 +351,11 @@ const data = {
         if (el.id === 'f-short') $('f-long').checked = !$('f-short').checked;
         if (el.id === 'f-long') $('f-short').checked = !$('f-long').checked;
         if (el.id === 'f-ref') refTouched = true;
+        if (el.id === 'f-pp') ppTouched = true;
+        if (el.id === 'f-dep') depTouched = true;
+        // A new safari, group size or currency starts again from the website price.
+        if (el.id === 'f-product' || el.id === 'f-guests' || el.id === 'f-cur') ppTouched = false;
+        if (el.id === 'f-product') depTouched = false;
         if (el.id === 'f-product') fillCurrencies();
         if (el.id === 'f-organiser') { try { localStorage.setItem('cl-quote-organiser', (el as HTMLInputElement).value); } catch {} }
         // Picking the first day fills in the last day.
@@ -337,6 +363,11 @@ const data = {
         refresh();
       });
     }
+    document.addEventListener('click', (e) => {
+      const id = (e.target as HTMLElement).id;
+      if (id === 'f-pp-reset') { e.preventDefault(); ppTouched = false; refresh(); }
+      if (id === 'f-dep-reset') { e.preventDefault(); depTouched = false; refresh(); }
+    });
     $<HTMLTextAreaElement>('qt-message').addEventListener('input', () => { msgTouched = true; refresh(); });
     $('qt-reset-msg').addEventListener('click', () => { msgTouched = false; refresh(); });
 
@@ -381,7 +412,7 @@ const data = {
       const q = $<HTMLUListElement>('qt-questions');
       q.hidden = questions.length === 0;
       q.innerHTML = questions.length ? `<li class="qt-qh">The guest asked:</li>${questions.map((x) => `<li>${esc(x)}</li>`).join('')}` : '';
-      refTouched = false; msgTouched = false;
+      refTouched = false; msgTouched = false; ppTouched = false; depTouched = false;
       refresh();
       const notes: string[] = [];
       if (r.children) notes.push(`${r.children} of the guests are children. Child prices are not set in this tool: check with Gatis.`);
@@ -430,7 +461,7 @@ const data = {
         `Included: ${c.p.included.map((i) => `${i.b} ${i.t}`).join(' ')}`,
         `Days: ${c.p.daysShort.map((d, i) => `Day ${i + 1}: ${d}`).join(' ')}`,
         `Not included: ${notIncluded(c)}`,
-        `Deposit to book: ${c.p.depositPct}% = ${money(c.cur, c.deposit)}, by card through a secure payment link`,
+        `Deposit to book: ${c.depPct}% = ${money(c.cur, c.deposit)}, by card through a secure payment link`,
         `Cancellation: ${c.cancel}`, `Balance: ${money(c.cur, c.balance)}, paid on arrival by card or payment link`,
         `A PDF quote is attached${$('f-long').checked ? ' with the day-by-day plan' : ''}.`,
         `Closing question: ${$('f-from').value && !$('f-dates').value.trim() ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best?'}`,
@@ -519,6 +550,8 @@ const data = {
   .qt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
   .qt-row .btn[aria-disabled='true'], .qt-row .btn:disabled { opacity: 0.4; pointer-events: none; }
   .qt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .qt-grid label small { text-transform: none; letter-spacing: 0; font-size: 0.78rem; color: var(--ink-soft); min-height: 1em; }
+  .qt-grid label small a { color: inherit; text-decoration: underline; }
   .qt-grid label, .qt-pin { display: grid; gap: 6px; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
   .qt-pin { flex: 1; min-width: 180px; }
   .qt-wide { grid-column: 1 / -1; }
