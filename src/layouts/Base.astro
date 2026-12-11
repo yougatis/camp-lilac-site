@@ -36,12 +36,12 @@ const L = (langs as readonly string[]).includes(lang) ? (lang as Lang) : 'en';
 const t = ui[L];
 // Cookie banner text (shown only to visitors in the EU/EEA, UK and Switzerland, who must opt in to ad cookies).
 const consentText = {
-  en: { msg: 'We use cookies from Google and Meta to see which of our ads bring guests. Is that OK with you?', yes: 'Accept', no: 'No thanks', more: 'Privacy' },
-  it: { msg: 'Usiamo cookie di Google e Meta per capire quali annunci ci portano ospiti. Va bene per voi?', yes: 'Accetto', no: 'No, grazie', more: 'Privacy' },
-  fr: { msg: 'Nous utilisons des cookies de Google et de Meta pour savoir quelles annonces nous amènent des voyageurs. Êtes-vous d’accord ?', yes: 'Accepter', no: 'Non merci', more: 'Confidentialité' },
-  de: { msg: 'Wir nutzen Cookies von Google und Meta, um zu sehen, welche Anzeigen uns Gäste bringen. Sind Sie einverstanden?', yes: 'Akzeptieren', no: 'Nein, danke', more: 'Datenschutz' },
-  es: { msg: 'Usamos cookies de Google y Meta para saber qué anuncios nos traen huéspedes. ¿Les parece bien?', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad' },
-  ru: { msg: 'Мы используем файлы cookie Google и Meta, чтобы понимать, какая реклама приводит к нам гостей. Вы согласны?', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность' },
+  en: { msg: 'We use cookies to see which ads work.', yes: 'Accept', no: 'No thanks', more: 'Privacy' },
+  it: { msg: 'Usiamo i cookie per capire quali annunci funzionano.', yes: 'Accetto', no: 'No, grazie', more: 'Privacy' },
+  fr: { msg: 'Nous utilisons des cookies pour savoir quelles annonces fonctionnent.', yes: 'Accepter', no: 'Non merci', more: 'Confidentialité' },
+  de: { msg: 'Wir nutzen Cookies, um zu sehen, welche Anzeigen funktionieren.', yes: 'Akzeptieren', no: 'Nein, danke', more: 'Datenschutz' },
+  es: { msg: 'Usamos cookies para saber qué anuncios funcionan.', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad' },
+  ru: { msg: 'Мы используем cookie, чтобы понимать, какая реклама работает.', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность' },
 }[L];
 // Safari sales pages (luxury and standard, all languages): the cookie question opens as the first thing on the screen,
 // in the middle, with one big Accept button, so more ad visitors answer it and Meta can count their enquiries
