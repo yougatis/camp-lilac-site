@@ -671,9 +671,9 @@ a .ph:hover img, .ph.zoom:hover img { transform: scale(1.04); }
 /* Safari sales pages: the cookie question opens in the middle of the screen, as a soft card in the site's own style
    (bird mark, serif heading, paper background). Doubled class name so these rules win over the bottom-bar rules
    whatever order the stylesheet is bundled in. */
-.cl-consent-veil { position: fixed; inset: 0; z-index: 119; background: rgba(16, 38, 58, 0.42); animation: cl-fade 0.5s var(--ease) both; }
+.cl-consent-veil { position: fixed; inset: 0; z-index: 2990; background: rgba(16, 38, 58, 0.42); animation: cl-fade 0.5s var(--ease) both; }
 .cl-consent-veil[hidden] { display: none; }
-.cl-consent.cl-consent--first { top: 50%; bottom: auto; left: 20px; right: 20px; transform: translateY(-50%); max-width: 380px; margin: 0 auto; flex-direction: column; align-items: center; text-align: center; gap: 0; padding: 34px 30px 22px; background: var(--white); border: 1px solid rgba(201, 177, 130, 0.55); border-radius: 4px; box-shadow: 0 30px 80px rgba(16, 38, 58, 0.35); animation: cl-rise 0.6s var(--ease) both; }
+.cl-consent.cl-consent--first { z-index: 3000; top: 50%; bottom: auto; left: 20px; right: 20px; transform: translateY(-50%); max-width: 380px; margin: 0 auto; flex-direction: column; align-items: center; text-align: center; gap: 0; padding: 34px 30px 22px; background: var(--white); border: 1px solid rgba(201, 177, 130, 0.55); border-radius: 4px; box-shadow: 0 30px 80px rgba(16, 38, 58, 0.35); animation: cl-rise 0.6s var(--ease) both; }
 .cl-consent-mark { width: 54px; height: 54px; border-radius: 50%; margin-bottom: 12px; }
 .cl-consent-h { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 2rem; line-height: 1; color: var(--lilac-deep); margin: 0 0 10px; }
 .cl-consent.cl-consent--first p { flex: none; font-size: 0.98rem; line-height: 1.55; color: var(--ink-soft); margin: 0 0 22px; }

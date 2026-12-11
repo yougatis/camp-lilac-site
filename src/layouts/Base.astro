@@ -43,10 +43,11 @@ const consentText = {
   es: { msg: 'Usamos cookies para entender cómo nos encuentran los visitantes.', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad' },
   ru: { msg: 'Мы используем cookie, чтобы понимать, как гости нас находят.', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность' },
 }[L];
-// Safari sales pages (luxury and standard, all languages): the cookie question opens as the first thing on the screen,
-// in the middle, with one big Accept button, so more ad visitors answer it and Meta can count their enquiries
-// (Gatis, 11 Dec 2026). "No thanks" stays one tap away: the answer has to be a free choice.
-const consentFirst = /^\/(luxury-safari(-uk)?|3-day-safari-uk|safaris\/[^/]+|it\/(safari-di-lusso|safari-mikumi\/[^/]+)|fr\/(safari-de-luxe|safaris-mikumi\/[^/]+)|de\/(luxus-safari|mikumi-safaris\/[^/]+)|es\/(safari-de-lujo|safaris-mikumi\/[^/]+)|ru\/(safari-lyuks|safari-mikumi\/[^/]+))\/?$/.test(cleanPath.replace(/\.html$/, ''));
+// The cookie question opens as the first thing on the screen, in the middle, as a soft card with one big Accept
+// button, so more visitors answer it and Meta can count their enquiries (Gatis, 11 Dec 2026: first the safari pages,
+// then every page). "No thanks" stays one tap away: the answer has to be a free choice. The privacy page keeps the
+// small bar at the bottom, so the text the card links to can be read before answering.
+const consentFirst = !/^\/(privacy|it\/privacy|fr\/confidentialite|de\/datenschutz|es\/privacidad|ru\/konfidencialnost)\/?$/.test(cleanPath);
 const versions = versionsOf(cleanPath);
 const langLinks = langs.map((l) => ({ lang: l, name: langNames[l], href: versions ? versions[l] : localize('/', l), current: l === L }));
 const hreflangs = versions ? langs.map((l) => ({ lang: l, href: versions[l] })) : alternates;
