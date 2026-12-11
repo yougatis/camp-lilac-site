@@ -16,7 +16,7 @@ Here is exactly how we tell our guests to do it — the SGR train safari, step b
 
 Tickets for the Dar es Salaam–Morogoro SGR are sold in the Tanzania Railways (TRC) app and at Dar es Salaam SGR station. There are several departures a day. Economy class is comfortable and air-conditioned; business class gives you more space. Book two or three days ahead in July–August and around public holidays, when trains sell out.
 
-If you book a safari with us, we can buy your train tickets for you — one less thing to organise.
+If you book a safari of two days or more with us, your train tickets are included — one less thing to organise.
 
 ## 2. Take a morning departure
 

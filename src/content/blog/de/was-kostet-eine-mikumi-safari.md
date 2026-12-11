@@ -14,7 +14,7 @@ Mikumi ist die günstigste Großwild-Safari Tansanias, die Sie ohne Flug erreich
 Für zwei oder mehr Personen, die zusammen reisen, können Sie in der Saison 2026/27 ungefähr rechnen mit:
 
 - **Einem Tag im Park ab Morogoro oder ab dem Camp:** ab US$214 pro Person, alles im Park inklusive.
-- **Einem Wochenende ab Dar es Salaam mit dem Zug (2 Tage, 1 Nacht):** etwa US$400 pro Person insgesamt, davon US$394 für das Paket.
+- **Einem Wochenende ab Dar es Salaam mit dem Zug (2 Tage, 1 Nacht):** US$394 pro Person insgesamt, die Zugtickets sind im Paket enthalten.
 - **Demselben Wochenende ab Sansibar mit der Fähre:** etwa US$470–540 pro Person; rechnen Sie US$320–400 dazu, wenn Sie in beide Richtungen fliegen.
 - **Drei Tagen und zwei Nächten ab Dar es Salaam:** etwa US$500 pro Person insgesamt.
 
@@ -63,7 +63,7 @@ Den vollständigen Vergleich mit den Vor- und Nachteilen jeder Gruppe finden Sie
 
 Wenn Sie mit dem eigenen Auto kommen, ist Mikumi einer der wenigen Parks, in denen Sie selbst fahren können: Die Runde über die Ebene ist gut ausgeschildert und das ganze Jahr befahrbar. Die meisten Besucher möchten aber einen Guide und ein Fahrzeug mit offenem Dach, und genau hier gehen die Angebote auseinander, denn ein geführter Tag im Park wird pro Fahrzeug oder pro Person berechnet, mit oder ohne Mittagessen, mit oder ohne Gebühren.
 
-Unsere Pakete haben einen Preis pro Person ab zwei Personen und enthalten alles im Park: die Eintrittsgebühren, einen privaten Geländewagen mit offenem Dach nur für Ihre Gruppe, einen unserer eigenen Fahrer-Guides, alle angegebenen Mahlzeiten und die Nächte im Camp Lilac. Nicht enthalten sind: Zugtickets, der Rücktransfer nach Morogoro, Getränke an der Bar, Trinkgelder (als Richtwert US$10 pro Person und Tag für den Guide) und die Reiseversicherung.
+Unsere Pakete haben einen Preis pro Person ab zwei Personen und enthalten alles im Park: die Eintrittsgebühren, einen privaten Geländewagen mit offenem Dach nur für Ihre Gruppe, einen unserer eigenen Fahrer-Guides, alle angegebenen Mahlzeiten und die Nächte im Camp Lilac. Bei Safaris ab zwei Tagen sind auch die SGR-Zugtickets zwischen Dar es Salaam und Morogoro, hin und zurück, enthalten. Nicht enthalten sind: der Rücktransfer nach Morogoro, Getränke an der Bar, Trinkgelder (als Richtwert US$10 pro Person und Tag für den Guide) und die Reiseversicherung.
 
 | Paket | Pro Person, ab 2 Personen | Alleinreisende |
 |---|---|---|
@@ -80,13 +80,13 @@ Alle Beträge pro Person, für zwei Personen, die sich ein Fahrzeug und ein Zelt
 Mikumi-Tagessafari US$214. Rechnen Sie eine Nacht im Camp Lilac davor oder danach dazu (ab US$70 pro Person im geteilten Luxuszelt, Frühstück und Abendessen inklusive), wenn Sie nicht am selben Abend nach Morogoro zurückfahren möchten. **Insgesamt: US$214–290.**
 
 **B. Das Wochenende ab Dar es Salaam mit dem Zug**
-2-Tage-Safari US$394 + Zugtickets hin und zurück (je ein paar Dollar). **Insgesamt: etwa US$400.** Die Abholung an Ihrem Hotel, am Flughafen oder an der Fähre in Dar es Salaam ist schon im Paket enthalten.
+2-Tage-Safari US$394, Zugtickets hin und zurück enthalten. **Insgesamt: US$394.** Die Abholung an Ihrem Hotel, am Flughafen oder an der Fähre in Dar es Salaam ist schon im Paket enthalten.
 
 **C. Das Wochenende ab Sansibar**
 Budget B plus die Schnellfähre hin und zurück (US$70–140). **Insgesamt: etwa US$470–540.** Lieber fliegen? Ersetzen Sie die Fähre durch Flüge zu US$160–200 pro Strecke: etwa US$720–800.
 
 **D. Drei Tage ab Dar es Salaam**
-3-Tage-Safari US$495 + Zugtickets. **Insgesamt: etwa US$500.** Pro Tag im Park ist das das günstigste der vier Budgets, weil Sie der ganze mittlere Tag nur die zusätzliche Nacht und die Mahlzeiten kostet.
+3-Tage-Safari US$495, Zugtickets enthalten. **Insgesamt: US$495.** Pro Tag im Park ist das das günstigste der vier Budgets, weil Sie der ganze mittlere Tag nur die zusätzliche Nacht und die Mahlzeiten kostet.
 
 ## 6. Weniger ausgeben, ohne an der Safari zu sparen
 

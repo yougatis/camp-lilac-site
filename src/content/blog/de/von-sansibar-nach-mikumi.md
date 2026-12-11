@@ -94,4 +94,4 @@ Ja, mit dem Kleinflugzeug, für etwa 450–700 US$ pro Person. Mit Fähre und Zu
 Lassen Sie ihn in Ihrem Hotel auf Sansibar. Die meisten Hotels bewahren Gepäck kostenlos auf, und für zwei oder drei Tage reicht eine kleine Tasche.
 
 **Kann das jemand alles für mich organisieren?**
-Ja. Wenn Sie eine Safari bei uns buchen, kaufen wir die Tickets für Fähre, Flug und Zug zum Selbstkostenpreis, holen Sie am Fährterminal oder am Flughafen in Dar es Salaam ab und nennen Ihnen einen Gesamtpreis. [Schreiben Sie uns Ihre Reisedaten per WhatsApp](https://wa.me/255740036915), und wir stimmen den Zug auf Ihre Fähre oder Ihren Flug ab.
+Ja. Wenn Sie eine Safari bei uns buchen, kaufen wir die Tickets für Fähre oder Flug zum Selbstkostenpreis (die Zugtickets sind bei Safaris ab zwei Tagen enthalten), holen Sie am Fährterminal oder am Flughafen in Dar es Salaam ab und nennen Ihnen einen Gesamtpreis. [Schreiben Sie uns Ihre Reisedaten per WhatsApp](https://wa.me/255740036915), und wir stimmen den Zug auf Ihre Fähre oder Ihren Flug ab.

@@ -119,7 +119,7 @@ const standard: QuoteProduct[] = safaris.map((s) => {
     ? [{ b: `${nights === 1 ? 'One night' : nights === 2 ? 'Two nights' : 'Three nights'} at Camp Lilac:`, t: 'a luxury tent or cabin just outside the park, with a private bathroom and air conditioning.' }]
     : [];
   const transfer = nights > 0
-    ? [{ b: 'Transfers:', t: 'a private car between Morogoro SGR station and the camp, both ways.' }]
+    ? [{ b: 'Train and transfers:', t: 'SGR train tickets between Dar es Salaam and Morogoro, and a private car between Morogoro station and the camp, both ways.' }]
     : [{ b: 'Pickup and return:', t: 'from Morogoro or from the camp.' }];
   const extra = s.slug === '4-day-mikumi-udzungwa-safari'
     ? [{ b: 'Udzungwa Mountains:', t: 'park entry and a ranger-guided hike to the waterfall.' }]
@@ -152,7 +152,7 @@ const standard: QuoteProduct[] = safaris.map((s) => {
       const title = d.title.replace(/^[^—]*—\s*/, '');
       return `${title.charAt(0).toUpperCase()}${title.slice(1)}.${d.meals ? ` ${d.meals.replace(/, water and soft drinks$/, '')}.` : ''}`;
     }),
-    notIncluded: `${s.excluded.filter((e) => !/Any government increase|International flights/.test(e)).map((e) => e.replace(/ — .*$/, '').replace(/^Personal items$/, 'personal items')).map((e, i) => (i === 0 ? e : e.charAt(0).toLowerCase() + e.slice(1))).join('; ')}.`,
+    notIncluded: `${s.excluded.filter((e) => !/Any government increase|International flights/.test(e)).map((e) => e.replace(/ — .*$/, '').replace(/^Personal items$/, 'personal items')).map((e, i) => (i === 0 || /^[A-Z]{2}/.test(e) ? e : e.charAt(0).toLowerCase() + e.slice(1))).join('; ')}.`,
     flight: {},
     daysLong: s.itinerary,
     includedGroups: [{ h: 'Included in the price', items: s.included }],
@@ -163,7 +163,7 @@ const standard: QuoteProduct[] = safaris.map((s) => {
       ...(nights > 0 ? [`${nights} ${nights === 1 ? 'night' : 'nights'} in a luxury tent or cabin`] : []),
       'all meals on safari',
       'park fees',
-      ...(nights > 0 ? ['transfers from Morogoro station'] : []),
+      ...(nights > 0 ? ['train tickets from Dar es Salaam and transfers from Morogoro station'] : []),
     ].join(', '),
   };
 });

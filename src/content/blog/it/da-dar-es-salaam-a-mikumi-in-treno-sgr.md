@@ -15,7 +15,7 @@ Ecco esattamente come lo consigliamo ai nostri ospiti: il safari in treno SGR, p
 
 I biglietti dell’SGR Dar es Salaam–Morogoro si vendono nell’app della Tanzania Railways (TRC) e alla stazione SGR di Dar es Salaam. Ci sono diverse partenze al giorno. La classe economica è comoda e climatizzata; la business offre più spazio. A luglio e agosto e nei giorni festivi, quando i treni si riempiono, prenotate due o tre giorni prima.
 
-Se prenotate un safari con noi, possiamo comprare noi i biglietti del treno: una cosa in meno da organizzare.
+Se prenotate con noi un safari di due o più giorni, i biglietti del treno sono inclusi: una cosa in meno da organizzare.
 
 ## 2. Prendete un treno del mattino
 

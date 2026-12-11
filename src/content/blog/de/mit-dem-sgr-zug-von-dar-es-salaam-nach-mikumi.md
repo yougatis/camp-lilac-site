@@ -15,7 +15,7 @@ So empfehlen wir es unseren Gästen: die Safari mit dem SGR-Zug, Schritt für Sc
 
 Tickets für den SGR zwischen Dar es Salaam und Morogoro gibt es in der App der Tanzania Railways (TRC) und am SGR-Bahnhof in Dar es Salaam. Es fahren mehrere Züge am Tag. Die Economy-Klasse ist bequem und klimatisiert; die Business-Klasse bietet mehr Platz. Im Juli und August und rund um Feiertage, wenn die Züge ausgebucht sind, buchen Sie zwei oder drei Tage im Voraus.
 
-Wenn Sie bei uns eine Safari buchen, kaufen wir die Zugtickets gern für Sie: eine Sache weniger, um die Sie sich kümmern müssen.
+Wenn Sie bei uns eine Safari ab zwei Tagen buchen, sind die Zugtickets enthalten: eine Sache weniger, um die Sie sich kümmern müssen.
 
 ## 2. Nehmen Sie einen Zug am Morgen
 

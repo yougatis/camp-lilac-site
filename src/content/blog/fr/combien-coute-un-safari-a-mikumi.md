@@ -14,7 +14,7 @@ Mikumi est le safari de grande faune le moins cher de Tanzanie parmi ceux qu’o
 Pour deux personnes ou plus voyageant ensemble, en saison 2026/27, comptez environ :
 
 - **Une journée dans le parc depuis Morogoro ou le camp :** à partir de US$214 par personne, tout ce qui se passe dans le parc compris.
-- **Un week-end depuis Dar es Salaam en train (2 jours, 1 nuit) :** environ US$400 par personne tout compris, dont US$394 pour la formule.
+- **Un week-end depuis Dar es Salaam en train (2 jours, 1 nuit) :** US$394 par personne tout compris, billets de train inclus dans la formule.
 - **Le même week-end depuis Zanzibar avec le ferry :** environ US$470–540 par personne ; ajoutez US$320–400 si vous prenez l’avion à l’aller et au retour.
 - **Trois jours et deux nuits depuis Dar es Salaam :** environ US$500 par personne tout compris.
 
@@ -63,7 +63,7 @@ La comparaison complète, avec les avantages et les inconvénients de chaque gro
 
 Si vous venez avec votre propre voiture, Mikumi est l’un des rares parcs où l’on peut conduire soi-même : le circuit de la plaine est bien balisé et praticable toute l’année. La plupart des visiteurs préfèrent toutefois un guide et un véhicule à toit ouvrant, et c’est là que les devis divergent, car une journée guidée dans le parc peut être facturée par véhicule ou par personne, avec ou sans déjeuner, avec ou sans les droits d’entrée.
 
-Nos formules sont au prix par personne à partir de deux personnes et comprennent tout ce qui concerne le parc : les droits d’entrée, un 4×4 privé à toit ouvrant pour votre seul groupe, l’un de nos chauffeurs-guides, tous les repas indiqués et les nuits à Camp Lilac. Ne sont pas compris : les billets de train, le transfert retour vers Morogoro, les boissons au bar, les pourboires (à titre indicatif US$10 par personne et par jour pour le guide) et l’assurance voyage.
+Nos formules sont au prix par personne à partir de deux personnes et comprennent tout ce qui concerne le parc : les droits d’entrée, un 4×4 privé à toit ouvrant pour votre seul groupe, l’un de nos chauffeurs-guides, tous les repas indiqués et les nuits à Camp Lilac. Pour les safaris de deux jours ou plus, les billets de train SGR entre Dar es Salaam et Morogoro, aller et retour, sont compris aussi. Ne sont pas compris : le transfert retour vers Morogoro, les boissons au bar, les pourboires (à titre indicatif US$10 par personne et par jour pour le guide) et l’assurance voyage.
 
 | Formule | Par personne, à partir de 2 | Personne seule |
 |---|---|---|
@@ -80,13 +80,13 @@ Tous les montants sont par personne, pour deux personnes partageant un véhicule
 Safari Mikumi d’une journée US$214. Ajoutez une nuit à Camp Lilac avant ou après (à partir de US$70 par personne en tente de luxe partagée, petit-déjeuner et dîner compris) si vous ne voulez pas rentrer à Morogoro le soir même. **Total : US$214–290.**
 
 **B. Le week-end depuis Dar es Salaam en train**
-Safari de 2 jours US$394 + billets de train aller et retour (quelques dollars chacun). **Total : environ US$400.** La prise en charge à votre hôtel, à l’aéroport ou au ferry à Dar es Salaam est déjà comprise dans la formule.
+Safari de 2 jours US$394, billets de train aller et retour compris. **Total : US$394.** La prise en charge à votre hôtel, à l’aéroport ou au ferry à Dar es Salaam est déjà comprise dans la formule.
 
 **C. Le week-end depuis Zanzibar**
 Le budget B plus le ferry rapide aller et retour (US$70–140). **Total : environ US$470–540.** Vous préférez l’avion ? Remplacez le ferry par des vols à US$160–200 le trajet : environ US$720–800.
 
 **D. Trois jours depuis Dar es Salaam**
-Safari de 3 jours US$495 + billets de train. **Total : environ US$500.** Rapporté au nombre de jours dans le parc, c’est le plus avantageux des quatre, car la journée complète du milieu ne vous coûte que la nuit et les repas supplémentaires.
+Safari de 3 jours US$495, billets de train compris. **Total : US$495.** Rapporté au nombre de jours dans le parc, c’est le plus avantageux des quatre, car la journée complète du milieu ne vous coûte que la nuit et les repas supplémentaires.
 
 ## 6. Dépenser moins sans sacrifier le safari
 

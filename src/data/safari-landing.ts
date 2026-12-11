@@ -34,7 +34,7 @@ export interface SafariUi {
   /** 3-day safari only (Gatis, 10 Dec 2026): [meals on safari and park fees included, two nights at a luxury tented camp]. */
   pills3: [string, string];
   fineRoom: string; // 1-day: a room is not included
-  fineTickets: string; // 2-4 days: train tickets are not included
+  fineTickets: string; // 2-4 days: train tickets are included
   solo: (price: string) => string; // "One guest travelling alone: US$850."
   four: (price: string) => string; // "Four guests: US$415 each."
   priceLabelTwo: string;

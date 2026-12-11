@@ -354,6 +354,7 @@ const phrases: Record<string, string> = {
   'Transfers between Morogoro SGR station and the camp': 'Transfers zwischen dem SGR-Bahnhof Morogoro und dem Camp',
   'Udzungwa Mountains park entry and ranger-guided hike': 'Eintritt in den Udzungwa-Mountains-Nationalpark und Wanderung mit Ranger',
   'SGR train tickets Dar es Salaam ↔ Morogoro': 'SGR-Zugtickets Dar es Salaam ↔ Morogoro',
+  'SGR train tickets between Dar es Salaam and Morogoro, both ways': 'SGR-Zugtickets zwischen Dar es Salaam und Morogoro, hin und zurück',
   'Return transfer from Mikumi to Morogoro SGR station': 'Rücktransfer von Mikumi zum SGR-Bahnhof Morogoro',
   'Return SGR train ticket and return transfer to Morogoro': 'SGR-Zugticket für die Rückfahrt und Rücktransfer nach Morogoro',
   'Dinner on day 2': 'Abendessen an Tag 2',

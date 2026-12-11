@@ -68,4 +68,4 @@ They cost about the same: US$450–700 for the day trip by plane, US$470–540 f
 Yes. Most hotels store bags for free, and a small bag is enough for two or three days.
 
 **Do you organise the tickets?**
-Yes. We buy the ferry, flight and train tickets at cost, meet you in Dar es Salaam and send one total price. [Send us your dates on WhatsApp](https://wa.me/255740036915), or read how it works on our [safari from Zanzibar](/safari-from-zanzibar) page.
+Yes. We buy the ferry or flight tickets at cost (train tickets are included on safaris of two days or more), meet you in Dar es Salaam and send one total price. [Send us your dates on WhatsApp](https://wa.me/255740036915), or read how it works on our [safari from Zanzibar](/safari-from-zanzibar) page.

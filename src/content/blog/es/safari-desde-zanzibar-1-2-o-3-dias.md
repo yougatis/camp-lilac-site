@@ -68,4 +68,4 @@ Cuestan más o menos lo mismo: 450–700 US$ la excursión en avioneta, 520–60
 Sí. La mayoría de los hoteles lo guardan gratis, y para dos o tres días basta una bolsa pequeña.
 
 **¿Se encargan ustedes de los billetes?**
-Sí. Compramos los billetes de ferry, avión y tren a precio de coste, le recibimos en Dar es Salaam y le enviamos un único precio total. [Escríbanos sus fechas por WhatsApp](https://wa.me/255740036915), o lea cómo funciona en nuestra página [Safari desde Zanzíbar](/es/safari-desde-zanzibar).
+Sí. Compramos los billetes de ferry o avión a precio de coste (los billetes de tren están incluidos en los safaris de dos días o más), le recibimos en Dar es Salaam y le enviamos un único precio total. [Escríbanos sus fechas por WhatsApp](https://wa.me/255740036915), o lea cómo funciona en nuestra página [Safari desde Zanzíbar](/es/safari-desde-zanzibar).

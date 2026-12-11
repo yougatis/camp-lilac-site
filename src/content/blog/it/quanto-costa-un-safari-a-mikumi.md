@@ -14,7 +14,7 @@ Mikumi è il safari con grandi mammiferi più economico della Tanzania che si po
 Per due o più persone che viaggiano insieme, nella stagione 2026/27 potete contare su circa:
 
 - **Un giorno nel parco da Morogoro o dal campo:** da US$214 a persona, con tutto ciò che si fa nel parco incluso.
-- **Un fine settimana da Dar es Salaam in treno (2 giorni, 1 notte):** circa US$400 a persona tutto compreso, di cui US$394 per il pacchetto.
+- **Un fine settimana da Dar es Salaam in treno (2 giorni, 1 notte):** US$394 a persona tutto compreso, con i biglietti del treno inclusi nel pacchetto.
 - **Lo stesso fine settimana da Zanzibar con il traghetto:** circa US$470–540 a persona; aggiungete US$320–400 se volate all’andata e al ritorno.
 - **Tre giorni e due notti da Dar es Salaam:** circa US$500 a persona tutto compreso.
 
@@ -63,7 +63,7 @@ Il confronto completo, con i pro e i contro di ogni gruppo, è in [dove dormire 
 
 Se arrivate con la vostra auto, Mikumi è uno dei pochi parchi in cui si può guidare da soli: il circuito della piana è ben segnalato e percorribile tutto l’anno. La maggior parte dei visitatori, però, vuole una guida e un veicolo con il tetto aperto, ed è qui che i preventivi divergono, perché una giornata guidata nel parco può essere calcolata per veicolo o a persona, con o senza pranzo, con o senza le tariffe.
 
-I nostri pacchetti hanno un prezzo a persona per due o più persone e includono tutto ciò che riguarda il parco: le tariffe d’ingresso, un 4×4 privato con il tetto aperto solo per il vostro gruppo, uno dei nostri autisti-guida, tutti i pasti indicati e le notti a Camp Lilac. Non sono inclusi: i biglietti del treno, il transfer di ritorno a Morogoro, le bevande al bar, le mance (indicativamente US$10 a persona al giorno per la guida) e l’assicurazione di viaggio.
+I nostri pacchetti hanno un prezzo a persona per due o più persone e includono tutto ciò che riguarda il parco: le tariffe d’ingresso, un 4×4 privato con il tetto aperto solo per il vostro gruppo, uno dei nostri autisti-guida, tutti i pasti indicati e le notti a Camp Lilac. Nei safari di due o più giorni sono inclusi anche i biglietti del treno SGR tra Dar es Salaam e Morogoro, andata e ritorno. Non sono inclusi: il transfer di ritorno a Morogoro, le bevande al bar, le mance (indicativamente US$10 a persona al giorno per la guida) e l’assicurazione di viaggio.
 
 | Pacchetto | A persona, da 2 in su | Per una persona sola |
 |---|---|---|
@@ -80,13 +80,13 @@ Tutte le cifre sono a persona, per due persone che condividono veicolo e tenda, 
 Safari a Mikumi di 1 giorno US$214. Aggiungete una notte a Camp Lilac prima o dopo (da US$70 a persona in una tenda di lusso condivisa, colazione e cena incluse) se non volete tornare a Morogoro la sera stessa. **Totale: US$214–290.**
 
 **B. Il fine settimana da Dar es Salaam in treno**
-Safari di 2 giorni US$394 + biglietti del treno andata e ritorno (pochi dollari ciascuno). **Totale: circa US$400.** Il ritiro in hotel, in aeroporto o al traghetto a Dar es Salaam è già nel pacchetto.
+Safari di 2 giorni US$394, biglietti del treno andata e ritorno inclusi. **Totale: US$394.** Il ritiro in hotel, in aeroporto o al traghetto a Dar es Salaam è già nel pacchetto.
 
 **C. Il fine settimana da Zanzibar**
 Il budget B più il traghetto veloce andata e ritorno (US$70–140). **Totale: circa US$470–540.** Preferite volare? Sostituite il traghetto con voli da US$160–200 a tratta: circa US$720–800.
 
 **D. Tre giorni da Dar es Salaam**
-Safari di 3 giorni US$495 + biglietti del treno. **Totale: circa US$500.** Per giornata nel parco è il più conveniente dei quattro, perché la giornata intera centrale vi costa solo la notte e i pasti in più.
+Safari di 3 giorni US$495, biglietti del treno inclusi. **Totale: US$495.** Per giornata nel parco è il più conveniente dei quattro, perché la giornata intera centrale vi costa solo la notte e i pasti in più.
 
 ## 6. Come spendere meno senza un safari peggiore
 

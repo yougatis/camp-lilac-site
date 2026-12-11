@@ -189,7 +189,7 @@ const data = {
       }
       const dates = $('f-dates').value.trim() || dateRange(from, to) || 'to be agreed';
       const route = $<HTMLSelectElement>('f-route').value;
-      if (p.kind === 'standard' && route.startsWith('zanzibar')) warn.push('From Zanzibar the ferry or flight and the train tickets are extra on this safari. The quote says so.');
+      if (p.kind === 'standard' && route.startsWith('zanzibar')) warn.push(p.nights > 0 ? 'From Zanzibar the ferry or flight is extra on this safari. The train tickets are included. The quote says so.' : 'From Zanzibar the ferry or flight and the train tickets are extra on this safari. The quote says so.');
       if (p.kind === 'luxury' && route === 'zanzibar-flight') warn.push('The flight is extra on the luxury safari. The quote says so.');
       const name = $('f-name').value.trim();
       const cancel = $<HTMLSelectElement>('f-cancel').value === 'nonref'
@@ -209,6 +209,7 @@ const data = {
       const p = c.p;
       const extra = p.kind === 'luxury'
         ? (c.route === 'zanzibar-flight' ? `\n\nThe flight from Zanzibar is extra, about ${p.flight[c.cur] || p.flight.USD} per person each way.` : '')
+        : p.nights > 0 ? (c.route.startsWith('zanzibar') ? `\n\nNot in the price: the ferry or flight from Zanzibar. We book it for you.` : '')
         : `\n\nNot in the price: train tickets${c.route.startsWith('zanzibar') ? ' and the ferry or flight from Zanzibar' : ''}. We book them for you.`;
       const hasDates = !!($('f-from').value && $('f-to').value) && !$('f-dates').value.trim();
       const close = hasDates ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best? I will check them straight away.';

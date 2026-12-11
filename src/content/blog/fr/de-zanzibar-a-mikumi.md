@@ -94,4 +94,4 @@ Oui, en petit avion, pour environ 450 à 700 US$ par personne. En ferry et en tr
 Laissez-la à votre hôtel de Zanzibar. La plupart des hôtels gardent les bagages gratuitement, et un petit sac suffit pour deux ou trois jours.
 
 **Quelqu’un peut-il tout organiser pour moi ?**
-Oui. Quand vous réservez un safari chez nous, nous achetons les billets de ferry, d’avion et de train à prix coûtant, nous vous accueillons au terminal des ferries ou à l’aéroport de Dar es Salaam et nous vous envoyons un prix total unique. [Envoyez-nous vos dates sur WhatsApp](https://wa.me/255740036915) et nous ferons correspondre le train avec votre ferry ou votre vol.
+Oui. Quand vous réservez un safari chez nous, nous achetons les billets de ferry ou d’avion à prix coûtant (les billets de train sont compris pour les safaris de deux jours ou plus), nous vous accueillons au terminal des ferries ou à l’aéroport de Dar es Salaam et nous vous envoyons un prix total unique. [Envoyez-nous vos dates sur WhatsApp](https://wa.me/255740036915) et nous ferons correspondre le train avec votre ferry ou votre vol.

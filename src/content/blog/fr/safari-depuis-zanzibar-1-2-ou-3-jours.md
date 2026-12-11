@@ -68,4 +68,4 @@ Les deux coûtent à peu près le même prix : 450 à 700 US$ pour l’excursion
 Oui. La plupart des hôtels les gardent gratuitement, et un petit sac suffit pour deux ou trois jours.
 
 **Vous occupez-vous des billets ?**
-Oui. Nous achetons les billets de ferry, d’avion et de train à prix coûtant, nous vous accueillons à Dar es Salaam et nous vous envoyons un prix total unique. [Envoyez-nous vos dates sur WhatsApp](https://wa.me/255740036915), ou lisez le déroulement sur notre page [Safari depuis Zanzibar](/fr/safari-depuis-zanzibar).
+Oui. Nous achetons les billets de ferry ou d’avion à prix coûtant (les billets de train sont compris pour les safaris de deux jours ou plus), nous vous accueillons à Dar es Salaam et nous vous envoyons un prix total unique. [Envoyez-nous vos dates sur WhatsApp](https://wa.me/255740036915), ou lisez le déroulement sur notre page [Safari depuis Zanzibar](/fr/safari-depuis-zanzibar).

@@ -276,8 +276,8 @@ const safariText: Record<string, SafariText> = {
         meals: 'Desayuno y almuerzo, agua y refrescos',
       },
     ],
-    included: ['Una noche en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', ...commonIncluded, 'Traslados en Dar es Salaam hasta la estación SGR y desde ella'],
-    excluded: ['Billetes de tren SGR Dar es Salaam ↔ Morogoro', 'Cena del día 2', ...commonExcluded],
+    included: ['Una noche en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', 'Billetes de tren SGR entre Dar es Salaam y Morogoro, ida y vuelta', ...commonIncluded, 'Traslados en Dar es Salaam hasta la estación SGR y desde ella'],
+    excluded: ['Cena del día 2', ...commonExcluded],
   },
   '3-day-mikumi-safari': {
     name: 'Safari en Mikumi de 3 días y 2 noches',
@@ -311,8 +311,8 @@ const safariText: Record<string, SafariText> = {
         meals: 'Desayuno y almuerzo, agua y refrescos',
       },
     ],
-    included: ['Dos noches en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', ...commonIncluded],
-    excluded: ['Billetes de tren SGR Dar es Salaam ↔ Morogoro', 'Cena del día 3', ...commonExcluded],
+    included: ['Dos noches en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', 'Billetes de tren SGR entre Dar es Salaam y Morogoro, ida y vuelta', ...commonIncluded],
+    excluded: ['Cena del día 3', ...commonExcluded],
   },
   '4-day-mikumi-udzungwa-safari': {
     name: 'Safari Mikumi y cascadas de Udzungwa, 4 días y 3 noches',
@@ -348,8 +348,8 @@ const safariText: Record<string, SafariText> = {
         meals: 'Desayuno y almuerzo, agua',
       },
     ],
-    included: ['Tres noches en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', 'Entrada al Parque Nacional de los Montes Udzungwa y caminata con guarda', ...commonIncluded],
-    excluded: ['Billetes de tren SGR Dar es Salaam ↔ Morogoro', 'Cena del día 4', ...commonExcluded],
+    included: ['Tres noches en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', 'Billetes de tren SGR entre Dar es Salaam y Morogoro, ida y vuelta', 'Entrada al Parque Nacional de los Montes Udzungwa y caminata con guarda', ...commonIncluded],
+    excluded: ['Cena del día 4', ...commonExcluded],
   },
 };
 

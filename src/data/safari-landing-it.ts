@@ -22,7 +22,7 @@ export const safariUiIt: SafariUi = {
   pills: { jeep: 'Jeep privata', guide: 'Una nostra guida', fees: 'Ingressi al parco inclusi', lunch: 'Pranzo caldo', nights: (n) => `${n} ${n === 1 ? 'notte' : 'notti'} al campo` },
   pills3: ['Tutti i pasti del safari e ingressi al parco inclusi', '2 notti in un campo tendato di lusso'],
   fineRoom: 'La camera non è inclusa: se volete, aggiungete una notte al campo.',
-  fineTickets: 'I biglietti del treno SGR non sono inclusi. Li organizziamo noi per voi.',
+  fineTickets: 'I biglietti del treno SGR da Dar es Salaam, andata e ritorno, sono inclusi.',
   solo: (p) => `Una persona sola: ${p}.`,
   four: (p) => `In quattro: ${p} a testa.`,
   priceLabelTwo: 'Per due persone',
@@ -36,7 +36,7 @@ export const safariUiIt: SafariUi = {
     nightsT: (n) => `${notti(n)} a Camp Lilac`, nightsD: 'In tenda di lusso o in cabin, appena fuori dal parco.',
     feesT: 'Ingressi al parco', feesD: 'Tariffe d’ingresso al Parco Nazionale di Mikumi per non residenti.', feesD4: 'Tariffe d’ingresso al Parco Nazionale di Mikumi, più l’ingresso al parco dei Monti Udzungwa e il trekking con ranger.',
     mealsT: 'Pasti durante il safari', mealsD: 'Tutti i pasti indicati giorno per giorno, con acqua e bibite.', mealsD4: 'Tutti i pasti indicati giorno per giorno, con acqua.',
-    transT: 'Trasporti', transD: 'Transfer privato dalla stazione SGR di Morogoro a Mikumi, e ritorno a Morogoro l’ultimo giorno.', transD1: 'Pickup a Morogoro o al campo, il viaggio fino al parco e il ritorno.',
+    transT: 'Trasporti', transD: 'Biglietti del treno SGR tra Dar es Salaam e Morogoro, andata e ritorno. Transfer privato dalla stazione SGR di Morogoro a Mikumi, e ritorno a Morogoro l’ultimo giorno.', transD1: 'Pickup a Morogoro o al campo, il viaggio fino al parco e il ritorno.',
     taxT: 'Tasse', taxD: 'Tutte le tasse e l’IVA.',
   },
   roomPhotos: [

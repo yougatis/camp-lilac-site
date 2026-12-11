@@ -94,4 +94,4 @@ Sì, in piccolo aereo, a circa 450–700 US$ a persona. In traghetto e treno la 
 Lasciatela nel vostro hotel a Zanzibar. Quasi tutti gli hotel custodiscono i bagagli gratis, e per due o tre giorni basta una borsa piccola.
 
 **Qualcuno può organizzare tutto per me?**
-Sì. Quando prenotate un safari con noi, compriamo i biglietti di traghetto, volo e treno al prezzo di costo, vi accogliamo al terminal dei traghetti o all'aeroporto di Dar es Salaam e vi mandiamo un unico prezzo totale. [Scriveteci le vostre date su WhatsApp](https://wa.me/255740036915) e coordineremo il treno con il vostro traghetto o volo.
+Sì. Quando prenotate un safari con noi, compriamo i biglietti di traghetto o volo al prezzo di costo (i biglietti del treno sono inclusi nei safari di due o più giorni), vi accogliamo al terminal dei traghetti o all'aeroporto di Dar es Salaam e vi mandiamo un unico prezzo totale. [Scriveteci le vostre date su WhatsApp](https://wa.me/255740036915) e coordineremo il treno con il vostro traghetto o volo.

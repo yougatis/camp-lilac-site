@@ -68,4 +68,4 @@ Costano più o meno lo stesso: 450–700 US$ per l'escursione in aereo, 520–60
 Sì. Quasi tutti gli hotel li custodiscono gratis, e per due o tre giorni basta una borsa piccola.
 
 **Vi occupate voi dei biglietti?**
-Sì. Compriamo i biglietti di traghetto, volo e treno al prezzo di costo, vi accogliamo a Dar es Salaam e vi mandiamo un unico prezzo totale. [Scriveteci le vostre date su WhatsApp](https://wa.me/255740036915), oppure leggete come funziona nella pagina [Safari da Zanzibar](/it/safari-da-zanzibar).
+Sì. Compriamo i biglietti di traghetto o volo al prezzo di costo (i biglietti del treno sono inclusi nei safari di due o più giorni), vi accogliamo a Dar es Salaam e vi mandiamo un unico prezzo totale. [Scriveteci le vostre date su WhatsApp](https://wa.me/255740036915), oppure leggete come funziona nella pagina [Safari da Zanzibar](/it/safari-da-zanzibar).

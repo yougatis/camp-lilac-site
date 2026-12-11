@@ -68,4 +68,4 @@ Beides kostet etwa gleich viel: 450–700 US$ für den Tagesausflug mit dem Flug
 Ja. Die meisten Hotels bewahren Gepäck kostenlos auf, und für zwei oder drei Tage reicht eine kleine Tasche.
 
 **Organisieren Sie die Tickets?**
-Ja. Wir kaufen die Tickets für Fähre, Flug und Zug zum Selbstkostenpreis, holen Sie in Dar es Salaam ab und nennen Ihnen einen Gesamtpreis. [Schreiben Sie uns Ihre Reisedaten per WhatsApp](https://wa.me/255740036915), oder lesen Sie auf unserer Seite [Safari von Sansibar](/de/safari-ab-sansibar), wie es abläuft.
+Ja. Wir kaufen die Tickets für Fähre oder Flug zum Selbstkostenpreis (die Zugtickets sind bei Safaris ab zwei Tagen enthalten), holen Sie in Dar es Salaam ab und nennen Ihnen einen Gesamtpreis. [Schreiben Sie uns Ihre Reisedaten per WhatsApp](https://wa.me/255740036915), oder lesen Sie auf unserer Seite [Safari von Sansibar](/de/safari-ab-sansibar), wie es abläuft.

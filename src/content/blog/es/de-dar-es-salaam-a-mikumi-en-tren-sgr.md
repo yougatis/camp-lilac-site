@@ -15,7 +15,7 @@ Así se lo explicamos a nuestros huéspedes: el safari en tren SGR, paso a paso.
 
 Los billetes del SGR Dar es Salaam–Morogoro se venden en la aplicación de Tanzania Railways (TRC) y en la estación SGR de Dar es Salaam. Hay varias salidas al día. La clase económica es cómoda y tiene aire acondicionado; la clase business ofrece más espacio. En julio y agosto, y en los días festivos, cuando los trenes se llenan, reserve con dos o tres días de antelación.
 
-Si reserva un safari con nosotros, podemos comprarle los billetes de tren: una cosa menos que organizar.
+Si reserva con nosotros un safari de dos días o más, los billetes de tren están incluidos: una cosa menos que organizar.
 
 ## 2. Tome un tren de la mañana
 

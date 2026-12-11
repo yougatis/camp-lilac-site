@@ -94,4 +94,4 @@ Sí, en avioneta, por unos 450–700 US$ por persona. En ferry y tren no es posi
 Déjela en su hotel de Zanzíbar. La mayoría de los hoteles guardan el equipaje gratis, y para dos o tres días basta una bolsa pequeña.
 
 **¿Puede alguien organizarlo todo por mí?**
-Sí. Cuando reserva un safari con nosotros, compramos los billetes de ferry, avión y tren a precio de coste, le recibimos en la terminal del ferry o en el aeropuerto de Dar es Salaam y le enviamos un único precio total. [Escríbanos sus fechas por WhatsApp](https://wa.me/255740036915) y coordinaremos el tren con su ferry o su vuelo.
+Sí. Cuando reserva un safari con nosotros, compramos los billetes de ferry o avión a precio de coste (los billetes de tren están incluidos en los safaris de dos días o más), le recibimos en la terminal del ferry o en el aeropuerto de Dar es Salaam y le enviamos un único precio total. [Escríbanos sus fechas por WhatsApp](https://wa.me/255740036915) y coordinaremos el tren con su ferry o su vuelo.
