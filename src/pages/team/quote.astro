@@ -7,11 +7,13 @@
 import Base from '../../layouts/Base.astro';
 import { quoteProducts, CUR_SIGN, QUOTE_VALID_DAYS } from '../../data/quotes';
 import { site } from '../../data/site';
+import { reviewScore, sources } from '../../data/reviews';
 
 const data = {
   products: quoteProducts,
   sign: CUR_SIGN,
   validDays: QUOTE_VALID_DAYS,
+  reviews: { score: reviewScore.score, count: reviewScore.count, logos: sources.map((x) => x.logo) },
   company: {
     legal: 'Camp Lilac Mikumi Company Limited',
     licence: 'Licensed Tanzanian tour operator, licence no. 033597',
@@ -101,7 +103,7 @@ const data = {
       includedGroups: { h: string; items: string[] }[]; excludedFull: string[]; photos: string[]; inclShort: string;
     };
     const D = JSON.parse(document.getElementById('qt-data')!.textContent!) as {
-      products: Product[]; sign: Record<Cur, string>; validDays: number;
+      products: Product[]; sign: Record<Cur, string>; validDays: number; reviews: { score: number; count: number; logos: string[] };
       company: { legal: string; licence: string; place: string; phone: string; email: string };
     };
     const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
@@ -224,6 +226,11 @@ const data = {
       const country = $('f-country').value.trim();
       const head = `<div class="qd-top"><img src="/images/logo-wide.png" alt=""><div class="qd-meta"><b>Your safari quote</b><br>${ref ? `Ref. ${esc(ref)} · ` : ''}${longDate(new Date())}${valid ? `<br>Valid until ${longDate(valid)}` : ''}</div></div>`;
       const foot = `<div class="qd-foot"><div><b>${esc(organiser)}</b>, your booking organiser<br>WhatsApp ${co.phone} · ${co.email}<br>${p.page}</div><div class="qd-r"><b>${co.legal}</b><br>${co.licence}<br>${co.place}</div></div>`;
+      // The last page of every quote ends with the organiser's photo and the review score (Gatis, 11 Dec 2026:
+      // not a separate page, a small block where her name already is).
+      const last = `<div class="qd-foot qd-last"><div class="qd-lastrow"><div class="qd-who"><img src="/images/team/merice.jpg" alt=""><div><b>${esc(organiser)}</b><span>Your booking and safari organiser</span><span>Replies within 1 hour · WhatsApp ${co.phone}</span><span>${co.email} · ${p.page}</span></div></div>
+        <div class="qd-rev"><b>${D.reviews.score}</b><div class="qd-stars"><i>★★★★★</i><span>${D.reviews.count} guest reviews</span></div>${D.reviews.logos.map((x) => `<img src="${x}" alt="">`).join('')}</div></div>
+        <p class="qd-legal">${co.legal} · ${co.licence} · ${co.place}</p></div>`;
       const title2 = p.kind !== 'luxury' ? p.title[1] : c.route.startsWith('zanzibar') ? 'from Zanzibar' : c.route === 'dar-train' ? 'from Dar es Salaam' : 'in Mikumi National Park';
       const included = p.kind !== 'luxury' ? p.included : [
         { b: 'Getting here and back:', t: c.route.startsWith('zanzibar')
@@ -259,9 +266,7 @@ const data = {
           <p class="qd-note"><b>Not included:</b> ${esc(notIncluded(c))}</p>
           <p class="qd-note">The price can change only if government park fees or taxes change before your trip. We would tell you straight away.</p>
         </div></div>${foot}</div>`;
-      // Every quote ends with Merice's welcome card (Gatis, 11 Dec 2026), so the guest sees who they are talking to.
-      const card = `<div class="qd-page">${head}<div class="qd-card"><small class="qd-k">Your contact at Camp Lilac</small><img src="/images/team/merice-card.jpg" alt=""></div>${foot}</div>`;
-      if (!$('f-long').checked) return page1 + card;
+      if (!$('f-long').checked) return page1.replace(foot, last).replace('<div class="qd-page">', '<div class="qd-page qd-short">');
       const many = p.includedGroups.reduce((n, g) => n + g.items.length, 0) > 14;
       const page2 = `<div class="qd-page">${head}
         <div class="qd-p2"><small class="qd-k">Page 2 · Your days</small><h1>${esc(p.title[0])}: <em>day by day</em></h1>
@@ -275,14 +280,14 @@ const data = {
             <p><b>Price:</b> fixed for this quote${valid ? ` until ${longDate(valid)}` : ''}. It can change only if government park fees or taxes change before your trip.</p></div>`;
       const page3 = `<div class="qd-page">${head}
         <div class="qd-p2"><small class="qd-k">Page 3 · What you get</small><h1>${p.kind === 'luxury' ? 'Everything' : 'What is'} <em>included</em></h1>
-          <div class="qd-photos ${many ? 'qd-low' : ''}">${p.photos.map((x) => `<div style="background-image:url(${x})"></div>`).join('')}</div>
+          ${many ? '' : `<div class="qd-photos">${p.photos.map((x) => `<div style="background-image:url(${x})"></div>`).join('')}</div>`}
           <div class="qd-groups ${many ? 'qd-many' : ''}">${p.includedGroups.map((g) => `<div class="qd-group"><h2>${esc(g.h)}</h2><ul class="qd-in qd-small">${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
             <div class="qd-group qd-not"><h2>Not included</h2><ul class="qd-in qd-small">${p.kind === 'standard' && c.route.startsWith('zanzibar') ? '<li>Ferry or flight between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
             ${many ? terms : ''}
           </div>
           ${many ? '' : terms}
         </div>${foot}</div>`;
-      return page1 + page2 + page3 + card;
+      return page1 + page2 + page3.replace(foot, last);
     }
 
     // ---------- refresh ----------
@@ -571,8 +576,22 @@ const data = {
   .qd-foot { position: absolute; left: 53px; right: 53px; bottom: 30px; border-top: 1px solid rgba(201, 177, 130, 0.7); padding-top: 13px; display: flex; justify-content: space-between; gap: 20px; font-size: 11px; color: #2d3e4e; line-height: 1.55; }
   .qd-foot b { color: #10263a; }
   .qd-r { text-align: right; }
-  .qd-card { padding: 10px 53px 0; text-align: center; }
-  .qd-card img { display: block; width: 640px; height: 800px; margin: 8px auto 0; box-shadow: 0 16px 40px rgba(16, 38, 58, 0.25); }
+  .qd-last { display: block; bottom: 20px; padding-top: 12px; }
+  .qd-lastrow { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .qd-who { display: flex; align-items: center; gap: 16px; }
+  .qd-who img { width: 76px; height: 76px; border-radius: 50%; display: block; }
+  .qd-who b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 21px; line-height: 24px; height: 24px; margin-bottom: 6px; color: #10263a; }
+  .qd-who span { display: block; font-size: 11px; line-height: 16px; }
+  .qd-rev { display: flex; align-items: center; gap: 12px; }
+  .qd-rev b { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 36px; line-height: 40px; height: 40px; color: #10263a; position: relative; top: -17px; }
+  .qd-stars { margin-right: 6px; }
+  .qd-stars i { display: block; font-style: normal; color: #e0a526; font-size: 15px; letter-spacing: 0.1em; line-height: 18px; }
+  .qd-stars span { display: block; font-size: 11px; line-height: 15px; }
+  .qd-rev img { height: 22px; width: auto; display: block; }
+  .qd-legal { display: block; width: 688px; margin-top: 6px !important; font-size: 9.6px; line-height: 14px; letter-spacing: 0.04em; color: #2d3e4e; opacity: 0.85; }
+  .qd-short .qd-hero { height: 118px; }
+  .qd-short .qd-hero div { bottom: 16px; }
+  .qd-short .qd-hero h1 { font-size: 31px; }
   .qd-p2 { padding: 6px 53px 0; }
   .qd-k { display: block; font-size: 9.9px; letter-spacing: 0.22em; text-transform: uppercase; color: #7d63a8; font-weight: 500; margin-bottom: 6px; }
   .qd-p2 h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #10263a; margin-bottom: 20px; }
