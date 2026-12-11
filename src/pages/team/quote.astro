@@ -60,8 +60,8 @@ const data = {
         <label>Quote number<input id="f-ref" /></label>
         <label>Valid until<input id="f-valid" type="date" /></label>
         <label class="qt-wide">Your name on the quote<input id="f-organiser" value="Merice Mdamba" /></label>
-        <label class="qt-check qt-wide"><input id="f-short" type="checkbox" /> 1-page quote: price and a short summary</label>
-        <label class="qt-check qt-wide"><input id="f-long" type="checkbox" checked /> Full quote, 3 pages: price, day-by-day plan, everything included</label>
+        <label class="qt-check qt-wide"><input id="f-short" type="checkbox" /> Short quote: price and a short summary</label>
+        <label class="qt-check qt-wide"><input id="f-long" type="checkbox" checked /> Full quote: price, day-by-day plan, everything included</label>
       </div>
       <div class="qt-price" id="qt-price"></div>
       <p class="qt-warn" id="qt-warn" hidden></p>
@@ -259,7 +259,9 @@ const data = {
           <p class="qd-note"><b>Not included:</b> ${esc(notIncluded(c))}</p>
           <p class="qd-note">The price can change only if government park fees or taxes change before your trip. We would tell you straight away.</p>
         </div></div>${foot}</div>`;
-      if (!$('f-long').checked) return page1;
+      // Every quote ends with Merice's welcome card (Gatis, 11 Dec 2026), so the guest sees who they are talking to.
+      const card = `<div class="qd-page">${head}<div class="qd-card"><small class="qd-k">Your contact at Camp Lilac</small><img src="/images/team/merice-card.jpg" alt=""></div>${foot}</div>`;
+      if (!$('f-long').checked) return page1 + card;
       const many = p.includedGroups.reduce((n, g) => n + g.items.length, 0) > 14;
       const page2 = `<div class="qd-page">${head}
         <div class="qd-p2"><small class="qd-k">Page 2 · Your days</small><h1>${esc(p.title[0])}: <em>day by day</em></h1>
@@ -280,7 +282,7 @@ const data = {
           </div>
           ${many ? '' : terms}
         </div>${foot}</div>`;
-      return page1 + page2 + page3;
+      return page1 + page2 + page3 + card;
     }
 
     // ---------- refresh ----------
@@ -569,6 +571,8 @@ const data = {
   .qd-foot { position: absolute; left: 53px; right: 53px; bottom: 30px; border-top: 1px solid rgba(201, 177, 130, 0.7); padding-top: 13px; display: flex; justify-content: space-between; gap: 20px; font-size: 11px; color: #2d3e4e; line-height: 1.55; }
   .qd-foot b { color: #10263a; }
   .qd-r { text-align: right; }
+  .qd-card { padding: 10px 53px 0; text-align: center; }
+  .qd-card img { display: block; width: 640px; height: 800px; margin: 8px auto 0; box-shadow: 0 16px 40px rgba(16, 38, 58, 0.25); }
   .qd-p2 { padding: 6px 53px 0; }
   .qd-k { display: block; font-size: 9.9px; letter-spacing: 0.22em; text-transform: uppercase; color: #7d63a8; font-weight: 500; margin-bottom: 6px; }
   .qd-p2 h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #10263a; margin-bottom: 20px; }
