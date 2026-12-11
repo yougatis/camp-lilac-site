@@ -36,12 +36,12 @@ const L = (langs as readonly string[]).includes(lang) ? (lang as Lang) : 'en';
 const t = ui[L];
 // Cookie banner text (shown only to visitors in the EU/EEA, UK and Switzerland, who must opt in to ad cookies).
 const consentText = {
-  en: { msg: 'We use cookies to understand how visitors find us.', yes: 'Accept', no: 'No thanks', more: 'Privacy' },
-  it: { msg: 'Usiamo i cookie per capire come ci trovano i visitatori.', yes: 'Accetto', no: 'No, grazie', more: 'Privacy' },
-  fr: { msg: 'Nous utilisons des cookies pour comprendre comment les visiteurs nous trouvent.', yes: 'Accepter', no: 'Non merci', more: 'Confidentialité' },
-  de: { msg: 'Wir nutzen Cookies, um zu verstehen, wie Besucher uns finden.', yes: 'Akzeptieren', no: 'Nein, danke', more: 'Datenschutz' },
-  es: { msg: 'Usamos cookies para entender cómo nos encuentran los visitantes.', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad' },
-  ru: { msg: 'Мы используем cookie, чтобы понимать, как гости нас находят.', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность' },
+  en: { msg: 'We use cookies to understand how visitors find us. Is that OK with you?', yes: 'Accept', no: 'No thanks', more: 'Privacy' },
+  it: { msg: 'Usiamo i cookie per capire come ci trovano i visitatori. Va bene per voi?', yes: 'Accetto', no: 'No, grazie', more: 'Privacy' },
+  fr: { msg: 'Nous utilisons des cookies pour comprendre comment les visiteurs nous trouvent. Êtes-vous d’accord ?', yes: 'Accepter', no: 'Non merci', more: 'Confidentialité' },
+  de: { msg: 'Wir nutzen Cookies, um zu verstehen, wie Besucher uns finden. Sind Sie einverstanden?', yes: 'Akzeptieren', no: 'Nein, danke', more: 'Datenschutz' },
+  es: { msg: 'Usamos cookies para entender cómo nos encuentran los visitantes. ¿Les parece bien?', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad' },
+  ru: { msg: 'Мы используем cookie, чтобы понимать, как гости нас находят. Вы согласны?', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность' },
 }[L];
 // The cookie question opens as the first thing on the screen, in the middle, as a soft card with one big Accept
 // button, so more visitors answer it and Meta can count their enquiries (Gatis, 11 Dec 2026: first the safari pages,
