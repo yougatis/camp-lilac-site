@@ -1,0 +1,592 @@
+---
+// Staff quote maker (Gatis, 11 Dec 2026). Mercy pastes a booking request; the page fills in the details, works out the
+// price from the website's own data, and gives her a one-page quote (PDF) plus a short message to send first.
+// A tick box adds a second page with the day-by-day plan, for guests who ask for a formal written offer.
+// The optional AI helper (functions/api/quote-ai.js) only reads messy requests and drafts the message; it never sets prices.
+// Not linked from anywhere, hidden from Google (noindex, robots.txt) and left out of the sitemap.
+import Base from '../../layouts/Base.astro';
+import { quoteProducts, CUR_SIGN, QUOTE_VALID_DAYS } from '../../data/quotes';
+import { site } from '../../data/site';
+
+const data = {
+  products: quoteProducts,
+  sign: CUR_SIGN,
+  validDays: QUOTE_VALID_DAYS,
+  company: {
+    legal: 'Camp Lilac Mikumi Company Limited',
+    licence: 'Licensed Tanzanian tour operator, licence no. 033597',
+    place: 'Mikumi, Tanzania · TIN 167-521-584',
+    phone: site.phoneDisplay,
+    email: site.email,
+  },
+};
+---
+<Base title="Make a quote – Camp Lilac staff" description="Staff tool" noindex>
+  <div class="wrap page-head qt">
+    <p class="label">Staff only</p>
+    <h1>Make a quote</h1>
+
+    <section class="qt-card">
+      <h2><span>1</span> Paste the request</h2>
+      <textarea id="qt-text" rows="7" placeholder="Paste the email or WhatsApp message from the guest here"></textarea>
+      <div class="qt-row">
+        <label class="qt-pin">Staff PIN (for the AI helper)<input id="qt-pin" type="password" autocomplete="off" inputmode="numeric" /></label>
+        <button class="btn btn--fill" type="button" id="qt-read">Read the request</button>
+      </div>
+      <p class="qt-msg" id="qt-read-msg"></p>
+      <ul class="qt-questions" id="qt-questions" hidden></ul>
+    </section>
+
+    <section class="qt-card">
+      <h2><span>2</span> Check the details</h2>
+      <div class="qt-grid">
+        <label>Guest name<input id="f-name" /></label>
+        <label>Country<input id="f-country" /></label>
+        <label>Email<input id="f-email" type="email" /></label>
+        <label>Phone / WhatsApp<input id="f-phone" /></label>
+        <label class="qt-wide">Safari<select id="f-product"></select></label>
+        <label>Guests<input id="f-guests" type="number" min="1" max="40" value="2" /></label>
+        <label>Currency<select id="f-cur"></select></label>
+        <label>First day<input id="f-from" type="date" /></label>
+        <label>Last day<input id="f-to" type="date" /></label>
+        <label class="qt-wide">Dates as the guest sees them (leave empty to use the two dates)<input id="f-dates" placeholder="e.g. between 7 and 24 August 2027, to be agreed" /></label>
+        <label class="qt-wide">Getting here<select id="f-route">
+          <option value="zanzibar-ferry-train">From Zanzibar by ferry and train</option>
+          <option value="zanzibar-flight">From Zanzibar by flight</option>
+          <option value="dar-train">From Dar es Salaam by train</option>
+          <option value="own">Guest makes their own way</option>
+        </select></label>
+        <label class="qt-wide">Cancellation<select id="f-cancel"></select></label>
+        <label>Quote number<input id="f-ref" /></label>
+        <label>Valid until<input id="f-valid" type="date" /></label>
+        <label class="qt-wide">Your name on the quote<input id="f-organiser" value="Merice Mdamba" /></label>
+        <label class="qt-check qt-wide"><input id="f-long" type="checkbox" checked /> Full quote, 3 pages: price, day-by-day plan, everything included</label>
+      </div>
+      <div class="qt-price" id="qt-price"></div>
+      <p class="qt-warn" id="qt-warn" hidden></p>
+    </section>
+
+    <section class="qt-card">
+      <h2><span>3</span> Send the message first</h2>
+      <textarea id="qt-message" rows="12"></textarea>
+      <div class="qt-row">
+        <button class="btn" type="button" id="qt-copy">Copy message</button>
+        <a class="btn" id="qt-wa" target="_blank" rel="noopener">Open WhatsApp</a>
+        <button class="btn" type="button" id="qt-ai-write" hidden>Write it with AI</button>
+        <button class="btn" type="button" id="qt-reset-msg">Standard message</button>
+      </div>
+      <p class="qt-msg" id="qt-msg-msg"></p>
+    </section>
+
+    <section class="qt-card">
+      <h2><span>4</span> Then send the PDF</h2>
+      <div class="qt-row">
+        <button class="btn btn--fill" type="button" id="qt-pdf">Download PDF</button>
+        <button class="btn" type="button" id="qt-share" hidden>Share PDF</button>
+      </div>
+      <p class="qt-msg" id="qt-pdf-msg"></p>
+      <div class="qt-preview" id="qt-preview"><div class="qt-pages" id="qt-pages"></div></div>
+    </section>
+  </div>
+  <script type="application/json" id="qt-data" set:html={JSON.stringify(data)}></script>
+
+  <script>
+    type Cur = 'USD' | 'GBP' | 'EUR';
+    type Product = {
+      key: string; kind: 'luxury' | 'standard'; name: string; short: string; title: [string, string]; days: number; nights: number;
+      depositPct: number; freeCancelDays: number; prices: Partial<Record<Cur, Record<string, number>>>; openEnded: boolean; minGuests: number;
+      hero: string; heroPos: string; page: string; included: { b: string; t: string }[]; daysShort: string[]; notIncluded: string;
+      flight: Partial<Record<Cur, string>>; daysLong: { title: string; text?: string; parts?: { t: string; d: string }[]; meals?: string; stay?: string }[];
+      includedGroups: { h: string; items: string[] }[]; excludedFull: string[]; photos: string[]; inclShort: string;
+    };
+    const D = JSON.parse(document.getElementById('qt-data')!.textContent!) as {
+      products: Product[]; sign: Record<Cur, string>; validDays: number;
+      company: { legal: string; licence: string; place: string; phone: string; email: string };
+    };
+    const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const parseIso = (s: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+    const longDate = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    const dateRange = (a: Date | null, b: Date | null) => {
+      if (a && b) {
+        if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()) return `${a.getDate()} to ${b.getDate()} ${MONTHS[a.getMonth()]} ${a.getFullYear()}`;
+        if (a.getFullYear() === b.getFullYear()) return `${a.getDate()} ${MONTHS[a.getMonth()]} to ${b.getDate()} ${MONTHS[b.getMonth()]} ${b.getFullYear()}`;
+        return `${longDate(a)} to ${longDate(b)}`;
+      }
+      return a ? `from ${longDate(a)}` : '';
+    };
+    const money = (cur: Cur, n: number) => {
+      const v = Math.round(n * 100) / 100;
+      const t = (Number.isInteger(v) ? String(v) : v.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return cur === 'EUR' ? `${t} €` : `${D.sign[cur]}${t}`;
+    };
+    const ROUTE_LABEL: Record<string, string> = {
+      'zanzibar-ferry-train': 'Ferry and train from Zanzibar',
+      'zanzibar-flight': 'Flight from Zanzibar',
+      'dar-train': 'Train from Dar es Salaam',
+      own: 'Your own way to Mikumi',
+    };
+
+    // ---------- form ----------
+    const productSel = $<HTMLSelectElement>('f-product');
+    productSel.innerHTML = D.products.map((p) => `<option value="${p.key}">${esc(p.name)}</option>`).join('');
+    productSel.value = '3-day-mikumi-safari';
+    const today = new Date();
+    $('f-valid').value = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + D.validDays));
+    try { const o = localStorage.getItem('cl-quote-organiser'); if (o) $('f-organiser').value = o; } catch {}
+    try { const p = sessionStorage.getItem('cl-quote-pin'); if (p) $('qt-pin').value = p; } catch {}
+    let refTouched = false;
+    let msgTouched = false;
+    let questions: string[] = [];
+    let aiOn = false;
+
+    const product = () => D.products.find((p) => p.key === productSel.value)!;
+    function fillCurrencies() {
+      const p = product();
+      const sel = $<HTMLSelectElement>('f-cur');
+      const keep = sel.value;
+      const list = Object.keys(p.prices) as Cur[];
+      sel.innerHTML = list.map((c) => `<option value="${c}">${c === 'USD' ? 'US dollars' : c === 'GBP' ? 'Pounds' : 'Euros'}</option>`).join('');
+      sel.value = list.includes(keep as Cur) ? keep : 'USD';
+      const c = $<HTMLSelectElement>('f-cancel');
+      const free = `Free cancellation up to ${p.freeCancelDays} days before arrival`;
+      // The luxury pages and ads promise free cancellation, so the luxury quote cannot say anything else.
+      c.innerHTML = p.kind === 'luxury'
+        ? `<option value="free">${free}</option>`
+        : `<option value="free">${free}</option><option value="nonref">The deposit is non-refundable</option>`;
+    }
+
+    type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; pp: number; total: number; deposit: number; balance: number;
+      cancel: string; dates: string; name: string; first: string; route: string };
+    function calc(): Calc {
+      const p = product();
+      const cur = ($<HTMLSelectElement>('f-cur').value || 'USD') as Cur;
+      const guests = Math.max(1, Math.min(40, parseInt($('f-guests').value, 10) || 0));
+      const warn: string[] = [];
+      const table = p.prices[cur] || {};
+      const sizes = Object.keys(table).map(Number).sort((a, b) => a - b);
+      let pp = 0;
+      let ok = true;
+      if (guests < p.minGuests) { ok = false; warn.push(`This safari needs at least ${p.minGuests} guests. The price for ${guests} guest is not set: ask Gatis.`); }
+      else if (table[guests] !== undefined) pp = table[guests];
+      else {
+        const below = sizes.filter((n) => n <= guests).pop();
+        if (below === undefined) { ok = false; warn.push('No price for this group size: ask Gatis.'); }
+        else { pp = table[below]; if (!p.openEnded) warn.push(`No set price for ${guests} guests. Using the price for ${below}: check with Gatis.`); }
+      }
+      const total = pp * guests;
+      const deposit = Math.round(total * p.depositPct) / 100;
+      const from = parseIso($('f-from').value);
+      const to = parseIso($('f-to').value);
+      if (from && to) {
+        const nights = Math.round((to.getTime() - from.getTime()) / 86400000);
+        if (nights !== p.nights) warn.push(`The two dates are ${nights} ${nights === 1 ? 'night' : 'nights'} apart, but this safari has ${p.nights}. Check the dates.`);
+      }
+      const dates = $('f-dates').value.trim() || dateRange(from, to) || 'to be agreed';
+      const route = $<HTMLSelectElement>('f-route').value;
+      if (p.kind === 'standard' && route.startsWith('zanzibar')) warn.push('From Zanzibar the ferry or flight and the train tickets are extra on this safari. The quote says so.');
+      if (p.kind === 'luxury' && route === 'zanzibar-flight') warn.push('The flight is extra on the luxury safari. The quote says so.');
+      const name = $('f-name').value.trim();
+      const cancel = $<HTMLSelectElement>('f-cancel').value === 'nonref'
+        ? 'The deposit is non-refundable'
+        : `Free cancellation up to ${p.freeCancelDays} days before arrival`;
+      return { ok, warn, p, cur, guests, pp, total, deposit, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route };
+    }
+
+    function notIncluded(c: Calc) {
+      const p = c.p;
+      let t = p.notIncluded.replace('{flight}', p.flight[c.cur] || p.flight.USD || '');
+      if (p.kind === 'standard' && c.route.startsWith('zanzibar')) t = `the ferry or flight between Zanzibar and Dar es Salaam (we book it for you); ${/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`;
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+
+    function standardMessage(c: Calc) {
+      const p = c.p;
+      const extra = p.kind === 'luxury'
+        ? (c.route === 'zanzibar-flight' ? `\n\nThe flight from Zanzibar is extra, about ${p.flight[c.cur] || p.flight.USD} per person each way.` : '')
+        : `\n\nNot in the price: train tickets${c.route.startsWith('zanzibar') ? ' and the ferry or flight from Zanzibar' : ''}. We book them for you.`;
+      const hasDates = !!($('f-from').value && $('f-to').value) && !$('f-dates').value.trim();
+      const close = hasDates ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best? I will check them straight away.';
+      return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}.\n${money(c.cur, c.pp)} per person. ${money(c.cur, c.total)} in total.\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${p.depositPct}% deposit (${money(c.cur, c.deposit)}) by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
+    }
+
+    // ---------- the quote document ----------
+    function quoteHtml(c: Calc) {
+      const p = c.p;
+      const co = D.company;
+      const ref = $('f-ref').value.trim();
+      const valid = parseIso($('f-valid').value);
+      const organiser = $('f-organiser').value.trim() || 'Camp Lilac';
+      const contact = [$('f-email').value.trim(), $('f-phone').value.trim()].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ');
+      const country = $('f-country').value.trim();
+      const head = `<div class="qd-top"><img src="/images/logo-wide.png" alt=""><div class="qd-meta"><b>Your safari quote</b><br>${ref ? `Ref. ${esc(ref)} · ` : ''}${longDate(new Date())}${valid ? `<br>Valid until ${longDate(valid)}` : ''}</div></div>`;
+      const foot = `<div class="qd-foot"><div><b>${esc(organiser)}</b>, your booking organiser<br>WhatsApp ${co.phone} · ${co.email}<br>${p.page}</div><div class="qd-r"><b>${co.legal}</b><br>${co.licence}<br>${co.place}</div></div>`;
+      const title2 = p.kind !== 'luxury' ? p.title[1] : c.route.startsWith('zanzibar') ? 'from Zanzibar' : c.route === 'dar-train' ? 'from Dar es Salaam' : 'in Mikumi National Park';
+      const included = p.kind !== 'luxury' ? p.included : [
+        { b: 'Getting here and back:', t: c.route.startsWith('zanzibar')
+          ? `${c.route === 'zanzibar-flight' ? 'the SGR train tickets' : 'ferry tickets from Zanzibar, SGR train tickets,'} and a private car between Morogoro station and the camp.`
+          : c.route === 'dar-train' ? 'SGR train tickets from Dar es Salaam and a private car between Morogoro station and the camp.'
+          : 'a private car between Morogoro station and the camp.' },
+        ...p.included.slice(1),
+      ];
+      const page1 = `<div class="qd-page">${head}
+        <div class="qd-hero" style="background-image:url(${p.hero});background-position:${p.heroPos}"><div><small>Your quote · ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}</small><h1>${esc(p.title[0])}<br><em>${esc(title2)}</em></h1></div></div>
+        <div class="qd-wrap"><div>
+          <div class="qd-for"><span>Prepared for</span><b>${esc(c.name || 'Our guest')}</b>${country ? ` &nbsp;·&nbsp; ${esc(country)}` : ''}${contact ? `<br>${contact}` : ''}</div>
+          <div class="qd-facts">
+            <div><span>Dates</span>${esc(c.dates)}</div>
+            <div><span>Guests</span>${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}, private safari</div>
+            <div><span>Getting here</span>${ROUTE_LABEL[c.route]}</div>
+            <div><span>Where you stay</span>${p.nights > 0 ? `Camp Lilac, Mikumi, ${p.nights} ${p.nights === 1 ? 'night' : 'nights'}` : 'Day safari, no overnight stay'}</div>
+          </div>
+          <h2>${p.kind === 'luxury' ? 'Everything included' : 'Included in the price'}</h2>
+          <ul class="qd-in">${included.map((i) => `<li><b>${esc(i.b)}</b> ${esc(i.t)}</li>`).join('')}</ul>
+          <div class="qd-days"><h2>${p.days === 1 ? 'Your day' : `Your ${['', '', 'two', 'three', 'four'][p.days]} days`}</h2>
+            ${p.daysShort.map((d, i) => `<p><b>${p.days === 1 ? (i === 0 ? 'AM' : 'PM') : `DAY ${i + 1}`}</b> &nbsp;${esc(d)}</p>`).join('')}</div>
+        </div><div>
+          <div class="qd-price"><small>Price per person</small><div class="qd-big">${money(c.cur, c.pp)}</div><small class="qd-sub">${p.kind === 'luxury' ? 'everything included' : `for ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}`}</small>
+            <div class="qd-rowp"><span>${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}, total</span><b>${money(c.cur, c.total)}</b></div>
+            <div class="qd-rowp"><span>Deposit to book (${p.depositPct}%)</span><b>${money(c.cur, c.deposit)}</b></div>
+            <div class="qd-rowp"><span>Balance, on arrival</span><b>${money(c.cur, c.balance)}</b></div></div>
+          <div class="qd-book"><h2>How to book</h2>
+            <p class="qd-step"><i>1</i>Reply “yes” to ${esc(organiser.split(/\s+/)[0])}.</p>
+            <p class="qd-step"><i>2</i>You get a secure card payment link for the deposit.</p>
+            <p class="qd-step"><i>3</i>You receive your written confirmation.</p>
+            <p class="qd-note"><b>${c.cancel}.</b> The balance is paid on arrival, by card or payment link.</p></div>
+          <p class="qd-note"><b>Not included:</b> ${esc(notIncluded(c))}</p>
+          <p class="qd-note">The price can change only if government park fees or taxes change before your trip. We would tell you straight away.</p>
+        </div></div>${foot}</div>`;
+      if (!$('f-long').checked) return page1;
+      const many = p.includedGroups.reduce((n, g) => n + g.items.length, 0) > 14;
+      const page2 = `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 2 · Your days</small><h1>${esc(p.title[0])}: <em>day by day</em></h1>
+          ${p.daysLong.map((d, i) => `<div class="qd-day"><h3>${p.days === 1 ? '' : `<i>Day ${i + 1}</i>`}${esc(d.title.replace(/^Day \d+\s*—\s*/, ''))}</h3>${d.text ? `<p>${esc(d.text)}</p>` : ''}${(d.parts || []).map((m) => `<p class="qd-part"><b>${esc(m.t)}</b>${esc(m.d)}</p>`).join('')}${d.meals || d.stay ? `<p class="qd-m">${d.meals ? `<b>Meals:</b> ${esc(d.meals)}` : ''}${d.meals && d.stay ? ' &nbsp;·&nbsp; ' : ''}${d.stay ? `<b>Night:</b> ${esc(d.stay)}` : ''}</p>` : ''}</div>`).join('')}
+          <p class="qd-note">This is how the days usually run. Tell us how you like to travel and we can move things around.</p>
+        </div>${foot}</div>`;
+      const terms = `<div class="qd-terms"><h2>Booking terms</h2>
+            <p><b>Deposit:</b> ${p.depositPct}% (${money(c.cur, c.deposit)}) by card, through a secure payment link, holds your dates.</p>
+            <p><b>Cancellation:</b> ${c.cancel.charAt(0).toLowerCase()}${c.cancel.slice(1)}.</p>
+            <p><b>Balance:</b> ${money(c.cur, c.balance)} on arrival, by card or payment link.</p>
+            <p><b>Price:</b> fixed for this quote${valid ? ` until ${longDate(valid)}` : ''}. It can change only if government park fees or taxes change before your trip.</p></div>`;
+      const page3 = `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 3 · What you get</small><h1>${p.kind === 'luxury' ? 'Everything' : 'What is'} <em>included</em></h1>
+          <div class="qd-photos ${many ? 'qd-low' : ''}">${p.photos.map((x) => `<div style="background-image:url(${x})"></div>`).join('')}</div>
+          <div class="qd-groups ${many ? 'qd-many' : ''}">${p.includedGroups.map((g) => `<div class="qd-group"><h2>${esc(g.h)}</h2><ul class="qd-in qd-small">${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+            <div class="qd-group qd-not"><h2>Not included</h2><ul class="qd-in qd-small">${p.kind === 'standard' && c.route.startsWith('zanzibar') ? '<li>Ferry or flight between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+            ${many ? terms : ''}
+          </div>
+          ${many ? '' : terms}
+        </div>${foot}</div>`;
+      return page1 + page2 + page3;
+    }
+
+    // ---------- refresh ----------
+    function refresh() {
+      const c = calc();
+      if (!refTouched) {
+        const d = new Date();
+        const tag = (c.name.split(/\s+/).pop() || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
+        $('f-ref').value = `CL-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}${tag ? `-${tag}` : ''}`;
+      }
+      const box = $<HTMLDivElement>('qt-price');
+      box.innerHTML = c.ok
+        ? `<div><span>Per person</span><b>${money(c.cur, c.pp)}</b></div><div><span>Total, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}</span><b>${money(c.cur, c.total)}</b></div><div><span>Deposit ${c.p.depositPct}%</span><b>${money(c.cur, c.deposit)}</b></div><div><span>Balance</span><b>${money(c.cur, c.balance)}</b></div>`
+        : '<div><span>Price</span><b>Not set</b></div>';
+      const w = $<HTMLParagraphElement>('qt-warn');
+      w.hidden = c.warn.length === 0;
+      w.innerHTML = c.warn.map(esc).join('<br>');
+      for (const id of ['qt-pdf', 'qt-share', 'qt-copy']) ($(id) as unknown as HTMLButtonElement).disabled = !c.ok;
+      if (!msgTouched) $<HTMLTextAreaElement>('qt-message').value = c.ok ? standardMessage(c) : '';
+      const phone = $('f-phone').value.replace(/[^\d]/g, '');
+      const wa = $<HTMLAnchorElement>('qt-wa');
+      if (phone.length >= 8) { wa.href = `https://wa.me/${phone}?text=${encodeURIComponent($<HTMLTextAreaElement>('qt-message').value)}`; wa.removeAttribute('aria-disabled'); }
+      else { wa.removeAttribute('href'); wa.setAttribute('aria-disabled', 'true'); }
+      $<HTMLDivElement>('qt-pages').innerHTML = c.ok ? quoteHtml(c) : '';
+      fit();
+    }
+    function fit() {
+      const outer = $<HTMLDivElement>('qt-preview');
+      const inner = $<HTMLDivElement>('qt-pages');
+      const s = Math.min(1, outer.clientWidth / 794);
+      inner.style.transform = `scale(${s})`;
+      outer.style.height = `${inner.offsetHeight * s}px`;
+    }
+    window.addEventListener('resize', fit);
+
+    for (const el of document.querySelectorAll<HTMLElement>('.qt-grid input, .qt-grid select')) {
+      el.addEventListener('input', () => {
+        if (el.id === 'f-ref') refTouched = true;
+        if (el.id === 'f-product') fillCurrencies();
+        if (el.id === 'f-organiser') { try { localStorage.setItem('cl-quote-organiser', (el as HTMLInputElement).value); } catch {} }
+        // Picking the first day fills in the last day.
+        if (el.id === 'f-from' || el.id === 'f-product') { const a = parseIso($('f-from').value); if (a) $('f-to').value = iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + product().nights)); }
+        refresh();
+      });
+    }
+    $<HTMLTextAreaElement>('qt-message').addEventListener('input', () => { msgTouched = true; refresh(); });
+    $('qt-reset-msg').addEventListener('click', () => { msgTouched = false; refresh(); });
+
+    // ---------- reading a request ----------
+    type Read = { name?: string | null; email?: string | null; phone?: string | null; country?: string | null; date_from?: string | null; date_to?: string | null;
+      dates_note?: string | null; cur?: Cur; adults?: number | null; children?: number | null; product?: string | null; route?: string | null;
+      wants_formal_offer?: boolean; questions?: string[]; summary?: string | null };
+    /** Reads the fixed layout of the website's own booking-request emails ("Name: …", "Check-in: …"). */
+    function readFormEmail(text: string): Read | null {
+      const get = (k: string) => { const m = new RegExp(`^\\s*${k}\\s*:\\s*(.+)$`, 'im').exec(text); const v = m ? m[1].trim() : ''; return v && v !== '-' ? v : null; };
+      if (!get('Check-in') && !get('Safari') && !get('Name')) return null;
+      const email = (get('Email') || '').replace(/^\[([^\]]+)\].*$/, '$1') || null;
+      const safari = get('Safari') || '';
+      const arriving = (get('Arriving by') || '').toLowerCase();
+      const product = /luxury/i.test(safari) ? 'luxury' : /1-day/i.test(safari) ? '1-day-mikumi-safari' : /2-day/i.test(safari) ? '2-day-mikumi-safari'
+        : /3-day/i.test(safari) ? '3-day-mikumi-safari' : /4-day/i.test(safari) ? '4-day-mikumi-udzungwa-safari' : null;
+      const route = /zanzibar/.test(arriving) ? (/fl(y|ight)|plane/.test(arriving) ? 'zanzibar-flight' : 'zanzibar-ferry-train') : /dar/.test(arriving) ? 'dar-train' : arriving ? 'own' : null;
+      const int = (v: string | null) => (v && /^\d+$/.test(v) ? parseInt(v, 10) : null);
+      const date = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+      const shown = /price shown:\s*([^)\n]+)/i.exec(text)?.[1] || safari;
+      const cur = /£/.test(shown) ? 'GBP' : /€/.test(shown) ? 'EUR' : 'USD';
+      return { cur, name: get('Name'), email, phone: get('WhatsApp') || get('Phone'), country: get('Country'), date_from: date(get('Check-in')), date_to: date(get('Check-out')),
+        adults: int(get('Adults')), children: int(get('Children')), product, route, questions: [], summary: get('Notes') };
+    }
+    function apply(r: Read) {
+      // A new request starts from empty fields, so nothing from the last guest stays behind.
+      const set = (id: string, v: string | number | null | undefined) => { $(id).value = v !== null && v !== undefined ? String(v) : ''; };
+      set('f-name', r.name); set('f-country', r.country); set('f-email', r.email); set('f-phone', r.phone);
+      $('f-long').checked = true; $<HTMLSelectElement>('f-route').value = 'zanzibar-ferry-train';
+      if (r.product && D.products.some((p) => p.key === r.product)) { productSel.value = r.product; }
+      fillCurrencies();
+      const guests = (r.adults || 0) + (r.children || 0);
+      set('f-guests', guests > 0 ? guests : 2);
+      set('f-from', r.date_from); set('f-to', null);
+      if (r.date_from) { const a = parseIso(r.date_from)!; $('f-to').value = iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + product().nights)); }
+      $('f-dates').value = !r.date_from && r.dates_note ? r.dates_note : '';
+      if (r.route) $<HTMLSelectElement>('f-route').value = r.route;
+      // Quote in the currency the guest saw on the page (the request email says "price shown: …"). Otherwise dollars.
+      const cur = r.cur;
+      $<HTMLSelectElement>('f-cur').value = cur && product().prices[cur] ? cur : 'USD';
+      questions = r.questions || [];
+      const q = $<HTMLUListElement>('qt-questions');
+      q.hidden = questions.length === 0;
+      q.innerHTML = questions.length ? `<li class="qt-qh">The guest asked:</li>${questions.map((x) => `<li>${esc(x)}</li>`).join('')}` : '';
+      refTouched = false; msgTouched = false;
+      refresh();
+      const notes: string[] = [];
+      if (r.children) notes.push(`${r.children} of the guests are children. Child prices are not set in this tool: check with Gatis.`);
+      if (r.summary) notes.push(r.summary);
+      return notes;
+    }
+    async function api(body: Record<string, unknown>) {
+      const pin = $('qt-pin').value.trim();
+      try { sessionStorage.setItem('cl-quote-pin', pin); } catch {}
+      const r = await fetch('/api/quote-ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, pin }) });
+      const d = await r.json().catch(() => ({}));
+      return { status: r.status, d: d as { ok?: boolean; ai?: boolean; error?: string; data?: Read; message?: string } };
+    }
+    $('qt-read').addEventListener('click', async () => {
+      const text = $<HTMLTextAreaElement>('qt-text').value.trim();
+      const msg = $<HTMLParagraphElement>('qt-read-msg');
+      if (!text) { msg.textContent = 'Paste the request first.'; return; }
+      const local = readFormEmail(text);
+      if (local) { const n = apply(local); msg.textContent = ['Filled in from the website request. Please check every field.', ...n].join(' '); return; }
+      if (!$('qt-pin').value.trim()) { msg.textContent = 'This is not a website request. Type the staff PIN so the AI helper can read it, or fill in the fields by hand.'; return; }
+      msg.textContent = 'Reading…';
+      try {
+        const { status, d } = await api({ mode: 'read', text });
+        if (status === 401) { msg.textContent = 'Wrong staff PIN.'; return; }
+        if (!d.ok || !d.data) { msg.textContent = `The AI helper could not read it (${d.error || 'no answer'}). Please fill in the fields by hand.`; return; }
+        aiOn = true; $('qt-ai-write').hidden = false;
+        const n = apply(d.data);
+        msg.textContent = ['Filled in by the AI helper. It can be wrong: please check every field.', ...n].join(' ');
+      } catch { msg.textContent = 'No connection to the AI helper. Please fill in the fields by hand.'; }
+    });
+
+    // ---------- message ----------
+    $('qt-copy').addEventListener('click', async () => {
+      const t = $<HTMLTextAreaElement>('qt-message');
+      try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
+      $('qt-msg-msg').textContent = 'Message copied.';
+    });
+    $('qt-ai-write').addEventListener('click', async () => {
+      const c = calc();
+      const msg = $<HTMLParagraphElement>('qt-msg-msg');
+      if (!c.ok) return;
+      msg.textContent = 'Writing…';
+      const facts = [
+        `Guest first name: ${c.first || 'not known'}`, `Safari: ${c.p.name}`, `Private safari for this group only: yes`, `Dates: ${c.dates}`, `Guests: ${c.guests}`,
+        `Price per person: ${money(c.cur, c.pp)}`, `Total price: ${money(c.cur, c.total)}`,
+        `Included: ${c.p.included.map((i) => `${i.b} ${i.t}`).join(' ')}`,
+        `Days: ${c.p.daysShort.map((d, i) => `Day ${i + 1}: ${d}`).join(' ')}`,
+        `Not included: ${notIncluded(c)}`,
+        `Deposit to book: ${c.p.depositPct}% = ${money(c.cur, c.deposit)}, by card through a secure payment link`,
+        `Cancellation: ${c.cancel}`, `Balance: ${money(c.cur, c.balance)}, paid on arrival by card or payment link`,
+        `A PDF quote is attached${$('f-long').checked ? ' with the day-by-day plan' : ''}.`,
+        `Closing question: ${$('f-from').value && !$('f-dates').value.trim() ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best?'}`,
+        questions.length ? `The guest's questions: ${questions.join(' | ')}` : '',
+      ].filter(Boolean).join('\n');
+      try {
+        const { status, d } = await api({ mode: 'write', facts, text: $<HTMLTextAreaElement>('qt-text').value });
+        if (status === 401) { msg.textContent = 'Wrong staff PIN.'; return; }
+        const m = (d.message || '').trim();
+        // Safety net: the draft must carry the exact prices. If not, keep the standard message.
+        const must = [money(c.cur, c.pp), money(c.cur, c.total), money(c.cur, c.deposit)];
+        if (!d.ok || !m || must.some((x) => !m.includes(x))) { msg.textContent = 'The AI draft did not keep the exact prices, so the standard message stays.'; return; }
+        $<HTMLTextAreaElement>('qt-message').value = m; msgTouched = true; refresh();
+        msg.textContent = 'Written by the AI helper. Read it before you send it.';
+      } catch { msg.textContent = 'No connection to the AI helper.'; }
+    });
+
+    // ---------- PDF ----------
+    async function makePdf(): Promise<File | null> {
+      const c = calc();
+      if (!c.ok) return null;
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([import('html2canvas'), import('jspdf')]);
+      const holder = document.createElement('div');
+      holder.className = 'qt-render';
+      holder.innerHTML = quoteHtml(c);
+      document.body.appendChild(holder);
+      try {
+        await (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts?.ready;
+        await Promise.all([...holder.querySelectorAll('img')].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
+        // Background photos are not <img>, so load them first as well.
+        await new Promise<void>((r) => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = c.p.hero; });
+        const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+        const pages = [...holder.querySelectorAll<HTMLElement>('.qd-page')];
+        for (let i = 0; i < pages.length; i++) {
+          const canvas = await html2canvas(pages[i], { scale: 2, useCORS: true, backgroundColor: '#fbf9f4', logging: false });
+          if (i > 0) pdf.addPage();
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
+        }
+        const who = (c.name || 'guest').replace(/[^\p{L}\p{N} ]/gu, '').trim() || 'guest';
+        return new File([pdf.output('blob')], `Camp Lilac quote - ${who} - ${c.p.short}.pdf`, { type: 'application/pdf' });
+      } finally { holder.remove(); }
+    }
+    $('qt-pdf').addEventListener('click', async () => {
+      const msg = $<HTMLParagraphElement>('qt-pdf-msg');
+      msg.textContent = 'Making the PDF…';
+      try {
+        const f = await makePdf();
+        if (!f) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+        msg.textContent = `Saved as “${f.name}”. Send the message first, then this file.`;
+      } catch { msg.textContent = 'The PDF could not be made. Try again, or tell Gatis.'; }
+    });
+    const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
+    if (nav.canShare && nav.share) {
+      const share = $('qt-share');
+      share.hidden = false;
+      share.addEventListener('click', async () => {
+        const msg = $<HTMLParagraphElement>('qt-pdf-msg');
+        msg.textContent = 'Making the PDF…';
+        try {
+          const f = await makePdf();
+          if (!f) return;
+          if (!nav.canShare!({ files: [f] })) { msg.textContent = 'This phone cannot share files from here. Use “Download PDF”.'; return; }
+          await nav.share({ files: [f], title: f.name });
+          msg.textContent = '';
+        } catch { msg.textContent = ''; }
+      });
+    }
+
+    fillCurrencies();
+    refresh();
+  </script>
+</Base>
+
+<style is:global>
+  .qt { max-width: 860px; }
+  .qt [hidden] { display: none !important; }
+  .qt-grid > label { min-width: 0; }
+  .qt-card { margin-top: 28px; padding: 22px; background: var(--white); border: 1px solid rgba(201, 177, 130, 0.5); display: grid; gap: 14px; }
+  .qt-card > h2 { font-size: 1.6rem; margin: 0; display: flex; align-items: center; gap: 12px; }
+  .qt-card > h2 span { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--font-body); font-size: 0.95rem; display: grid; place-items: center; flex-shrink: 0; }
+  .qt textarea, .qt input, .qt select { font: inherit; font-size: 1rem; padding: 11px 12px; border: 1px solid rgba(16, 38, 58, 0.25); background: #fff; color: var(--ink); width: 100%; border-radius: 0; }
+  .qt textarea { line-height: 1.5; resize: vertical; }
+  .qt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .qt-row .btn[aria-disabled='true'], .qt-row .btn:disabled { opacity: 0.4; pointer-events: none; }
+  .qt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .qt-grid label, .qt-pin { display: grid; gap: 6px; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .qt-pin { flex: 1; min-width: 180px; }
+  .qt-wide { grid-column: 1 / -1; }
+  .qt-grid .qt-check { display: flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--ink); }
+  .qt-grid .qt-check input { width: 22px; height: 22px; flex-shrink: 0; }
+  .qt-price { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(201, 177, 130, 0.5); border: 1px solid rgba(201, 177, 130, 0.5); }
+  .qt-price div { background: var(--ink); color: var(--paper); padding: 12px 14px; }
+  .qt-price span { display: block; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+  .qt-price b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
+  .qt-warn { margin: 0; padding: 12px 14px; background: #fdf1d8; border-left: 3px solid #d9a441; font-size: 0.95rem; }
+  .qt-msg { margin: 0; font-size: 0.95rem; color: var(--ink-soft); min-height: 1.2em; }
+  .qt-questions { margin: 0; padding: 12px 14px 12px 30px; background: var(--paper); font-size: 0.95rem; }
+  .qt-questions .qt-qh { list-style: none; margin-left: -16px; font-weight: 500; }
+  .qt-preview { overflow: hidden; border: 1px solid rgba(16, 38, 58, 0.15); background: #d9d4c8; }
+  .qt-pages { width: 794px; transform-origin: top left; display: grid; gap: 12px; }
+  .qt-render { position: fixed; left: -10000px; top: 0; width: 794px; }
+  @media (max-width: 640px) { .qt-card { padding: 16px; } .qt-price { grid-template-columns: 1fr 1fr; } .qt-row .btn { flex: 1 1 100%; text-align: center; } }
+
+  /* The quote itself: one A4 page (794 × 1123 px), same look as the website. */
+  .qd-page { width: 794px; height: 1123px; background: #fbf9f4; color: #10263a; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 14.1px; line-height: 1.45; position: relative; overflow: hidden; text-align: left; }
+  .qd-page * { box-sizing: border-box; }
+  .qd-page h1, .qd-page h2, .qd-page h3, .qd-page p, .qd-page ul, .qd-page ol { margin: 0; padding: 0; }
+  .qd-top { display: flex; justify-content: space-between; align-items: center; padding: 34px 53px 19px; }
+  .qd-top img { height: 49px; width: auto; }
+  .qd-meta { text-align: right; font-size: 11.5px; letter-spacing: 0.08em; color: #2d3e4e; line-height: 1.6; }
+  .qd-meta b { font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #7d63a8; }
+  .qd-hero { height: 166px; margin: 0 53px; background-size: cover; position: relative; }
+  .qd-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 38, 58, 0.8), rgba(16, 38, 58, 0.15) 75%); }
+  .qd-hero div { position: absolute; z-index: 1; left: 34px; bottom: 24px; color: #fbf9f4; }
+  .qd-hero small { display: block; font-size: 10.6px; letter-spacing: 0.26em; text-transform: uppercase; margin-bottom: 7px; opacity: 0.9; }
+  .qd-hero h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 36px; line-height: 1.02; color: #fbf9f4; }
+  .qd-hero h1 em { font-style: italic; color: #d9c9f2; }
+  .qd-wrap { padding: 23px 53px 0; display: grid; grid-template-columns: 1fr 250px; gap: 30px; }
+  .qd-page h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-style: italic; font-size: 20px; line-height: 1.2; color: #7d63a8; margin: 0 0 8px; }
+  .qd-for { border-left: 2px solid #c9b182; padding: 2px 0 2px 15px; margin-bottom: 17px; line-height: 1.5; }
+  .qd-for span, .qd-facts span { display: block; font-size: 9.9px; letter-spacing: 0.2em; text-transform: uppercase; color: #7d63a8; font-weight: 500; }
+  .qd-for b { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 20px; }
+  .qd-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 23px; margin-bottom: 19px; }
+  .qd-in { list-style: none; }
+  .qd-in li { padding-left: 19px; position: relative; margin-bottom: 4px; }
+  .qd-in li::before { content: ''; position: absolute; left: 0; top: 10px; width: 9px; height: 1px; background: #c9b182; }
+  .qd-page b { font-weight: 500; }
+  .qd-days { margin-top: 17px; }
+  .qd-days p { margin-bottom: 5px; }
+  .qd-days b { color: #7d63a8; letter-spacing: 0.06em; }
+  .qd-price { background: #10263a; color: #fbf9f4; padding: 23px 23px 21px; border-top: 2px solid #c9b182; }
+  .qd-price small { font-size: 9.9px; letter-spacing: 0.22em; text-transform: uppercase; color: #c9b182; font-weight: 500; display: block; }
+  .qd-price .qd-sub { color: #fbf9f4; opacity: 0.8; letter-spacing: 0.14em; }
+  .qd-big { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 40px; line-height: 48px; height: 48px; margin: 4px 0 18px; white-space: nowrap; }
+  .qd-rowp { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(201, 177, 130, 0.35); padding: 7px 0; font-size: 13px; }
+  .qd-sub + .qd-rowp { margin-top: 11px; }
+  .qd-book { border: 1px solid rgba(201, 177, 130, 0.7); padding: 19px 23px; margin-top: 19px; background: #f4f0e8; }
+  .qd-step { position: relative; padding-left: 20px !important; margin-bottom: 4px !important; }
+  .qd-step i { position: absolute; left: 0; top: 0; font-style: normal; font-weight: 500; color: #7d63a8; }
+  .qd-note { font-size: 11.5px; color: #2d3e4e; margin-top: 11px !important; }
+  .qd-foot { position: absolute; left: 53px; right: 53px; bottom: 30px; border-top: 1px solid rgba(201, 177, 130, 0.7); padding-top: 13px; display: flex; justify-content: space-between; gap: 20px; font-size: 11px; color: #2d3e4e; line-height: 1.55; }
+  .qd-foot b { color: #10263a; }
+  .qd-r { text-align: right; }
+  .qd-p2 { padding: 6px 53px 0; }
+  .qd-k { display: block; font-size: 9.9px; letter-spacing: 0.22em; text-transform: uppercase; color: #7d63a8; font-weight: 500; margin-bottom: 6px; }
+  .qd-p2 h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #10263a; margin-bottom: 20px; }
+  .qd-p2 h1 em { font-style: italic; color: #7d63a8; }
+  .qd-day { margin-bottom: 20px; padding-left: 18px; border-left: 2px solid #c9b182; }
+  .qd-day h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 21px; line-height: 1.2; color: #10263a; margin-bottom: 6px; }
+  .qd-day h3 i { font-family: 'Jost', sans-serif; font-style: normal; font-weight: 500; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #7d63a8; display: block; margin-bottom: 2px; }
+  .qd-day p { font-size: 13.4px; line-height: 1.5; }
+  .qd-part { position: relative; padding-left: 86px !important; margin-bottom: 4px !important; }
+  .qd-part b { position: absolute; left: 0; top: 0; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #7d63a8; line-height: 20px; }
+  .qd-day .qd-m { font-size: 12px; color: #2d3e4e; margin-top: 6px; }
+  .qd-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .qd-low div { height: 96px !important; }
+  .qd-photos div { height: 150px; background-size: cover; background-position: center; }
+  .qd-groups { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6px 30px; }
+  .qd-groups.qd-many { grid-template-columns: 1fr 1fr; }
+  .qd-group { margin-bottom: 10px; }
+  .qd-small { font-size: 12.6px; line-height: 1.42; }
+  .qd-many .qd-small { font-size: 11.6px; line-height: 1.38; }
+  .qd-small li { margin-bottom: 3px; padding-left: 15px; }
+  .qd-small li::before { top: 8px; width: 7px; }
+  .qd-many .qd-terms { margin-top: 0; align-self: start; }
+  .qd-terms { margin-top: 12px; padding: 16px 20px; background: #f4f0e8; border: 1px solid rgba(201, 177, 130, 0.7); }
+  .qd-terms p { font-size: 12.4px; margin-bottom: 3px; }
+</style>

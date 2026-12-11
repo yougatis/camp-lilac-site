@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /pay
 Disallow: /payment-
+Disallow: /team
 
 Sitemap: https://www.camp-lilac.com/sitemap-index.xml
