@@ -60,6 +60,7 @@ const data = {
         <label>Quote number<input id="f-ref" /></label>
         <label>Valid until<input id="f-valid" type="date" /></label>
         <label class="qt-wide">Your name on the quote<input id="f-organiser" value="Merice Mdamba" /></label>
+        <label class="qt-check qt-wide"><input id="f-short" type="checkbox" /> 1-page quote: price and a short summary</label>
         <label class="qt-check qt-wide"><input id="f-long" type="checkbox" checked /> Full quote, 3 pages: price, day-by-day plan, everything included</label>
       </div>
       <div class="qt-price" id="qt-price"></div>
@@ -317,6 +318,9 @@ const data = {
 
     for (const el of document.querySelectorAll<HTMLElement>('.qt-grid input, .qt-grid select')) {
       el.addEventListener('input', () => {
+        // The two quote sizes work as a pair: ticking one unticks the other, and one is always ticked.
+        if (el.id === 'f-short') $('f-long').checked = !$('f-short').checked;
+        if (el.id === 'f-long') $('f-short').checked = !$('f-long').checked;
         if (el.id === 'f-ref') refTouched = true;
         if (el.id === 'f-product') fillCurrencies();
         if (el.id === 'f-organiser') { try { localStorage.setItem('cl-quote-organiser', (el as HTMLInputElement).value); } catch {} }
@@ -353,7 +357,7 @@ const data = {
       // A new request starts from empty fields, so nothing from the last guest stays behind.
       const set = (id: string, v: string | number | null | undefined) => { $(id).value = v !== null && v !== undefined ? String(v) : ''; };
       set('f-name', r.name); set('f-country', r.country); set('f-email', r.email); set('f-phone', r.phone);
-      $('f-long').checked = true; $<HTMLSelectElement>('f-route').value = 'zanzibar-ferry-train';
+      $('f-long').checked = true; $('f-short').checked = false; $<HTMLSelectElement>('f-route').value = 'zanzibar-ferry-train';
       if (r.product && D.products.some((p) => p.key === r.product)) { productSel.value = r.product; }
       fillCurrencies();
       const guests = (r.adults || 0) + (r.children || 0);
