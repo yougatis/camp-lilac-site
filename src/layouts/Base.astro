@@ -43,6 +43,10 @@ const consentText = {
   es: { msg: 'Usamos cookies de Google y Meta para saber qué anuncios nos traen huéspedes. ¿Les parece bien?', yes: 'Aceptar', no: 'No, gracias', more: 'Privacidad' },
   ru: { msg: 'Мы используем файлы cookie Google и Meta, чтобы понимать, какая реклама приводит к нам гостей. Вы согласны?', yes: 'Принять', no: 'Нет, спасибо', more: 'Конфиденциальность' },
 }[L];
+// Safari sales pages (luxury and standard, all languages): the cookie question opens as the first thing on the screen,
+// in the middle, with one big Accept button, so more ad visitors answer it and Meta can count their enquiries
+// (Gatis, 11 Dec 2026). "No thanks" stays one tap away: the answer has to be a free choice.
+const consentFirst = /^\/(luxury-safari(-uk)?|3-day-safari-uk|safaris\/[^/]+|it\/(safari-di-lusso|safari-mikumi\/[^/]+)|fr\/(safari-de-luxe|safaris-mikumi\/[^/]+)|de\/(luxus-safari|mikumi-safaris\/[^/]+)|es\/(safari-de-lujo|safaris-mikumi\/[^/]+)|ru\/(safari-lyuks|safari-mikumi\/[^/]+))\/?$/.test(cleanPath.replace(/\.html$/, ''));
 const versions = versionsOf(cleanPath);
 const langLinks = langs.map((l) => ({ lang: l, name: langNames[l], href: versions ? versions[l] : localize('/', l), current: l === L }));
 const hreflangs = versions ? langs.map((l) => ({ lang: l, href: versions[l] })) : alternates;
@@ -389,7 +393,8 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
         lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1)); });
       })();
     </script>
-    <div class="cl-consent" id="cl-consent" role="dialog" aria-live="polite" aria-label={consentText.more} hidden>
+    {consentFirst && <div class="cl-consent-veil" id="cl-consent-veil" hidden></div>}
+    <div class:list={['cl-consent', consentFirst && 'cl-consent--first']} id="cl-consent" role="dialog" aria-modal={consentFirst ? 'true' : undefined} aria-live="polite" aria-label={consentText.more} hidden>
       <p>{consentText.msg} <a href={loc('/privacy')}>{consentText.more}</a>{enTag('/privacy', L)}</p>
       <div><button type="button" class="btn" data-no>{consentText.no}</button><button type="button" class="btn btn--fill" data-yes>{consentText.yes}</button></div>
     </div>
@@ -495,11 +500,14 @@ const schemas = [orgSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema
         var bar = document.getElementById('cl-consent');
         if (bar) {
           bar.hidden = false;
+          var veil = document.getElementById('cl-consent-veil');
+          if (veil) { veil.hidden = false; try { bar.querySelector('[data-yes]').focus({ preventScroll: true }); } catch (e) {} }
           var decide = function (ok) {
             try { localStorage.setItem('cl-consent', ok ? 'granted' : 'denied'); } catch (e) {}
             gtag('consent', 'update', ok ? window.CL_GRANT : window.CL_DENY);
             if (ok) { fbq('consent', 'grant'); clMetaOff = false; clSrcSave(clSrcPage); clSrcFill('granted'); }
             bar.hidden = true;
+            if (veil) veil.hidden = true;
           };
           bar.querySelector('[data-yes]').addEventListener('click', function () { decide(true); });
           bar.querySelector('[data-no]').addEventListener('click', function () { decide(false); });
