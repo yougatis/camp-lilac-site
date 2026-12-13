@@ -47,7 +47,8 @@ const data = {
         <label>Email<input id="f-email" type="email" /></label>
         <label>Phone / WhatsApp<input id="f-phone" /></label>
         <label class="qt-wide">Safari<select id="f-product"></select></label>
-        <label>Guests<input id="f-guests" type="number" min="1" max="40" value="2" /></label>
+        <label>Adults (16 and older)<input id="f-guests" type="number" min="1" max="40" value="2" /></label>
+        <label>Children's ages<input id="f-kids" type="text" inputmode="numeric" placeholder="for example: 3, 7, 12" /><small id="f-kids-note"></small></label>
         <label>Currency<select id="f-cur"></select></label>
         <label>Price per person<input id="f-pp" type="number" min="0" step="any" inputmode="decimal" /><small id="f-pp-note"></small></label>
         <label>Deposit %<input id="f-dep" type="number" min="0" max="100" step="any" inputmode="decimal" /><small id="f-dep-note"></small></label>
@@ -165,12 +166,19 @@ const data = {
         : `<option value="free">${free}</option><option value="nonref">The deposit is non-refundable</option>`;
     }
 
-    type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; pp: number; total: number; deposit: number; depPct: number; balance: number;
+    type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; adults: number; kids: number; free: number; kidPp: number; kidOff: number; party: string; pp: number; total: number; deposit: number; depPct: number; balance: number;
       cancel: string; dates: string; name: string; first: string; route: string };
     function calc(): Calc {
       const p = product();
       const cur = ($<HTMLSelectElement>('f-cur').value || 'USD') as Cur;
-      const guests = Math.max(1, Math.min(40, parseInt($('f-guests').value, 10) || 0));
+      // Children (Gatis, 13 Dec 2026): 0 to 4 free, 5 to 15 pay US$15 less than an adult, 16 and older pay the adult price.
+      const grown = Math.max(1, Math.min(40, parseInt($('f-guests').value, 10) || 0));
+      const ages = ($('f-kids').value.match(/\d+/g) || []).map(Number).filter((n) => n <= 17).slice(0, 20);
+      const free = ages.filter((a) => a <= 4).length;
+      const kids = ages.filter((a) => a >= 5 && a <= 15).length;
+      const adults = grown + ages.filter((a) => a >= 16).length;
+      // The group price depends on the paying guests: adults and children from 5.
+      const guests = adults + kids;
       const warn: string[] = [];
       const table = p.prices[cur] || {};
       const sizes = Object.keys(table).map(Number).sort((a, b) => a - b);
@@ -200,7 +208,20 @@ const data = {
       else { const d = parseFloat(depEl.value); if (d >= 0 && d <= 100) { depPct = d; if (d !== p.depositPct) warn.push(`Deposit typed by hand. The usual deposit is ${p.depositPct}%.`); } }
       $('f-pp-note').innerHTML = ppTouched ? '<a href="#" id="f-pp-reset">Use website price</a>' : 'From the website. You can change it.';
       $('f-dep-note').innerHTML = depTouched ? '<a href="#" id="f-dep-reset">Use the usual deposit</a>' : '';
-      const total = Math.round(pp * guests * 100) / 100;
+      // US$15 off in dollars; in pounds and euros the same share of the price, rounded to a whole number.
+      const usd = p.prices.USD || {};
+      const k0 = Object.keys(table).find((k) => usd[k]);
+      const kidOff = cur === 'USD' || !k0 ? 15 : Math.round(15 * (table[k0] / usd[k0]));
+      const kidPp = Math.max(0, Math.round((pp - kidOff) * 100) / 100);
+      const nKids = kids + free;
+      const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+      const party = nKids ? `${pl(adults, 'adult', 'adults')} and ${pl(nKids, 'child', 'children')}` : pl(adults, 'guest', 'guests');
+      const kn: string[] = [];
+      if (kids) kn.push(`${pl(kids, 'child', 'children')} aged 5 to 15: ${sign}${kidPp} each (${sign}${kidOff} less)`);
+      if (free) kn.push(`${pl(free, 'child', 'children')} aged 0 to 4: free`);
+      if (ages.some((a) => a >= 16)) kn.push('age 16 and older: adult price');
+      $('f-kids-note').textContent = kn.join('. ') || 'Type each child\'s age, with commas.';
+      const total = Math.round((pp * adults + kidPp * kids) * 100) / 100;
       const deposit = Math.round(total * depPct) / 100;
       const from = parseIso($('f-from').value);
       const to = parseIso($('f-to').value);
@@ -216,7 +237,7 @@ const data = {
       const cancel = $<HTMLSelectElement>('f-cancel').value === 'nonref'
         ? 'The deposit is non-refundable'
         : `Free cancellation up to ${p.freeCancelDays} days before arrival`;
-      return { ok, warn, p, cur, guests, pp, total, deposit, depPct, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route };
+      return { ok, warn, p, cur, guests: adults + nKids, adults, kids, free, kidPp, kidOff, party, pp, total, deposit, depPct, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route };
     }
 
     function notIncluded(c: Calc) {
@@ -234,7 +255,7 @@ const data = {
         : `\n\nNot in the price: train tickets${c.route.startsWith('zanzibar') ? ' and the ferry or flight from Zanzibar' : ''}. We book them for you.`;
       const hasDates = !!($('f-from').value && $('f-to').value) && !$('f-dates').value.trim();
       const close = hasDates ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best? I will check them straight away.';
-      return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}.\n${money(c.cur, c.pp)} per person. ${money(c.cur, c.total)} in total.\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${c.depPct}% deposit (${money(c.cur, c.deposit)}) by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
+      return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.party}.\n${c.kids + c.free ? `${money(c.cur, c.pp)} per adult.${c.kids ? ` ${money(c.cur, c.kidPp)} per child aged 5 to 15.` : ''}${c.free ? ' Children aged 0 to 4 are free.' : ''}` : `${money(c.cur, c.pp)} per person.`} ${money(c.cur, c.total)} in total.\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${c.depPct}% deposit (${money(c.cur, c.deposit)}) by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
     }
 
     // ---------- the quote document ----------
@@ -262,12 +283,12 @@ const data = {
         ...p.included.slice(1),
       ];
       const page1 = `<div class="qd-page">${head}
-        <div class="qd-hero" style="background-image:url(${p.hero});background-position:${p.heroPos}"><div><small>Your quote · ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}</small><h1>${esc(p.title[0])}<br><em>${esc(title2)}</em></h1></div></div>
+        <div class="qd-hero" style="background-image:url(${p.hero});background-position:${p.heroPos}${c.kids + c.free ? `;height:${$('f-long').checked ? 126 : 84}px` : ''}"><div>${(c.kids + c.free) && !$('f-long').checked ? '' : `<small>Your quote · ${c.party}</small>`}<h1>${esc(p.title[0])}<br><em>${esc(title2)}</em></h1></div></div>
         <div class="qd-wrap"><div>
           <div class="qd-for"><span>Prepared for</span><b>${esc(c.name || 'Our guest')}</b>${country ? ` &nbsp;·&nbsp; ${esc(country)}` : ''}${contact ? `<br>${contact}` : ''}</div>
           <div class="qd-facts">
             <div><span>Dates</span>${esc(c.dates)}</div>
-            <div><span>Guests</span>${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}, private safari</div>
+            <div><span>Guests</span>${c.party}, private safari</div>
             <div><span>Getting here</span>${ROUTE_LABEL[c.route]}</div>
             <div><span>Where you stay</span>${p.nights > 0 ? `Camp Lilac, Mikumi, ${p.nights} ${p.nights === 1 ? 'night' : 'nights'}` : 'Day safari, no overnight stay'}</div>
           </div>
@@ -276,8 +297,11 @@ const data = {
           <div class="qd-days"><h2>${p.days === 1 ? 'Your day' : `Your ${['', '', 'two', 'three', 'four'][p.days]} days`}</h2>
             ${p.daysShort.map((d, i) => `<p><b>${p.days === 1 ? (i === 0 ? 'AM' : 'PM') : `DAY ${i + 1}`}</b> &nbsp;${esc(d)}</p>`).join('')}</div>
         </div><div>
-          <div class="qd-price"><small>Price per person</small><div class="qd-big">${money(c.cur, c.pp)}</div><small class="qd-sub">${p.kind === 'luxury' ? 'everything included' : `for ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}`}</small>
-            <div class="qd-rowp"><span>${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}, total</span><b>${money(c.cur, c.total)}</b></div>
+          <div class="qd-price${c.kids + c.free ? ' qd-kp' : ''}"><small>${c.kids + c.free ? 'Price per adult' : 'Price per person'}</small><div class="qd-big">${money(c.cur, c.pp)}</div><small class="qd-sub">${p.kind === 'luxury' ? 'everything included' : `for ${c.party}`}</small>
+            ${c.kids + c.free ? `<div class="qd-rowp"><span>${c.adults} × adult</span><b>${money(c.cur, Math.round(c.pp * c.adults * 100) / 100)}</b></div>` : ''}
+            ${c.kids ? `<div class="qd-rowp"><span>${c.kids} × child 5 to 15, ${money(c.cur, c.kidPp)}</span><b>${money(c.cur, Math.round(c.kidPp * c.kids * 100) / 100)}</b></div>` : ''}
+            ${c.free ? `<div class="qd-rowp"><span>${c.free} × child 0 to 4</span><b>Free</b></div>` : ''}
+            <div class="qd-rowp"><span>${c.kids + c.free ? 'Total' : `${c.party}, total`}</span><b>${money(c.cur, c.total)}</b></div>
             <div class="qd-rowp"><span>Deposit to book (${c.depPct}%)</span><b>${money(c.cur, c.deposit)}</b></div>
             <div class="qd-rowp"><span>Balance, on arrival</span><b>${money(c.cur, c.balance)}</b></div></div>
           <div class="qd-book"><h2>How to book</h2>
@@ -322,7 +346,7 @@ const data = {
       }
       const box = $<HTMLDivElement>('qt-price');
       box.innerHTML = c.ok
-        ? `<div><span>Per person</span><b>${money(c.cur, c.pp)}</b></div><div><span>Total, ${c.guests} ${c.guests === 1 ? 'guest' : 'guests'}</span><b>${money(c.cur, c.total)}</b></div><div><span>Deposit ${c.depPct}%</span><b>${money(c.cur, c.deposit)}</b></div><div><span>Balance</span><b>${money(c.cur, c.balance)}</b></div>`
+        ? `<div><span>Per person</span><b>${money(c.cur, c.pp)}</b></div>${c.kids ? `<div><span>Per child 5 to 15</span><b>${money(c.cur, c.kidPp)}</b></div>` : ''}<div><span>Total, ${c.party}</span><b>${money(c.cur, c.total)}</b></div><div><span>Deposit ${c.depPct}%</span><b>${money(c.cur, c.deposit)}</b></div><div><span>Balance</span><b>${money(c.cur, c.balance)}</b></div>`
         : '<div><span>Price</span><b>Not set</b></div>';
       const w = $<HTMLParagraphElement>('qt-warn');
       w.hidden = c.warn.length === 0;
@@ -354,7 +378,7 @@ const data = {
         if (el.id === 'f-pp') ppTouched = true;
         if (el.id === 'f-dep') depTouched = true;
         // A new safari, group size or currency starts again from the website price.
-        if (el.id === 'f-product' || el.id === 'f-guests' || el.id === 'f-cur') ppTouched = false;
+        if (el.id === 'f-product' || el.id === 'f-guests' || el.id === 'f-kids' || el.id === 'f-cur') ppTouched = false;
         if (el.id === 'f-product') depTouched = false;
         if (el.id === 'f-product') fillCurrencies();
         if (el.id === 'f-organiser') { try { localStorage.setItem('cl-quote-organiser', (el as HTMLInputElement).value); } catch {} }
@@ -399,8 +423,8 @@ const data = {
       $('f-long').checked = true; $('f-short').checked = false; $<HTMLSelectElement>('f-route').value = 'zanzibar-ferry-train';
       if (r.product && D.products.some((p) => p.key === r.product)) { productSel.value = r.product; }
       fillCurrencies();
-      const guests = (r.adults || 0) + (r.children || 0);
-      set('f-guests', guests > 0 ? guests : 2);
+      set('f-guests', r.adults && r.adults > 0 ? r.adults : 2);
+      set('f-kids', null);
       set('f-from', r.date_from); set('f-to', null);
       if (r.date_from) { const a = parseIso(r.date_from)!; $('f-to').value = iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + product().nights)); }
       $('f-dates').value = !r.date_from && r.dates_note ? r.dates_note : '';
@@ -415,7 +439,7 @@ const data = {
       refTouched = false; msgTouched = false; ppTouched = false; depTouched = false;
       refresh();
       const notes: string[] = [];
-      if (r.children) notes.push(`${r.children} of the guests are children. Child prices are not set in this tool: check with Gatis.`);
+      if (r.children) notes.push(`The request has ${r.children} ${r.children === 1 ? 'child' : 'children'}. Type each child's age in the field "Children's ages". If you do not know the ages, ask the guest.`);
       if (r.summary) notes.push(r.summary);
       return notes;
     }
@@ -456,7 +480,7 @@ const data = {
       if (!c.ok) return;
       msg.textContent = 'Writing…';
       const facts = [
-        `Guest first name: ${c.first || 'not known'}`, `Safari: ${c.p.name}`, `Private safari for this group only: yes`, `Dates: ${c.dates}`, `Guests: ${c.guests}`,
+        `Guest first name: ${c.first || 'not known'}`, `Safari: ${c.p.name}`, `Private safari for this group only: yes`, `Dates: ${c.dates}`, `Guests: ${c.party}`, ...(c.kids ? [`Price per child aged 5 to 15: ${money(c.cur, c.kidPp)}`] : []), ...(c.free ? ['Children aged 0 to 4: free'] : []),
         `Price per person: ${money(c.cur, c.pp)}`, `Total price: ${money(c.cur, c.total)}`,
         `Included: ${c.p.included.map((i) => `${i.b} ${i.t}`).join(' ')}`,
         `Days: ${c.p.daysShort.map((d, i) => `Day ${i + 1}: ${d}`).join(' ')}`,
@@ -623,6 +647,11 @@ const data = {
   .qd-stars span { display: block; font-size: 11px; line-height: 15px; }
   .qd-rev img { height: 22px; width: auto; display: block; }
   .qd-legal { display: block; width: 688px; margin-top: 6px !important; font-size: 9.6px; line-height: 14px; letter-spacing: 0.04em; color: #2d3e4e; opacity: 0.85; }
+  .qd-kp { padding: 17px 23px 13px; }
+  .qd-kp .qd-big { margin: 2px 0 14px; }
+  .qd-kp .qd-sub { letter-spacing: 0.06em; white-space: nowrap; }
+  .qd-kp .qd-rowp { padding: 4px 0; font-size: 12.5px; }
+  .qd-kp .qd-sub + .qd-rowp { margin-top: 8px; }
   .qd-short .qd-hero { height: 118px; }
   .qd-short .qd-hero div { bottom: 16px; }
   .qd-short .qd-hero h1 { font-size: 31px; }
