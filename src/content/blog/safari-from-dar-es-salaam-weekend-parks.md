@@ -24,7 +24,7 @@ Ruaha is a wonderful park, but it is too far for a weekend unless you fly and st
 
 Mikumi is the only big-game park you can reach from Dar es Salaam quickly and without a flight. You leave on a morning SGR train, a driver meets you on the platform in Morogoro, and you are on a game drive the same day. The Mkata floodplain is open grassland, so you find animals fast, which matters when you have two days.
 
-Leave Saturday morning, be back in Dar es Salaam on Sunday evening. Our [2-Day Mikumi Safari](/safaris/2-day-mikumi-safari) costs from US$394 per person for two people. That includes the train tickets both ways, the transfers, the park fees, a private vehicle with a guide, meals, and a night in a luxury tent. A same-day trip by the early train is possible too, from US$230 per person, though it is a long day.
+Leave Saturday morning, be back in Dar es Salaam on Sunday evening. Our [2-Day Mikumi Safari](/safaris/2-day-mikumi-safari) costs from US$394 per person for two people. That includes the train tickets both ways, the transfers, the park fees, a private vehicle with a guide, meals, and a night in a luxury tent. A same-day trip by the early train is possible too, from US$214 per person with the train tickets included, though it is a long day.
 
 ## Nyerere (Selous): bigger and wilder, but far
 

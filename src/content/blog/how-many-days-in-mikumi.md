@@ -25,7 +25,7 @@ A day trip from Morogoro, or from Dar es Salaam by the early train, gives you ab
 
 The weak point is the timing. Animals are most active at dawn and in the last hour before sunset, and a day trip is in the park between those two. Lions sleep through the hot hours, so your chance of seeing them is lower. From Dar es Salaam it is also a very long day.
 
-Choose one day if you are passing through Morogoro, or if it is one day or nothing. Our [1-Day Mikumi Safari](/safaris/1-day-mikumi-safari) starts at US$214 per person for two or more, and from US$230 as a same-day trip from Dar es Salaam.
+Choose one day if you are passing through Morogoro, or if it is one day or nothing. Our [1-Day Mikumi Safari](/safaris/1-day-mikumi-safari) costs from US$214 per person for two or more, including the train tickets if you come for the day from Dar es Salaam.
 
 ## Two days: the minimum that feels like a safari
 

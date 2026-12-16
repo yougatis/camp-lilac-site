@@ -64,7 +64,7 @@ export const safaris: Safari[] = [
     ],
     variants: [
       { name: 'From Morogoro or the camp', text: 'Pickup from your hotel in Morogoro, the SGR station or Camp Lilac. Full day in the park, back by evening.', price: 'from US$214 per person' },
-      { name: 'From Dar es Salaam by SGR train — same day', text: 'Early SGR train from Dar es Salaam to Morogoro (1.5 hours), our driver on the platform, a full day in Mikumi, and the evening train back. Long day, no overnight needed.', price: 'from US$230 per person' },
+      { name: 'From Dar es Salaam by SGR train — same day', text: 'Early SGR train from Dar es Salaam to Morogoro (1.5 hours), our driver on the platform, a full day in Mikumi, and the evening train back. Long day, no overnight needed.', price: 'from US$214 per person' },
     ],
     image: '/images/wild/pkg-1-1600.jpg',
     imageAlt: 'Giraffes grazing near a safari jeep on the savannah',
@@ -83,8 +83,8 @@ export const safaris: Safari[] = [
         text: 'After a hot lunch in the bush, the game drive continues to the hippo pools and the waterholes until about 16:30. Your guide then drives you back to the gate and on to Morogoro for the evening train to Dar es Salaam, or to your hotel or the camp.',
       },
     ],
-    included: [...commonIncluded],
-    excluded: ['Accommodation — book a tent or cabin at Camp Lilac separately', 'SGR train tickets for the same-day trip from Dar es Salaam', 'Airport transfers (available on request)', ...commonExcluded],
+    included: [...commonIncluded, 'SGR train tickets between Dar es Salaam and Morogoro, both ways'],
+    excluded: ['Accommodation — book a tent or cabin at Camp Lilac separately', 'Airport transfers (available on request)', ...commonExcluded],
     keywords: 'Mikumi day safari from Morogoro',
   },
   {

@@ -25,7 +25,7 @@ Ein Tagesausflug ab Morogoro oder mit dem frühen Zug ab Dar es Salaam bringt Ih
 
 Die Schwäche ist die Tageszeit. Die Tiere sind bei Sonnenaufgang und in der letzten Stunde vor Sonnenuntergang am aktivsten, und ein Tagesausflug liegt genau dazwischen. Löwen verschlafen die heißen Stunden, Ihre Chance auf eine Sichtung ist also kleiner. Ab Dar es Salaam ist es außerdem ein sehr langer Tag.
 
-Wählen Sie einen Tag, wenn Sie ohnehin durch Morogoro kommen oder nur diesen einen Tag haben. Unsere [1-Tages-Safari in Mikumi](/de/mikumi-safaris/1-day-mikumi-safari) beginnt bei 214 US$ pro Person ab zwei Reisenden, als Tagesausflug ab Dar es Salaam bei 230 US$.
+Wählen Sie einen Tag, wenn Sie ohnehin durch Morogoro kommen oder nur diesen einen Tag haben. Unsere [1-Tages-Safari in Mikumi](/de/mikumi-safaris/1-day-mikumi-safari) kostet ab 214 US$ pro Person ab zwei Reisenden, beim Tagesausflug ab Dar es Salaam inklusive Zugtickets.
 
 ## Zwei Tage: das Minimum für eine richtige Safari
 

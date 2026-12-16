@@ -251,8 +251,8 @@ const safariText: Record<string, SafariText> = {
         text: 'Después de un almuerzo caliente en plena sabana, el recorrido continúa hacia las pozas de hipopótamos y los abrevaderos hasta las 16:30 aproximadamente. Luego su guía los lleva de vuelta a la puerta y a Morogoro para el tren de la tarde a Dar es Salaam, o a su hotel o al campamento.',
       },
     ],
-    included: [...commonIncluded],
-    excluded: ['Alojamiento: reserven aparte una tienda de lujo o una cabaña en Camp Lilac', 'Billetes de tren SGR para la excursión en el día desde Dar es Salaam', 'Traslados al aeropuerto (a petición)', ...commonExcluded],
+    included: [...commonIncluded, 'Billetes de tren SGR entre Dar es Salaam y Morogoro, ida y vuelta'],
+    excluded: ['Alojamiento: reserven aparte una tienda de lujo o una cabaña en Camp Lilac', 'Traslados al aeropuerto (a petición)', ...commonExcluded],
   },
   '2-day-mikumi-safari': {
     name: 'Safari en Mikumi de 2 días y 1 noche',

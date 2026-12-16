@@ -25,7 +25,7 @@ Una gita in giornata da Morogoro, o da Dar es Salaam con il primo treno, vi dà 
 
 Il punto debole è l'orario. Gli animali sono più attivi all'alba e nell'ultima ora prima del tramonto, e una gita in giornata cade proprio in mezzo. I leoni dormono nelle ore calde, quindi le probabilità di vederli sono più basse. Da Dar es Salaam, poi, è una giornata molto lunga.
 
-Scegliete un giorno se siete di passaggio a Morogoro, o se l'alternativa è non venire. Il nostro [safari di 1 giorno a Mikumi](/it/safari-mikumi/1-day-mikumi-safari) parte da 214 US$ a persona per due o più persone, e da 230 US$ in giornata da Dar es Salaam.
+Scegliete un giorno se siete di passaggio a Morogoro, o se l'alternativa è non venire. Il nostro [safari di 1 giorno a Mikumi](/it/safari-mikumi/1-day-mikumi-safari) parte da 214 US$ a persona per due o più persone, biglietti del treno inclusi se venite in giornata da Dar es Salaam.
 
 ## Due giorni: il minimo per un vero safari
 

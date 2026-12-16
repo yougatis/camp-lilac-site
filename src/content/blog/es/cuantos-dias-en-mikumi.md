@@ -25,7 +25,7 @@ Una excursión de un día desde Morogoro, o desde Dar es Salaam en el primer tre
 
 El punto débil es el horario. Los animales están más activos al amanecer y en la última hora antes de la puesta de sol, y una excursión de un día queda justo en medio. Los leones duermen en las horas de calor, así que la probabilidad de verlos es menor. Desde Dar es Salaam, además, es un día muy largo.
 
-Elija un día si pasa por Morogoro, o si es eso o nada. Nuestro [safari de 1 día en Mikumi](/es/safaris-mikumi/1-day-mikumi-safari) empieza en 214 US$ por persona para dos o más, y en 230 US$ como excursión de ida y vuelta en el día desde Dar es Salaam.
+Elija un día si pasa por Morogoro, o si es eso o nada. Nuestro [safari de 1 día en Mikumi](/es/safaris-mikumi/1-day-mikumi-safari) empieza en 214 US$ por persona para dos o más, con los billetes de tren incluidos si viene en el día desde Dar es Salaam.
 
 ## Dos días: el mínimo para un safari de verdad
 

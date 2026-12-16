@@ -24,7 +24,7 @@ Ruaha est un parc magnifique, mais trop éloigné pour un week-end, à moins de 
 
 Mikumi est le seul parc de grands animaux que l’on rejoint depuis Dar es Salaam rapidement et sans avion. Vous prenez un train SGR le matin, un chauffeur vous attend sur le quai à Morogoro, et vous êtes en safari le jour même. La plaine du Mkata est une prairie ouverte : on y trouve vite les animaux, et cela compte quand on a deux jours.
 
-Départ le samedi matin, retour à Dar es Salaam le dimanche soir. Notre [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) coûte à partir de 394 US$ par personne pour deux. Ce prix comprend les billets de train aller-retour, les transferts, les droits d’entrée du parc, un véhicule privé avec guide, les repas et une nuit en tente de luxe. L’aller-retour dans la journée par le premier train est possible aussi, à partir de 230 US$ par personne, mais la journée est longue.
+Départ le samedi matin, retour à Dar es Salaam le dimanche soir. Notre [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) coûte à partir de 394 US$ par personne pour deux. Ce prix comprend les billets de train aller-retour, les transferts, les droits d’entrée du parc, un véhicule privé avec guide, les repas et une nuit en tente de luxe. L’aller-retour dans la journée par le premier train est possible aussi, à partir de 214 US$ par personne, billets de train compris, mais la journée est longue.
 
 ## Nyerere (Selous) : plus grand et plus sauvage, mais loin
 
