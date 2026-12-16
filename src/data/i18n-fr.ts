@@ -282,6 +282,7 @@ const commonIncluded = [
 ];
 const commonExcluded = [
   'Vols internationaux',
+  'Taxi à Dar es Salaam du port ou de l’aéroport jusqu’à la gare SGR : TSh 50 000 (environ US$20) par voiture et par trajet',
   'Pourboires (à titre indicatif, US$10 par personne et par jour)',
   'Dépenses personnelles : souvenirs, assurance voyage, frais de visa',
   'Boissons alcoolisées',
@@ -313,7 +314,7 @@ export const safariFr: Record<string, SafariFr> = {
       },
     ],
     included: [...commonIncluded, 'Billets de train SGR entre Dar es Salaam et Morogoro, aller et retour'],
-    excluded: ['Hébergement : réservez une tente de luxe ou une cabine à Camp Lilac séparément', 'Transferts aéroport (sur demande)', ...commonExcluded],
+    excluded: ['Hébergement : réservez une tente de luxe ou une cabine à Camp Lilac séparément', ...commonExcluded],
     metaTitle: 'Safari Mikumi à la journée depuis Morogoro ou Dar es Salaam',
     metaDescription: () => 'Une journée entière dans le parc de Mikumi en 4×4 privé à toit ouvrant avec notre guide : game drive, déjeuner chaud, mares aux hippopotames.',
   },
@@ -337,7 +338,7 @@ export const safariFr: Record<string, SafariFr> = {
         meals: 'Petit-déjeuner et déjeuner, eau et boissons fraîches',
       },
     ],
-    included: ['Une nuit à Camp Lilac en tente de luxe ou en cabine', 'Transferts entre la gare SGR de Morogoro et le camp', 'Billets de train SGR entre Dar es Salaam et Morogoro, aller et retour', ...commonIncluded, 'Transferts à Dar es Salaam vers et depuis la gare SGR'],
+    included: ['Une nuit à Camp Lilac en tente de luxe ou en cabine', 'Transferts entre la gare SGR de Morogoro et le camp', 'Billets de train SGR entre Dar es Salaam et Morogoro, aller et retour', ...commonIncluded],
     excluded: ['Dîner du jour 2', ...commonExcluded],
     metaTitle: 'Safari Mikumi 2 jours depuis Dar es Salaam en train SGR',
     metaDescription: (p) => `Le safari du week-end depuis Dar es Salaam ou Zanzibar : train SGR, deux jours de game drives en 4×4 privé, une nuit en tente de luxe.${p ? ` Dès US$${p}/personne.` : ''}`,

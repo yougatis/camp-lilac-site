@@ -220,6 +220,7 @@ const commonIncluded = [
 ];
 const commonExcluded = [
   'Vuelos internacionales',
+  'Taxi en Dar es Salaam del puerto o del aeropuerto a la estación SGR: TSh 50.000 (unos US$20) por coche y trayecto',
   'Propinas (orientativo: US$10 por persona y día)',
   'Gastos personales: recuerdos, seguro de viaje, visados',
   'Bebidas alcohólicas',
@@ -252,7 +253,7 @@ const safariText: Record<string, SafariText> = {
       },
     ],
     included: [...commonIncluded, 'Billetes de tren SGR entre Dar es Salaam y Morogoro, ida y vuelta'],
-    excluded: ['Alojamiento: reserven aparte una tienda de lujo o una cabaña en Camp Lilac', 'Traslados al aeropuerto (a petición)', ...commonExcluded],
+    excluded: ['Alojamiento: reserven aparte una tienda de lujo o una cabaña en Camp Lilac', ...commonExcluded],
   },
   '2-day-mikumi-safari': {
     name: 'Safari en Mikumi de 2 días y 1 noche',
@@ -276,7 +277,7 @@ const safariText: Record<string, SafariText> = {
         meals: 'Desayuno y almuerzo, agua y refrescos',
       },
     ],
-    included: ['Una noche en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', 'Billetes de tren SGR entre Dar es Salaam y Morogoro, ida y vuelta', ...commonIncluded, 'Traslados en Dar es Salaam hasta la estación SGR y desde ella'],
+    included: ['Una noche en Camp Lilac en una tienda de lujo o una cabaña', 'Traslados entre la estación SGR de Morogoro y el campamento', 'Billetes de tren SGR entre Dar es Salaam y Morogoro, ida y vuelta', ...commonIncluded],
     excluded: ['Cena del día 2', ...commonExcluded],
   },
   '3-day-mikumi-safari': {
@@ -382,9 +383,9 @@ export function tSafari(s: Safari): SafariEs {
 
 export const travelOptions: { title: string; tag?: string; href: string; text: string }[] = [
   { title: 'Desde Dar es Salaam en tren SGR', tag: 'Recomendado', href: es('/safari-from-dar-es-salaam'), text: 'Tren de la mañana a Morogoro (1,5 horas). Nuestro conductor los recibe en el andén y los lleva en 2 horas a Mikumi: unas 3,5 horas en total.' },
-  { title: 'Desde Dar es Salaam por carretera', href: `${es('/getting-here')}#carretera`, text: 'Un vehículo privado desde su hotel o el aeropuerto, puerta a puerta. Comparado con el tren es más caro, más lento (7–8 horas en lugar de unas 3,5) y mucho más cansado, así que solo lo sugerimos cuando los horarios del tren no encajan.' },
-  { title: 'Desde Zanzíbar en ferry', href: es('/safari-from-zanzibar'), text: 'Ferry rápido de Stone Town a Dar es Salaam (unas 2 horas). Los recibimos en la terminal del ferry y seguimos en tren o en coche.' },
-  { title: 'Desde Zanzíbar en avión', href: `${es('/safari-from-zanzibar')}#vuelo`, text: 'Un vuelo corto a Dar es Salaam (US$160–200 por persona y trayecto, según el día y la aerolínea; no incluido, lo reservamos nosotros) y luego tren o coche con nosotros. También existe la avioneta directa a la pista de Mikumi, a otro precio.' },
+  { title: 'Desde Dar es Salaam por carretera', href: `${es('/getting-here')}#carretera`, text: 'Un coche privado desde su hotel o el aeropuerto, puerta a puerta: US$150 por coche ida y vuelta, compartidos por hasta 6 personas. Son 6–8 horas por trayecto en lugar de unas 3,5 en tren, así que solo lo sugerimos cuando los horarios del tren no encajan. No es posible en el safari de 1 día.' },
+  { title: 'Desde Zanzíbar en ferry', href: es('/safari-from-zanzibar'), text: 'Ferry rápido de Stone Town a Dar es Salaam (unas 2 horas, US$35 por persona y trayecto) y luego un taxi del puerto a la estación (TSh 50.000, unos US$20 por coche). Lo reservamos todo nosotros.' },
+  { title: 'Desde Zanzíbar en avión', href: `${es('/safari-from-zanzibar')}#vuelo`, text: 'Una avioneta de Zanzíbar directa a la pista de Mikumi: US$150–270 por persona y trayecto, según el día y la hora del vuelo. No incluido; lo reservamos nosotros. Es la única forma de hacer el safari de 1 día desde Zanzíbar.' },
   { title: 'Ya están de viaje', href: `${es('/getting-here')}#sur`, text: '¿Vienen de Morogoro, Iringa, Ruaha o en autobús? Los recogemos en su hotel, en la estación de Morogoro o en el pueblo de Mikumi. Quienes vienen en su propio coche también son bienvenidos.' },
 ];
 

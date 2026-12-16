@@ -80,12 +80,12 @@ const schema = {
 
         <h3>Un esempio concreto: due persone, due giorni</h3>
         <ul>
-          <li>Safari di 2 giorni: US${s2.price} a persona — ingressi al parco, game drive, una notte, pasti, transfer a Dar es Salaam</li>
-          <li>Traghetto veloce Zanzibar ⇄ Dar es Salaam: circa 35–70 dollari a persona per tratta</li>
-          <li>Treno SGR Dar es Salaam ⇄ Morogoro: pochi dollari per tratta in economica</li>
-          <li>Transfer di ritorno campo → stazione di Morogoro: 75 dollari a veicolo, cioè circa 38 a testa in due</li>
+          <li>Safari di 2 giorni: US${s2.price} a persona — ingressi al parco, game drive, una notte, pasti, treno SGR andata e ritorno</li>
+          <li>Traghetto veloce Zanzibar ⇄ Dar es Salaam: 35 dollari a persona per tratta</li>
+          <li>Taxi a Dar es Salaam dal porto alla stazione: TSh 50.000 (circa 20 dollari) ad auto per tratta, cioè circa 20 a testa in due andata e ritorno</li>
+          <li>Transfer tra la stazione di Morogoro e il campo: incluso, andata e ritorno</li>
         </ul>
-        <p>In tutto circa 520–600 dollari a persona per i due giorni con il traghetto; aggiungete 320–400 dollari a persona se preferite volare in entrambe le direzioni.</p>
+        <p>In tutto circa {s2.price! + 90} dollari a persona per i due giorni con il traghetto. In aereo direttamente da Zanzibar alla pista di Mikumi: 150–270 dollari a persona per tratta, secondo il giorno e l’orario del volo.</p>
 
         <h2 id="volo">Traghetto o volo?</h2>
         <p>

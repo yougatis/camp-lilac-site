@@ -114,6 +114,20 @@ export const safariUiFr: SafariUi = {
   tiersH: 'Prix par personne, selon la taille du groupe',
   tiersNote: 'Le 4×4 et le guide sont privés pour votre groupe, quelle que soit sa taille.',
   tiersNote7: 'Sept personnes ou plus : demandez-nous le prix.',
+  starts: {
+    h: 'Le prix selon votre point de départ',
+    cols: ['Comment vous venez', 'Supplément', 'Par personne, à 2'],
+    train: 'Depuis Dar es Salaam en train SGR',
+    train1: 'Depuis Dar es Salaam en train SGR, ou depuis Morogoro',
+    car: 'Depuis Dar es Salaam en voiture privée',
+    ferry: 'Depuis Zanzibar en ferry, puis en train',
+    fly: 'Depuis Zanzibar en avion jusqu’à Mikumi',
+    included: 'Compris dans le prix',
+    carAdd: (car, each) => `${car} par voiture, aller-retour, partagé par votre groupe (${each} chacun à deux)`,
+    ferryAdd: (ferry, taxi) => `Ferry ${ferry} par personne et par trajet, plus le taxi du port à la gare (${taxi} par voiture et par trajet)`,
+    flyAdd: (lo, hi) => `${lo}–${hi} par personne et par trajet, selon le jour et l’heure du vol`,
+    note: (tzs, usd, max, one) => `Les billets de train et le transfert entre la gare de Morogoro et le camp sont toujours compris. Un taxi à Dar es Salaam du port ou de l’aéroport jusqu’à la gare coûte TSh ${tzs} (environ ${usd}) par voiture et par trajet. ${one ? 'Pour le safari d’une journée, les voyageurs venant de Zanzibar font l’aller-retour en avion : en ferry ou en voiture, le temps manque.' : `Une voiture prend jusqu’à ${max} personnes.`} Le prix des vols est confirmé à la réservation.`,
+  },
   guests: (n, more) => (n === 1 ? '1 personne' : `${n} personnes${more ? ' ou plus' : ''}`),
   each: (n, more, p) => `${n} personnes${more ? ' ou plus' : ''} : ${p} par personne`,
   faq: {
@@ -150,8 +164,8 @@ export const safariUiFr: SafariUi = {
 // French has no shared list of travel options, so the four used here are written out (same facts as travelOptions in safaris.ts).
 const travelFr = [
   { title: 'Depuis Dar es Salaam en train SGR', text: 'Train du matin pour Morogoro (1,5 heure). Notre chauffeur vous attend sur le quai et vous conduit en 2 heures à Mikumi : environ 3,5 heures en tout.' },
-  { title: 'Depuis Zanzibar en ferry', text: 'Ferry rapide de Stone Town à Dar es Salaam (environ 2 heures). Nous vous accueillons au terminal des ferries et vous emmenons ensuite en train ou en voiture.' },
-  { title: 'Depuis Zanzibar en avion', text: 'Un court vol vers Dar es Salaam, puis le train ou la voiture avec nous, ou un petit avion directement jusqu’à la piste de Mikumi. Les vols coûtent US$160–200 par personne et par trajet, selon le jour et la compagnie. Non compris ; nous les réservons pour vous.' },
+  { title: 'Depuis Zanzibar en ferry', text: 'Ferry rapide de Stone Town à Dar es Salaam (environ 2 heures, US$35 par personne et par trajet), puis un taxi du port à la gare (TSh 50 000, environ US$20 par voiture). Nous réservons tout pour vous.' },
+  { title: 'Depuis Zanzibar en avion', text: 'Un petit avion de Zanzibar directement jusqu’à la piste de Mikumi : US$150–270 par personne et par trajet, selon le jour et l’heure du vol. Non compris ; nous le réservons pour vous. C’est la seule façon de faire le safari d’une journée depuis Zanzibar.' },
   { title: 'Déjà sur la route', text: 'Vous arrivez de Morogoro, d’Iringa, de Ruaha ou en bus ? Nous venons vous chercher à votre hôtel, à la gare de Morogoro ou à Mikumi-ville. Les voyageurs en voiture sont aussi les bienvenus.' },
 ];
 

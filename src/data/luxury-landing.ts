@@ -149,6 +149,8 @@ export interface LpText {
   nights?: number;
   /** Price per person by group size, shown under the big price (standard safaris with group prices). */
   tiers?: { h: string; rows: { people: string; price: string }[]; note?: string };
+  /** Price by where the guests start (standard safaris, Gatis 16 Dec 2026): one row per way of getting here. */
+  starts?: { h: string; cols: [string, string, string]; rows: { from: string; add: string; total: string }[]; note: string };
   /** Links under the questions (other safaris, travel pages). */
   links?: { h: string; items: { href: string; label: string }[] };
 }

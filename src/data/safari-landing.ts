@@ -8,7 +8,7 @@
 // Differences from the luxury package, on purpose: no set-table lunch in the park, no alcohol included, no Land Rover
 // picture, no "free cancellation" or deposit percentage (not agreed for these safaris).
 import type { LpText } from './luxury-landing';
-import { safaris, type Safari } from './safaris';
+import { safaris, startCosts, type Safari } from './safaris';
 
 const W = '/images/wild/';
 const R = '/images/rooms/';
@@ -46,6 +46,17 @@ export interface SafariUi {
   incl: {
     carT: string; carD: string; nightsT: (n: number) => string; nightsD: string; feesT: string; feesD: string; feesD4: string;
     mealsT: string; mealsD: string; mealsD4: string; transT: string; transD: string; transD1: string; taxT: string; taxD: string;
+  };
+  /** The "price by where you start" table. Amounts arrive already formatted ("US$75"). */
+  starts: {
+    h: string;
+    cols: [string, string, string];
+    train: string; train1: string; car: string; ferry: string; fly: string;
+    included: string;
+    carAdd: (perCar: string, each: string) => string;
+    ferryAdd: (ferry: string, taxi: string) => string;
+    flyAdd: (lo: string, hi: string) => string;
+    note: (taxiTzs: string, taxiUsd: string, carMax: number, oneDay: boolean) => string;
   };
   /** Two photos per room in room order (Mountain View Cabin, Luxury Mountain View Tent, Jungle Cabin, Luxury Jungle Tent, Luxury Family Tent), then the restaurant at dusk. */
   roomPhotos: { alt: string; cap: string }[];
@@ -233,6 +244,22 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
       rows: s.tiers!.map((t) => ({ people: ui.guests(parseInt(t.people, 10), /more$/.test(t.people)), price: pr(t.price) })),
       note: `${ui.tiersNote}${s.tiers!.some((t) => /more$/.test(t.people)) ? '' : ` ${ui.tiersNote7}`}`,
     } : undefined,
+    starts: market ? undefined : (() => {
+      const C = startCosts;
+      const [lo, hi] = C.flightEachWay;
+      const usd = (n: number) => `US$${Math.round(n)}`;
+      const per = ui.starts;
+      const rows = [
+        { from: s.days === 1 ? per.train1 : per.train, add: per.included, total: usd(P) },
+        ...(s.days === 1 ? [] : [
+          { from: per.car, add: per.carAdd(usd(C.carPerCar), usd(C.carPerCar / 2)), total: usd(P + C.carPerCar / 2) },
+          // ferry both ways per person, plus the Dar es Salaam taxi port <-> station both ways, shared by two guests
+          { from: per.ferry, add: per.ferryAdd(usd(C.ferryEachWay), usd(C.darTaxiUsd)), total: usd(P + 2 * C.ferryEachWay + C.darTaxiUsd) },
+        ]),
+        { from: per.fly, add: per.flyAdd(usd(lo), usd(hi)), total: `${usd(P + 2 * lo)}–${usd(P + 2 * hi).replace('US$', '')}` },
+      ];
+      return { h: per.h, cols: per.cols, rows, note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1) };
+    })(),
     promises: [ui.promises[0], ui.promises[1], base.promises[2]],
 
     inclKicker: ui.inclKicker,

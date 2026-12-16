@@ -111,6 +111,20 @@ export const safariUiEn: SafariUi = {
   tiersH: 'Price per person, by group size',
   tiersNote: 'The jeep and the guide are private for your group at every size.',
   tiersNote7: 'Seven or more guests: ask us for the price.',
+  starts: {
+    h: 'Price by where you start',
+    cols: ['How you come', 'Extra', 'Per person, 2 guests'],
+    train: 'From Dar es Salaam by SGR train',
+    train1: 'From Dar es Salaam by SGR train, or from Morogoro',
+    car: 'From Dar es Salaam by private car',
+    ferry: 'From Zanzibar by ferry, then the train',
+    fly: 'From Zanzibar by plane to Mikumi',
+    included: 'Included in the price',
+    carAdd: (car, each) => `${car} per car, there and back, shared by your group (${each} each for two)`,
+    ferryAdd: (ferry, taxi) => `Ferry ${ferry} per person each way, plus the taxi from the port to the train station (${taxi} per car each way)`,
+    flyAdd: (lo, hi) => `${lo}–${hi} per person each way, depending on the day and the time of the flight`,
+    note: (tzs, usd, max, one) => `The train tickets and the transfer between Morogoro station and the camp are always included. A taxi in Dar es Salaam from the port or the airport to the train station costs TSh ${tzs} (about ${usd}) per car each way. ${one ? 'On the 1-day safari, guests from Zanzibar fly in and out; there is no time to come by ferry or by car.' : `One car takes up to ${max} guests.`} Flight prices are confirmed when you book.`,
+  },
   guests: (n, more) => (n === 1 ? '1 guest' : `${n}${more ? ' or more' : ''} guests`),
   each: (n, more, p) => `${n}${more ? ' or more' : ''} guests ${p} each`,
   faq: {
@@ -169,7 +183,10 @@ export function safariLandingUk(): LpText {
   const s = safaris.find((x) => x.slug === '3-day-mikumi-safari')!;
   const path = '/3-day-safari-uk';
   const gbp = (t: string) => t
-    .replace('Flights cost US$160–200 per person each way', 'Flights cost about £125–£155 per person each way')
+    .replace('US$150–270 per person each way', 'about £115–£210 per person each way')
+    .replace('US$35 per person each way', 'about £27 per person each way')
+    .replace('about US$20 per car', 'about £15 per car')
+    .replace('(about US$20) per car each way', '(about £15) per car each way')
     .replace('guideline US$10 per person per day', 'guideline about £8 per person per day');
   const page = buildSafariLanding({
     s,

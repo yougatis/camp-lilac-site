@@ -23,8 +23,23 @@ export type Safari = {
 };
 
 const stay = 'Camp Lilac — luxury tent or cabin, just outside the park';
+// Extra cost by where guests start (Gatis, 16 Dec 2026). The package prices are for the SGR train from Dar es Salaam;
+// the transfers Morogoro station <-> camp are always included. Shown as a table on every standard safari page.
+export const startCosts = {
+  /** Private car Dar es Salaam -> Mikumi and back, per car, shared by the guests. Not offered on the 1-day safari (6–8 hours each way). */
+  carPerCar: 150,
+  carMaxGuests: 6,
+  /** Fast ferry Zanzibar <-> Dar es Salaam, per person each way. */
+  ferryEachWay: 35,
+  /** Taxi in Dar es Salaam from the port or the airport to the SGR station, per car each way. */
+  darTaxiTzs: 50000,
+  darTaxiUsd: 20,
+  /** Flight Zanzibar <-> Mikumi, per person each way: depends on the day and the time of the flight. */
+  flightEachWay: [150, 270] as [number, number],
+};
+
 export const byRoadNote =
-  'Prefer to come by road? We can arrange a private jeep from Dar es Salaam, but we do not recommend it: it costs more than the train, is more tiring, and takes 5–6 hours of driving to Morogoro and another 2 hours to Mikumi, against 1.5 hours on the SGR train. Ask us for the road price.';
+  'Prefer to come by road? We can arrange a private car from Dar es Salaam to Mikumi and back for US$150 per car (up to 6 guests). It takes 6–8 hours each way, against about 3.5 hours by SGR train and our transfer, so we only suggest it when the train times do not fit.';
 const commonIncluded = [
   'Mikumi National Park entry fees (non-residents)',
   'Private open-roof 4×4 safari jeep for your group only',
@@ -35,6 +50,7 @@ const commonIncluded = [
 ];
 const commonExcluded = [
   'International flights',
+  'Taxi in Dar es Salaam from the port or the airport to the SGR station: TSh 50,000 (about US$20) per car each way',
   'Tips (guideline US$10 per person per day)',
   'Personal items — souvenirs, travel insurance, visa fees',
   'Alcoholic drinks',
@@ -44,9 +60,9 @@ const commonExcluded = [
 // How guests can reach the camp — shown on every safari page, the safaris hub and the booking form.
 export const travelOptions: { title: string; tag?: string; href?: string; text: string }[] = [
   { title: 'From Dar es Salaam by SGR train', tag: 'Recommended', href: '/safari-from-dar-es-salaam', text: 'Morning train to Morogoro (1.5 hours). Our driver meets you on the platform and drives you 2 hours to Mikumi — about 3.5 hours in all.' },
-  { title: 'From Dar es Salaam by car', href: '/getting-here#road', text: 'A private transfer car from your hotel or the airport, door to door. Compared with the train it is more expensive, slower (7–8 hours instead of about 3.5) and much more tiring, so we only suggest it when the train times do not fit.' },
-  { title: 'From Zanzibar by ferry', href: '/safari-from-zanzibar', text: 'Fast ferry from Stone Town to Dar es Salaam (about 2 hours). We meet you at the ferry terminal and take you on by train or by car.' },
-  { title: 'From Zanzibar by plane', href: '/safari-from-zanzibar#flight', text: 'A short flight to Dar es Salaam, then on by train or car with us — or a light-aircraft flight straight to the Mikumi airstrip. Flights cost US$160–200 per person each way, depending on the day and which airline is flying. Not included; we book them for you.' },
+  { title: 'From Dar es Salaam by car', href: '/getting-here#road', text: 'A private car from your hotel or the airport, door to door: US$150 per car there and back, shared by up to 6 guests. It takes 6–8 hours each way instead of about 3.5 by train, so we only suggest it when the train times do not fit. Not possible on the 1-day safari.' },
+  { title: 'From Zanzibar by ferry', href: '/safari-from-zanzibar', text: 'Fast ferry from Stone Town to Dar es Salaam (about 2 hours, US$35 per person each way), then a taxi from the port to the train station (TSh 50,000, about US$20 per car). We book it all for you.' },
+  { title: 'From Zanzibar by plane', href: '/safari-from-zanzibar#flight', text: 'A light-aircraft flight from Zanzibar straight to the Mikumi airstrip: US$150–270 per person each way, depending on the day and the time of the flight. Not included; we book it for you. The only way to do the 1-day safari from Zanzibar.' },
   { title: 'Already on the road', href: '/getting-here#south', text: 'Coming from Morogoro, Iringa, Ruaha or by bus? We collect you from your hotel, Morogoro station or Mikumi town. Self-drive guests are welcome too.' },
 ];
 
@@ -84,7 +100,7 @@ export const safaris: Safari[] = [
       },
     ],
     included: [...commonIncluded, 'SGR train tickets between Dar es Salaam and Morogoro, both ways'],
-    excluded: ['Accommodation — book a tent or cabin at Camp Lilac separately', 'Airport transfers (available on request)', ...commonExcluded],
+    excluded: ['Accommodation — book a tent or cabin at Camp Lilac separately', ...commonExcluded],
     keywords: 'Mikumi day safari from Morogoro',
   },
   {
@@ -122,7 +138,7 @@ export const safaris: Safari[] = [
         meals: 'Breakfast and lunch, water and soft drinks',
       },
     ],
-    included: ['One night at Camp Lilac in a luxury tent or cabin', 'Transfers between Morogoro SGR station and the camp', 'SGR train tickets between Dar es Salaam and Morogoro, both ways', ...commonIncluded, 'Transfers in Dar es Salaam to and from the SGR station'],
+    included: ['One night at Camp Lilac in a luxury tent or cabin', 'Transfers between Morogoro SGR station and the camp', 'SGR train tickets between Dar es Salaam and Morogoro, both ways', ...commonIncluded],
     excluded: ['Dinner on day 2', ...commonExcluded],
     keywords: '2 day Mikumi safari from Dar es Salaam by train',
   },
