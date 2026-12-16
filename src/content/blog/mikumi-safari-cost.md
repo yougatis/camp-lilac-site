@@ -46,7 +46,7 @@ Fees are paid at the gate by card or mobile money, not cash. All our safari pack
 | Private car Dar es Salaam → Mikumi | More than the train; price on request | 7–8 hours door to door; we recommend it only when train times do not fit |
 | Fast ferry Zanzibar → Dar es Salaam | About US$35–70 per person each way | 1.5–2 hours; the 07:00 sailing suits a late-morning train |
 | Flight Zanzibar → Dar es Salaam | US$160–200 per person each way | 20 minutes; the price depends on the day and the airline |
-| Flight Zanzibar → Mikumi airstrip | US$150–270 per person each way | Depends on the day and the time of the flight |
+| Flight Zanzibar → Mikumi airstrip | About US$150–270 per person each way | Depends on the day and the time of the flight |
 
 For most people the train plus our transfer is both the cheapest and the most comfortable way in; see [Dar es Salaam to Mikumi by SGR train](/blog/dar-es-salaam-to-mikumi-by-sgr-train) for the step-by-step version and [getting here](/getting-here) for every option.
 

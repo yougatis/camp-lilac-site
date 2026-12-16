@@ -123,6 +123,7 @@ export const safariUiDe: SafariUi = {
     ferry: 'Ab Sansibar mit der Fähre, dann mit dem Zug',
     fly: 'Ab Sansibar mit dem Flugzeug nach Mikumi',
     included: 'Zugtickets und Transfer zum Camp, hin und zurück',
+    approx: 'ca.',
     carAdd: 'Ein Privatauto von Ihrem Hotel oder vom Flughafen zum Camp und zurück, statt des Zugs',
     ferryAdd: 'Fährtickets hin und zurück, Taxi zum Bahnhof, Zug und Transfer',
     flyAdd: 'Hin- und Rückflug direkt nach Mikumi. Der Preis hängt von Tag und Uhrzeit des Flugs ab',

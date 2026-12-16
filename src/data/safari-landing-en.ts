@@ -120,6 +120,7 @@ export const safariUiEn: SafariUi = {
     ferry: 'From Zanzibar by ferry, then the train',
     fly: 'From Zanzibar by plane to Mikumi',
     included: 'Train tickets and the transfer to the camp, both ways',
+    approx: 'about',
     carAdd: 'A private car from your hotel or the airport to the camp and back, instead of the train',
     ferryAdd: 'Ferry tickets both ways, the taxi to the train station, the train and the transfer',
     flyAdd: 'Return flights straight to Mikumi. The price depends on the day and the time of the flight',
@@ -183,7 +184,7 @@ export function safariLandingUk(): LpText {
   const s = safaris.find((x) => x.slug === '3-day-mikumi-safari')!;
   const path = '/3-day-safari-uk';
   const gbp = (t: string) => t
-    .replace('US$150–270 per person each way', 'about £115–£210 per person each way')
+    .replace('about US$150–270 per person each way', 'about £115–£210 per person each way')
     .replace('US$35 per person each way', 'about £27 per person each way')
     .replace('about US$20 per car', 'about £15 per car')
     .replace('(about US$20) per car each way', '(about £15) per car each way')

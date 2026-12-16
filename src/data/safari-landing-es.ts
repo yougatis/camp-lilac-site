@@ -123,6 +123,7 @@ export const safariUiEs: SafariUi = {
     ferry: 'Desde Zanzíbar en ferry y luego en tren',
     fly: 'Desde Zanzíbar en avión hasta Mikumi',
     included: 'Billetes de tren y traslado al campamento, ida y vuelta',
+    approx: 'aprox.',
     carAdd: 'Un coche privado desde su hotel o el aeropuerto hasta el campamento y de vuelta, en lugar del tren',
     ferryAdd: 'Ferry de ida y vuelta, taxi a la estación, tren y traslado',
     flyAdd: 'Vuelos de ida y vuelta directos a Mikumi. El precio depende del día y de la hora del vuelo',

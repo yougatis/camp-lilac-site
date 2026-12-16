@@ -123,6 +123,7 @@ export const safariUiFr: SafariUi = {
     ferry: 'Depuis Zanzibar en ferry, puis en train',
     fly: 'Depuis Zanzibar en avion jusqu’à Mikumi',
     included: 'Billets de train et transfert jusqu’au camp, aller-retour',
+    approx: 'environ',
     carAdd: 'Une voiture privée de votre hôtel ou de l’aéroport jusqu’au camp et retour, à la place du train',
     ferryAdd: 'Ferry aller-retour, taxi jusqu’à la gare, train et transfert',
     flyAdd: 'Vols aller-retour directement jusqu’à Mikumi. Le prix dépend du jour et de l’heure du vol',
@@ -165,7 +166,7 @@ export const safariUiFr: SafariUi = {
 const travelFr = [
   { title: 'Depuis Dar es Salaam en train SGR', text: 'Train du matin pour Morogoro (1,5 heure). Notre chauffeur vous attend sur le quai et vous conduit en 2 heures à Mikumi : environ 3,5 heures en tout.' },
   { title: 'Depuis Zanzibar en ferry', text: 'Ferry rapide de Stone Town à Dar es Salaam (environ 2 heures, US$35 par personne et par trajet), puis un taxi du port à la gare (TSh 50 000, environ US$20 par voiture). Nous réservons tout pour vous.' },
-  { title: 'Depuis Zanzibar en avion', text: 'Un petit avion de Zanzibar directement jusqu’à la piste de Mikumi : US$150–270 par personne et par trajet, selon le jour et l’heure du vol. Non compris ; nous le réservons pour vous. C’est la seule façon de faire le safari d’une journée depuis Zanzibar.' },
+  { title: 'Depuis Zanzibar en avion', text: 'Un petit avion de Zanzibar directement jusqu’à la piste de Mikumi : environ US$150–270 par personne et par trajet, selon le jour et l’heure du vol. Non compris ; nous le réservons pour vous. C’est la seule façon de faire le safari d’une journée depuis Zanzibar.' },
   { title: 'Déjà sur la route', text: 'Vous arrivez de Morogoro, d’Iringa, de Ruaha ou en bus ? Nous venons vous chercher à votre hôtel, à la gare de Morogoro ou à Mikumi-ville. Les voyageurs en voiture sont aussi les bienvenus.' },
 ];
 

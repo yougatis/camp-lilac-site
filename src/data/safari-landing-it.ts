@@ -123,6 +123,7 @@ export const safariUiIt: SafariUi = {
     ferry: 'Da Zanzibar in traghetto, poi in treno',
     fly: 'Da Zanzibar in aereo fino a Mikumi',
     included: 'Biglietti del treno e transfer al campo, andata e ritorno',
+    approx: 'circa',
     carAdd: 'Un\'auto privata dal vostro hotel o dall\'aeroporto al campo e ritorno, al posto del treno',
     ferryAdd: 'Traghetto andata e ritorno, taxi alla stazione, treno e transfer',
     flyAdd: 'Voli andata e ritorno direttamente a Mikumi. Il prezzo dipende dal giorno e dall\'orario del volo',
