@@ -118,7 +118,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
     <!-- WHERE YOU SLEEP: photo strip -->
     {t.photos.length > 0 && (
     <section class="lp-stay">
-      <ul class="lp-strip" aria-label={t.inclKicker}>
+      <ul class:list={["lp-strip", { "lp-strip--pairs": t.photos.length > 6 }]} aria-label={t.inclKicker}>
         {t.photos.map((p) => (
           <li><figure><div class="lp-strip-ph"><img src={`${p.img}-800.webp`} srcset={set(p.img, [800, 1200])} sizes="(max-width: 700px) 78vw, 30vw" alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></div><figcaption>{p.cap}</figcaption></figure></li>
         ))}
@@ -597,6 +597,9 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-strip-ph { overflow: hidden; aspect-ratio: 3 / 4; background: #0b1c2b; }
   .lp-strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); }
   .lp-strip li:hover img { transform: scale(1.05); }
+  /* Standard safaris: one column per room, two photos high (Gatis, 16 Dec 2026). */
+  .lp-strip--pairs { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); row-gap: clamp(18px, 2.4vw, 30px); }
+  .lp-strip--pairs li { min-width: 0; }
   .lp-strip figcaption { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; margin-top: 14px; color: rgba(244, 240, 232, 0.82); }
 
   /* ---- comparison ---- */
@@ -775,6 +778,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
     .lp-all summary { justify-content: flex-start; padding: 18px 16px; gap: 14px; }
     .lp-all-grid { grid-template-columns: 1fr; gap: 30px; }
     .lp-strip li { flex: 0 0 78%; }
+    .lp-strip--pairs { grid-auto-columns: 62%; }
     .lp-cmp table { font-size: 0.88rem; line-height: 1.4; }
     .lp-cmp thead th { letter-spacing: 0.12em; font-size: 0.62rem; padding: 0 10px 10px; }
     .lp-cmp thead th.us { padding-top: 12px; }
