@@ -39,7 +39,7 @@ export const startCosts = {
 };
 
 export const byRoadNote =
-  'Prefer to come by road? We can arrange a private car from Dar es Salaam to Mikumi and back for US$150 per car (up to 6 guests). It takes 6–8 hours each way, against about 3.5 hours by SGR train and our transfer, so we only suggest it when the train times do not fit.';
+  'Prefer to come by road? We can arrange a private car from Dar es Salaam to Mikumi and back (up to 6 guests). It takes 6–8 hours each way, against about 3.5 hours by SGR train and our transfer, so we only suggest it when the train times do not fit.';
 const commonIncluded = [
   'Mikumi National Park entry fees (non-residents)',
   'Private open-roof 4×4 safari jeep for your group only',
@@ -60,7 +60,7 @@ const commonExcluded = [
 // How guests can reach the camp — shown on every safari page, the safaris hub and the booking form.
 export const travelOptions: { title: string; tag?: string; href?: string; text: string }[] = [
   { title: 'From Dar es Salaam by SGR train', tag: 'Recommended', href: '/safari-from-dar-es-salaam', text: 'Morning train to Morogoro (1.5 hours). Our driver meets you on the platform and drives you 2 hours to Mikumi — about 3.5 hours in all.' },
-  { title: 'From Dar es Salaam by car', href: '/getting-here#road', text: 'A private car from your hotel or the airport, door to door: US$150 per car there and back, shared by up to 6 guests. It takes 6–8 hours each way instead of about 3.5 by train, so we only suggest it when the train times do not fit. Not possible on the 1-day safari.' },
+  { title: 'From Dar es Salaam by car', href: '/getting-here#road', text: 'A private car from your hotel or the airport, door to door, for up to 6 guests. It takes 6–8 hours each way instead of about 3.5 by train, so we only suggest it when the train times do not fit. Not possible on the 1-day safari.' },
   { title: 'From Zanzibar by ferry', href: '/safari-from-zanzibar', text: 'Fast ferry from Stone Town to Dar es Salaam (about 2 hours, US$35 per person each way), then a taxi from the port to the train station (TSh 50,000, about US$20 per car). We book it all for you.' },
   { title: 'From Zanzibar by plane', href: '/safari-from-zanzibar#flight', text: 'A light-aircraft flight from Zanzibar straight to the Mikumi airstrip: US$150–270 per person each way, depending on the day and the time of the flight. Not included; we book it for you. The only way to do the 1-day safari from Zanzibar.' },
   { title: 'Already on the road', href: '/getting-here#south', text: 'Coming from Morogoro, Iringa, Ruaha or by bus? We collect you from your hotel, Morogoro station or Mikumi town. Self-drive guests are welcome too.' },

@@ -52,10 +52,11 @@ export interface SafariUi {
     h: string;
     cols: [string, string, string];
     train: string; train1: string; car: string; ferry: string; fly: string;
+    /** What each total covers. No breakdown of the car cost (Gatis, 16 Dec 2026: show the price with the car, not what the car costs). */
     included: string;
-    carAdd: (perCar: string, each: string) => string;
-    ferryAdd: (ferry: string, taxi: string) => string;
-    flyAdd: (lo: string, hi: string) => string;
+    carAdd: string;
+    ferryAdd: string;
+    flyAdd: string;
     note: (taxiTzs: string, taxiUsd: string, carMax: number, oneDay: boolean) => string;
   };
   /** Two photos per room in room order (Mountain View Cabin, Luxury Mountain View Tent, Jungle Cabin, Luxury Jungle Tent, Luxury Family Tent), then the restaurant at dusk. */
@@ -252,11 +253,11 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
       const rows = [
         { from: s.days === 1 ? per.train1 : per.train, add: per.included, total: usd(P) },
         ...(s.days === 1 ? [] : [
-          { from: per.car, add: per.carAdd(usd(C.carPerCar), usd(C.carPerCar / 2)), total: usd(P + C.carPerCar / 2) },
+          { from: per.car, add: per.carAdd, total: usd(P + C.carPerCar / 2) },
           // ferry both ways per person, plus the Dar es Salaam taxi port <-> station both ways, shared by two guests
-          { from: per.ferry, add: per.ferryAdd(usd(C.ferryEachWay), usd(C.darTaxiUsd)), total: usd(P + 2 * C.ferryEachWay + C.darTaxiUsd) },
+          { from: per.ferry, add: per.ferryAdd, total: usd(P + 2 * C.ferryEachWay + C.darTaxiUsd) },
         ]),
-        { from: per.fly, add: per.flyAdd(usd(lo), usd(hi)), total: `${usd(P + 2 * lo)}–${usd(P + 2 * hi).replace('US$', '')}` },
+        { from: per.fly, add: per.flyAdd, total: `${usd(P + 2 * lo)}–${usd(P + 2 * hi).replace('US$', '')}` },
       ];
       return { h: per.h, cols: per.cols, rows, note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1) };
     })(),
