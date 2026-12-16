@@ -340,7 +340,6 @@ const phrases: Record<string, string> = {
   'Full board on safari — all meals as listed day by day, with water and soft drinks': 'Vollpension auf Safari: alle Mahlzeiten wie im Tagesablauf angegeben, mit Wasser und Softdrinks',
   'All taxes and VAT': 'Alle Steuern und Mehrwertsteuer',
   'International flights': 'Internationale Flüge',
-  'Taxi in Dar es Salaam from the port or the airport to the SGR station: TSh 50,000 (about US$20) per car each way': 'Taxi in Dar es Salaam vom Hafen oder vom Flughafen zum SGR-Bahnhof: TSh 50.000 (etwa US$20) pro Auto und Strecke',
   'Tips (guideline US$10 per person per day)': 'Trinkgelder (Richtwert US$10 pro Person und Tag)',
   'Personal items — souvenirs, travel insurance, visa fees': 'Persönliche Ausgaben: Souvenirs, Reiseversicherung, Visagebühren',
   'Alcoholic drinks': 'Alkoholische Getränke',
@@ -410,7 +409,7 @@ export function safariDe(s: Safari) {
 const travelDe: Record<string, { title: string; tag?: string; text: string }> = {
   'From Dar es Salaam by SGR train': { title: 'Ab Dar es Salaam mit dem SGR-Zug', tag: 'Empfohlen', text: 'Morgenzug nach Morogoro (1,5 Stunden). Unser Fahrer wartet am Bahnsteig und bringt Sie in 2 Stunden nach Mikumi, insgesamt etwa 3,5 Stunden.' },
   'From Dar es Salaam by car': { title: 'Ab Dar es Salaam mit dem Auto', text: 'Ein Privatauto von Ihrem Hotel oder vom Flughafen, von Tür zu Tür, für bis zu 6 Gäste. Die Fahrt dauert 6–8 Stunden pro Strecke statt etwa 3,5 mit dem Zug; wir schlagen sie nur vor, wenn die Zugzeiten nicht passen. Bei der 1-Tages-Safari nicht möglich.' },
-  'From Zanzibar by ferry': { title: 'Ab Sansibar mit der Fähre', text: 'Schnellfähre von Stone Town nach Dar es Salaam (etwa 2 Stunden, US$35 pro Person und Strecke), dann ein Taxi vom Hafen zum Bahnhof (TSh 50.000, etwa US$20 pro Auto). Wir buchen alles für Sie.' },
+  'From Zanzibar by ferry': { title: 'Ab Sansibar mit der Fähre', text: 'Schnellfähre von Stone Town nach Dar es Salaam (etwa 2 Stunden, US$35 pro Person und Strecke), dann weiter zum Bahnhof. Wir buchen alles für Sie.' },
   'From Zanzibar by plane': { title: 'Ab Sansibar mit dem Flugzeug', text: 'Ein Kleinflugzeug von Sansibar direkt zur Landepiste von Mikumi: ca. US$150–270 pro Person und Strecke, je nach Tag und Uhrzeit des Flugs. Nicht enthalten; wir buchen ihn für Sie. Der einzige Weg, die 1-Tages-Safari ab Sansibar zu machen.' },
   'Already on the road': { title: 'Bereits unterwegs', text: 'Sie kommen aus Morogoro, Iringa, Ruaha oder mit dem Bus? Wir holen Sie an Ihrem Hotel, am Bahnhof Morogoro oder in Mikumi-Stadt ab. Selbstfahrer sind ebenfalls willkommen.' },
 };

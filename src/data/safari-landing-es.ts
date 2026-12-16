@@ -127,7 +127,7 @@ export const safariUiEs: SafariUi = {
     carAdd: 'Un coche privado desde su hotel o el aeropuerto hasta el campamento y de vuelta, en lugar del tren',
     ferryAdd: 'Ferry de ida y vuelta, taxi a la estación, tren y traslado',
     flyAdd: 'Vuelos de ida y vuelta directos a Mikumi. El precio depende del día y de la hora del vuelo',
-    note: (tzs, usd, max, one) => `Los billetes de tren y el traslado entre la estación de Morogoro y el campamento siempre están incluidos. Un taxi en Dar es Salaam del puerto o del aeropuerto a la estación cuesta TSh ${tzs} (unos ${usd}) por coche y trayecto. ${one ? 'En el safari de 1 día, quienes vienen de Zanzíbar van y vuelven en avión: en ferry o en coche no da tiempo.' : `En un coche caben hasta ${max} personas; los grupos más grandes pagan menos por persona.`} El precio del vuelo se confirma al reservar.`,
+    note: (tzs, usd, max, one) => `Los billetes de tren y el traslado entre la estación de Morogoro y el campamento siempre están incluidos. ${one ? 'En el safari de 1 día, quienes vienen de Zanzíbar van y vuelven en avión: en ferry o en coche no da tiempo.' : `En un coche caben hasta ${max} personas; los grupos más grandes pagan menos por persona.`} El precio del vuelo se confirma al reservar.`,
   },
   guests: (n, more) => (n === 1 ? '1 persona' : `${n}${more ? ' o más' : ''} personas`),
   each: (n, more, p) => `${n}${more ? ' o más' : ''} personas ${p} cada una`,

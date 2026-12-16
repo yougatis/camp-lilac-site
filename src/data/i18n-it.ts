@@ -283,7 +283,6 @@ const commonIncluded = [
 ];
 const commonExcluded = [
   'Voli internazionali',
-  'Taxi a Dar es Salaam dal porto o dall’aeroporto alla stazione SGR: TSh 50.000 (circa US$20) ad auto per tratta',
   'Mance (indicativamente US$10 a persona al giorno)',
   'Spese personali: souvenir, assicurazione di viaggio, visto',
   'Bevande alcoliche',
@@ -450,7 +449,7 @@ export const peopleIt = (p: string) => ({ '1 person': '1 persona', '2 or more': 
 export const travelIt = [
   { title: 'Da Dar es Salaam in treno SGR', tag: 'Consigliato', href: L('/getting-here') + '#treno', text: `Treno del mattino fino a Morogoro (${trainH} ore). Il nostro autista vi aspetta sul binario e in ${driveH} ore siete a Mikumi: circa 3,5 ore in tutto.` },
   { title: 'Da Dar es Salaam in auto', href: L('/getting-here') + '#strada', text: 'Un\'auto privata dal vostro hotel o dall\'aeroporto, porta a porta, fino a 6 persone. Ci vogliono 6–8 ore per tratta invece delle circa 3,5 del treno, quindi la proponiamo solo se gli orari del treno non vanno bene. Non possibile con il safari di 1 giorno.' },
-  { title: 'Da Zanzibar in traghetto', href: L('/safari-from-zanzibar'), text: 'Traghetto veloce da Stone Town a Dar es Salaam (circa 2 ore, US$35 a persona per tratta), poi un taxi dal porto alla stazione (TSh 50.000, circa US$20 ad auto). Prenotiamo tutto noi.' },
+  { title: 'Da Zanzibar in traghetto', href: L('/safari-from-zanzibar'), text: 'Traghetto veloce da Stone Town a Dar es Salaam (circa 2 ore, US$35 a persona per tratta), poi fino alla stazione. Prenotiamo tutto noi.' },
   { title: 'Da Zanzibar in aereo', href: L('/safari-from-zanzibar') + '#volo', text: 'Un piccolo aereo da Zanzibar direttamente alla pista di Mikumi: circa US$150–270 a persona per tratta, secondo il giorno e l\'orario del volo. Non incluso; lo prenotiamo noi. È l\'unico modo per fare il safari di 1 giorno da Zanzibar.' },
   { title: 'Siete già in viaggio', href: L('/getting-here') + '#sud', text: 'Arrivate da Morogoro, Iringa, Ruaha o in autobus? Vi veniamo a prendere in hotel, alla stazione di Morogoro o nel paese di Mikumi. Benvenuti anche a chi viaggia con la propria auto.' },
 ];

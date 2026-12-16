@@ -127,7 +127,7 @@ export const safariUiDe: SafariUi = {
     carAdd: 'Ein Privatauto von Ihrem Hotel oder vom Flughafen zum Camp und zurück, statt des Zugs',
     ferryAdd: 'Fährtickets hin und zurück, Taxi zum Bahnhof, Zug und Transfer',
     flyAdd: 'Hin- und Rückflug direkt nach Mikumi. Der Preis hängt von Tag und Uhrzeit des Flugs ab',
-    note: (tzs, usd, max, one) => `Die Zugtickets und der Transfer zwischen dem Bahnhof Morogoro und dem Camp sind immer enthalten. Ein Taxi in Dar es Salaam vom Hafen oder vom Flughafen zum Bahnhof kostet TSh ${tzs} (etwa ${usd}) pro Auto und Strecke. ${one ? 'Bei der 1-Tages-Safari fliegen Gäste aus Sansibar hin und zurück; für Fähre oder Auto reicht die Zeit nicht.' : `Ein Auto bietet Platz für bis zu ${max} Gäste; größere Gruppen zahlen weniger pro Person.`} Die Flugpreise bestätigen wir bei der Buchung.`,
+    note: (tzs, usd, max, one) => `Die Zugtickets und der Transfer zwischen dem Bahnhof Morogoro und dem Camp sind immer enthalten. ${one ? 'Bei der 1-Tages-Safari fliegen Gäste aus Sansibar hin und zurück; für Fähre oder Auto reicht die Zeit nicht.' : `Ein Auto bietet Platz für bis zu ${max} Gäste; größere Gruppen zahlen weniger pro Person.`} Die Flugpreise bestätigen wir bei der Buchung.`,
   },
   guests: (n, more) => (n === 1 ? '1 Person' : `${n}${more ? ' oder mehr' : ''} Personen`),
   each: (n, more, p) => `${n}${more ? ' oder mehr' : ''} Personen je ${p}`,

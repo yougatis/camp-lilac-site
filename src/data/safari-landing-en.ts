@@ -124,7 +124,7 @@ export const safariUiEn: SafariUi = {
     carAdd: 'A private car from your hotel or the airport to the camp and back, instead of the train',
     ferryAdd: 'Ferry tickets both ways, the taxi to the train station, the train and the transfer',
     flyAdd: 'Return flights straight to Mikumi. The price depends on the day and the time of the flight',
-    note: (tzs, usd, max, one) => `The train tickets and the transfer between Morogoro station and the camp are always included. A taxi in Dar es Salaam from the port or the airport to the train station costs TSh ${tzs} (about ${usd}) per car each way. ${one ? 'On the 1-day safari, guests from Zanzibar fly in and out; there is no time to come by ferry or by car.' : `One car takes up to ${max} guests; bigger groups pay less per person.`} Flight prices are confirmed when you book.`,
+    note: (tzs, usd, max, one) => `The train tickets and the transfer between Morogoro station and the camp are always included. ${one ? 'On the 1-day safari, guests from Zanzibar fly in and out; there is no time to come by ferry or by car.' : `One car takes up to ${max} guests; bigger groups pay less per person.`} Flight prices are confirmed when you book.`,
   },
   guests: (n, more) => (n === 1 ? '1 guest' : `${n}${more ? ' or more' : ''} guests`),
   each: (n, more, p) => `${n}${more ? ' or more' : ''} guests ${p} each`,

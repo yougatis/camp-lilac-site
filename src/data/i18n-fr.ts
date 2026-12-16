@@ -282,7 +282,6 @@ const commonIncluded = [
 ];
 const commonExcluded = [
   'Vols internationaux',
-  'Taxi à Dar es Salaam du port ou de l’aéroport jusqu’à la gare SGR : TSh 50 000 (environ US$20) par voiture et par trajet',
   'Pourboires (à titre indicatif, US$10 par personne et par jour)',
   'Dépenses personnelles : souvenirs, assurance voyage, frais de visa',
   'Boissons alcoolisées',
