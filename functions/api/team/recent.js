@@ -15,7 +15,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const list = await bookingsMadeSince(env, addDays(today, -days));
     await ensureNumbers(env, list).catch(() => {});
-    const bookings = list.filter((b) => b.status !== 'black' && String(b.bookingTime || '') >= START).map((b) => ({ ...slim(b), cancelled: b.status === 'cancelled' }))
+    const bookings = list.filter((b) => b.status !== 'black' && String(b.bookingTime || '') >= START && b.refererEditable !== 'Sheet') // 'Sheet' = history copied in from the old sheet.map((b) => ({ ...slim(b), cancelled: b.status === 'cancelled' }))
       .sort((a, b) => String(b.booked).localeCompare(String(a.booked)));
     return json({ days, bookings, at: new Date().toISOString() });
   } catch (e) {
