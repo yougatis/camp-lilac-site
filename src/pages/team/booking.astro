@@ -1,0 +1,562 @@
+---
+// Team booking page (Gatis, 17 Dec 2026). Staff only: a calendar of all ten rooms and a short form to add a booking.
+// It keeps nothing itself. Everything is read from and saved to Beds24 through functions/api/team/, and Beds24 passes
+// it on to Booking.com, Airbnb and Expedia. Not linked from anywhere, noindex, left out of the sitemap.
+// No site header, cookie banner or ad pixels here: this is a tool, not a marketing page.
+import '../../styles/fonts.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Team bookings – Camp Lilac</title>
+<link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<main id="app" class="tb">
+  <section id="v-load" class="tb-center"><p>Loading…</p></section>
+
+  <section id="v-off" class="tb-center" hidden>
+    <h1>Team bookings</h1>
+    <p>This page is not switched on yet.</p>
+  </section>
+
+  <section id="v-login" class="tb-center" hidden>
+    <h1>Team bookings</h1>
+    <form id="f-login" class="tb-card">
+      <label for="pw">Team password</label>
+      <input id="pw" type="password" autocomplete="current-password" required />
+      <button class="tb-main" type="submit">Log in</button>
+      <p class="tb-msg" id="login-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="v-connect" class="tb-center" hidden>
+    <h1>Connect Beds24</h1>
+    <form id="f-connect" class="tb-card">
+      <p>One-time step for Gatis. In Beds24 open Settings, Marketplace, API, make an invite code and paste it here.</p>
+      <label for="code">Invite code</label>
+      <input id="code" type="password" autocomplete="off" required />
+      <button class="tb-main" type="submit">Connect</button>
+      <p class="tb-msg" id="connect-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="v-app" hidden>
+    <header class="tb-top">
+      <div class="tb-brand">Camp Lilac team</div>
+      <nav class="tb-tabs" aria-label="Views">
+        <button type="button" data-tab="today" aria-current="true">Today</button>
+        <button type="button" data-tab="cal">Calendar</button>
+      </nav>
+      <div class="tb-top-right">
+        <button type="button" class="tb-main tb-new" id="btn-new">+ New booking</button>
+        <button type="button" class="tb-link" id="btn-out">Log out</button>
+      </div>
+    </header>
+    <p class="tb-status" id="status" role="status"></p>
+
+    <div class="tb-body">
+      <div class="tb-left">
+        <section id="tab-today">
+          <h1>Today</h1>
+          <p class="tb-sub" id="today-sub"></p>
+          <div id="today-lists"></div>
+        </section>
+
+        <section id="tab-cal" hidden>
+          <div class="tb-cal-head">
+            <h1>Calendar</h1>
+            <div class="tb-nav">
+              <button type="button" id="cal-prev" aria-label="Earlier dates">‹</button>
+              <button type="button" id="cal-today">Today</button>
+              <button type="button" id="cal-next" aria-label="Later dates">›</button>
+            </div>
+          </div>
+          <p class="tb-sub" id="cal-sub"></p>
+          <div class="tb-grid-wrap"><div id="grid" class="tb-grid"></div></div>
+          <ul class="tb-legend">
+            <li><span class="k k-booked"></span>Booked</li>
+            <li><span class="k k-hold"></span>Hold, not confirmed</li>
+            <li><span class="k k-closed"></span>Closed</li>
+            <li><span class="k k-free"></span>Free, tap to book</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside id="panel" class="tb-panel" hidden>
+        <div class="tb-panel-head">
+          <h2 id="panel-title">New booking</h2>
+          <button type="button" id="panel-close" aria-label="Close">×</button>
+        </div>
+
+        <form id="f-book" novalidate>
+          <div class="tb-row">
+            <div><label for="b-in">Arrives</label><input id="b-in" type="date" required /></div>
+            <div><label for="b-out">Leaves</label><input id="b-out" type="date" required /></div>
+          </div>
+          <p class="tb-nights" id="b-nights"></p>
+
+          <fieldset id="b-status">
+            <legend>What is it?</legend>
+            <label><input type="radio" name="st" value="confirmed" checked /> Confirmed</label>
+            <label><input type="radio" name="st" value="hold" /> Hold</label>
+            <label><input type="radio" name="st" value="closed" /> Close room</label>
+          </fieldset>
+
+          <div id="b-rooms"></div>
+          <button type="button" class="tb-ghost" id="b-add">+ Add another room</button>
+
+          <div id="b-guest">
+            <label for="b-name">Guest or company name</label>
+            <input id="b-name" type="text" autocomplete="off" />
+            <label class="tb-check"><input id="b-company" type="checkbox" /> This is a company</label>
+            <div class="tb-row">
+              <div><label for="b-phone">Phone</label><input id="b-phone" type="tel" autocomplete="off" /></div>
+              <div><label for="b-source">Came from</label><select id="b-source"></select></div>
+            </div>
+            <div class="tb-row">
+              <div><label for="b-meal">Meals</label><select id="b-meal"></select></div>
+              <div><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
+            </div>
+            <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
+            <div class="tb-total"><span>Still to pay</span><strong id="b-due">$0</strong></div>
+          </div>
+
+          <label for="b-note">Note (optional)</label>
+          <input id="b-note" type="text" autocomplete="off" />
+          <label for="b-staff">Your name</label>
+          <select id="b-staff" required></select>
+
+          <button class="tb-main" type="submit" id="b-save">Check and save</button>
+          <p class="tb-msg" id="b-msg" role="alert"></p>
+          <p class="tb-hint">Saving closes the room on Booking.com, Airbnb and Expedia within a few minutes.</p>
+        </form>
+
+        <div id="detail" hidden>
+          <dl id="d-list"></dl>
+          <div id="d-actions">
+            <label for="d-staff">Your name</label>
+            <select id="d-staff"></select>
+            <button type="button" class="tb-danger" id="d-cancel">Cancel this booking</button>
+          </div>
+          <p class="tb-msg" id="d-msg" role="alert"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script is:inline>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DAY = 86400000;
+  const ymd = (d) => d.toISOString().slice(0, 10);
+  const add = (s, n) => ymd(new Date(Date.parse(s + 'T00:00:00Z') + n * DAY));
+  const nights = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / DAY);
+  const fmt = (s, o) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...o });
+  // "Today" at the camp (Tanzania, UTC+3), whatever the device's own clock zone is.
+  const campToday = () => ymd(new Date(Date.now() + 3 * 3600000));
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join(''));
+
+  const S = { rooms: [], staff: [], meals: [], sources: [], from: campToday(), bookings: [], today: [], reqId: uuid(), saving: false };
+  const views = ['v-load', 'v-off', 'v-login', 'v-connect', 'v-app'];
+  const show = (id) => views.forEach((v) => ($(v).hidden = v !== id));
+  const days = () => (window.innerWidth >= 900 ? 14 : 7);
+  const status = (t) => ($('status').textContent = t || '');
+
+  async function api(path, body) {
+    const res = await fetch('/api/team/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { headers: { accept: 'application/json' } });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && data.login) show('v-login');
+    return { ok: res.ok, status: res.status, data };
+  }
+
+  async function start() {
+    const r = await api('session');
+    if (!r.data.configured) return show('v-off');
+    if (!r.data.loggedIn) return show('v-login');
+    Object.assign(S, { rooms: r.data.rooms, staff: r.data.staff, meals: r.data.meals, sources: r.data.sources });
+    if (!r.data.connected) return show('v-connect');
+    fillSelects();
+    show('v-app');
+    await Promise.all([loadToday(), loadCal()]);
+  }
+
+  function fillSelects() {
+    const opt = (list, first) => (first ? `<option value="">${first}</option>` : '') + list.map((x) => `<option>${esc(x)}</option>`).join('');
+    const saved = (() => { try { return localStorage.getItem('cl-team-name') || ''; } catch { return ''; } })();
+    for (const id of ['b-staff', 'd-staff']) { $(id).innerHTML = opt(S.staff, 'Choose…'); if (S.staff.includes(saved)) $(id).value = saved; }
+    $('b-meal').innerHTML = opt(S.meals);
+    $('b-source').innerHTML = opt(S.sources);
+  }
+  const rememberName = (v) => { try { localStorage.setItem('cl-team-name', v); } catch {} };
+
+  // ---- data ----
+  async function fetchRange(from, to) {
+    const r = await api(`calendar?from=${from}&to=${to}`);
+    if (!r.ok) { status(r.data.error || 'Could not load the calendar. Check the internet and try again.'); return null; }
+    status('');
+    return r.data;
+  }
+  async function loadToday() {
+    const t = campToday();
+    const d = await fetchRange(add(t, -1), add(t, 2));
+    if (!d) return;
+    S.today = d.bookings;
+    renderToday();
+  }
+  async function loadCal() {
+    const to = add(S.from, days());
+    $('cal-sub').textContent = 'Loading…';
+    const d = await fetchRange(S.from, to);
+    if (!d) return;
+    S.bookings = d.bookings;
+    $('cal-sub').textContent = `${fmt(S.from, { day: 'numeric', month: 'short' })} to ${fmt(add(to, -1), { day: 'numeric', month: 'short', year: 'numeric' })} · each box is one night · updated ${new Date(d.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+    renderGrid();
+  }
+
+  const roomOf = (id) => S.rooms.find((r) => r.id === Number(id));
+  const unitName = (b) => { const r = roomOf(b.roomId); return r ? (b.unitId ? r.units[b.unitId - 1] || r.name : r.name + ' (room not chosen)') : 'Room'; };
+  const kind = (b) => (b.status === 'black' ? 'closed' : b.status === 'request' || b.status === 'inquiry' ? 'hold' : 'booked');
+  const uses = (b, night) => b.arrival <= night && b.departure > night && b.status !== 'inquiry';
+
+  // ---- today ----
+  function renderToday() {
+    const t = campToday();
+    const real = S.today.filter((b) => b.status !== 'black');
+    const arriving = real.filter((b) => b.arrival === t);
+    const leaving = real.filter((b) => b.departure === t);
+    const staying = real.filter((b) => b.arrival < t && b.departure > t);
+    const taken = S.today.filter((b) => uses(b, t)).length;
+    const total = S.rooms.reduce((n, r) => n + r.units.length, 0);
+    $('today-sub').textContent = `${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })} · ${taken} of ${total} rooms taken tonight`;
+    const card = (b) => `<button type="button" class="tb-item ${kind(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}</strong><small>${esc(unitName(b))} · ${b.numAdult + b.numChild || 1} guests · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ` · $${b.price - b.deposit} to pay` : ''}</small></span><em>${esc(kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
+    const block = (title, list) => `<h2>${title} · ${list.length}</h2>${list.length ? list.map(card).join('') : '<p class="tb-none">Nobody.</p>'}`;
+    $('today-lists').innerHTML = block('Arriving', arriving) + block('Leaving', leaving) + block('Staying', staying);
+  }
+
+  // ---- calendar ----
+  function renderGrid() {
+    const n = days(), t = campToday();
+    const dates = Array.from({ length: n }, (_, i) => add(S.from, i));
+    let h = `<div class="tb-r tb-head" style="--n:${n}"><div></div>${dates.map((d) => `<div class="tb-d${d === t ? ' now' : ''}">${fmt(d, { weekday: 'short' })}<b>${fmt(d, { day: 'numeric' })}</b></div>`).join('')}</div>`;
+    let group = '';
+    for (const room of S.rooms) {
+      if (room.group !== group) { group = room.group; h += `<div class="tb-group">${esc(group)}</div>`; }
+      const mine = S.bookings.filter((b) => b.roomId === room.id && b.status !== 'inquiry');
+      const loose = mine.filter((b) => !b.unitId);
+      room.units.forEach((u, ui) => { h += row(u, room, ui + 1, mine.filter((b) => b.unitId === ui + 1), dates, mine); });
+      // Bookings that Beds24 has not put in a named room yet: they still use a room of this type.
+      if (loose.length) h += row('Room not chosen', room, 0, loose, dates, mine);
+    }
+    $('grid').innerHTML = h;
+  }
+  function row(label, room, unit, list, dates, all) {
+    let h = `<div class="tb-r" style="--n:${dates.length}"><div class="tb-name">${esc(label)}</div>`;
+    for (let i = 0; i < dates.length; ) {
+      const d = dates[i];
+      // Several unassigned bookings can share the "Room not chosen" row; show the first one starting or running here.
+      const b = list.find((x) => uses(x, d));
+      if (b) {
+        let span = 1;
+        while (i + span < dates.length && uses(b, dates[i + span])) span++;
+        const text = kind(b) === 'closed' ? 'Closed' : kind(b) === 'hold' ? 'Hold · ' + b.name : b.name;
+        h += `<button type="button" class="tb-bar ${kind(b)}" style="grid-column: span ${span}" data-id="${b.id}" title="${esc(text)}">${esc(text)}</button>`;
+        i += span;
+      } else {
+        const full = all.filter((x) => uses(x, d)).length >= room.units.length;
+        h += unit && !full ? `<button type="button" class="tb-free" data-room="${room.id}" data-unit="${unit}" data-date="${d}" aria-label="${esc(label)} free on ${fmt(d, { day: 'numeric', month: 'short' })}, add booking">+</button>` : `<div class="tb-na"></div>`;
+        i++;
+      }
+    }
+    return h + '</div>';
+  }
+
+  // ---- the booking form ----
+  function freeUnits(a, b) {
+    // Needs the calendar data to cover the stay; rooms are re-checked by Beds24 on save anyway.
+    const list = [];
+    for (const room of S.rooms) {
+      const mine = S.pick.filter((x) => x.roomId === room.id && x.status !== 'inquiry');
+      const typeFree = () => { for (let d = a; d < b; d = add(d, 1)) if (mine.filter((x) => uses(x, d)).length >= room.units.length) return false; return true; };
+      if (!typeFree()) continue;
+      room.units.forEach((u, i) => { if (!mine.some((x) => x.unitId === i + 1 && x.arrival < b && x.departure > a)) list.push({ roomId: room.id, unitId: i + 1, label: u, price: room.price, max: room.max }); });
+    }
+    return list;
+  }
+  async function refreshPick() {
+    const a = $('b-in').value, b = $('b-out').value;
+    const n = a && b ? nights(a, b) : 0;
+    $('b-nights').textContent = n >= 1 ? `${n} night${n === 1 ? '' : 's'} · ${fmt(a, { weekday: 'short', day: 'numeric', month: 'short' })} to ${fmt(b, { weekday: 'short', day: 'numeric', month: 'short' })}` : 'Choose the dates.';
+    if (n < 1 || n > 60) { S.pick = []; S.free = []; return renderRooms(); }
+    const d = await fetchRange(a, b);
+    S.pick = d ? d.bookings : [];
+    S.free = d ? freeUnits(a, b) : [];
+    renderRooms();
+  }
+  function renderRooms() {
+    const n = $('b-in').value && $('b-out').value ? Math.max(0, nights($('b-in').value, $('b-out').value)) : 0;
+    const closed = document.querySelector('input[name=st]:checked').value === 'closed';
+    S.lines = S.lines.filter((l) => S.free.some((f) => f.roomId === l.roomId && f.unitId === l.unitId));
+    if (!S.lines.length && S.want) { const f = S.free.find((x) => x.roomId === S.want.roomId && x.unitId === S.want.unitId); if (f) S.lines.push({ ...f, guests: Math.min(2, f.max), total: f.price * n }); }
+    if (!S.lines.length && S.free.length) { const f = S.free[0]; S.lines.push({ ...f, guests: Math.min(2, f.max), total: f.price * n }); }
+    S.want = null;
+    const taken = (l) => S.lines.filter((x) => x !== l).map((x) => x.roomId + ':' + x.unitId);
+    $('b-rooms').innerHTML = S.free.length ? S.lines.map((l, i) => `
+      <div class="tb-line">
+        <label for="r-${i}">Room${S.lines.length > 1 ? ' ' + (i + 1) : ''} (only free rooms are shown)</label>
+        <select id="r-${i}" data-i="${i}" class="r-room">${S.free.filter((f) => !taken(l).includes(f.roomId + ':' + f.unitId)).map((f) => `<option value="${f.roomId}:${f.unitId}"${f.roomId === l.roomId && f.unitId === l.unitId ? ' selected' : ''}>${esc(f.label)} · $${f.price} a night</option>`).join('')}</select>
+        <div class="tb-row"${closed ? ' hidden' : ''}>
+          <div><label for="g-${i}">Guests</label><input id="g-${i}" data-i="${i}" class="r-guests" type="number" min="1" max="${l.max}" value="${l.guests}" inputmode="numeric" /></div>
+          <div><label for="p-${i}">Price for the stay (USD)</label><input id="p-${i}" data-i="${i}" class="r-price" type="number" min="0" step="1" value="${l.total}" inputmode="decimal" /></div>
+        </div>
+        ${S.lines.length > 1 ? `<button type="button" class="tb-link r-del" data-i="${i}">Remove this room</button>` : ''}
+      </div>`).join('') : `<p class="tb-none">${n >= 1 ? 'No room is free for these dates.' : ''}</p>`;
+    $('b-add').hidden = !S.free.length || S.lines.length >= S.free.length;
+    $('b-guest').hidden = closed;
+    totals();
+  }
+  function totals() {
+    const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0), dep = Number($('b-dep').value) || 0;
+    $('b-total').textContent = '$' + total;
+    $('b-due').textContent = '$' + Math.max(0, total - dep);
+  }
+  function openForm(pre) {
+    S.lines = []; S.free = []; S.pick = []; S.want = pre && pre.roomId ? pre : null; S.reqId = uuid(); S.review = false;
+    $('f-book').reset(); fillSelects();
+    const a = (pre && pre.date) || campToday();
+    $('b-in').value = a; $('b-out').value = add(a, 1);
+    $('b-in').min = add(campToday(), -1);
+    $('panel-title').textContent = 'New booking';
+    $('b-save').textContent = 'Check and save';
+    $('b-msg').textContent = '';
+    $('f-book').hidden = false; $('detail').hidden = true; $('panel').hidden = false;
+    document.body.classList.add('panel-open');
+    refreshPick();
+    $('b-in').focus();
+  }
+  function closePanel() { $('panel').hidden = true; document.body.classList.remove('panel-open'); }
+
+  async function save(e) {
+    e.preventDefault();
+    if (S.saving) return;
+    const msg = $('b-msg'), st = document.querySelector('input[name=st]:checked').value, closed = st === 'closed';
+    const a = $('b-in').value, b = $('b-out').value;
+    if (!a || !b || nights(a, b) < 1) return (msg.textContent = 'Check the dates.');
+    if (!S.lines.length) return (msg.textContent = 'Choose a room.');
+    if (!closed && !$('b-name').value.trim()) return (msg.textContent = 'Write the guest or company name.');
+    if (!$('b-staff').value) return (msg.textContent = 'Choose your name.');
+    const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0);
+    if (!S.review) {
+      // First press shows what will be saved; the second press saves it.
+      S.review = true;
+      $('b-save').textContent = 'Save now';
+      msg.textContent = `Please check: ${closed ? 'CLOSE' : st === 'hold' ? 'HOLD' : 'BOOK'} ${S.lines.map((l) => l.label).join(' + ')}, ${fmt(a, { day: 'numeric', month: 'short' })} to ${fmt(b, { day: 'numeric', month: 'short' })} (${nights(a, b)} night${nights(a, b) === 1 ? '' : 's'})${closed ? '' : `, ${$('b-name').value.trim()}, $${total}`}. Press "Save now" if it is right.`;
+      return;
+    }
+    S.saving = true; $('b-save').disabled = true; msg.textContent = 'Saving… please wait.';
+    rememberName($('b-staff').value);
+    const body = {
+      action: 'create', requestId: S.reqId, status: st, arrival: a, departure: b, staff: $('b-staff').value,
+      name: $('b-name').value, isCompany: $('b-company').checked, phone: $('b-phone').value, source: $('b-source').value,
+      meal: $('b-meal').value, deposit: $('b-dep').value, note: $('b-note').value,
+      rooms: S.lines.map((l) => ({ roomId: l.roomId, unitId: l.unitId, numAdult: l.guests, price: l.total })),
+    };
+    let r;
+    try { r = await api('booking', body); } catch { r = { ok: false, data: { error: 'No answer. The internet may have dropped. Press "Save now" again: it will not create a second booking.' } }; }
+    S.saving = false; $('b-save').disabled = false;
+    if (!r.ok) { msg.textContent = r.data.error || 'Not saved. Try again.'; if (r.status === 409) { S.review = false; $('b-save').textContent = 'Check and save'; refreshPick(); loadCal(); } return; }
+    closePanel();
+    status(`Saved. Booking number ${r.data.ids.join(', ')}.`);
+    await Promise.all([loadToday(), loadCal()]);
+  }
+
+  // ---- booking details ----
+  function openDetail(id) {
+    const b = [...S.bookings, ...S.today].find((x) => String(x.id) === String(id));
+    if (!b) return;
+    S.detail = b;
+    const rows = [['Room', unitName(b)], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Still to pay', b.price ? '$' + Math.max(0, b.price - b.deposit) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
+    $('panel-title').textContent = b.name;
+    $('d-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+    $('d-actions').hidden = b.fromPlatform;
+    $('d-msg').textContent = b.fromPlatform ? `This booking came from ${b.source}. It can only be changed there.` : '';
+    S.cancelAsk = false; $('d-cancel').textContent = 'Cancel this booking';
+    $('f-book').hidden = true; $('detail').hidden = false; $('panel').hidden = false;
+    document.body.classList.add('panel-open');
+  }
+  async function cancel() {
+    const msg = $('d-msg');
+    if (!$('d-staff').value) return (msg.textContent = 'Choose your name.');
+    if (!S.cancelAsk) { S.cancelAsk = true; $('d-cancel').textContent = 'Yes, cancel it'; msg.textContent = 'Are you sure? The room will be free again on all booking sites.'; return; }
+    $('d-cancel').disabled = true; msg.textContent = 'Cancelling…';
+    rememberName($('d-staff').value);
+    const r = await api('booking', { action: 'cancel', id: S.detail.id, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
+    $('d-cancel').disabled = false;
+    if (!r.ok) return (msg.textContent = r.data.error || 'Not cancelled. Try again.');
+    closePanel(); status('Cancelled.');
+    await Promise.all([loadToday(), loadCal()]);
+  }
+
+  // ---- events ----
+  $('f-login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('login-msg').textContent = 'Checking…';
+    const r = await api('session', { password: $('pw').value }).catch(() => ({ ok: false, data: { error: 'No internet.' } }));
+    $('pw').value = '';
+    if (!r.ok) return ($('login-msg').textContent = r.data.error || 'Could not log in.');
+    $('login-msg').textContent = '';
+    start();
+  });
+  $('f-connect').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('connect-msg').textContent = 'Connecting…';
+    const r = await api('setup', { code: $('code').value }).catch(() => ({ ok: false, data: { error: 'No internet.' } }));
+    $('code').value = '';
+    if (!r.ok) return ($('connect-msg').textContent = r.data.error || 'Could not connect.');
+    start();
+  });
+  $('btn-out').addEventListener('click', async () => { await api('session', { logout: true }); show('v-login'); });
+  $('btn-new').addEventListener('click', () => openForm());
+  $('panel-close').addEventListener('click', closePanel);
+  document.querySelectorAll('.tb-tabs button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.tb-tabs button').forEach((x) => x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'true');
+    $('tab-today').hidden = b.dataset.tab !== 'today';
+    $('tab-cal').hidden = b.dataset.tab !== 'cal';
+  }));
+  $('cal-prev').addEventListener('click', () => { S.from = add(S.from, -days()); loadCal(); });
+  $('cal-next').addEventListener('click', () => { S.from = add(S.from, days()); loadCal(); });
+  $('cal-today').addEventListener('click', () => { S.from = campToday(); loadCal(); });
+  $('grid').addEventListener('click', (e) => {
+    const f = e.target.closest('.tb-free'), b = e.target.closest('.tb-bar');
+    if (f) openForm({ roomId: Number(f.dataset.room), unitId: Number(f.dataset.unit), date: f.dataset.date });
+    else if (b) openDetail(b.dataset.id);
+  });
+  $('today-lists').addEventListener('click', (e) => { const b = e.target.closest('.tb-item'); if (b) openDetail(b.dataset.id); });
+  const unreview = () => { if (S.review) { S.review = false; $('b-save').textContent = 'Check and save'; $('b-msg').textContent = ''; } };
+  $('f-book').addEventListener('input', unreview);
+  $('b-in').addEventListener('change', () => { if (!$('b-out').value || $('b-out').value <= $('b-in').value) $('b-out').value = add($('b-in').value, 1); S.lines.forEach((l) => (l.total = null)); S.lines = []; refreshPick(); });
+  $('b-out').addEventListener('change', () => { S.lines = []; refreshPick(); });
+  $('b-status').addEventListener('change', renderRooms);
+  $('b-dep').addEventListener('input', totals);
+  $('b-add').addEventListener('click', () => {
+    const used = S.lines.map((l) => l.roomId + ':' + l.unitId), f = S.free.find((x) => !used.includes(x.roomId + ':' + x.unitId));
+    if (f) { S.lines.push({ ...f, guests: Math.min(2, f.max), total: f.price * nights($('b-in').value, $('b-out').value) }); renderRooms(); }
+  });
+  $('b-rooms').addEventListener('change', (e) => {
+    const i = Number(e.target.dataset.i), l = S.lines[i];
+    if (!l) return;
+    if (e.target.classList.contains('r-room')) { const [r, u] = e.target.value.split(':').map(Number); const f = S.free.find((x) => x.roomId === r && x.unitId === u); Object.assign(l, f, { guests: Math.min(l.guests, f.max), total: f.price * nights($('b-in').value, $('b-out').value) }); renderRooms(); }
+    if (e.target.classList.contains('r-guests')) l.guests = Math.max(1, Math.min(l.max, Number(e.target.value) || 1));
+    if (e.target.classList.contains('r-price')) { l.total = Math.max(0, Number(e.target.value) || 0); totals(); }
+  });
+  $('b-rooms').addEventListener('input', (e) => { if (e.target.classList.contains('r-price')) { const l = S.lines[Number(e.target.dataset.i)]; if (l) { l.total = Math.max(0, Number(e.target.value) || 0); totals(); } } });
+  $('b-rooms').addEventListener('click', (e) => { if (e.target.classList.contains('r-del')) { S.lines.splice(Number(e.target.dataset.i), 1); renderRooms(); } });
+  $('f-book').addEventListener('submit', save);
+  $('d-cancel').addEventListener('click', cancel);
+  let w = days();
+  window.addEventListener('resize', () => { if (days() !== w) { w = days(); if (!$('v-app').hidden) loadCal(); } });
+
+  start().catch(() => { show('v-load'); $('v-load').innerHTML = '<p>Could not load. Check the internet and reload the page.</p>'; });
+})();
+</script>
+
+<style is:global>
+  .tb, .tb * { box-sizing: border-box; }
+  body { margin: 0; background: #F4F0E8; color: #10263A; font-family: 'Jost', system-ui, sans-serif; font-size: 16px; }
+  .tb h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 2.1rem; line-height: 1.1; margin: 0; }
+  .tb h2 { font-size: 0.75rem; letter-spacing: 0.09em; text-transform: uppercase; color: #2D3E4E; font-weight: 400; margin: 1.1rem 0 0.5rem; }
+  .tb [hidden] { display: none !important; }
+  .tb button, .tb input, .tb select { font: inherit; color: inherit; }
+  .tb button { cursor: pointer; }
+  .tb-center { max-width: 26rem; margin: 0 auto; padding: 3rem 1.25rem; display: grid; gap: 1rem; }
+  .tb-card, .tb-panel form, #detail { display: grid; gap: 0.6rem; }
+  .tb-card { background: #FBF9F4; border: 1px solid #D9CDB8; border-radius: 14px; padding: 1.25rem; }
+  .tb label, .tb legend { font-size: 0.875rem; color: #2D3E4E; display: block; margin-bottom: 0.25rem; padding: 0; }
+  .tb input[type=text], .tb input[type=tel], .tb input[type=number], .tb input[type=date], .tb input[type=password], .tb select { width: 100%; height: 48px; border-radius: 10px; border: 1px solid #B9AC94; background: #FBF9F4; padding: 0 0.75rem; }
+  .tb :focus-visible { outline: 3px solid #2B7A99; outline-offset: 2px; }
+  .tb-main { height: 52px; border: 0; border-radius: 12px; background: #10263A; color: #FBF9F4 !important; font-weight: 500; padding: 0 1.25rem; }
+  .tb-main:disabled { opacity: 0.6; }
+  .tb-ghost { height: 44px; border: 1px solid #B9AC94; border-radius: 10px; background: transparent; color: #1F4E6E !important; padding: 0 0.9rem; justify-self: start; }
+  .tb-link { background: none; border: 0; color: #1F4E6E !important; text-decoration: underline; min-height: 44px; padding: 0 0.5rem; }
+  .tb-danger { height: 48px; border: 2px solid #9B2C2C; border-radius: 12px; background: #FBF9F4; color: #9B2C2C !important; font-weight: 500; }
+  .tb-msg { margin: 0; color: #8A1F1F; font-size: 0.95rem; min-height: 1.2em; }
+  .tb-hint, .tb-sub, .tb-none { margin: 0; color: #2D3E4E; font-size: 0.9rem; }
+  .tb-status { margin: 0; padding: 0 1.25rem; color: #1F4E6E; font-weight: 500; min-height: 1.4em; }
+
+  .tb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.75rem 1.25rem; background: #FBF9F4; border-bottom: 1px solid #D9CDB8; position: sticky; top: 0; z-index: 5; }
+  .tb-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 500; }
+  .tb-tabs { display: flex; gap: 0.25rem; }
+  .tb-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.7rem 0.9rem; min-height: 44px; color: #2D3E4E; }
+  .tb-tabs button[aria-current] { border-color: #1F4E6E; color: #10263A; font-weight: 500; }
+  .tb-top-right { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+  .tb-new { height: 44px; }
+
+  .tb-body { display: flex; align-items: flex-start; }
+  .tb-left { flex: 1; min-width: 0; padding: 1rem 1.25rem 2rem; }
+  .tb-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .tb-nav { display: flex; gap: 0.4rem; }
+  .tb-nav button { min-width: 44px; height: 44px; border: 1px solid #D9CDB8; border-radius: 10px; background: #FBF9F4; padding: 0 0.75rem; }
+
+  .tb-item { width: 100%; display: flex; justify-content: space-between; gap: 0.75rem; text-align: left; background: #FBF9F4; border: 1px solid #D9CDB8; border-radius: 12px; padding: 0.75rem 0.9rem; margin-bottom: 0.5rem; }
+  .tb-item.hold { border: 2px dashed #7D63A8; }
+  .tb-item strong { display: block; font-weight: 500; font-size: 1.05rem; }
+  .tb-item small { color: #2D3E4E; font-size: 0.875rem; }
+  .tb-item em { font-style: normal; font-size: 0.75rem; background: #E6DCCB; border-radius: 999px; padding: 0.2rem 0.55rem; align-self: flex-start; white-space: nowrap; }
+
+  .tb-grid-wrap { overflow-x: auto; margin-top: 0.5rem; }
+  .tb-grid { display: grid; gap: 4px; min-width: 21rem; }
+  .tb-r { display: grid; grid-template-columns: 6.2rem repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
+  .tb-name { font-size: 0.9rem; display: flex; align-items: center; min-height: 44px; }
+  .tb-group { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #2D3E4E; padding-top: 0.5rem; }
+  .tb-d { text-align: center; font-size: 0.75rem; line-height: 1.25; padding: 0.25rem 0; color: #2D3E4E; border-radius: 8px; }
+  .tb-d b { display: block; font-size: 0.95rem; font-weight: 500; color: #10263A; }
+  .tb-d.now { background: #10263A; color: #FBF9F4; }
+  .tb-d.now b { color: #FBF9F4; }
+  .tb-free { min-height: 44px; background: #FBF9F4; border: 1px solid #E6DCCB; border-radius: 8px; color: #5B6772; padding: 0; }
+  .tb-na { min-height: 44px; border-radius: 8px; background: repeating-linear-gradient(135deg, #EDE7DA 0 6px, #F4F0E8 6px 12px); }
+  .tb-bar { min-height: 44px; border: 0; border-radius: 8px; padding: 0 0.4rem; font-size: 0.8rem; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tb-bar.booked { background: #1F4E6E; color: #FBF9F4; }
+  .tb-bar.hold { background: #EDE6F6; color: #10263A; border: 2px dashed #7D63A8; }
+  .tb-bar.closed { background: #D9CDB8; color: #10263A; }
+  .tb-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0; margin: 0.9rem 0 0; font-size: 0.8rem; }
+  .tb-legend li { display: flex; align-items: center; gap: 0.4rem; }
+  .k { width: 18px; height: 14px; border-radius: 4px; display: inline-block; }
+  .k-booked { background: #1F4E6E; } .k-hold { background: #EDE6F6; border: 2px dashed #7D63A8; } .k-closed { background: #D9CDB8; } .k-free { background: #FBF9F4; border: 1px solid #D9CDB8; }
+
+  .tb-panel { background: #FBF9F4; padding: 1rem 1.25rem 2rem; }
+  .tb-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+  .tb-panel-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; letter-spacing: 0; text-transform: none; color: #10263A; font-weight: 500; margin: 0; }
+  #panel-close { width: 44px; height: 44px; border: 1px solid #D9CDB8; border-radius: 10px; background: transparent; font-size: 1.25rem; }
+  .tb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .tb-line { display: grid; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid #E6DCCB; }
+  .tb-nights { margin: 0; font-size: 0.95rem; }
+  .tb fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tb fieldset legend { width: 100%; }
+  .tb fieldset label { flex: 1 1 7rem; min-height: 48px; border: 1px solid #B9AC94; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.7rem; font-size: 1rem; color: #10263A; margin: 0; }
+  .tb fieldset label:has(input:checked) { border: 2px solid #1F4E6E; }
+  .tb-check { display: flex !important; align-items: center; gap: 0.5rem; min-height: 44px; }
+  .tb-total { display: flex; justify-content: space-between; font-size: 1.05rem; padding: 0.15rem 0; }
+  #b-guest { display: grid; gap: 0.6rem; }
+  #detail dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 0.75rem; margin: 0; }
+  #detail dt { color: #2D3E4E; font-size: 0.875rem; } #detail dd { margin: 0; overflow-wrap: anywhere; }
+  #d-actions { display: grid; gap: 0.6rem; margin-top: 1rem; }
+
+  /* Phone: the form covers the screen. Desktop: it sits beside the calendar. */
+  @media (max-width: 899px) {
+    .tb-panel { position: fixed; inset: 0; z-index: 10; overflow-y: auto; }
+    body.panel-open { overflow: hidden; }
+    .tb-brand { font-size: 1.25rem; }
+  }
+  @media (min-width: 900px) {
+    .tb-panel { width: 23rem; flex: none; border-left: 1px solid #D9CDB8; position: sticky; top: 4.2rem; max-height: calc(100vh - 4.2rem); overflow-y: auto; }
+    .tb-r { grid-template-columns: 8.5rem repeat(var(--n), minmax(0, 1fr)); }
+  }
+</style>
+</body>
+</html>

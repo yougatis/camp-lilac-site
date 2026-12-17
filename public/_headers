@@ -15,6 +15,10 @@
 /trade/*
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: public, max-age=3600
+# Staff tools: never in search engines, never cached
+/team/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

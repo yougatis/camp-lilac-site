@@ -1,0 +1,119 @@
+// Team booking page: add, change and cancel a booking. Every change goes straight into Beds24.
+// POST { action: 'create' | 'update' | 'cancel', ... }
+import { json, guard, b24, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim } from '../../../lib/team.js';
+
+const STATUS = { confirmed: 'confirmed', hold: 'request', closed: 'black' };
+const roomOf = (id) => ROOMS.find((r) => r.id === Number(id));
+const money = (v) => Math.max(0, Math.round(Number(v) * 100) / 100) || 0;
+
+function common(b) {
+  const staff = STAFF.includes(b.staff) ? b.staff : '';
+  if (!staff) return { error: 'Choose your name.' };
+  const status = STATUS[b.status];
+  if (!status) return { error: 'Choose confirmed, hold or closed.' };
+  if (!isDate(b.arrival) || !isDate(b.departure)) return { error: 'Check the dates.' };
+  const nights = nightsBetween(b.arrival, b.departure);
+  if (nights < 1 || nights > 60) return { error: 'The stay must be 1 to 60 nights.' };
+  const closed = status === 'black';
+  const name = clean(b.name, 80);
+  if (!closed && !name) return { error: 'Write the guest or company name.' };
+  const [first, ...rest] = name.split(/\s+/);
+  const stamp = `${staff}, ${new Date().toISOString().slice(0, 10)}`;
+  const note = clean(b.note, 400);
+  return {
+    staff, status, closed, nights,
+    fields: {
+      status, arrival: b.arrival, departure: b.departure,
+      firstName: closed ? '' : rest.length ? first : '', lastName: closed ? 'Closed' : rest.length ? rest.join(' ') : first,
+      company: b.isCompany ? name : '', phone: clean(b.phone, 30),
+      custom1: closed ? '' : MEALS.includes(b.meal) ? b.meal : MEALS[0],
+      refererEditable: closed ? 'Closed by team' : SOURCES.includes(b.source) ? b.source : 'Direct',
+      notes: [note, `Team page: ${stamp}`].filter(Boolean).join(' | '),
+    },
+  };
+}
+
+async function fetchOwn(env, id) {
+  const r = await b24(env, '/bookings', { query: { id: Number(id), propertyId: PROPERTY_ID } });
+  const bk = r.ok ? (r.data?.data || []).find((x) => Number(x.id) === Number(id)) : null;
+  if (!bk || Number(bk.propertyId) !== PROPERTY_ID) return null;
+  return bk;
+}
+
+export async function onRequestPost({ request, env }) {
+  const no = await guard(request, env, { post: true });
+  if (no) return no;
+  const b = await request.json().catch(() => ({}));
+
+  // ---- cancel ----
+  if (b.action === 'cancel') {
+    if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    if (slim(bk).fromPlatform) return json({ error: 'This booking came from a booking site. Cancel it there.' }, 400);
+    const notes = [bk.notes, `Cancelled on team page: ${b.staff}, ${new Date().toISOString().slice(0, 10)}${b.reason ? ' – ' + clean(b.reason, 120) : ''}`].filter(Boolean).join(' | ');
+    const r = await b24(env, '/bookings', { method: 'POST', body: [{ id: bk.id, status: 'cancelled', notes }] });
+    const one = (r.data || [])[0] || {};
+    if (!r.ok || one.success === false) return json({ error: 'Beds24 did not cancel it.', detail: one.errors || r.status }, 502);
+    return json({ ok: true, id: bk.id });
+  }
+
+  if (b.action !== 'create' && b.action !== 'update') return json({ error: 'Unknown action.' }, 400);
+  const c = common(b);
+  if (c.error) return json({ error: c.error }, 400);
+
+  // ---- update: one existing team booking (dates, guest details, price, status); the room stays the same ----
+  if (b.action === 'update') {
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    if (slim(bk).fromPlatform) return json({ error: 'This booking came from a booking site. Change it there.' }, 400);
+    const room = roomOf(bk.roomId);
+    const guests = Math.max(1, Math.min(room.max, Number(b.numAdult) || 1));
+    const body = [{ id: bk.id, ...c.fields, notes: [bk.notes, c.fields.notes].filter(Boolean).join(' | ').slice(-900), numAdult: guests, numChild: Math.max(0, Math.min(room.max, Number(b.numChild) || 0)), price: money(b.price), deposit: money(b.deposit) }];
+    const r = await b24(env, '/bookings', { method: 'POST', body });
+    const one = (r.data || [])[0] || {};
+    if (!r.ok || one.success === false) return json({ error: 'Beds24 did not save the change.', detail: one.errors || r.status }, 502);
+    return json({ ok: true, id: bk.id });
+  }
+
+  // ---- create: one Beds24 booking per room, grouped when there are several ----
+  const reqId = clean(b.requestId, 60);
+  if (!/^[A-Za-z0-9-]{16,60}$/.test(reqId)) return json({ error: 'Please reload the page and try again.' }, 400);
+  const seen = await env.TEAM_KV.get('idem:' + reqId);
+  if (seen) return json({ ...JSON.parse(seen), repeated: true });
+
+  const rooms = Array.isArray(b.rooms) ? b.rooms.slice(0, 10) : [];
+  if (!rooms.length) return json({ error: 'Choose a room.' }, 400);
+  const body = [];
+  const used = new Set();
+  for (const x of rooms) {
+    const room = roomOf(x.roomId);
+    const unit = Number(x.unitId);
+    if (!room || !(unit >= 1 && unit <= room.units.length)) return json({ error: 'Choose a room from the list.' }, 400);
+    if (used.has(room.id + ':' + unit)) return json({ error: 'The same room is chosen twice.' }, 400);
+    used.add(room.id + ':' + unit);
+    body.push({
+      roomId: room.id, unitId: unit, ...c.fields,
+      numAdult: c.closed ? 0 : Math.max(1, Math.min(room.max, Number(x.numAdult) || 1)),
+      numChild: c.closed ? 0 : Math.max(0, Math.min(room.max, Number(x.numChild) || 0)),
+      price: c.closed ? 0 : money(x.price), deposit: 0,
+      // Beds24 refuses to save when the room is already full, so two people cannot take the last room at once.
+      actions: { checkAvailability: true, ...(rooms.length > 1 ? { makeGroup: true } : {}) },
+    });
+  }
+  if (!c.closed) body[0].deposit = money(b.deposit);
+
+  const r = await b24(env, '/bookings', { method: 'POST', body });
+  const results = Array.isArray(r.data) ? r.data : [];
+  const ids = results.map((x) => x?.new?.id).filter(Boolean);
+  const failed = !r.ok || results.length !== body.length || results.some((x) => x.success === false || !x?.new?.id);
+  if (failed) {
+    // If some rooms saved and others did not, take the saved ones out again so nothing is half-booked.
+    if (ids.length) await b24(env, '/bookings', { method: 'POST', body: ids.map((id) => ({ id, status: 'cancelled', notes: 'Team page: cancelled automatically, the other room of this booking could not be saved.' })) });
+    const why = JSON.stringify(results.map((x) => x.errors || x.warnings || null)).slice(0, 400);
+    return json({ error: 'Not saved. A room is no longer free, or Beds24 refused the booking. Reload the calendar and try again.', detail: why, status: r.status }, 409);
+  }
+  const out = { ok: true, ids };
+  await env.TEAM_KV.put('idem:' + reqId, JSON.stringify(out), { expirationTtl: 86400 });
+  return json(out);
+}
