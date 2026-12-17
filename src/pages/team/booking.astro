@@ -442,7 +442,8 @@ import '../../styles/fonts.css';
     $('f-book').hidden = false; $('detail').hidden = true; $('panel').hidden = false;
     document.body.classList.add('panel-open');
     refreshPick();
-    $('b-in').focus();
+    // No cursor in the date field: on phones that pops the date picker open before anyone asked for it.
+    $('panel').scrollTop = 0; $('panel-title').tabIndex = -1; $('panel-title').focus({ preventScroll: true });
   }
   function closePanel() { $('panel').hidden = true; document.body.classList.remove('panel-open'); if (S.bookings.length || S.rooms.length) renderGrid(); }
 
@@ -704,6 +705,7 @@ import '../../styles/fonts.css';
 
   .tb-panel { background: #FBF9F4; padding: 1rem 1.25rem 2rem; }
   .tb-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+  .tb-panel-head h2:focus { outline: none; }
   .tb-panel-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; letter-spacing: 0; text-transform: none; color: #10263A; font-weight: 500; margin: 0; }
   #panel-close { width: 44px; height: 44px; border: 1px solid #D9CDB8; border-radius: 10px; background: transparent; font-size: 1.25rem; }
   .tb-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
