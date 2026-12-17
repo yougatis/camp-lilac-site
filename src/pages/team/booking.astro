@@ -54,7 +54,7 @@ import '../../styles/fonts.css';
         <button type="button" data-tab="all">All bookings</button>
       </nav>
       <div class="tb-top-right">
-        <button type="button" class="tb-main tb-new" id="btn-new">+ New booking</button>
+        <button type="button" class="tb-main tb-new" id="btn-new">+ New<span class="tb-wide"> booking</span></button>
         <button type="button" class="tb-link" id="btn-out">Log out</button>
       </div>
     </header>
@@ -166,6 +166,13 @@ import '../../styles/fonts.css';
             <button type="button" class="tb-main" id="d-paid">Mark as paid</button>
             <button type="button" class="tb-danger" id="d-cancel">Cancel this booking</button>
           </div>
+          <div id="d-confirm" class="tb-confirm" hidden role="alertdialog" aria-labelledby="d-q">
+            <p id="d-q"></p>
+            <div class="tb-row">
+              <button type="button" class="tb-main" id="d-yes">Yes</button>
+              <button type="button" class="tb-ghost" id="d-no">No, go back</button>
+            </div>
+          </div>
           <p class="tb-msg" id="d-msg" role="alert"></p>
         </div>
       </aside>
@@ -189,7 +196,8 @@ import '../../styles/fonts.css';
   const S = { rooms: [], staff: [], meals: [], sources: [], from: campToday(), bookings: [], today: [], recent: [], recentDays: 14, all: [], lines: [], free: [], pick: [], reqId: uuid(), saving: false };
   const views = ['v-load', 'v-off', 'v-login', 'v-connect', 'v-app'];
   const show = (id) => views.forEach((v) => ($(v).hidden = v !== id));
-  const days = () => (window.innerWidth >= 900 ? 14 : 7);
+  // Phone upright: 3 days, so a one-night name can be read. Phone sideways or tablet: 7. Computer: 14.
+  const days = () => (window.innerWidth >= 900 ? 14 : window.innerWidth >= 600 ? 7 : 3);
   const status = (t) => ($('status').textContent = t || '');
 
   async function api(path, body) {
@@ -461,21 +469,43 @@ import '../../styles/fonts.css';
     $('d-paid').hidden = kind(b) !== 'booked' || b.paidAuto;
     $('d-paid').textContent = b.paid ? 'Mark as NOT paid' : 'Mark as paid';
     $('d-msg').textContent = b.fromPlatform ? `This booking came from ${b.source}. It can only be changed or cancelled there.` : '';
-    S.cancelAsk = false; $('d-cancel').textContent = 'Cancel this booking';
+    S.ask = null; $('d-confirm').hidden = true;
     $('f-book').hidden = true; $('detail').hidden = false; $('panel').hidden = false;
     document.body.classList.add('panel-open');
   }
-  async function cancel() {
-    const msg = $('d-msg');
-    if (!$('d-staff').value) return (msg.textContent = 'Choose your name.');
-    if (!S.cancelAsk) { S.cancelAsk = true; $('d-cancel').textContent = 'Yes, cancel it'; msg.textContent = 'Are you sure? The room will be free again on all booking sites.'; return; }
-    $('d-cancel').disabled = true; msg.textContent = 'Cancelling…';
+  // Every change to an existing booking asks once more before it is saved.
+  function ask(question, yesText, run) {
+    if (!$('d-staff').value) return ($('d-msg').textContent = 'Choose your name first.');
+    $('d-msg').textContent = '';
+    S.ask = run;
+    $('d-q').textContent = question;
+    $('d-yes').textContent = yesText;
+    $('d-confirm').hidden = false;
+    $('d-paid').disabled = $('d-cancel').disabled = true;
+    $('d-no').focus();
+  }
+  function unask() { S.ask = null; $('d-confirm').hidden = true; $('d-paid').disabled = $('d-cancel').disabled = false; }
+  async function runAsk() {
+    const run = S.ask;
+    if (!run) return;
+    $('d-yes').disabled = true; $('d-msg').textContent = 'Saving… please wait.';
     rememberName($('d-staff').value);
-    const r = await api('booking', { action: 'cancel', id: S.detail.id, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
-    $('d-cancel').disabled = false;
-    if (!r.ok) return (msg.textContent = r.data.error || 'Not cancelled. Try again.');
-    closePanel(); status('Cancelled.');
+    const r = await run().catch(() => ({ ok: false, data: { error: 'No answer. The internet may have dropped. Try again.' } }));
+    $('d-yes').disabled = false;
+    unask();
+    if (!r.ok) return ($('d-msg').textContent = r.data.error || 'Not saved. Try again.');
+    closePanel(); status(r.done);
     await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
+  }
+  function cancel() {
+    const b = S.detail;
+    ask(`Are you sure you want to cancel this booking (${b.name}, ${unitName(b)})? The room will be free again on all booking sites.`, 'Yes, cancel it',
+      async () => { const r = await api('booking', { action: 'cancel', id: b.id, staff: $('d-staff').value }); r.done = 'Cancelled.'; return r; });
+  }
+  function paid() {
+    const b = S.detail, to = !b.paid;
+    ask(to ? `Are you sure you want to mark this booking (${b.name}) as paid?` : `Are you sure you want to mark this booking (${b.name}) as NOT paid?`, to ? 'Yes, it is paid' : 'Yes, not paid',
+      async () => { const r = await api('booking', { action: 'paid', id: b.id, paid: to, staff: $('d-staff').value }); r.done = to ? 'Marked as paid.' : 'Marked as not paid.'; return r; });
   }
 
   // ---- events ----
@@ -539,17 +569,9 @@ import '../../styles/fonts.css';
   $('b-rooms').addEventListener('click', (e) => { if (e.target.classList.contains('r-del')) { S.lines.splice(Number(e.target.dataset.i), 1); renderRooms(); } });
   $('f-book').addEventListener('submit', save);
   $('d-cancel').addEventListener('click', cancel);
-  $('d-paid').addEventListener('click', async () => {
-    const msg = $('d-msg');
-    if (!$('d-staff').value) return (msg.textContent = 'Choose your name.');
-    $('d-paid').disabled = true; msg.textContent = 'Saving…';
-    rememberName($('d-staff').value);
-    const r = await api('booking', { action: 'paid', id: S.detail.id, paid: !S.detail.paid, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
-    $('d-paid').disabled = false;
-    if (!r.ok) return (msg.textContent = r.data.error || 'Not saved. Try again.');
-    closePanel(); status(r.data.paid ? 'Marked as paid.' : 'Marked as not paid.');
-    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
-  });
+  $('d-paid').addEventListener('click', paid);
+  $('d-yes').addEventListener('click', runAsk);
+  $('d-no').addEventListener('click', unask);
   $('all-q').addEventListener('input', renderAll);
   $('all-rows').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) openDetail(tr.dataset.id); });
   $('all-rows').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr'); if (tr) openDetail(tr.dataset.id); } });
@@ -665,12 +687,24 @@ import '../../styles/fonts.css';
   #detail dt { color: #2D3E4E; font-size: 0.875rem; } #detail dd { margin: 0; overflow-wrap: anywhere; }
   #d-actions { display: grid; gap: 0.6rem; margin-top: 1rem; }
 
+  .tb-confirm { border: 2px solid #10263A; border-radius: 12px; padding: 0.9rem; background: #F4F0E8; display: grid; gap: 0.7rem; }
+  .tb-confirm p { margin: 0; font-size: 1.05rem; font-weight: 500; }
+  .tb-confirm .tb-ghost { justify-self: stretch; height: 52px; background: #FBF9F4; }
+
   /* Phone: the form covers the screen. Desktop: it sits beside the calendar. */
   @media (max-width: 899px) {
     .tb-panel { position: fixed; inset: 0; z-index: 10; overflow-y: auto; }
     body.panel-open { overflow: hidden; }
-    .tb-brand { font-size: 1.25rem; }
+    .tb-brand, .tb-wide { display: none; }
+    .tb-top { flex-wrap: nowrap; gap: 0.25rem; padding: 0.35rem 0.6rem; overflow-x: auto; }
+    .tb-tabs button { padding: 0.5rem 0.55rem; font-size: 0.9rem; white-space: nowrap; }
+    .tb-top-right { gap: 0.1rem; }
+    .tb-new { height: 40px; padding: 0 0.8rem; white-space: nowrap; }
+    .tb-top .tb-link { white-space: nowrap; font-size: 0.85rem; padding: 0 0.3rem; }
+    .tb-left { padding: 0.75rem 0.75rem 2rem; }
+    .tb-bar { font-size: 0.85rem; }
   }
+  @media (max-height: 520px) { .tb-top { position: static; } }
   @media (min-width: 900px) {
     .tb-panel { width: 23rem; flex: none; border-left: 1px solid #D9CDB8; position: sticky; top: 4.2rem; max-height: calc(100vh - 4.2rem); overflow-y: auto; }
     .tb-r { grid-template-columns: 8.5rem repeat(var(--n), minmax(0, 1fr)); }
