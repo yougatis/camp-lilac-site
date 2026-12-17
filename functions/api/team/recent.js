@@ -1,5 +1,5 @@
 // Team booking page: "New bookings" — what was booked on which day, from every source. GET ?days=14 (1 to 60).
-import { json, guard, bookingsMadeSince, ensureNumbers, addDays, slim, connected } from '../../../lib/team.js';
+import { json, guard, bookingsMadeSince, ensureNumbers, ensureUnits, addDays, slim, connected } from '../../../lib/team.js';
 
 // Everything already in Beds24 was loaded in bulk on 16 and 17 Dec 2026 (imports and the old sheet), so its
 // "made on" time is the loading time, not the real one. The list starts after that.
@@ -15,6 +15,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const list = await bookingsMadeSince(env, addDays(today, -days));
     await ensureNumbers(env, list).catch(() => {});
+    await ensureUnits(env, list).catch(() => {});
     // Left out: closed rooms, anything loaded before the start time, history copied from the old sheet ('Sheet'),
     // and rooms the team closed and reopened.
     const bookings = list
