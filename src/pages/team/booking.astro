@@ -706,7 +706,8 @@ import '../../styles/fonts.css';
   .tb-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
   .tb-panel-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; letter-spacing: 0; text-transform: none; color: #10263A; font-weight: 500; margin: 0; }
   #panel-close { width: 44px; height: 44px; border: 1px solid #D9CDB8; border-radius: 10px; background: transparent; font-size: 1.25rem; }
-  .tb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .tb-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
+  .tb-row input, .tb-row select { width: 100%; min-width: 0; box-sizing: border-box; }
   .tb-line { display: grid; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid #E6DCCB; }
   .tb-nights { margin: 0; font-size: 0.95rem; }
   .tb fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -716,10 +717,10 @@ import '../../styles/fonts.css';
   #b-status label:has(input:checked) { border: 2px solid #1F4E6E; }
   .tb-check { display: flex !important; align-items: center; gap: 0.5rem; min-height: 44px; }
   .tb-total { display: flex; justify-content: space-between; font-size: 1.05rem; padding: 0.15rem 0; }
-  #b-guest { display: grid; gap: 1.1rem; }
+  #b-guest { display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   #b-guest[hidden] { display: none; }
-  .tb-panel form#f-book { gap: 1.1rem; }
-  .tb-sec { display: grid; gap: 0.6rem; background: #fff; border: 1px solid #D9CDB8; border-radius: 12px; padding: 0.9rem 0.9rem 1rem; }
+  .tb-panel form#f-book { gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+  .tb-sec { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 0.6rem; background: #fff; border: 1px solid #D9CDB8; border-radius: 12px; padding: 0.9rem 0.9rem 1rem; }
   .tb-sec h3 { margin: 0 0 0.15rem; padding-bottom: 0.45rem; border-bottom: 1px solid #E6DCCB; font-family: 'Jost', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E6E; }
   .tb-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   #detail dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 0.75rem; margin: 0; }
