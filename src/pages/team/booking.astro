@@ -118,23 +118,34 @@ import '../../styles/fonts.css';
         </div>
 
         <form id="f-book" novalidate>
+          <div class="tb-sec">
+          <h3>1 · Dates</h3>
           <div class="tb-row">
             <div><label for="b-in">Arrives</label><input id="b-in" type="date" required /></div>
             <div><label for="b-out">Leaves</label><input id="b-out" type="date" required /></div>
           </div>
           <p class="tb-nights" id="b-nights"></p>
+          </div>
 
+          <div class="tb-sec">
+          <h3>2 · What is it?</h3>
           <fieldset id="b-status">
-            <legend>What is it?</legend>
+            <legend class="tb-hide">What is it?</legend>
             <label><input type="radio" name="st" value="confirmed" checked /> Confirmed</label>
             <label><input type="radio" name="st" value="hold" /> Hold</label>
             <label><input type="radio" name="st" value="closed" /> Close room</label>
           </fieldset>
+          </div>
 
+          <div class="tb-sec">
+          <h3>3 · Rooms</h3>
           <div id="b-rooms"></div>
           <button type="button" class="tb-ghost" id="b-add">+ Add another room</button>
+          </div>
 
           <div id="b-guest">
+            <div class="tb-sec">
+            <h3>4 · Guest</h3>
             <label for="b-name">Guest or company name</label>
             <input id="b-name" type="text" autocomplete="off" />
             <label class="tb-check"><input id="b-company" type="checkbox" /> This is a company</label>
@@ -142,6 +153,9 @@ import '../../styles/fonts.css';
               <div><label for="b-phone">Phone</label><input id="b-phone" type="tel" autocomplete="off" /></div>
               <div><label for="b-source">Came from</label><select id="b-source"></select></div>
             </div>
+            </div>
+            <div class="tb-sec">
+            <h3>5 · Meals and payment</h3>
             <div class="tb-row">
               <div><label for="b-meal">Meals</label><select id="b-meal"></select></div>
               <div><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
@@ -149,12 +163,16 @@ import '../../styles/fonts.css';
             <div><label for="b-pay">Payment</label><select id="b-pay"><option value="none">Not paid yet</option><option value="part">Partially paid</option><option value="paid">Paid in full</option></select></div>
             <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
             <div class="tb-total"><span>Still to pay</span><strong id="b-due">$0</strong></div>
+            </div>
           </div>
 
+          <div class="tb-sec">
+          <h3>6 · Note and your name</h3>
           <label for="b-note">Note (optional)</label>
           <input id="b-note" type="text" autocomplete="off" />
           <label for="b-staff">Your name</label>
           <select id="b-staff" required></select>
+          </div>
 
           <button class="tb-main" type="submit" id="b-save">Check and save</button>
           <p class="tb-msg" id="b-msg" role="alert"></p>
@@ -698,7 +716,12 @@ import '../../styles/fonts.css';
   #b-status label:has(input:checked) { border: 2px solid #1F4E6E; }
   .tb-check { display: flex !important; align-items: center; gap: 0.5rem; min-height: 44px; }
   .tb-total { display: flex; justify-content: space-between; font-size: 1.05rem; padding: 0.15rem 0; }
-  #b-guest { display: grid; gap: 0.6rem; }
+  #b-guest { display: grid; gap: 1.1rem; }
+  #b-guest[hidden] { display: none; }
+  .tb-panel form#f-book { gap: 1.1rem; }
+  .tb-sec { display: grid; gap: 0.6rem; background: #fff; border: 1px solid #D9CDB8; border-radius: 12px; padding: 0.9rem 0.9rem 1rem; }
+  .tb-sec h3 { margin: 0 0 0.15rem; padding-bottom: 0.45rem; border-bottom: 1px solid #E6DCCB; font-family: 'Jost', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E6E; }
+  .tb-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   #detail dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 0.75rem; margin: 0; }
   #detail dt { color: #2D3E4E; font-size: 0.875rem; } #detail dd { margin: 0; overflow-wrap: anywhere; }
   #d-actions { display: grid; gap: 0.6rem; margin-top: 1rem; }
