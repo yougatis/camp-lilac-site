@@ -124,6 +124,8 @@ export const safariUiEs: SafariUi = {
     fly: 'Desde Zanzíbar: vuelo directo a Mikumi',
     included: 'Billetes de tren y traslado al campamento, ida y vuelta',
     plusFlights: '+ vuelos',
+    mixH: 'Combínalo como quieras, lo organizamos todo',
+    mix: 'Llegar en avión y volver en tren, o venir en tren y volar después a Zanzíbar: cualquier combinación es posible, y organizamos cada trayecto. Nuestro consejo: pon el safari al principio del viaje, nada más aterrizar en Dar es Salaam, o al final. Te recogemos a la llegada, te llevamos a Mikumi y, después del safari, te llevamos a Zanzíbar o a tu vuelo de vuelta. Así te ahorras un viaje extra de vuelta al continente.',
     carAdd: 'Un coche privado desde su hotel o el aeropuerto hasta el campamento y de vuelta, en lugar del tren',
     ferryAdd: 'Ferry de ida y vuelta, taxi a la estación, tren y traslado',
     flyAdd: 'Los vuelos van aparte: unos {lo}–{hi} por persona y trayecto, según el día y la hora del vuelo',

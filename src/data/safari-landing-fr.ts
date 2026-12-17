@@ -124,6 +124,8 @@ export const safariUiFr: SafariUi = {
     fly: 'Depuis Zanzibar : vol direct jusqu’à Mikumi',
     included: 'Billets de train et transfert jusqu’au camp, aller-retour',
     plusFlights: '+ vols',
+    mixH: 'Combinez comme vous voulez, nous organisons tout',
+    mix: 'Arriver en avion et repartir en train, ou venir en train et s’envoler ensuite pour Zanzibar : toutes les combinaisons sont possibles, et nous organisons chaque trajet. Notre conseil : placez le safari au début de votre voyage, dès votre arrivée à Dar es Salaam, ou tout à la fin. Nous vous accueillons à l’arrivée, vous emmenons à Mikumi et, après le safari, vers Zanzibar ou votre vol retour. Vous évitez ainsi un aller-retour de plus sur le continent.',
     carAdd: 'Une voiture privée de votre hôtel ou de l’aéroport jusqu’au camp et retour, à la place du train',
     ferryAdd: 'Ferry aller-retour, taxi jusqu’à la gare, train et transfert',
     flyAdd: 'Les vols sont en plus : environ {lo}–{hi} par personne et par trajet, selon le jour et l’heure du vol',

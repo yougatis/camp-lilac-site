@@ -104,6 +104,12 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
                 <tbody>{t.starts.rows.map((r) => <tr><th scope="row">{r.from}</th><td>{r.add}</td><td><b>{r.total}</b></td></tr>)}</tbody>
               </table>
               <p class="lp-tiers-note">{t.starts.note}</p>
+              {t.starts.mix && (
+                <div class="lp-mix">
+                  <p class="lp-mix-h">{t.starts.mix.h}</p>
+                  <p>{t.starts.mix.p}</p>
+                </div>
+              )}
             </div>
           )}
         </header>
@@ -570,6 +576,9 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-tiers b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1; }
   .lp-tiers span { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; }
   .lp-starts { margin: clamp(34px, 4vw, 52px) auto 0; max-width: 860px; }
+  .lp-mix { margin: clamp(22px, 3vw, 32px) auto 0; max-width: 680px; padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 30px); border: 1px solid var(--rule-d); text-align: left; }
+  .lp-mix p { margin: 0; font-weight: 300; line-height: 1.6; font-size: 0.97rem; }
+  .lp-mix .lp-mix-h { font-family: var(--font-display); font-size: clamp(1.15rem, 1.7vw, 1.35rem); margin-bottom: 8px; }
   .lp-starts .lp-tiers-note { margin: 16px auto 0; max-width: 680px; }
   .lp-starts table { width: 100%; border-collapse: collapse; border: 1px solid var(--rule-d); text-align: left; }
   .lp-starts th, .lp-starts td { padding: 16px 18px; border-top: 1px solid var(--rule-d); vertical-align: top; font-weight: 300; font-size: 0.95rem; line-height: 1.45; }

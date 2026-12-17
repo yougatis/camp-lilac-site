@@ -124,6 +124,8 @@ export const safariUiDe: SafariUi = {
     fly: 'Ab Sansibar: Flug direkt nach Mikumi',
     included: 'Zugtickets und Transfer zum Camp, hin und zurück',
     plusFlights: '+ Flüge',
+    mixH: 'Frei kombinierbar, wir organisieren alles',
+    mix: 'Mit dem Flugzeug hin und mit dem Zug zurück, oder mit dem Zug hin und mit dem Flugzeug weiter nach Sansibar: Jede Kombination ist möglich, und wir organisieren jede Strecke für Sie. Unser Tipp: Legen Sie die Safari an den Anfang Ihrer Reise, direkt nach der Landung in Dar es Salaam, oder ganz ans Ende. Wir holen Sie bei der Ankunft ab, bringen Sie nach Mikumi und nach der Safari weiter nach Sansibar oder zu Ihrem Rückflug. So sparen Sie sich eine zusätzliche Fahrt zurück aufs Festland.',
     carAdd: 'Ein Privatauto von Ihrem Hotel oder vom Flughafen zum Camp und zurück, statt des Zugs',
     ferryAdd: 'Fährtickets hin und zurück, Taxi zum Bahnhof, Zug und Transfer',
     flyAdd: 'Flüge kommen dazu: ca. {lo}–{hi} pro Person und Strecke, je nach Tag und Uhrzeit des Flugs',

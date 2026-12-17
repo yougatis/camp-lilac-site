@@ -56,6 +56,9 @@ export interface SafariUi {
     included: string;
     /** Shown after the package price in the plane row: flights are not added in (Gatis, 17 Dec 2026). */
     plusFlights: string;
+    /** Any mix of transport, and the tip to put the safari at the start or the end of a Tanzania trip (Gatis, 17 Dec 2026). */
+    mixH: string;
+    mix: string;
     carAdd: string;
     ferryAdd: string;
     /** {lo} and {hi} are replaced by the flight range per person each way. */
@@ -262,7 +265,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
         ]),
         { from: per.fly, add: per.flyAdd.replace('{lo}', usd(lo)).replace('{hi}', usd(hi).replace('US$', '')), total: `${usd(P)} ${per.plusFlights}` },
       ];
-      return { h: per.h, cols: per.cols, rows, note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1) };
+      return { h: per.h, cols: per.cols, rows, mix: { h: per.mixH, p: per.mix }, note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1) };
     })(),
     promises: [ui.promises[0], ui.promises[1], base.promises[2]],
 

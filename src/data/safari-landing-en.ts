@@ -121,6 +121,8 @@ export const safariUiEn: SafariUi = {
     fly: 'From Zanzibar: flight straight to Mikumi',
     included: 'Train tickets and the transfer to the camp, both ways',
     plusFlights: '+ flights',
+    mixH: 'Mix and match, we arrange it all',
+    mix: 'Fly in and leave by train, or come by train and fly out to Zanzibar: any combination works, and we organise every leg for you. Our tip: put your safari at the start of your trip, right after you land in Dar es Salaam, or at the very end. We collect you on arrival, bring you to Mikumi, and after the safari take you on to Zanzibar or to your flight home. It saves you an extra trip back to the mainland.',
     carAdd: 'A private car from your hotel or the airport to the camp and back, instead of the train',
     ferryAdd: 'Ferry tickets both ways, the taxi to the train station, the train and the transfer',
     flyAdd: 'Flights are extra: about {lo}–{hi} per person each way, depending on the day and the time of the flight',
