@@ -36,6 +36,8 @@ export const startCosts = {
   darTaxiUsd: 20,
   /** Flight Zanzibar <-> Mikumi, per person each way: depends on the day and the time of the flight. */
   flightEachWay: [150, 270] as [number, number],
+  /** Safari price per person (2 guests) when guests fly in and out: no train and no transfer car (Gatis, 17 Dec 2026). Key = days. */
+  flyInPrice: { 1: 165, 2: 345, 3: 445, 4: 575 } as Record<number, number>,
 };
 
 export const byRoadNote =

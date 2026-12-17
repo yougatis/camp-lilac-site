@@ -263,7 +263,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
           // ferry both ways per person, plus the Dar es Salaam taxi port <-> station both ways, shared by two guests
           { from: per.ferry, add: per.ferryAdd, total: usd(P + 2 * C.ferryEachWay + C.darTaxiUsd) },
         ]),
-        { from: per.fly, add: per.flyAdd.replace('{lo}', usd(lo)).replace('{hi}', usd(hi).replace('US$', '')), total: `${usd(P)} ${per.plusFlights}` },
+        { from: per.fly, add: per.flyAdd.replace('{lo}', usd(lo)).replace('{hi}', usd(hi).replace('US$', '')), total: `${usd(C.flyInPrice[s.days] ?? P)} ${per.plusFlights}` },
       ];
       return { h: per.h, cols: per.cols, rows, mix: { h: per.mixH, p: per.mix }, note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1) };
     })(),
