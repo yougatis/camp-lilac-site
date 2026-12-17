@@ -1,6 +1,6 @@
 // Team booking page: add, change and cancel a booking. Every change goes straight into Beds24.
 // POST { action: 'create' | 'update' | 'cancel', ... }
-import { json, guard, b24, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim } from '../../../lib/team.js';
+import { json, guard, b24, nextNumber, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim } from '../../../lib/team.js';
 
 const STATUS = { confirmed: 'confirmed', hold: 'request', closed: 'black' };
 const roomOf = (id) => ROOMS.find((r) => r.id === Number(id));
@@ -84,6 +84,7 @@ export async function onRequestPost({ request, env }) {
 
   const rooms = Array.isArray(b.rooms) ? b.rooms.slice(0, 10) : [];
   if (!rooms.length) return json({ error: 'Choose a room.' }, 400);
+  const number = c.closed ? '' : String(await nextNumber(env));
   const body = [];
   const used = new Set();
   for (const x of rooms) {
@@ -93,7 +94,7 @@ export async function onRequestPost({ request, env }) {
     if (used.has(room.id + ':' + unit)) return json({ error: 'The same room is chosen twice.' }, 400);
     used.add(room.id + ':' + unit);
     body.push({
-      roomId: room.id, unitId: unit, ...c.fields,
+      roomId: room.id, unitId: unit, ...c.fields, custom2: number,
       numAdult: c.closed ? 0 : Math.max(1, Math.min(room.max, Number(x.numAdult) || 1)),
       numChild: c.closed ? 0 : Math.max(0, Math.min(room.max, Number(x.numChild) || 0)),
       price: c.closed ? 0 : money(x.price), deposit: 0,
@@ -113,7 +114,7 @@ export async function onRequestPost({ request, env }) {
     const why = JSON.stringify(results.map((x) => x.errors || x.warnings || null)).slice(0, 400);
     return json({ error: 'Not saved. A room is no longer free, or Beds24 refused the booking. Reload the calendar and try again.', detail: why, status: r.status }, 409);
   }
-  const out = { ok: true, ids };
+  const out = { ok: true, ids, number };
   await env.TEAM_KV.put('idem:' + reqId, JSON.stringify(out), { expirationTtl: 86400 });
   return json(out);
 }
