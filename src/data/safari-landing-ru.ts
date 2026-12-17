@@ -42,16 +42,10 @@ export const safariUiRu: SafariUi = {
   },
   roomPhotos: [
     { alt: 'Отдельно стоящая ванна в домике Mountain View Cabin в Camp Lilac, за окном горы Микуми', cap: 'Mountain View Cabin' },
-    { alt: 'Большая собственная терраса домика Mountain View Cabin с видом на саванну и горы Микуми', cap: 'Терраса с видом на горы Микуми' },
     { alt: 'Палатка Luxury Mountain View Tent в Camp Lilac: с кровати через открытый вход видны горы Микуми', cap: 'Luxury Mountain View Tent' },
-    { alt: 'Палатка Luxury Mountain View Tent на приподнятом деревянном настиле в саванне Микуми в сумерках', cap: 'Палатка на приподнятой террасе' },
     { alt: 'Кровать king-size в домике Jungle Cabin в Camp Lilac, двери открыты на террасу и деревья', cap: 'Jungle Cabin' },
-    { alt: 'Терраса домика Jungle Cabin под соломенной крышей, с видом на саванну', cap: 'Терраса домика' },
     { alt: 'Кровать king-size с москитной сеткой в палатке Luxury Jungle Tent в Camp Lilac, деревянный пол и терраса на заднем плане', cap: 'Luxury Jungle Tent' },
-    { alt: 'Палатка Luxury Jungle Tent в Camp Lilac: передняя стенка открыта на террасу и саванну', cap: 'Палатка, открытая на террасу' },
-    { alt: 'Палатка Luxury Family Tent с открытым входом: кровати и собственная терраса', cap: 'Luxury Family Tent' },
-    { alt: 'Палатка Luxury Family Tent на приподнятой террасе под голубым небом в саванне Микуми', cap: 'Семейная палатка снаружи' },
-    { alt: 'Открытый ресторан Camp Lilac в сумерках, розовое небо над горами Микуми', cap: 'Ужин с видом на горы Микуми' },
+    { alt: 'Собственная терраса палатки Luxury Family Tent в Camp Lilac с видом на саванну', cap: 'Luxury Family Tent' },
   ],
   groups: { getting: 'Дорога', safari: 'На сафари', camp: 'В лагере', food: 'Питание и налоги' },
   items: {

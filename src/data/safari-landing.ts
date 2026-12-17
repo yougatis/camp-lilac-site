@@ -65,7 +65,7 @@ export interface SafariUi {
     flyAdd: string;
     note: (taxiTzs: string, taxiUsd: string, carMax: number, oneDay: boolean) => string;
   };
-  /** Two photos per room in room order (Mountain View Cabin, Luxury Mountain View Tent, Jungle Cabin, Luxury Jungle Tent, Luxury Family Tent), then the restaurant at dusk. */
+  /** One hero photo per room in room order (Mountain View Cabin, Luxury Mountain View Tent, Jungle Cabin, Luxury Jungle Tent, Luxury Family Tent). */
   roomPhotos: { alt: string; cap: string }[];
   groups: { getting: string; safari: string; camp: string; food: string };
   items: {
@@ -123,9 +123,8 @@ const look: Record<string, { key: string; pos?: string; days: { img: string; w: 
   '3-day-mikumi-safari': { key: 'pkg-3-lions', pos: '50% 55%', days: [{ img: 'jeep-giraffes', w: 1600, h: 1060 }, { img: 'elephants-storm', w: 1600, h: 900 }, { img: 'own-giraffes', w: 1200, h: 1600 }] },
   '4-day-mikumi-udzungwa-safari': { key: 'pkg-4', pos: '50% 50%', days: [{ img: 'road-sunset', w: 1280, h: 853 }, { img: 'lions-tree', w: 1300, h: 866 }, { img: 'sanje-waterfall', w: 1600, h: 1000 }, { img: 'own-giraffe', w: 1200, h: 1600 }] },
 };
-// Every room is available on every standard safari (Gatis, 16 Dec 2026): two photos of each, in the site's room order.
-// Shown as one column per room, two photos high (LuxuryLanding .lp-strip--pairs).
-const roomFiles = ['mv-cabin-1', 'mv-cabin-4', 'mv-tent-1', 'mv-tent-3', 'jungle-cabin-1', 'jungle-cabin-4', 'jungle-tent-1', 'jungle-tent-4', 'family-tent-8', 'family-tent-3'];
+// Every room is available on every standard safari (Gatis, 16 Dec 2026). One photo per room, its hero photo, in the site's room order (Gatis, 17 Dec 2026).
+const roomFiles = ['mv-cabin-1', 'mv-tent-1', 'jungle-cabin-1', 'jungle-tent-1', 'family-tent-1'];
 
 /** "Day 1 — Dar es Salaam to Mikumi" / "Giorno 1: da Dar es Salaam…" -> the part after the separator, capitalised. */
 const afterSep = (t: string) => { const r = t.replace(/^[^:—–]*[:—–]\s*/, ''); return r.charAt(0).toUpperCase() + r.slice(1); };

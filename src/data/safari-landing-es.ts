@@ -41,16 +41,10 @@ export const safariUiEs: SafariUi = {
   },
   roomPhotos: [
     { alt: 'Bañera exenta en la Mountain View Cabin de Camp Lilac, con los montes de Mikumi por la ventana', cap: 'Mountain View Cabin' },
-    { alt: 'La amplia terraza privada de la Mountain View Cabin, mirando a la sabana y a los montes de Mikumi', cap: 'La terraza frente a los montes de Mikumi' },
     { alt: 'Luxury Mountain View Tent de Camp Lilac: desde la cama se ven los montes de Mikumi por la lona abierta', cap: 'Luxury Mountain View Tent' },
-    { alt: 'Una Luxury Mountain View Tent sobre su plataforma de madera elevada en la sabana de Mikumi al anochecer', cap: 'La tienda sobre su terraza elevada' },
     { alt: 'Cama king-size en la Jungle Cabin de Camp Lilac, con las puertas abiertas a la terraza y a los árboles', cap: 'Jungle Cabin' },
-    { alt: 'La terraza de la Jungle Cabin bajo su techo de paja, mirando a la sabana', cap: 'La terraza de la cabaña' },
     { alt: 'Cama king-size con mosquitera en una Luxury Jungle Tent de Camp Lilac, suelo de madera y terraza al fondo', cap: 'Luxury Jungle Tent' },
-    { alt: 'Una Luxury Jungle Tent de Camp Lilac con la lona delantera abierta a la terraza y a la sabana', cap: 'La tienda, abierta a su terraza' },
-    { alt: 'Una Luxury Family Tent con la lona delantera abierta: las camas y la terraza privada', cap: 'Luxury Family Tent' },
-    { alt: 'Una Luxury Family Tent sobre su terraza elevada bajo un cielo azul, en la sabana de Mikumi', cap: 'La tienda familiar por fuera' },
-    { alt: 'El restaurante abierto de Camp Lilac al anochecer, con el cielo rosa sobre los montes de Mikumi', cap: 'La cena, frente a los montes de Mikumi' },
+    { alt: 'La terraza privada de una Luxury Family Tent de Camp Lilac, mirando a la sabana', cap: 'Luxury Family Tent' },
   ],
   groups: { getting: 'Cómo llegar', safari: 'En el safari', camp: 'En el campamento', food: 'Comidas e impuestos' },
   items: {

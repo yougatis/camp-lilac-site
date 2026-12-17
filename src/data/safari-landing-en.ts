@@ -38,16 +38,10 @@ export const safariUiEn: SafariUi = {
   },
   roomPhotos: [
     { alt: 'Freestanding bathtub in the Mountain View Cabin at Camp Lilac, with the Mikumi mountain ridge through the window', cap: 'Mountain View Cabin' },
-    { alt: 'The wide private deck of the Mountain View Cabin looking out over the bush towards the Mikumi Mountains', cap: 'The cabin deck, facing the Mikumi Mountains' },
     { alt: 'Luxury Mountain View Tent at Camp Lilac with the bed looking straight out through the open front to the Mikumi Mountains', cap: 'Luxury Mountain View Tent' },
-    { alt: 'A Luxury Mountain View Tent on its raised wooden platform in the Mikumi bush at dusk', cap: 'The tent on its raised deck' },
     { alt: 'King-size bed in the Jungle Cabin at Camp Lilac, with doors open to the wraparound deck and the trees', cap: 'Jungle Cabin' },
-    { alt: 'The wraparound deck of the Jungle Cabin under its thatched roof, looking into the bush', cap: 'The cabin deck' },
     { alt: 'King-size bed with mosquito net in a Luxury Jungle Tent at Camp Lilac, hardwood floor and deck beyond', cap: 'Luxury Jungle Tent' },
-    { alt: 'A Luxury Jungle Tent at Camp Lilac with its canvas front open to the deck and the bush', cap: 'The tent, open to its deck' },
-    { alt: 'A Luxury Family Tent with the canvas front open, showing the beds and the private deck', cap: 'Luxury Family Tent' },
-    { alt: 'A Luxury Family Tent on its raised deck under a blue sky in the Mikumi bush', cap: 'The family tent from outside' },
-    { alt: 'The open restaurant at Camp Lilac at dusk, with a pink sky over the Mikumi Mountains', cap: 'Dinner faces the Mikumi Mountains' },
+    { alt: 'The private deck of a Luxury Family Tent at Camp Lilac, looking into the bush', cap: 'Luxury Family Tent' },
   ],
   groups: { getting: 'Getting here', safari: 'On safari', camp: 'At the camp', food: 'Food and taxes' },
   items: {
