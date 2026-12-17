@@ -3,7 +3,8 @@ import { json, configured, loggedIn, same, sameOrigin, sessionCookie, clearCooki
 
 // GET: tells the page whether the visitor is logged in and whether Beds24 is connected. Gives nothing else away.
 export async function onRequestGet({ request, env }) {
-  if (!configured(env)) return json({ configured: false, loggedIn: false });
+  // Says which of the two settings is missing, never the password itself.
+  if (!configured(env)) return json({ configured: false, loggedIn: false, missing: !env.TEAM_KV ? 'storage' : !env.TEAM_PASSWORD ? 'password' : 'password-too-short' });
   const ok = await loggedIn(request, env);
   if (!ok) return json({ configured: true, loggedIn: false });
   return json({ configured: true, loggedIn: true, connected: await connected(env), rooms: ROOMS, staff: STAFF, meals: MEALS, sources: SOURCES });
