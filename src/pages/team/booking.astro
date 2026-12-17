@@ -85,7 +85,8 @@ import '../../styles/fonts.css';
           <div class="tb-grid-wrap"><div id="grid" class="tb-grid"></div></div>
           <ul class="tb-legend">
             <li><span class="k k-booked"></span>Booked, not paid</li>
-            <li><span class="k k-paid"></span>Booked and paid</li>
+            <li><span class="k k-paid"></span>Paid</li>
+            <li><span class="k k-part"></span>Partially paid</li>
             <li><span class="k k-hold"></span>Hold, not confirmed</li>
             <li><span class="k k-closed"></span>Closed</li>
             <li><span class="k k-free"></span>Free, tap to book</li>
@@ -143,7 +144,7 @@ import '../../styles/fonts.css';
               <div><label for="b-meal">Meals</label><select id="b-meal"></select></div>
               <div><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
             </div>
-            <label class="tb-check"><input id="b-paid" type="checkbox" /> Paid in full already</label>
+            <div><label for="b-pay">Payment</label><select id="b-pay"><option value="none">Not paid yet</option><option value="part">Partially paid</option><option value="paid">Paid in full</option></select></div>
             <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
             <div class="tb-total"><span>Still to pay</span><strong id="b-due">$0</strong></div>
           </div>
@@ -163,7 +164,9 @@ import '../../styles/fonts.css';
           <div id="d-actions">
             <label for="d-staff">Your name</label>
             <select id="d-staff"></select>
-            <button type="button" class="tb-main" id="d-paid">Mark as paid</button>
+            <button type="button" class="tb-main" id="d-paid" data-pay="paid">Mark as paid</button>
+            <button type="button" class="tb-ghost tb-wide-btn" id="d-part" data-pay="part">Mark as partially paid</button>
+            <button type="button" class="tb-ghost tb-wide-btn" id="d-unpaid" data-pay="none">Mark as NOT paid</button>
             <button type="button" class="tb-danger" id="d-cancel">Cancel this booking</button>
           </div>
           <div id="d-confirm" class="tb-confirm" hidden role="alertdialog" aria-labelledby="d-q">
@@ -256,7 +259,8 @@ import '../../styles/fonts.css';
   const roomOf = (id) => S.rooms.find((r) => r.id === Number(id));
   const unitName = (b) => { const r = roomOf(b.roomId); return r ? (b.unitId ? r.units[b.unitId - 1] || r.name : r.name + ' (room not chosen)') : 'Room'; };
   const kind = (b) => (b.status === 'black' ? 'closed' : b.status === 'request' || b.status === 'inquiry' ? 'hold' : 'booked');
-  const cls = (b) => kind(b) + (kind(b) === 'booked' && b.paid ? ' paid' : '');
+  const cls = (b) => kind(b) + (kind(b) === 'booked' && b.pay ? ' ' + b.pay : '');
+  const payText = (b) => (b.pay === 'paid' ? 'Paid' : b.pay === 'part' ? 'Partly paid' : 'Not paid');
   const uses = (b, night) => b.arrival <= night && b.departure > night && b.status !== 'inquiry';
 
   // ---- new bookings: what came in, by the day it was made ----
@@ -288,7 +292,7 @@ import '../../styles/fonts.css';
     const q = $('all-q').value.trim().toLowerCase();
     const list = S.all.filter((b) => !q || [b.number, b.name, b.company, b.id, unitName(b), b.source].join(' ').toLowerCase().includes(q));
     $('all-sub').textContent = `${list.length} booking${list.length === 1 ? '' : 's'}${q ? ' found' : ', from 30 days ago onward, by arrival date'}. Tap one to open it.`;
-    $('all-rows').innerHTML = list.map((b) => `<tr data-id="${b.id}" tabindex="0" class="${cls(b)}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${esc(unitName(b))}</td><td>${fmt(b.arrival, { day: 'numeric', month: 'short', year: '2-digit' })}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.price ? '$' + b.price : ''}</td><td>${esc(b.meal)}</td><td>${kind(b) === 'hold' ? 'Hold' : b.paid ? 'Paid' : 'Not paid'}</td><td>${esc(b.source)}</td></tr>`).join('');
+    $('all-rows').innerHTML = list.map((b) => `<tr data-id="${b.id}" tabindex="0" class="${cls(b)}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${esc(unitName(b))}</td><td>${fmt(b.arrival, { day: 'numeric', month: 'short', year: '2-digit' })}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.price ? '$' + b.price : ''}</td><td>${esc(b.meal)}</td><td>${kind(b) === 'hold' ? 'Hold' : payText(b)}</td><td>${esc(b.source)}</td></tr>`).join('');
   }
 
   // ---- today ----
@@ -444,7 +448,7 @@ import '../../styles/fonts.css';
     const body = {
       action: 'create', requestId: S.reqId, status: st, arrival: a, departure: b, staff: $('b-staff').value,
       name: $('b-name').value, isCompany: $('b-company').checked, phone: $('b-phone').value, source: $('b-source').value,
-      meal: $('b-meal').value, deposit: $('b-dep').value, note: $('b-note').value, paid: $('b-paid').checked,
+      meal: $('b-meal').value, deposit: $('b-dep').value, note: $('b-note').value, pay: $('b-pay').value,
       rooms: S.lines.map((l) => ({ roomId: l.roomId, unitId: l.unitId, numAdult: l.guests, price: l.total })),
     };
     let r;
@@ -461,13 +465,15 @@ import '../../styles/fonts.css';
     const b = [...S.bookings, ...S.today, ...S.recent, ...S.all].find((x) => String(x.id) === String(id));
     if (!b) return;
     S.detail = b;
-    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Paid', kind(b) === 'booked' ? (b.paid ? (b.paidAuto ? 'Yes, paid through ' + b.source : 'Yes') : 'Not yet') : ''], ['Still to pay', b.price && !b.paid ? '$' + Math.max(0, b.price - b.deposit) : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
+    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid ? '$' + Math.max(0, b.price - b.deposit) : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
     $('panel-title').textContent = b.name;
     $('d-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
     $('d-actions').hidden = !!b.cancelled || kind(b) === 'closed' && b.fromPlatform;
     $('d-cancel').hidden = b.fromPlatform;
-    $('d-paid').hidden = kind(b) !== 'booked' || b.paidAuto;
-    $('d-paid').textContent = b.paid ? 'Mark as NOT paid' : 'Mark as paid';
+    const canPay = kind(b) === 'booked' && !b.paidAuto;
+    $('d-paid').hidden = !canPay || b.pay === 'paid';
+    $('d-part').hidden = !canPay || b.pay === 'part';
+    $('d-unpaid').hidden = !canPay || b.pay === '';
     $('d-msg').textContent = b.fromPlatform ? `This booking came from ${b.source}. It can only be changed or cancelled there.` : '';
     S.ask = null; $('d-confirm').hidden = true;
     $('f-book').hidden = true; $('detail').hidden = false; $('panel').hidden = false;
@@ -481,10 +487,10 @@ import '../../styles/fonts.css';
     $('d-q').textContent = question;
     $('d-yes').textContent = yesText;
     $('d-confirm').hidden = false;
-    $('d-paid').disabled = $('d-cancel').disabled = true;
+    ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = true));
     $('d-no').focus();
   }
-  function unask() { S.ask = null; $('d-confirm').hidden = true; $('d-paid').disabled = $('d-cancel').disabled = false; }
+  function unask() { S.ask = null; $('d-confirm').hidden = true; ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = false)); }
   async function runAsk() {
     const run = S.ask;
     if (!run) return;
@@ -502,10 +508,11 @@ import '../../styles/fonts.css';
     ask(`Are you sure you want to cancel this booking (${b.name}, ${unitName(b)})? The room will be free again on all booking sites.`, 'Yes, cancel it',
       async () => { const r = await api('booking', { action: 'cancel', id: b.id, staff: $('d-staff').value }); r.done = 'Cancelled.'; return r; });
   }
-  function paid() {
-    const b = S.detail, to = !b.paid;
-    ask(to ? `Are you sure you want to mark this booking (${b.name}) as paid?` : `Are you sure you want to mark this booking (${b.name}) as NOT paid?`, to ? 'Yes, it is paid' : 'Yes, not paid',
-      async () => { const r = await api('booking', { action: 'paid', id: b.id, paid: to, staff: $('d-staff').value }); r.done = to ? 'Marked as paid.' : 'Marked as not paid.'; return r; });
+  function paid(e) {
+    const b = S.detail, to = e.currentTarget.dataset.pay;
+    const words = { paid: 'paid', part: 'partially paid', none: 'NOT paid' }[to];
+    ask(`Are you sure you want to mark this booking (${b.name}) as ${words}?`, { paid: 'Yes, it is paid', part: 'Yes, partially paid', none: 'Yes, not paid' }[to],
+      async () => { const r = await api('booking', { action: 'paid', id: b.id, pay: to, staff: $('d-staff').value }); r.done = `Marked as ${words}.`; return r; });
   }
 
   // ---- events ----
@@ -569,7 +576,7 @@ import '../../styles/fonts.css';
   $('b-rooms').addEventListener('click', (e) => { if (e.target.classList.contains('r-del')) { S.lines.splice(Number(e.target.dataset.i), 1); renderRooms(); } });
   $('f-book').addEventListener('submit', save);
   $('d-cancel').addEventListener('click', cancel);
-  $('d-paid').addEventListener('click', paid);
+  ['d-paid', 'd-part', 'd-unpaid'].forEach((id) => $(id).addEventListener('click', paid));
   $('d-yes').addEventListener('click', runAsk);
   $('d-no').addEventListener('click', unask);
   $('all-q').addEventListener('input', renderAll);
@@ -650,7 +657,12 @@ import '../../styles/fonts.css';
   .tb-bar { min-height: 44px; border: 0; border-radius: 8px; padding: 0 0.4rem; font-size: 0.8rem; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .tb-bar.booked { background: #1F4E6E; color: #FBF9F4; }
   .tb-bar.booked.paid { background: #1E5B3A; }
+  .tb-bar.booked.part { background: #5C3A21; }
   .tb-item.paid { border-left: 6px solid #1E5B3A; }
+  .tb-item.part { border-left: 6px solid #5C3A21; }
+  .k-part { background: #5C3A21; }
+  .tb-wide-btn { justify-self: stretch !important; height: 48px; }
+  .tb-table tr.part td:nth-child(8) { color: #5C3A21; font-weight: 500; }
   .tb-newsel { min-height: 44px; border: 2px solid #C2498F; border-radius: 8px; background: #FBF9F4; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; }
   .k-paid { background: #1E5B3A; } .k-new { background: #FBF9F4; border: 2px solid #C2498F; }
   .tb-table-wrap { overflow-x: auto; margin-top: 0.5rem; background: #FBF9F4; border: 1px solid #D9CDB8; border-radius: 12px; }

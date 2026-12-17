@@ -1,6 +1,6 @@
 // Team booking page: add, change and cancel a booking. Every change goes straight into Beds24.
 // POST { action: 'create' | 'update' | 'cancel', ... }
-import { json, guard, b24, nextNumber, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim } from '../../../lib/team.js';
+import { json, guard, b24, nextNumber, PAY, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim } from '../../../lib/team.js';
 
 const STATUS = { confirmed: 'confirmed', hold: 'request', closed: 'black' };
 const roomOf = (id) => ROOMS.find((r) => r.id === Number(id));
@@ -63,15 +63,16 @@ export async function onRequestPost({ request, env }) {
     if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
     const bk = await fetchOwn(env, b.id);
     if (!bk) return json({ error: 'Booking not found.' }, 404);
-    const paid = !!b.paid;
-    const notes = [bk.notes, `${paid ? 'Marked paid' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}`].filter(Boolean).join(' | ').slice(-900);
+    const pay = b.pay in PAY ? b.pay : b.paid ? 'paid' : 'none';
+    const paid = pay === 'paid';
+    const notes = [bk.notes, `${pay === 'paid' ? 'Marked paid' : pay === 'part' ? 'Marked partially paid' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}`].filter(Boolean).join(' | ').slice(-900);
     // All rooms of a group booking are paid together.
     const master = Number(bk.masterId || bk.id);
     const g = await b24(env, '/bookings', { query: { masterId: master, propertyId: PROPERTY_ID } });
     const targets = [...new Set([bk.id, master, ...((g.data?.data || []).filter((x) => Number(x.masterId) === master).map((x) => x.id))])];
-    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: paid ? 'Paid' : '', ...(id === bk.id ? { notes } : {}) })) });
+    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: PAY[pay], ...(id === bk.id ? { notes } : {}) })) });
     if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
-    return json({ ok: true, id: bk.id, paid });
+    return json({ ok: true, id: bk.id, paid, pay });
   }
 
   if (b.action !== 'create' && b.action !== 'update') return json({ error: 'Unknown action.' }, 400);
@@ -110,7 +111,7 @@ export async function onRequestPost({ request, env }) {
     if (used.has(room.id + ':' + unit)) return json({ error: 'The same room is chosen twice.' }, 400);
     used.add(room.id + ':' + unit);
     body.push({
-      roomId: room.id, unitId: unit, ...c.fields, custom2: number, custom3: !c.closed && b.paid ? 'Paid' : '',
+      roomId: room.id, unitId: unit, ...c.fields, custom2: number, custom3: c.closed ? '' : PAY[b.pay in PAY ? b.pay : b.paid ? 'paid' : 'none'],
       numAdult: c.closed ? 0 : Math.max(1, Math.min(room.max, Number(x.numAdult) || 1)),
       numChild: c.closed ? 0 : Math.max(0, Math.min(room.max, Number(x.numChild) || 0)),
       price: c.closed ? 0 : money(x.price), deposit: 0,
