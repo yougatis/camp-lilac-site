@@ -50,6 +50,10 @@ export async function onRequestPost({ request, env }) {
     if (number && !bk.custom2) { set.custom2 = number; maxNumber = Math.max(maxNumber, Number(number)); }
     if (it.paid && bk.custom3 !== 'Paid') set.custom3 = 'Paid';
     else if (it.pay === 'part' && !bk.custom3) set.custom3 = PAY.part;
+    // The tent number from the sheet (the room type must be the same; only the unit inside it changes).
+    const room = ROOMS.find((r) => r.id === Number(bk.roomId));
+    const unit = Number(it.unitId);
+    if (room && unit >= 1 && unit <= room.units.length && Number(it.roomId) === room.id && Number(bk.unitId) !== unit) set.unitId = unit;
     const meal = clean(it.meal, 60);
     if (meal && !bk.custom1) set.custom1 = meal;
     const deposit = Math.round(Number(it.deposit) * 100) / 100;

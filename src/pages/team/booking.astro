@@ -291,7 +291,7 @@ import '../../styles/fonts.css';
   function renderAll() {
     const q = $('all-q').value.trim().toLowerCase();
     const list = S.all.filter((b) => !q || [b.number, b.name, b.company, b.id, unitName(b), b.source].join(' ').toLowerCase().includes(q));
-    $('all-sub').textContent = `${list.length} booking${list.length === 1 ? '' : 's'}${q ? ' found' : ', from 30 days ago onward, by arrival date'}. Tap one to open it.`;
+    $('all-sub').textContent = `${list.length} booking${list.length === 1 ? '' : 's'}${q ? ' found' : ', from two months ago onward, by arrival date'}. Tap one to open it.`;
     $('all-rows').innerHTML = list.map((b) => `<tr data-id="${b.id}" tabindex="0" class="${cls(b)}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${esc(unitName(b))}</td><td>${fmt(b.arrival, { day: 'numeric', month: 'short', year: '2-digit' })}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.price ? '$' + b.price : ''}</td><td>${esc(b.meal)}</td><td>${kind(b) === 'hold' ? 'Hold' : payText(b)}</td><td>${esc(b.source)}</td></tr>`).join('');
   }
 
