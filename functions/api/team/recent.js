@@ -3,7 +3,7 @@ import { json, guard, bookingsMadeSince, addDays, slim, connected } from '../../
 
 // Everything already in Beds24 was loaded in bulk on 16 and 17 Dec 2026 (imports and the old sheet), so its
 // "made on" time is the loading time, not the real one. The list starts after that.
-const START = '2026-12-17T15:10:00';
+const START = '2026-12-17T15:20:00';
 
 export async function onRequestGet({ request, env }) {
   const no = await guard(request, env);
