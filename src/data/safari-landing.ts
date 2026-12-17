@@ -54,10 +54,11 @@ export interface SafariUi {
     train: string; train1: string; car: string; ferry: string; fly: string;
     /** What each total covers. No breakdown of the car cost (Gatis, 16 Dec 2026: show the price with the car, not what the car costs). */
     included: string;
-    /** Word before the flight total: the flight prices are not fixed. */
-    approx: string;
+    /** Shown after the package price in the plane row: flights are not added in (Gatis, 17 Dec 2026). */
+    plusFlights: string;
     carAdd: string;
     ferryAdd: string;
+    /** {lo} and {hi} are replaced by the flight range per person each way. */
     flyAdd: string;
     note: (taxiTzs: string, taxiUsd: string, carMax: number, oneDay: boolean) => string;
   };
@@ -259,7 +260,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
           // ferry both ways per person, plus the Dar es Salaam taxi port <-> station both ways, shared by two guests
           { from: per.ferry, add: per.ferryAdd, total: usd(P + 2 * C.ferryEachWay + C.darTaxiUsd) },
         ]),
-        { from: per.fly, add: per.flyAdd, total: `${per.approx} ${usd(P + 2 * lo)}–${usd(P + 2 * hi).replace('US$', '')}` },
+        { from: per.fly, add: per.flyAdd.replace('{lo}', usd(lo)).replace('{hi}', usd(hi).replace('US$', '')), total: `${usd(P)} ${per.plusFlights}` },
       ];
       return { h: per.h, cols: per.cols, rows, note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1) };
     })(),
