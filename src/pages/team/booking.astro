@@ -51,6 +51,7 @@ import '../../styles/fonts.css';
         <button type="button" data-tab="today" aria-current="true">Today</button>
         <button type="button" data-tab="cal">Calendar</button>
         <button type="button" data-tab="new">New bookings</button>
+        <button type="button" data-tab="all">All bookings</button>
       </nav>
       <div class="tb-top-right">
         <button type="button" class="tb-main tb-new" id="btn-new">+ New booking</button>
@@ -83,10 +84,12 @@ import '../../styles/fonts.css';
           <p class="tb-sub" id="cal-sub"></p>
           <div class="tb-grid-wrap"><div id="grid" class="tb-grid"></div></div>
           <ul class="tb-legend">
-            <li><span class="k k-booked"></span>Booked</li>
+            <li><span class="k k-booked"></span>Booked, not paid</li>
+            <li><span class="k k-paid"></span>Booked and paid</li>
             <li><span class="k k-hold"></span>Hold, not confirmed</li>
             <li><span class="k k-closed"></span>Closed</li>
             <li><span class="k k-free"></span>Free, tap to book</li>
+            <li><span class="k k-new"></span>The booking you are entering</li>
           </ul>
         </section>
 
@@ -95,6 +98,13 @@ import '../../styles/fonts.css';
           <p class="tb-sub" id="new-sub">Bookings in the order they were made, from all booking sites and from the team.</p>
           <div id="new-lists"></div>
           <button type="button" class="tb-ghost" id="new-more">Show older</button>
+        </section>
+
+        <section id="tab-all" hidden>
+          <h1>All bookings</h1>
+          <p class="tb-sub" id="all-sub">Loading…</p>
+          <div class="tb-goto"><label for="all-q">Find</label><input id="all-q" type="search" placeholder="Booking number or name" autocomplete="off" /></div>
+          <div class="tb-table-wrap"><table class="tb-table"><thead><tr><th>No.</th><th>Name</th><th>Room</th><th>Arrives</th><th>Nights</th><th>Total</th><th>Meals</th><th>Paid</th><th>From</th></tr></thead><tbody id="all-rows"></tbody></table></div>
         </section>
       </div>
 
@@ -118,10 +128,8 @@ import '../../styles/fonts.css';
             <label><input type="radio" name="st" value="closed" /> Close room</label>
           </fieldset>
 
-          <fieldset id="b-rooms-box" class="tb-rooms">
-            <legend>Rooms (tick one or more; only free rooms are shown)</legend>
-            <div id="b-rooms"></div>
-          </fieldset>
+          <div id="b-rooms"></div>
+          <button type="button" class="tb-ghost" id="b-add">+ Add another room</button>
 
           <div id="b-guest">
             <label for="b-name">Guest or company name</label>
@@ -135,6 +143,7 @@ import '../../styles/fonts.css';
               <div><label for="b-meal">Meals</label><select id="b-meal"></select></div>
               <div><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
             </div>
+            <label class="tb-check"><input id="b-paid" type="checkbox" /> Paid in full already</label>
             <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
             <div class="tb-total"><span>Still to pay</span><strong id="b-due">$0</strong></div>
           </div>
@@ -154,6 +163,7 @@ import '../../styles/fonts.css';
           <div id="d-actions">
             <label for="d-staff">Your name</label>
             <select id="d-staff"></select>
+            <button type="button" class="tb-main" id="d-paid">Mark as paid</button>
             <button type="button" class="tb-danger" id="d-cancel">Cancel this booking</button>
           </div>
           <p class="tb-msg" id="d-msg" role="alert"></p>
@@ -176,7 +186,7 @@ import '../../styles/fonts.css';
   const campToday = () => ymd(new Date(Date.now() + 3 * 3600000));
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join(''));
 
-  const S = { rooms: [], staff: [], meals: [], sources: [], from: campToday(), bookings: [], today: [], recent: [], recentDays: 14, lines: [], free: [], pick: [], reqId: uuid(), saving: false };
+  const S = { rooms: [], staff: [], meals: [], sources: [], from: campToday(), bookings: [], today: [], recent: [], recentDays: 14, all: [], lines: [], free: [], pick: [], reqId: uuid(), saving: false };
   const views = ['v-load', 'v-off', 'v-login', 'v-connect', 'v-app'];
   const show = (id) => views.forEach((v) => ($(v).hidden = v !== id));
   const days = () => (window.innerWidth >= 900 ? 14 : 7);
@@ -198,7 +208,7 @@ import '../../styles/fonts.css';
     fillSelects();
     show('v-app');
     await Promise.all([loadToday(), loadCal()]);
-    loadRecent();
+    loadRecent(); loadAll();
   }
 
   function fillSelects() {
@@ -238,6 +248,7 @@ import '../../styles/fonts.css';
   const roomOf = (id) => S.rooms.find((r) => r.id === Number(id));
   const unitName = (b) => { const r = roomOf(b.roomId); return r ? (b.unitId ? r.units[b.unitId - 1] || r.name : r.name + ' (room not chosen)') : 'Room'; };
   const kind = (b) => (b.status === 'black' ? 'closed' : b.status === 'request' || b.status === 'inquiry' ? 'hold' : 'booked');
+  const cls = (b) => kind(b) + (kind(b) === 'booked' && b.paid ? ' paid' : '');
   const uses = (b, night) => b.arrival <= night && b.departure > night && b.status !== 'inquiry';
 
   // ---- new bookings: what came in, by the day it was made ----
@@ -251,11 +262,25 @@ import '../../styles/fonts.css';
     for (const b of S.recent) (byDay[dayOf(b)] = byDay[dayOf(b)] || []).push(b);
     const t = campToday();
     const title = (d) => (d === t ? 'Today' : d === add(t, -1) ? 'Yesterday' : d ? fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Date not known');
-    const card = (b) => `<button type="button" class="tb-item ${b.cancelled ? 'gone' : kind(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ' · $' + b.price : ''}</small></span><em>${esc(b.cancelled ? 'Cancelled' : kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
+    const card = (b) => `<button type="button" class="tb-item ${b.cancelled ? 'gone' : cls(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ' · $' + b.price : ''}</small></span><em>${esc(b.cancelled ? 'Cancelled' : kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
     const daysList = Object.keys(byDay).sort().reverse();
     $('new-lists').innerHTML = daysList.length ? daysList.map((d) => `<h2>${title(d)} · ${byDay[d].length}</h2>${byDay[d].map(card).join('')}`).join('') : '<p class="tb-none">No bookings were made in this time.</p>';
     $('new-sub').textContent = `Bookings made in the last ${S.recentDays} days, newest first, from all booking sites and from the team.`;
     $('new-more').hidden = S.recentDays >= 60;
+  }
+
+  // ---- all bookings: one long list to look things up ----
+  async function loadAll() {
+    const r = await api('list');
+    if (!r.ok) { $('all-sub').textContent = r.data.error || 'Could not load.'; return; }
+    S.all = r.data.bookings;
+    renderAll();
+  }
+  function renderAll() {
+    const q = $('all-q').value.trim().toLowerCase();
+    const list = S.all.filter((b) => !q || [b.number, b.name, b.company, b.id, unitName(b), b.source].join(' ').toLowerCase().includes(q));
+    $('all-sub').textContent = `${list.length} booking${list.length === 1 ? '' : 's'}${q ? ' found' : ', from 30 days ago onward, by arrival date'}. Tap one to open it.`;
+    $('all-rows').innerHTML = list.map((b) => `<tr data-id="${b.id}" tabindex="0" class="${cls(b)}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${esc(unitName(b))}</td><td>${fmt(b.arrival, { day: 'numeric', month: 'short', year: '2-digit' })}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.price ? '$' + b.price : ''}</td><td>${esc(b.meal)}</td><td>${kind(b) === 'hold' ? 'Hold' : b.paid ? 'Paid' : 'Not paid'}</td><td>${esc(b.source)}</td></tr>`).join('');
   }
 
   // ---- today ----
@@ -268,7 +293,7 @@ import '../../styles/fonts.css';
     const taken = S.today.filter((b) => uses(b, t)).length;
     const total = S.rooms.reduce((n, r) => n + r.units.length, 0);
     $('today-sub').textContent = `${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })} · ${taken} of ${total} rooms taken tonight`;
-    const card = (b) => `<button type="button" class="tb-item ${kind(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${b.numAdult + b.numChild || 1} guests · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ` · $${b.price - b.deposit} to pay` : ''}</small></span><em>${esc(kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
+    const card = (b) => `<button type="button" class="tb-item ${cls(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${b.numAdult + b.numChild || 1} guests · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ` · $${b.price - b.deposit} to pay` : ''}</small></span><em>${esc(kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
     const block = (title, list) => `<h2>${title} · ${list.length}</h2>${list.length ? list.map(card).join('') : '<p class="tb-none">Nobody.</p>'}`;
     $('today-lists').innerHTML = block('Arriving', arriving) + block('Leaving', leaving) + block('Staying', staying);
   }
@@ -299,10 +324,12 @@ import '../../styles/fonts.css';
         let span = 1;
         while (i + span < dates.length && uses(b, dates[i + span])) span++;
         const text = kind(b) === 'closed' ? 'Closed' : kind(b) === 'hold' ? 'Hold · ' + b.name : b.name;
-        h += `<button type="button" class="tb-bar ${kind(b)}" style="grid-column: span ${span}" data-id="${b.id}" title="${esc(text)}">${esc(text)}</button>`;
+        h += `<button type="button" class="tb-bar ${cls(b)}" style="grid-column: span ${span}" data-id="${b.id}" title="${esc(text)}">${esc(text)}</button>`;
         i += span;
       } else {
         const full = all.filter((x) => uses(x, d)).length >= room.units.length;
+        const mine = unit && !$('panel').hidden && !$('f-book').hidden && S.lines.some((l) => l.roomId === room.id && l.unitId === unit) && d >= $('b-in').value && d < $('b-out').value;
+        if (mine) { h += `<div class="tb-newsel">New</div>`; i++; continue; }
         h += unit && !full ? `<button type="button" class="tb-free" data-room="${room.id}" data-unit="${unit}" data-date="${d}" aria-label="${esc(label)} free on ${fmt(d, { day: 'numeric', month: 'short' })}, add booking">+</button>` : `<div class="tb-na"></div>`;
         i++;
       }
@@ -338,25 +365,33 @@ import '../../styles/fonts.css';
     const n = $('b-in').value && $('b-out').value ? Math.max(0, nights($('b-in').value, $('b-out').value)) : 0;
     const closed = document.querySelector('input[name=st]:checked').value === 'closed';
     const key = (x) => x.roomId + ':' + x.unitId;
+    const line = (f) => ({ ...f, guests: Math.min(2, f.max), total: f.price * n });
     S.lines = S.lines.filter((l) => S.free.some((f) => key(f) === key(l)));
-    // Coming from a "+" on the calendar: that room is ticked already.
-    if (!S.lines.length && S.want) { const f = S.free.find((x) => key(x) === key(S.want)); if (f) S.lines.push({ ...f, guests: Math.min(2, f.max), total: f.price * n }); }
+    // Coming from a "+" on the calendar: that room is chosen already. Otherwise the first free room.
+    if (!S.lines.length && S.want) { const f = S.free.find((x) => key(x) === key(S.want)); if (f) S.lines.push(line(f)); }
+    if (!S.lines.length && S.free.length) S.lines.push(line(S.free[0]));
     S.want = null;
-    let group = '';
-    $('b-rooms').innerHTML = S.free.length ? S.free.map((f, i) => {
-      const l = S.lines.find((x) => key(x) === key(f));
-      const room = S.rooms.find((r) => r.id === f.roomId);
-      const head = room.group !== group ? `<p class="tb-rgroup">${esc((group = room.group))}</p>` : '';
-      return `${head}<div class="tb-pick${l ? ' on' : ''}">
-        <label class="tb-check"><input type="checkbox" class="r-tick" data-k="${key(f)}"${l ? ' checked' : ''} /> ${esc(f.label)} <span>$${f.price} a night</span></label>
-        ${l && !closed ? `<div class="tb-row">
-          <div><label for="g-${i}">Guests</label><input id="g-${i}" data-k="${key(f)}" class="r-guests" type="number" min="1" max="${l.max}" value="${l.guests}" inputmode="numeric" /></div>
-          <div><label for="p-${i}">Price for the stay (USD)</label><input id="p-${i}" data-k="${key(f)}" class="r-price" type="number" min="0" step="1" value="${l.total}" inputmode="decimal" /></div>
-        </div>` : ''}
-      </div>`;
-    }).join('') : `<p class="tb-none">${n >= 1 ? 'No room is free for these dates.' : 'Choose the dates first.'}</p>`;
+    const others = (l) => S.lines.filter((x) => x !== l).map(key);
+    $('b-rooms').innerHTML = S.free.length ? S.lines.map((l, i) => `
+      <div class="tb-line">
+        <label for="r-${i}">Room${S.lines.length > 1 ? ' ' + (i + 1) : ''} (only free rooms are shown)</label>
+        <select id="r-${i}" data-i="${i}" class="r-room">${S.free.filter((f) => !others(l).includes(key(f))).map((f) => `<option value="${key(f)}"${key(f) === key(l) ? ' selected' : ''}>${esc(f.label)} · $${f.price} a night</option>`).join('')}</select>
+        <div class="tb-row"${closed ? ' hidden' : ''}>
+          <div><label for="g-${i}">Guests</label><input id="g-${i}" data-i="${i}" class="r-guests" type="number" min="1" max="${l.max}" value="${l.guests}" inputmode="numeric" /></div>
+          <div><label for="p-${i}">Price for the stay (USD)</label><input id="p-${i}" data-i="${i}" class="r-price" type="number" min="0" step="1" value="${l.total}" inputmode="decimal" /></div>
+        </div>
+        ${S.lines.length > 1 ? `<button type="button" class="tb-link r-del" data-i="${i}">Remove this room</button>` : ''}
+      </div>`).join('') : `<p class="tb-none">${n >= 1 ? 'No room is free for these dates.' : 'Choose the dates first.'}</p>`;
+    $('b-add').hidden = !S.free.length || S.lines.length >= S.free.length;
     $('b-guest').hidden = closed;
     totals();
+    showOnCalendar();
+  }
+  // Show the booking being entered on the calendar (pink outline), moving the calendar to its dates if needed.
+  function showOnCalendar() {
+    if (window.innerWidth < 900 || $('tab-cal').hidden) return;
+    const a = $('b-in').value;
+    if (a && (a < S.from || a >= add(S.from, days()))) { S.from = a; loadCal(); } else renderGrid();
   }
   function totals() {
     const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0), dep = Number($('b-dep').value) || 0;
@@ -377,7 +412,7 @@ import '../../styles/fonts.css';
     refreshPick();
     $('b-in').focus();
   }
-  function closePanel() { $('panel').hidden = true; document.body.classList.remove('panel-open'); }
+  function closePanel() { $('panel').hidden = true; document.body.classList.remove('panel-open'); if (S.bookings.length || S.rooms.length) renderGrid(); }
 
   async function save(e) {
     e.preventDefault();
@@ -385,7 +420,7 @@ import '../../styles/fonts.css';
     const msg = $('b-msg'), st = document.querySelector('input[name=st]:checked').value, closed = st === 'closed';
     const a = $('b-in').value, b = $('b-out').value;
     if (!a || !b || nights(a, b) < 1) return (msg.textContent = 'Check the dates.');
-    if (!S.lines.length) return (msg.textContent = 'Tick at least one room.');
+    if (!S.lines.length) return (msg.textContent = 'Choose a room.');
     if (!closed && !$('b-name').value.trim()) return (msg.textContent = 'Write the guest or company name.');
     if (!$('b-staff').value) return (msg.textContent = 'Choose your name.');
     const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0);
@@ -401,7 +436,7 @@ import '../../styles/fonts.css';
     const body = {
       action: 'create', requestId: S.reqId, status: st, arrival: a, departure: b, staff: $('b-staff').value,
       name: $('b-name').value, isCompany: $('b-company').checked, phone: $('b-phone').value, source: $('b-source').value,
-      meal: $('b-meal').value, deposit: $('b-dep').value, note: $('b-note').value,
+      meal: $('b-meal').value, deposit: $('b-dep').value, note: $('b-note').value, paid: $('b-paid').checked,
       rooms: S.lines.map((l) => ({ roomId: l.roomId, unitId: l.unitId, numAdult: l.guests, price: l.total })),
     };
     let r;
@@ -410,19 +445,22 @@ import '../../styles/fonts.css';
     if (!r.ok) { msg.textContent = r.data.error || 'Not saved. Try again.'; if (r.status === 409) { S.review = false; $('b-save').textContent = 'Check and save'; refreshPick(); loadCal(); } return; }
     closePanel();
     status(r.data.number ? `Saved. Booking number ${r.data.number}.` : 'Saved.');
-    await Promise.all([loadToday(), loadCal(), loadRecent()]);
+    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
   }
 
   // ---- booking details ----
   function openDetail(id) {
-    const b = [...S.bookings, ...S.today, ...S.recent].find((x) => String(x.id) === String(id));
+    const b = [...S.bookings, ...S.today, ...S.recent, ...S.all].find((x) => String(x.id) === String(id));
     if (!b) return;
     S.detail = b;
-    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Still to pay', b.price ? '$' + Math.max(0, b.price - b.deposit) : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
+    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Paid', kind(b) === 'booked' ? (b.paid ? (b.paidAuto ? 'Yes, paid through ' + b.source : 'Yes') : 'Not yet') : ''], ['Still to pay', b.price && !b.paid ? '$' + Math.max(0, b.price - b.deposit) : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
     $('panel-title').textContent = b.name;
     $('d-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
-    $('d-actions').hidden = b.fromPlatform || b.cancelled;
-    $('d-msg').textContent = b.fromPlatform ? `This booking came from ${b.source}. It can only be changed there.` : '';
+    $('d-actions').hidden = !!b.cancelled || kind(b) === 'closed' && b.fromPlatform;
+    $('d-cancel').hidden = b.fromPlatform;
+    $('d-paid').hidden = kind(b) !== 'booked' || b.paidAuto;
+    $('d-paid').textContent = b.paid ? 'Mark as NOT paid' : 'Mark as paid';
+    $('d-msg').textContent = b.fromPlatform ? `This booking came from ${b.source}. It can only be changed or cancelled there.` : '';
     S.cancelAsk = false; $('d-cancel').textContent = 'Cancel this booking';
     $('f-book').hidden = true; $('detail').hidden = false; $('panel').hidden = false;
     document.body.classList.add('panel-open');
@@ -437,7 +475,7 @@ import '../../styles/fonts.css';
     $('d-cancel').disabled = false;
     if (!r.ok) return (msg.textContent = r.data.error || 'Not cancelled. Try again.');
     closePanel(); status('Cancelled.');
-    await Promise.all([loadToday(), loadCal(), loadRecent()]);
+    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
   }
 
   // ---- events ----
@@ -467,6 +505,7 @@ import '../../styles/fonts.css';
     $('tab-today').hidden = b.dataset.tab !== 'today';
     $('tab-cal').hidden = b.dataset.tab !== 'cal';
     $('tab-new').hidden = b.dataset.tab !== 'new';
+    $('tab-all').hidden = b.dataset.tab !== 'all';
   }));
   $('cal-prev').addEventListener('click', () => { S.from = add(S.from, -days()); loadCal(); });
   $('cal-next').addEventListener('click', () => { S.from = add(S.from, days()); loadCal(); });
@@ -486,22 +525,34 @@ import '../../styles/fonts.css';
   $('b-out').addEventListener('change', () => { S.keep = S.lines.map((l) => l.roomId + ':' + l.unitId); S.lines = []; refreshPick(); });
   $('b-status').addEventListener('change', renderRooms);
   $('b-dep').addEventListener('input', totals);
-  const lineOf = (k) => S.lines.find((l) => l.roomId + ':' + l.unitId === k);
-  $('b-rooms').addEventListener('change', (e) => {
-    const k = e.target.dataset.k;
-    if (e.target.classList.contains('r-tick')) {
-      if (e.target.checked) { const f = S.free.find((x) => x.roomId + ':' + x.unitId === k); if (f && !lineOf(k)) S.lines.push({ ...f, guests: Math.min(2, f.max), total: f.price * nights($('b-in').value, $('b-out').value) }); }
-      else S.lines = S.lines.filter((l) => l.roomId + ':' + l.unitId !== k);
-      // Keep the rooms in calendar order.
-      S.lines.sort((a, b) => S.free.findIndex((f) => f.roomId === a.roomId && f.unitId === a.unitId) - S.free.findIndex((f) => f.roomId === b.roomId && f.unitId === b.unitId));
-      renderRooms();
-    }
-    const l = lineOf(k);
-    if (l && e.target.classList.contains('r-guests')) l.guests = Math.max(1, Math.min(l.max, Number(e.target.value) || 1));
+  $('b-add').addEventListener('click', () => {
+    const used = S.lines.map((l) => l.roomId + ':' + l.unitId), f = S.free.find((x) => !used.includes(x.roomId + ':' + x.unitId));
+    if (f) { S.lines.push({ ...f, guests: Math.min(2, f.max), total: f.price * nights($('b-in').value, $('b-out').value) }); renderRooms(); }
   });
-  $('b-rooms').addEventListener('input', (e) => { const l = lineOf(e.target.dataset.k); if (l && e.target.classList.contains('r-price')) { l.total = Math.max(0, Number(e.target.value) || 0); totals(); } });
+  $('b-rooms').addEventListener('change', (e) => {
+    const l = S.lines[Number(e.target.dataset.i)];
+    if (!l) return;
+    if (e.target.classList.contains('r-room')) { const f = S.free.find((x) => x.roomId + ':' + x.unitId === e.target.value); Object.assign(l, f, { guests: Math.min(l.guests, f.max), total: f.price * nights($('b-in').value, $('b-out').value) }); renderRooms(); }
+    if (e.target.classList.contains('r-guests')) l.guests = Math.max(1, Math.min(l.max, Number(e.target.value) || 1));
+  });
+  $('b-rooms').addEventListener('input', (e) => { const l = S.lines[Number(e.target.dataset.i)]; if (l && e.target.classList.contains('r-price')) { l.total = Math.max(0, Number(e.target.value) || 0); totals(); } });
+  $('b-rooms').addEventListener('click', (e) => { if (e.target.classList.contains('r-del')) { S.lines.splice(Number(e.target.dataset.i), 1); renderRooms(); } });
   $('f-book').addEventListener('submit', save);
   $('d-cancel').addEventListener('click', cancel);
+  $('d-paid').addEventListener('click', async () => {
+    const msg = $('d-msg');
+    if (!$('d-staff').value) return (msg.textContent = 'Choose your name.');
+    $('d-paid').disabled = true; msg.textContent = 'Saving…';
+    rememberName($('d-staff').value);
+    const r = await api('booking', { action: 'paid', id: S.detail.id, paid: !S.detail.paid, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
+    $('d-paid').disabled = false;
+    if (!r.ok) return (msg.textContent = r.data.error || 'Not saved. Try again.');
+    closePanel(); status(r.data.paid ? 'Marked as paid.' : 'Marked as not paid.');
+    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
+  });
+  $('all-q').addEventListener('input', renderAll);
+  $('all-rows').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) openDetail(tr.dataset.id); });
+  $('all-rows').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr'); if (tr) openDetail(tr.dataset.id); } });
   let w = days();
   window.addEventListener('resize', () => { if (days() !== w) { w = days(); if (!$('v-app').hidden) loadCal(); } });
 
@@ -576,6 +627,18 @@ import '../../styles/fonts.css';
   .tb-na { min-height: 44px; border-radius: 8px; background: repeating-linear-gradient(135deg, #EDE7DA 0 6px, #F4F0E8 6px 12px); }
   .tb-bar { min-height: 44px; border: 0; border-radius: 8px; padding: 0 0.4rem; font-size: 0.8rem; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .tb-bar.booked { background: #1F4E6E; color: #FBF9F4; }
+  .tb-bar.booked.paid { background: #1E5B3A; }
+  .tb-item.paid { border-left: 6px solid #1E5B3A; }
+  .tb-newsel { min-height: 44px; border: 2px solid #C2498F; border-radius: 8px; background: #FBF9F4; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; }
+  .k-paid { background: #1E5B3A; } .k-new { background: #FBF9F4; border: 2px solid #C2498F; }
+  .tb-table-wrap { overflow-x: auto; margin-top: 0.5rem; background: #FBF9F4; border: 1px solid #D9CDB8; border-radius: 12px; }
+  .tb-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  .tb-table th { text-align: left; font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #2D3E4E; padding: 0.6rem 0.7rem; border-bottom: 1px solid #D9CDB8; white-space: nowrap; }
+  .tb-table td { padding: 0.65rem 0.7rem; border-bottom: 1px solid #EDE7DA; white-space: nowrap; }
+  .tb-table tbody tr { cursor: pointer; }
+  .tb-table tbody tr:hover { background: #F4F0E8; }
+  .tb-table tr.paid td:nth-child(8) { color: #1E5B3A; font-weight: 500; }
+  .tb-table tr.hold td:nth-child(8) { color: #5B3F8C; }
   .tb-bar.hold { background: #EDE6F6; color: #10263A; border: 2px dashed #7D63A8; }
   .tb-bar.closed { background: #D9CDB8; color: #10263A; }
   .tb-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0; margin: 0.9rem 0 0; font-size: 0.8rem; }

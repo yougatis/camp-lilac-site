@@ -58,6 +58,22 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, id: bk.id });
   }
 
+  // ---- paid / not paid: allowed on every booking, also ones from the booking sites (it is only the camp's own tick) ----
+  if (b.action === 'paid') {
+    if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    const paid = !!b.paid;
+    const notes = [bk.notes, `${paid ? 'Marked paid' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}`].filter(Boolean).join(' | ').slice(-900);
+    // All rooms of a group booking are paid together.
+    const master = Number(bk.masterId || bk.id);
+    const g = await b24(env, '/bookings', { query: { masterId: master, propertyId: PROPERTY_ID } });
+    const targets = [...new Set([bk.id, master, ...((g.data?.data || []).filter((x) => Number(x.masterId) === master).map((x) => x.id))])];
+    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: paid ? 'Paid' : '', ...(id === bk.id ? { notes } : {}) })) });
+    if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
+    return json({ ok: true, id: bk.id, paid });
+  }
+
   if (b.action !== 'create' && b.action !== 'update') return json({ error: 'Unknown action.' }, 400);
   const c = common(b);
   if (c.error) return json({ error: c.error }, 400);
@@ -94,7 +110,7 @@ export async function onRequestPost({ request, env }) {
     if (used.has(room.id + ':' + unit)) return json({ error: 'The same room is chosen twice.' }, 400);
     used.add(room.id + ':' + unit);
     body.push({
-      roomId: room.id, unitId: unit, ...c.fields, custom2: number,
+      roomId: room.id, unitId: unit, ...c.fields, custom2: number, custom3: !c.closed && b.paid ? 'Paid' : '',
       numAdult: c.closed ? 0 : Math.max(1, Math.min(room.max, Number(x.numAdult) || 1)),
       numChild: c.closed ? 0 : Math.max(0, Math.min(room.max, Number(x.numChild) || 0)),
       price: c.closed ? 0 : money(x.price), deposit: 0,
