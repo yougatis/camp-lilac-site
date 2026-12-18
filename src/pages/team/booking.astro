@@ -209,15 +209,22 @@ import '../../styles/fonts.css';
               <button type="button" class="tb-ghost" id="d-no">No, go back</button>
             </div>
           </div>
-          <div id="d-paybox" class="tb-confirm" hidden>
-            <p id="d-payq"></p>
-            <div id="d-pay-file-wrap">
-              <label for="d-pay-files">Receipt (photo or PDF)</label>
-              <input id="d-pay-files" type="file" accept="image/*,application/pdf" multiple />
-              <p class="tb-hint" id="d-pay-files-hint">Up to 5 files. A photo of the receipt, invoice or mobile money message.</p>
+          <div id="d-paybox" class="tb-paybox" hidden>
+            <div class="tb-paybox-head">
+              <h3 id="d-payq">Mark as paid</h3>
+              <p class="tb-hint" id="d-paysub"></p>
             </div>
-            <label for="d-pay-note" id="d-pay-note-label">Payment confirmation</label>
-            <textarea id="d-pay-note" rows="3" maxlength="600"></textarea>
+            <div class="tb-sec" id="d-pay-file-wrap">
+              <h3>Add receipt</h3>
+              <label for="d-pay-files" class="tb-filebtn">📎 Choose photo or PDF</label>
+              <input id="d-pay-files" class="tb-hide" type="file" accept="image/*,application/pdf" multiple />
+              <p class="tb-hint" id="d-pay-files-hint">Receipt, invoice or mobile money screenshot. Up to 5.</p>
+            </div>
+            <p class="tb-or" id="d-pay-or"><span>or</span></p>
+            <div class="tb-sec">
+              <h3 id="d-pay-note-label">Write payment confirmation</h3>
+              <textarea id="d-pay-note" rows="3" maxlength="600" aria-labelledby="d-pay-note-label"></textarea>
+            </div>
             <div class="tb-row">
               <button type="button" class="tb-main" id="d-pay-save">Save</button>
               <button type="button" class="tb-ghost" id="d-pay-no">No, go back</button>
@@ -672,9 +679,12 @@ import '../../styles/fonts.css';
       $('d-msg').textContent = '';
       S.payTo = to;
       const full = to === 'paid';
-      $('d-payq').textContent = full ? `Mark ${b.name} as paid. Add the receipt, or write the payment confirmation (or both).` : `Mark ${b.name} as partially paid. Write how much was paid and how.`;
+      $('d-payq').textContent = full ? 'Mark as paid' : 'Mark as partially paid';
+      $('d-paysub').textContent = full ? `${b.name} · add a receipt or write the confirmation` : `${b.name} · write how much was paid and how`;
       $('d-pay-file-wrap').hidden = !full || !S.hasFiles;
-      $('d-pay-note-label').textContent = full ? (S.hasFiles ? 'Payment confirmation (if there is no receipt)' : 'Payment confirmation') : 'How much was paid and how?';
+      $('d-pay-or').hidden = !full || !S.hasFiles;
+      $('d-pay-files-hint').textContent = 'Receipt, invoice or mobile money screenshot. Up to 5.';
+      $('d-pay-note-label').textContent = full ? 'Write payment confirmation' : 'How much was paid and how?';
       $('d-pay-note').placeholder = full ? 'e.g. M-Pesa message, or bank reference and amount' : 'e.g. $100 deposit by M-Pesa, rest on arrival';
       $('d-pay-save').textContent = full ? 'Save as paid' : 'Save as partially paid';
       $('d-paybox').hidden = false;
@@ -815,6 +825,7 @@ import '../../styles/fonts.css';
   $('x-del-no').addEventListener('click', () => { $('x-confirm').hidden = true; $('x-del').disabled = false; });
   $('x-del-yes').addEventListener('click', delExp);
   $('d-pay-save').addEventListener('click', savePay);
+  $('d-pay-files').addEventListener('change', () => { const f = [...$('d-pay-files').files]; $('d-pay-files-hint').textContent = f.length ? '✓ ' + f.map((x) => x.name).join(', ') : 'Receipt, invoice or mobile money screenshot. Up to 5.'; });
   $('d-pay-no').addEventListener('click', () => { closePayBox(); $('d-msg').textContent = ''; });
   $('cal-prev').addEventListener('click', () => { S.from = add(S.from, -days()); loadCal(); });
   $('cal-next').addEventListener('click', () => { S.from = add(S.from, days()); loadCal(); });
@@ -995,6 +1006,14 @@ import '../../styles/fonts.css';
   .tb-proof-item:first-of-type { border-top: 0; padding-top: 0; }
   .tb-proof p { margin: 0 0 0.25rem; font-size: 0.92rem; overflow-wrap: anywhere; }
   .tb-proof-links a { display: inline-block; margin-right: 0.6rem; padding: 0.35rem 0.75rem; border: 1px solid #1F4E6E; border-radius: 999px; color: #1F4E6E; text-decoration: none; font-weight: 500; }
+  .tb-paybox { border: 2px solid #10263A; border-radius: 14px; padding: 1rem; background: #F4F0E8; display: grid; gap: 0.8rem; }
+  .tb-paybox-head h3 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 500; color: #10263A; }
+  .tb-paybox-head p { margin: 0.15rem 0 0; }
+  .tb-filebtn { display: flex !important; align-items: center; justify-content: center; min-height: 48px; border: 1.5px dashed #1F4E6E; border-radius: 10px; color: #1F4E6E !important; font-size: 1rem !important; font-weight: 500; cursor: pointer; margin: 0 !important; background: #FBF9F4; }
+  .tb-filebtn:hover { background: #EEF3F6; }
+  .tb-or { display: flex; align-items: center; gap: 0.75rem; margin: -0.2rem 0; color: #2D3E4E; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .tb-or::before, .tb-or::after { content: ''; flex: 1; border-top: 1px solid #D9CDB8; }
+  .tb-paybox .tb-row .tb-ghost { justify-self: stretch; height: 52px; background: #FBF9F4; }
   #d-paybox textarea { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid #B9AC94; border-radius: 10px; padding: 0.6rem; background: #FBF9F4; }
   #d-paybox input[type=file], #f-exp input[type=file] { font-size: 0.9rem; max-width: 100%; }
   #x-detail { display: grid; gap: 0.6rem; }
