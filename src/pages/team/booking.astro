@@ -54,6 +54,7 @@ import '../../styles/fonts.css';
         <button type="button" data-tab="cal">Calendar</button>
         <button type="button" data-tab="new">New bookings</button>
         <button type="button" data-tab="all">All bookings</button>
+        <button type="button" data-tab="exp">Expenses</button>
       </nav>
       <div class="tb-top-right">
         <button type="button" class="tb-main tb-new" id="btn-new">+ New<span class="tb-wide"> booking</span></button>
@@ -108,6 +109,17 @@ import '../../styles/fonts.css';
           <p class="tb-sub" id="all-sub">Loading…</p>
           <div class="tb-goto"><label for="all-q">Find</label><input id="all-q" type="search" placeholder="Booking number or name" autocomplete="off" /></div>
           <div class="tb-table-wrap"><table class="tb-table"><thead><tr><th>No.</th><th>Name</th><th>Room</th><th>Arrives</th><th>Nights</th><th>Total</th><th>Meals</th><th>Paid</th><th>From</th></tr></thead><tbody id="all-rows"></tbody></table></div>
+        </section>
+
+        <section id="tab-exp" hidden>
+          <div class="tb-exp-head">
+            <h1>Expenses</h1>
+            <button type="button" class="tb-main" id="x-new">+ Add expense</button>
+          </div>
+          <p class="tb-sub">Every payment made for the camp. One receipt = one entry.</p>
+          <div class="tb-goto"><label for="x-month">Month</label><input id="x-month" type="month" /></div>
+          <div id="x-totals" class="tb-x-totals"></div>
+          <div class="tb-table-wrap"><table class="tb-table tb-x-table"><thead><tr><th>Date</th><th>Category</th><th>What for</th><th>Amount</th><th>Paid with</th><th>Receipt</th><th>By</th></tr></thead><tbody id="x-rows"></tbody></table></div>
         </section>
       </div>
 
@@ -181,6 +193,7 @@ import '../../styles/fonts.css';
 
         <div id="detail" hidden>
           <dl id="d-list"></dl>
+          <div id="d-proof" class="tb-proof" hidden></div>
           <div id="d-actions">
             <label for="d-staff">Your name</label>
             <select id="d-staff"></select>
@@ -196,7 +209,68 @@ import '../../styles/fonts.css';
               <button type="button" class="tb-ghost" id="d-no">No, go back</button>
             </div>
           </div>
+          <div id="d-paybox" class="tb-confirm" hidden>
+            <p id="d-payq"></p>
+            <div id="d-pay-file-wrap">
+              <label for="d-pay-files">Receipt (photo or PDF)</label>
+              <input id="d-pay-files" type="file" accept="image/*,application/pdf" multiple />
+              <p class="tb-hint" id="d-pay-files-hint">Up to 5 files. A photo of the receipt, invoice or mobile money message.</p>
+            </div>
+            <label for="d-pay-note" id="d-pay-note-label">Payment confirmation</label>
+            <textarea id="d-pay-note" rows="3" maxlength="600"></textarea>
+            <div class="tb-row">
+              <button type="button" class="tb-main" id="d-pay-save">Save</button>
+              <button type="button" class="tb-ghost" id="d-pay-no">No, go back</button>
+            </div>
+          </div>
           <p class="tb-msg" id="d-msg" role="alert"></p>
+        </div>
+
+        <form id="f-exp" novalidate hidden>
+          <div class="tb-sec">
+            <h3>1 · When and what</h3>
+            <label for="x-date">Date of expense</label>
+            <input id="x-date" type="date" required />
+            <label for="x-cat">Category</label>
+            <select id="x-cat" required></select>
+            <label for="x-what">What was it for?</label>
+            <input id="x-what" type="text" maxlength="300" autocomplete="off" placeholder="e.g. 20 kg rice + 5 L cooking oil" />
+          </div>
+          <div class="tb-sec">
+            <h3>2 · Amount</h3>
+            <div class="tb-row">
+              <div><label for="x-amount">Amount</label><input id="x-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="85000" /></div>
+              <div><label for="x-cur">Currency</label><select id="x-cur"></select></div>
+            </div>
+            <label for="x-with">Paid with</label>
+            <select id="x-with"></select>
+          </div>
+          <div class="tb-sec">
+            <h3>3 · Receipt and your name</h3>
+            <label for="x-files">Receipt (photo or PDF, optional)</label>
+            <input id="x-files" type="file" accept="image/*,application/pdf" multiple />
+            <p class="tb-hint">Up to 5 files.</p>
+            <label for="x-staff">Your name</label>
+            <select id="x-staff" required></select>
+          </div>
+          <button class="tb-main" type="submit" id="x-save">Save expense</button>
+          <p class="tb-msg" id="x-msg" role="alert"></p>
+        </form>
+
+        <div id="x-detail" hidden>
+          <dl id="x-list"></dl>
+          <div id="x-files-list" class="tb-proof"></div>
+          <label for="x-del-staff">Your name</label>
+          <select id="x-del-staff"></select>
+          <button type="button" class="tb-danger" id="x-del">Delete this expense</button>
+          <div id="x-confirm" class="tb-confirm" hidden>
+            <p>Are you sure you want to delete this expense?</p>
+            <div class="tb-row">
+              <button type="button" class="tb-main" id="x-del-yes">Yes, delete it</button>
+              <button type="button" class="tb-ghost" id="x-del-no">No, go back</button>
+            </div>
+          </div>
+          <p class="tb-msg" id="x-dmsg" role="alert"></p>
         </div>
       </aside>
     </div>
@@ -234,7 +308,7 @@ import '../../styles/fonts.css';
     const r = await api('session');
     if (!r.data.configured) return show('v-off');
     if (!r.data.loggedIn) return show('v-login');
-    Object.assign(S, { rooms: r.data.rooms, staff: r.data.staff, meals: r.data.meals, sources: r.data.sources });
+    Object.assign(S, { rooms: r.data.rooms, staff: r.data.staff, meals: r.data.meals, sources: r.data.sources, hasFiles: !!r.data.files, hasDb: !!r.data.db, expense: r.data.expense || { categories: [], paidWith: [], currencies: ['TZS', 'USD'] } });
     if (!r.data.connected) return show('v-connect');
     fillSelects();
     show('v-app');
@@ -245,10 +319,54 @@ import '../../styles/fonts.css';
   function fillSelects() {
     const opt = (list, first) => (first ? `<option value="">${first}</option>` : '') + list.map((x) => `<option>${esc(x)}</option>`).join('');
     const saved = (() => { try { return localStorage.getItem('cl-team-name') || ''; } catch { return ''; } })();
-    for (const id of ['b-staff', 'd-staff']) { $(id).innerHTML = opt(S.staff, 'Choose…'); if (S.staff.includes(saved)) $(id).value = saved; }
+    for (const id of ['b-staff', 'd-staff', 'x-staff', 'x-del-staff']) { $(id).innerHTML = opt(S.staff, 'Choose…'); if (S.staff.includes(saved)) $(id).value = saved; }
     $('b-meal').innerHTML = opt(S.meals);
     $('b-source').innerHTML = opt(S.sources);
+    $('x-cat').innerHTML = opt(S.expense.categories, 'Choose…');
+    $('x-cur').innerHTML = opt(S.expense.currencies);
+    $('x-with').innerHTML = opt(S.expense.paidWith, 'Choose…');
+    $('x-month').value = campToday().slice(0, 7);
   }
+  // Which of the four things the side panel shows: new booking form, booking details, expense form, expense details.
+  function panelMode(m) {
+    $('f-book').hidden = m !== 'book'; $('detail').hidden = m !== 'detail';
+    $('f-exp').hidden = m !== 'exp'; $('x-detail').hidden = m !== 'xdetail';
+    $('panel').hidden = false; document.body.classList.add('panel-open');
+  }
+
+  // ---- receipt files ----
+  // Phone photos are made smaller (longest side 1600 px, JPEG) before upload, so they go up fast on a weak signal.
+  async function shrink(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 400000) return file;
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.82));
+      if (!blob || blob.size >= file.size) return file;
+      return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+    } catch { return file; }
+  }
+  // Uploads the chosen files one by one; returns [{ key, name, type }] or throws with a message for the team.
+  async function upload(input, say) {
+    const list = [...input.files];
+    if (list.length > 5) throw new Error('Choose at most 5 files.');
+    const out = [];
+    for (let i = 0; i < list.length; i++) {
+      say(`Uploading receipt ${i + 1} of ${list.length}…`);
+      const f = await shrink(list[i]);
+      if (f.size > 10 * 1024 * 1024) throw new Error(`${list[i].name} is bigger than 10 MB.`);
+      const fd = new FormData(); fd.append('file', f, f.name);
+      const res = await fetch('/api/team/file', { method: 'POST', body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'The receipt did not upload. Try again.');
+      out.push({ key: data.key, name: data.name, type: data.type });
+    }
+    return out;
+  }
+  const fileLinks = (files) => (files || []).map((f, i) => `<a href="/api/team/file?key=${encodeURIComponent(f.key)}" target="_blank" rel="noopener">${f.type === 'application/pdf' ? 'PDF' : 'Receipt'} ${files.length > 1 ? i + 1 : ''}</a>`).join(' ');
   const rememberName = (v) => { try { localStorage.setItem('cl-team-name', v); } catch {} };
 
   // ---- data ----
@@ -439,8 +557,7 @@ import '../../styles/fonts.css';
     $('panel-title').textContent = 'New booking';
     $('b-save').textContent = 'Check and save';
     $('b-msg').textContent = '';
-    $('f-book').hidden = false; $('detail').hidden = true; $('panel').hidden = false;
-    document.body.classList.add('panel-open');
+    panelMode('book');
     refreshPick();
     // No cursor in the date field: on phones that pops the date picker open before anyone asked for it.
     $('panel').scrollTop = 0; $('panel-title').tabIndex = -1; $('panel-title').focus({ preventScroll: true });
@@ -496,9 +613,23 @@ import '../../styles/fonts.css';
     $('d-part').hidden = !canPay || b.pay === 'part';
     $('d-unpaid').hidden = !canPay || b.pay === '';
     $('d-msg').textContent = b.fromPlatform ? `This booking came from ${b.source}. It can only be changed or cancelled there.` : '';
-    S.ask = null; $('d-confirm').hidden = true;
-    $('f-book').hidden = true; $('detail').hidden = false; $('panel').hidden = false;
-    document.body.classList.add('panel-open');
+    S.ask = null; $('d-confirm').hidden = true; closePayBox();
+    panelMode('detail');
+    loadProof(b);
+  }
+  // Payment proof saved for this booking (receipts and confirmation notes), shown under the details.
+  async function loadProof(b) {
+    const box = $('d-proof');
+    box.hidden = true; box.innerHTML = '';
+    if (!S.hasDb || kind(b) !== 'booked') return;
+    const id = Number(b.masterId || b.id);
+    const r = await api('payments?id=' + id).catch(() => null);
+    if (!r || !r.ok || S.detail !== b) return;
+    const recs = r.data.records || [];
+    if (!recs.length) return;
+    const word = { paid: 'Paid in full', part: 'Partially paid', none: 'Not paid' };
+    box.innerHTML = '<h3>Payment proof</h3>' + recs.map((x) => `<div class="tb-proof-item"><p><strong>${word[x.pay] || x.pay}</strong> · ${esc(x.staff)} · ${esc(String(x.created_at).slice(0, 10))}</p>${x.note ? `<p>${esc(x.note)}</p>` : ''}${x.files.length ? `<p class="tb-proof-links">${fileLinks(x.files)}</p>` : ''}</div>`).join('');
+    box.hidden = false;
   }
   // Every change to an existing booking asks once more before it is saved.
   function ask(question, yesText, run) {
@@ -529,11 +660,120 @@ import '../../styles/fonts.css';
     ask(`Are you sure you want to cancel this booking (${b.name}, ${unitName(b)})? The room will be free again on all booking sites.`, 'Yes, cancel it',
       async () => { const r = await api('booking', { action: 'cancel', id: b.id, staff: $('d-staff').value }); r.done = 'Cancelled.'; return r; });
   }
+  function closePayBox() {
+    S.payTo = null; $('d-paybox').hidden = true; $('d-pay-files').value = ''; $('d-pay-note').value = '';
+    ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = false));
+  }
   function paid(e) {
     const b = S.detail, to = e.currentTarget.dataset.pay;
     const words = { paid: 'paid', part: 'partially paid', none: 'NOT paid' }[to];
+    if (to === 'paid' || to === 'part') {
+      if (!$('d-staff').value) return ($('d-msg').textContent = 'Choose your name first.');
+      $('d-msg').textContent = '';
+      S.payTo = to;
+      const full = to === 'paid';
+      $('d-payq').textContent = full ? `Mark ${b.name} as paid. Add the receipt, or write the payment confirmation (or both).` : `Mark ${b.name} as partially paid. Write how much was paid and how.`;
+      $('d-pay-file-wrap').hidden = !full || !S.hasFiles;
+      $('d-pay-note-label').textContent = full ? (S.hasFiles ? 'Payment confirmation (if there is no receipt)' : 'Payment confirmation') : 'How much was paid and how?';
+      $('d-pay-note').placeholder = full ? 'e.g. M-Pesa message, or bank reference and amount' : 'e.g. $100 deposit by M-Pesa, rest on arrival';
+      $('d-pay-save').textContent = full ? 'Save as paid' : 'Save as partially paid';
+      $('d-paybox').hidden = false;
+      ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = true));
+      $('d-pay-note').focus({ preventScroll: true }); $('d-paybox').scrollIntoView({ block: 'nearest' });
+      return;
+    }
     ask(`Are you sure you want to mark this booking (${b.name}) as ${words}?`, { paid: 'Yes, it is paid', part: 'Yes, partially paid', none: 'Yes, not paid' }[to],
       async () => { const r = await api('booking', { action: 'paid', id: b.id, pay: to, staff: $('d-staff').value }); r.done = `Marked as ${words}.`; return r; });
+  }
+
+  async function savePay() {
+    const b = S.detail, to = S.payTo;
+    if (!b || !to) return;
+    const note = $('d-pay-note').value.trim();
+    const hasFile = to === 'paid' && $('d-pay-files').files.length > 0;
+    if (to === 'paid' && !hasFile && note.length < 4) return ($('d-msg').textContent = 'Add a receipt or write the payment confirmation.');
+    if (to === 'part' && note.length < 4) return ($('d-msg').textContent = 'Write how much was paid and how.');
+    $('d-pay-save').disabled = true;
+    const say = (t) => ($('d-msg').textContent = t);
+    try {
+      const files = hasFile ? await upload($('d-pay-files'), say) : [];
+      say('Saving… please wait.');
+      rememberName($('d-staff').value);
+      const r = await api('booking', { action: 'paid', id: b.id, pay: to, note, files, staff: $('d-staff').value });
+      if (!r.ok) throw new Error(r.data.error || 'Not saved. Try again.');
+      closePayBox(); closePanel(); status(to === 'paid' ? 'Marked as paid.' : 'Marked as partially paid.');
+      await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
+    } catch (err) {
+      say(err.message || 'No answer. The internet may have dropped. Try again.');
+    } finally { $('d-pay-save').disabled = false; }
+  }
+
+  // ---- expenses ----
+  const money = (n, c) => (c === 'USD' ? '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) : Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' TZS');
+  async function loadExp() {
+    if (!S.hasDb) { $('x-rows').innerHTML = '<tr><td colspan="7">The expenses list is not switched on yet.</td></tr>'; return; }
+    const m = $('x-month').value || campToday().slice(0, 7);
+    $('x-rows').innerHTML = '<tr><td colspan="7">Loading…</td></tr>';
+    const r = await api('expenses?month=' + m).catch(() => null);
+    if (!r || !r.ok) { $('x-rows').innerHTML = `<tr><td colspan="7">${esc((r && r.data.error) || 'Could not load. Try again.')}</td></tr>`; return; }
+    S.exp = r.data.expenses;
+    const tot = Object.entries(r.data.totals).map(([c, n]) => money(n, c)).join(' + ') || 'Nothing yet';
+    const cats = Object.entries(r.data.byCategory).map(([k, v]) => `<li><span>${esc(k)}</span><strong>${Object.entries(v).map(([c, n]) => money(n, c)).join(' + ')}</strong></li>`).join('');
+    $('x-totals').innerHTML = `<p class="tb-x-sum">Total ${esc(fmt(m + '-01', { month: 'long', year: 'numeric' }))}: <strong>${tot}</strong> · ${S.exp.length} ${S.exp.length === 1 ? 'entry' : 'entries'}</p>${cats ? `<ul class="tb-x-cats">${cats}</ul>` : ''}`;
+    $('x-rows').innerHTML = S.exp.length ? S.exp.map((x) => `<tr data-x="${x.id}"><td>${esc(fmt(x.date, { day: 'numeric', month: 'short' }))}</td><td>${esc(x.category)}</td><td class="tb-x-what">${esc(x.what)}</td><td>${esc(money(x.amount, x.currency))}</td><td>${esc(x.paidWith)}</td><td>${x.files.length ? '📎 ' + x.files.length : ''}</td><td>${esc(x.staff)}</td></tr>`).join('') : '<tr><td colspan="7">No expenses this month yet.</td></tr>';
+  }
+  function openExpForm() {
+    $('panel-title').textContent = 'New expense';
+    $('f-exp').reset(); $('x-msg').textContent = '';
+    $('x-date').value = campToday(); $('x-date').max = campToday();
+    const saved = (() => { try { return localStorage.getItem('cl-team-name') || ''; } catch { return ''; } })();
+    if (S.staff.includes(saved)) $('x-staff').value = saved;
+    $('x-files').closest('.tb-sec').querySelectorAll('label[for="x-files"], #x-files, #x-files + .tb-hint').forEach((el) => (el.hidden = !S.hasFiles));
+    panelMode('exp');
+    $('panel').scrollTop = 0; $('panel-title').tabIndex = -1; $('panel-title').focus({ preventScroll: true });
+  }
+  async function saveExp(e) {
+    e.preventDefault();
+    const say = (t) => ($('x-msg').textContent = t);
+    const v = { date: $('x-date').value, category: $('x-cat').value, what: $('x-what').value.trim(), amount: Number($('x-amount').value), currency: $('x-cur').value, paidWith: $('x-with').value, staff: $('x-staff').value };
+    if (!v.date) return say('Choose the date.');
+    if (!v.category) return say('Choose a category.');
+    if (!v.what) return say('Write what it was for.');
+    if (!(v.amount > 0)) return say('Write the amount (numbers only).');
+    if (!v.staff) return say('Choose your name.');
+    $('x-save').disabled = true;
+    try {
+      const files = $('x-files').files.length ? await upload($('x-files'), say) : [];
+      say('Saving… please wait.');
+      rememberName(v.staff);
+      const r = await api('expenses', { action: 'add', ...v, files });
+      if (!r.ok) throw new Error(r.data.error || 'Not saved. Try again.');
+      closePanel(); status('Expense saved.');
+      $('x-month').value = v.date.slice(0, 7);
+      await loadExp();
+    } catch (err) { say(err.message || 'No answer. The internet may have dropped. Try again.'); }
+    finally { $('x-save').disabled = false; }
+  }
+  function openExp(id) {
+    const x = (S.exp || []).find((e) => String(e.id) === String(id));
+    if (!x) return;
+    S.xdetail = x;
+    $('panel-title').textContent = money(x.amount, x.currency);
+    const rows = [['Date', fmt(x.date, { day: 'numeric', month: 'long', year: 'numeric' })], ['Category', x.category], ['What for', x.what], ['Amount', money(x.amount, x.currency)], ['Paid with', x.paidWith], ['Entered by', x.staff], ['Entered on', String(x.created).slice(0, 10)]];
+    $('x-list').innerHTML = rows.filter((r) => r[1]).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+    $('x-files-list').innerHTML = x.files.length ? '<h3>Receipt</h3><p class="tb-proof-links">' + fileLinks(x.files) + '</p>' : '<p class="tb-hint">No receipt was added.</p>';
+    $('x-confirm').hidden = true; $('x-dmsg').textContent = ''; $('x-del').disabled = false;
+    panelMode('xdetail');
+  }
+  async function delExp() {
+    const x = S.xdetail;
+    if (!x) return;
+    $('x-del-yes').disabled = true; $('x-dmsg').textContent = 'Deleting…';
+    rememberName($('x-del-staff').value);
+    const r = await api('expenses', { action: 'delete', id: x.id, staff: $('x-del-staff').value }).catch(() => ({ ok: false, data: {} }));
+    $('x-del-yes').disabled = false;
+    if (!r.ok) { $('x-dmsg').textContent = r.data.error || 'Not deleted. Try again.'; return; }
+    closePanel(); status('Expense deleted.'); loadExp();
   }
 
   // ---- events ----
@@ -564,7 +804,18 @@ import '../../styles/fonts.css';
     $('tab-cal').hidden = b.dataset.tab !== 'cal';
     $('tab-new').hidden = b.dataset.tab !== 'new';
     $('tab-all').hidden = b.dataset.tab !== 'all';
+    $('tab-exp').hidden = b.dataset.tab !== 'exp';
+    if (b.dataset.tab === 'exp') loadExp();
   }));
+  $('x-new').addEventListener('click', openExpForm);
+  $('f-exp').addEventListener('submit', saveExp);
+  $('x-month').addEventListener('change', loadExp);
+  $('x-rows').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-x]'); if (tr) openExp(tr.dataset.x); });
+  $('x-del').addEventListener('click', () => { if (!$('x-del-staff').value) return ($('x-dmsg').textContent = 'Choose your name first.'); $('x-dmsg').textContent = ''; $('x-confirm').hidden = false; $('x-del').disabled = true; });
+  $('x-del-no').addEventListener('click', () => { $('x-confirm').hidden = true; $('x-del').disabled = false; });
+  $('x-del-yes').addEventListener('click', delExp);
+  $('d-pay-save').addEventListener('click', savePay);
+  $('d-pay-no').addEventListener('click', () => { closePayBox(); $('d-msg').textContent = ''; });
   $('cal-prev').addEventListener('click', () => { S.from = add(S.from, -days()); loadCal(); });
   $('cal-next').addEventListener('click', () => { S.from = add(S.from, days()); loadCal(); });
   $('cal-today').addEventListener('click', () => { S.from = campToday(); loadCal(); });
@@ -721,14 +972,32 @@ import '../../styles/fonts.css';
   .tb-total { display: flex; justify-content: space-between; font-size: 1.05rem; padding: 0.15rem 0; }
   #b-guest { display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   #b-guest[hidden] { display: none; }
-  .tb-panel form#f-book { gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+  .tb-panel form#f-book, .tb-panel form#f-exp { gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
   .tb-sec { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 0.6rem; background: #fff; border: 1px solid #D9CDB8; border-radius: 12px; padding: 0.9rem 0.9rem 1rem; }
   .tb-sec h3 { margin: 0 0 0.15rem; padding-bottom: 0.45rem; border-bottom: 1px solid #E6DCCB; font-family: 'Jost', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E6E; }
   .tb-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #x-detail dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 0.75rem; margin: 0; }
+  #x-detail dt { color: #2D3E4E; font-size: 0.875rem; } #x-detail dd { margin: 0; overflow-wrap: anywhere; }
   #detail dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 0.75rem; margin: 0; }
   #detail dt { color: #2D3E4E; font-size: 0.875rem; } #detail dd { margin: 0; overflow-wrap: anywhere; }
   #d-actions { display: grid; gap: 0.6rem; margin-top: 1rem; }
 
+  .tb-exp-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .tb-exp-head .tb-main { height: 44px; }
+  .tb-x-totals { margin: 0.8rem 0 0.4rem; }
+  .tb-x-sum { margin: 0 0 0.5rem; font-size: 1.05rem; }
+  .tb-x-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.35rem 1.5rem; font-size: 0.9rem; }
+  .tb-x-cats li { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px dotted #D9CDB8; padding: 0.2rem 0; }
+  .tb-x-table td.tb-x-what { white-space: normal; min-width: 14rem; }
+  .tb-proof { border: 1px solid #D9CDB8; border-radius: 12px; background: #fff; padding: 0.8rem 0.9rem; display: grid; gap: 0.6rem; }
+  .tb-proof h3 { margin: 0; font-family: 'Jost', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E6E; }
+  .tb-proof-item { border-top: 1px solid #EDE7DA; padding-top: 0.5rem; }
+  .tb-proof-item:first-of-type { border-top: 0; padding-top: 0; }
+  .tb-proof p { margin: 0 0 0.25rem; font-size: 0.92rem; overflow-wrap: anywhere; }
+  .tb-proof-links a { display: inline-block; margin-right: 0.6rem; padding: 0.35rem 0.75rem; border: 1px solid #1F4E6E; border-radius: 999px; color: #1F4E6E; text-decoration: none; font-weight: 500; }
+  #d-paybox textarea { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid #B9AC94; border-radius: 10px; padding: 0.6rem; background: #FBF9F4; }
+  #d-paybox input[type=file], #f-exp input[type=file] { font-size: 0.9rem; max-width: 100%; }
+  #x-detail { display: grid; gap: 0.6rem; }
   .tb-confirm { border: 2px solid #10263A; border-radius: 12px; padding: 0.9rem; background: #F4F0E8; display: grid; gap: 0.7rem; }
   .tb-confirm p { margin: 0; font-size: 1.05rem; font-weight: 500; }
   .tb-confirm .tb-ghost { justify-self: stretch; height: 52px; background: #FBF9F4; }

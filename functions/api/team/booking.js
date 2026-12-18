@@ -1,5 +1,6 @@
 // Team booking page: add, change and cancel a booking. Every change goes straight into Beds24.
 // POST { action: 'create' | 'update' | 'cancel', ... }
+import { db, checkFiles } from '../../../lib/store.js';
 import { json, guard, b24, nextNumber, PAY, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim } from '../../../lib/team.js';
 
 const STATUS = { confirmed: 'confirmed', hold: 'request', closed: 'black' };
@@ -65,13 +66,24 @@ export async function onRequestPost({ request, env }) {
     if (!bk) return json({ error: 'Booking not found.' }, 404);
     const pay = b.pay in PAY ? b.pay : b.paid ? 'paid' : 'none';
     const paid = pay === 'paid';
-    const notes = [bk.notes, `${pay === 'paid' ? 'Marked paid' : pay === 'part' ? 'Marked partially paid' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}`].filter(Boolean).join(' | ').slice(-900);
+    // Proof rules (Gatis, 18 Dec 2026): paid in full needs a receipt OR a written payment confirmation;
+    // partially paid needs a note saying what was paid. Not paid needs nothing.
+    const note = clean(b.note, 600);
+    const files = pay === 'paid' ? await checkFiles(env, b.files) : [];
+    if (pay === 'paid' && !files.length && note.length < 4) return json({ error: 'Add a receipt or write the payment confirmation (for example the M-Pesa message or bank reference).' }, 400);
+    if (pay === 'part' && note.length < 4) return json({ error: 'Write how much was paid and how (for example: $100 by M-Pesa).' }, 400);
+    const d = pay === 'none' ? null : await db(env);
+    if (pay !== 'none' && !d) return json({ error: 'Receipt storage is not switched on yet.' }, 503);
+    const stamp = `${pay === 'paid' ? 'Marked paid' : pay === 'part' ? 'Marked partially paid' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}${note ? ' (' + note.slice(0, 120) + ')' : ''}${files.length ? ' [receipt]' : ''}`;
+    const notes = [bk.notes, stamp].filter(Boolean).join(' | ').slice(-900);
     // All rooms of a group booking are paid together.
     const master = Number(bk.masterId || bk.id);
     const g = await b24(env, '/bookings', { query: { masterId: master, propertyId: PROPERTY_ID } });
     const targets = [...new Set([bk.id, master, ...((g.data?.data || []).filter((x) => Number(x.masterId) === master).map((x) => x.id))])];
     const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: PAY[pay], ...(id === bk.id ? { notes } : {}) })) });
     if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
+    if (d) await d.prepare('INSERT INTO payments (booking_id, pay, note, files, staff, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(master, pay, note, JSON.stringify(files), b.staff, new Date().toISOString()).run();
     return json({ ok: true, id: bk.id, paid, pay });
   }
 
