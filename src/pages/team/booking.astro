@@ -52,8 +52,8 @@ import '../../styles/fonts.css';
       <nav class="tb-tabs" aria-label="Views">
         <button type="button" data-tab="today" aria-current="true">Today</button>
         <button type="button" data-tab="cal">Calendar</button>
-        <button type="button" data-tab="new">New bookings</button>
-        <button type="button" data-tab="all">All bookings</button>
+        <button type="button" data-tab="new">New<span class="tb-lg"> bookings</span></button>
+        <button type="button" data-tab="all">All<span class="tb-lg"> bookings</span></button>
         <button type="button" data-tab="exp">Expenses</button>
       </nav>
       <div class="tb-top-right">
@@ -1016,6 +1016,8 @@ import '../../styles/fonts.css';
     .tb-left { padding: 0.75rem 0.75rem 2rem; }
     .tb-bar { font-size: 0.85rem; }
   }
+  /* Narrow phone: five tabs fit on one line with short names. */
+  @media (max-width: 599px) { .tb-lg { display: none; } .tb-tabs button { padding: 0.5rem 0.45rem; } }
   @media (max-height: 520px) { .tb-top { position: static; } }
   @media (min-width: 900px) {
     .tb-panel { width: 23rem; flex: none; border-left: 1px solid #D9CDB8; position: sticky; top: 4.2rem; max-height: calc(100vh - 4.2rem); overflow-y: auto; }
