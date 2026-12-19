@@ -422,6 +422,7 @@ import '../../styles/fonts.css';
   // One plain sentence: has the guest paid the booking site, or does the camp collect the money?
   function howPays(b) {
     if (b.payWay === 'platform') return `Paid online to ${b.source}. Nothing to collect from the guest for the room.`;
+    if (b.pay === 'part') return `${b.payWay === 'camp' ? `Booked on ${b.source}, pays at the camp` : 'Pays us directly'} – partly paid, the rest still to collect (see the payment note).`;
     if (b.payWay === 'camp') return b.pay === 'paid' ? `Booked on ${b.source}, paid to us.` : `Booked on ${b.source}, but pays at the camp${due(b) ? ` – collect $${due(b)}` : ''}.`;
     if (b.payWay === 'unknown') return `Booked on ${b.source}. ${b.source} does not say if it is paid – check the booking on ${b.source}, then choose below.`;
     return b.pay === 'paid' ? 'Pays us directly – paid.' : `Pays us directly${due(b) ? ` – $${due(b)} still to collect` : ''}.`;
@@ -430,6 +431,7 @@ import '../../styles/fonts.css';
   function payShort(b) {
     if (b.payWay === 'platform') return `paid to ${b.source}`;
     if (b.pay === 'paid') return 'paid';
+    if (b.pay === 'part') return 'partly paid, rest to collect';
     if (b.payWay === 'unknown') return `check payment on ${b.source}`;
     if (b.payWay === 'camp') return due(b) ? `$${due(b)} to collect at camp` : 'pays at camp';
     return due(b) ? `$${due(b)} to pay` : '';
@@ -638,7 +640,7 @@ import '../../styles/fonts.css';
     const b = [...S.bookings, ...S.today, ...S.recent, ...S.all].find((x) => String(x.id) === String(id));
     if (!b) return;
     S.detail = b;
-    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['How the guest pays', kind(b) === 'booked' ? howPays(b) : ''], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid && b.payWay !== 'platform' ? '$' + due(b) : ''], [b.source + ' number', b.fromPlatform ? b.ref : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
+    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['How the guest pays', kind(b) === 'booked' ? howPays(b) : ''], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid && b.pay !== 'part' && b.payWay !== 'platform' ? '$' + due(b) : ''], [b.source + ' number', b.fromPlatform ? b.ref : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
     $('panel-title').textContent = b.name;
     $('d-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
     $('d-actions').hidden = !!b.cancelled || kind(b) === 'closed' && b.fromPlatform;
