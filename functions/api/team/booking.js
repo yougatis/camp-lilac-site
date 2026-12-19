@@ -1,7 +1,7 @@
 // Team booking page: add, change and cancel a booking. Every change goes straight into Beds24.
 // POST { action: 'create' | 'update' | 'cancel', ... }
 import { db, checkFiles } from '../../../lib/store.js';
-import { json, guard, b24, nextNumber, PAY, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim } from '../../../lib/team.js';
+import { json, guard, b24, nextNumber, PAY, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim, PAY_WAYS } from '../../../lib/team.js';
 
 const STATUS = { confirmed: 'confirmed', hold: 'request', closed: 'black' };
 const roomOf = (id) => ROOMS.find((r) => r.id === Number(id));
@@ -85,6 +85,22 @@ export async function onRequestPost({ request, env }) {
     if (d) await d.prepare('INSERT INTO payments (booking_id, pay, note, files, staff, created_at) VALUES (?, ?, ?, ?, ?, ?)')
       .bind(master, pay, note, JSON.stringify(files), b.staff, new Date().toISOString()).run();
     return json({ ok: true, id: bk.id, paid, pay });
+  }
+
+  // ---- how the guest pays: paid on the booking site / pays at the camp / pays us directly (Beds24 custom4, whole group) ----
+  if (b.action === 'payway') {
+    if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
+    if (!PAY_WAYS.includes(b.way)) return json({ error: 'Choose how the guest pays.' }, 400);
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    const master = Number(bk.masterId || bk.id);
+    const g = await b24(env, '/bookings', { query: { masterId: master, propertyId: PROPERTY_ID } });
+    const targets = [...new Set([bk.id, master, ...((g.data?.data || []).filter((x) => Number(x.masterId) === master).map((x) => x.id))])];
+    const words = { platform: 'paid on booking site', camp: 'pays at the camp', direct: 'pays us directly' };
+    const notes = [bk.notes, `How guest pays: ${words[b.way]} (${b.staff}, ${new Date().toISOString().slice(0, 10)})`].filter(Boolean).join(' | ').slice(-900);
+    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom4: b.way, ...(id === bk.id ? { notes } : {}) })) });
+    if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
+    return json({ ok: true });
   }
 
   if (b.action !== 'create' && b.action !== 'update') return json({ error: 'Unknown action.' }, 400);

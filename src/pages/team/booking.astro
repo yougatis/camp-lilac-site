@@ -194,6 +194,18 @@ import '../../styles/fonts.css';
         <div id="detail" hidden>
           <dl id="d-list"></dl>
           <div id="d-proof" class="tb-proof" hidden></div>
+          <div id="d-way" class="tb-proof" hidden>
+            <h3>How the guest pays</h3>
+            <div class="tb-row">
+              <select id="d-way-sel" aria-label="How the guest pays">
+                <option value="platform">Paid on the booking site</option>
+                <option value="camp">Pays at the camp</option>
+                <option value="direct">Pays us directly</option>
+              </select>
+              <button type="button" class="tb-ghost" id="d-way-save">Change</button>
+            </div>
+            <p class="tb-hint" id="d-way-msg">Uses the name chosen below.</p>
+          </div>
           <div id="d-actions">
             <label for="d-staff">Your name</label>
             <select id="d-staff"></select>
@@ -405,7 +417,23 @@ import '../../styles/fonts.css';
   const unitName = (b) => { const r = roomOf(b.roomId); return r ? (b.unitId ? r.units[b.unitId - 1] || r.name : r.name + ' (room not chosen)') : 'Room'; };
   const kind = (b) => (b.status === 'black' ? 'closed' : b.status === 'request' || b.status === 'inquiry' ? 'hold' : 'booked');
   const cls = (b) => kind(b) + (kind(b) === 'booked' && b.pay ? ' ' + b.pay : '');
-  const payText = (b) => (b.pay === 'paid' ? 'Paid' : b.pay === 'part' ? 'Partly paid' : 'Not paid');
+  const payText = (b) => (b.payWay === 'platform' && b.paidAuto ? 'Paid to ' + b.source : b.pay === 'paid' ? 'Paid' : b.pay === 'part' ? 'Partly paid' : b.payWay === 'camp' ? 'Pays at camp' : b.payWay === 'unknown' ? 'Check ' + b.source : 'Not paid');
+  const due = (b) => Math.max(0, (b.price || 0) - (b.deposit || 0));
+  // One plain sentence: has the guest paid the booking site, or does the camp collect the money?
+  function howPays(b) {
+    if (b.payWay === 'platform') return `Paid online to ${b.source}. Nothing to collect from the guest for the room.`;
+    if (b.payWay === 'camp') return b.pay === 'paid' ? `Booked on ${b.source}, paid to us.` : `Booked on ${b.source}, but pays at the camp${due(b) ? ` – collect $${due(b)}` : ''}.`;
+    if (b.payWay === 'unknown') return `Booked on ${b.source}. ${b.source} does not say if it is paid – check the booking on ${b.source}, then choose below.`;
+    return b.pay === 'paid' ? 'Pays us directly – paid.' : `Pays us directly${due(b) ? ` – $${due(b)} still to collect` : ''}.`;
+  }
+  // Short version for the Today cards.
+  function payShort(b) {
+    if (b.payWay === 'platform') return `paid to ${b.source}`;
+    if (b.pay === 'paid') return 'paid';
+    if (b.payWay === 'unknown') return `check payment on ${b.source}`;
+    if (b.payWay === 'camp') return due(b) ? `$${due(b)} to collect at camp` : 'pays at camp';
+    return due(b) ? `$${due(b)} to pay` : '';
+  }
   const uses = (b, night) => b.arrival <= night && b.departure > night && b.status !== 'inquiry';
 
   // ---- new bookings: what came in, by the day it was made ----
@@ -450,7 +478,7 @@ import '../../styles/fonts.css';
     const taken = S.today.filter((b) => uses(b, t)).length;
     const total = S.rooms.reduce((n, r) => n + r.units.length, 0);
     $('today-sub').textContent = `${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })} · ${taken} of ${total} rooms taken tonight`;
-    const card = (b) => `<button type="button" class="tb-item ${cls(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${b.numAdult + b.numChild || 1} guests · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ` · $${b.price - b.deposit} to pay` : ''}</small></span><em>${esc(kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
+    const card = (b) => `<button type="button" class="tb-item ${cls(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${b.numAdult + b.numChild || 1} guests · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${payShort(b) ? ` · ${esc(payShort(b))}` : ''}</small></span><em>${esc(kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
     const block = (title, list) => `<h2>${title} · ${list.length}</h2>${list.length ? list.map(card).join('') : '<p class="tb-none">Nobody.</p>'}`;
     $('today-lists').innerHTML = block('Arriving', arriving) + block('Leaving', leaving) + block('Staying', staying);
   }
@@ -610,7 +638,7 @@ import '../../styles/fonts.css';
     const b = [...S.bookings, ...S.today, ...S.recent, ...S.all].find((x) => String(x.id) === String(id));
     if (!b) return;
     S.detail = b;
-    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid ? '$' + Math.max(0, b.price - b.deposit) : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
+    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['How the guest pays', kind(b) === 'booked' ? howPays(b) : ''], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid && b.payWay !== 'platform' ? '$' + due(b) : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
     $('panel-title').textContent = b.name;
     $('d-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
     $('d-actions').hidden = !!b.cancelled || kind(b) === 'closed' && b.fromPlatform;
@@ -623,6 +651,21 @@ import '../../styles/fonts.css';
     S.ask = null; $('d-confirm').hidden = true; closePayBox();
     panelMode('detail');
     loadProof(b);
+    const showWay = kind(b) === 'booked';
+    $('d-way').hidden = !showWay;
+    if (showWay) { $('d-way-sel').value = b.payWay === 'unknown' ? (b.fromPlatform ? 'platform' : 'direct') : b.payWay; $('d-way-msg').textContent = b.payWay === 'unknown' ? 'Not set yet. Choose, then press Change. Uses the name chosen below.' : 'Uses the name chosen below.'; }
+  }
+  async function saveWay() {
+    const b = S.detail;
+    if (!b) return;
+    if (!$('d-staff').value) return ($('d-way-msg').textContent = 'Choose your name below first.');
+    $('d-way-save').disabled = true; $('d-way-msg').textContent = 'Saving…';
+    rememberName($('d-staff').value);
+    const r = await api('booking', { action: 'payway', id: b.id, way: $('d-way-sel').value, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
+    $('d-way-save').disabled = false;
+    if (!r.ok) return ($('d-way-msg').textContent = r.data.error || 'Not saved. Try again.');
+    closePanel(); status('Saved.');
+    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
   }
   // Payment proof saved for this booking (receipts and confirmation notes), shown under the details.
   async function loadProof(b) {
@@ -825,6 +868,7 @@ import '../../styles/fonts.css';
   $('x-del-no').addEventListener('click', () => { $('x-confirm').hidden = true; $('x-del').disabled = false; });
   $('x-del-yes').addEventListener('click', delExp);
   $('d-pay-save').addEventListener('click', savePay);
+  $('d-way-save').addEventListener('click', saveWay);
   $('d-pay-files').addEventListener('change', () => { const f = [...$('d-pay-files').files]; $('d-pay-files-hint').textContent = f.length ? '✓ ' + f.map((x) => x.name).join(', ') : 'Receipt, invoice or mobile money screenshot. Up to 5.'; });
   $('d-pay-no').addEventListener('click', () => { closePayBox(); $('d-msg').textContent = ''; });
   $('cal-prev').addEventListener('click', () => { S.from = add(S.from, -days()); loadCal(); });
