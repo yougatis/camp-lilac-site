@@ -194,6 +194,19 @@ import '../../styles/fonts.css';
         <div id="detail" hidden>
           <dl id="d-list"></dl>
           <div id="d-proof" class="tb-proof" hidden></div>
+          <details id="d-dates" class="tb-proof tb-dates" hidden>
+            <summary><h3>Change dates</h3></summary>
+            <div class="tb-row">
+              <div><label for="d-new-in">Arrives</label><input id="d-new-in" type="date" /></div>
+              <div><label for="d-new-out">Leaves</label><input id="d-new-out" type="date" /></div>
+            </div>
+            <p class="tb-hint" id="d-new-nights"></p>
+            <label for="d-new-total">New total for the whole booking (USD)</label>
+            <input id="d-new-total" type="number" min="0" step="any" inputmode="decimal" />
+            <p class="tb-hint">Filled in at the same price per night. Change it if the price is different.</p>
+            <button type="button" class="tb-main" id="d-new-save">Save new dates</button>
+            <p class="tb-hint" id="d-new-msg">Uses the name chosen below. All rooms of this booking move together.</p>
+          </details>
           <div id="d-way" class="tb-proof" hidden>
             <h3>How the guest pays</h3>
             <p class="tb-way-now" id="d-way-now"></p>
@@ -676,10 +689,42 @@ import '../../styles/fonts.css';
     S.ask = null; $('d-confirm').hidden = true; closePayBox();
     panelMode('detail');
     loadProof(b);
+    const canMove = !b.fromPlatform && !b.cancelled && b.status !== 'cancelled';
+    $('d-dates').hidden = !canMove; $('d-dates').open = false;
+    if (canMove) {
+      $('d-new-in').value = b.arrival; $('d-new-out').value = b.departure;
+      $('d-new-total').value = groupTotal(b) || ''; S.moveBase = { total: groupTotal(b), nights: nights(b.arrival, b.departure) };
+      $('d-new-nights').textContent = `Now: ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${groupOf(b).length > 1 ? `, ${groupOf(b).length} rooms` : ''}.`;
+      $('d-new-msg').textContent = 'Uses the name chosen below. All rooms of this booking move together.';
+    }
     const showWay = kind(b) === 'booked' && !b.cancelled;
     $('d-way').hidden = !showWay;
     if (showWay) $('d-way-now').textContent = howPays(b);
     if (showWay) { $('d-way-sel').value = b.payWay === 'unknown' ? (b.fromPlatform ? 'platform' : 'direct') : b.payWay; $('d-way-msg').textContent = b.payWay === 'unknown' ? 'Not set yet. Choose, then press Change. Uses the name chosen below.' : 'Uses the name chosen below.'; }
+  }
+  function moveChanged() {
+    const a = $('d-new-in').value, d = $('d-new-out').value;
+    if (a && d && d <= a) { const n = add(a, 1); $('d-new-out').value = n; }
+    const n = nights($('d-new-in').value, $('d-new-out').value);
+    if (n > 0) {
+      $('d-new-nights').textContent = `New stay: ${n} night${n === 1 ? '' : 's'}, ${fmt($('d-new-in').value, { day: 'numeric', month: 'short' })} to ${fmt($('d-new-out').value, { day: 'numeric', month: 'short', year: 'numeric' })}.`;
+      if (S.moveBase && S.moveBase.nights > 0 && S.moveBase.total) $('d-new-total').value = Math.round((S.moveBase.total / S.moveBase.nights) * n * 100) / 100;
+    }
+  }
+  async function saveDates() {
+    const b = S.detail;
+    if (!b) return;
+    if (!$('d-staff').value) return ($('d-new-msg').textContent = 'Choose your name below first.');
+    const arrival = $('d-new-in').value, departure = $('d-new-out').value;
+    if (!arrival || !departure || departure <= arrival) return ($('d-new-msg').textContent = 'Choose the new arrival and leaving days.');
+    if (arrival === b.arrival && departure === b.departure && Number($('d-new-total').value) === groupTotal(b)) return ($('d-new-msg').textContent = 'Nothing changed.');
+    $('d-new-save').disabled = true; $('d-new-msg').textContent = 'Checking the rooms and saving… please wait.';
+    rememberName($('d-staff').value);
+    const r = await api('booking', { action: 'dates', id: b.id, arrival, departure, total: $('d-new-total').value, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
+    $('d-new-save').disabled = false;
+    if (!r.ok) return ($('d-new-msg').textContent = r.data.error || 'Not saved. Try again.');
+    closePanel(); status('New dates saved. The booking sites update by themselves in a few minutes.');
+    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
   }
   async function saveWay() {
     const b = S.detail;
@@ -895,6 +940,9 @@ import '../../styles/fonts.css';
   $('x-del-yes').addEventListener('click', delExp);
   $('d-pay-save').addEventListener('click', savePay);
   $('d-way-save').addEventListener('click', saveWay);
+  $('d-new-in').addEventListener('change', moveChanged);
+  $('d-new-out').addEventListener('change', moveChanged);
+  $('d-new-save').addEventListener('click', saveDates);
   $('d-pay-files').addEventListener('change', () => { const f = [...$('d-pay-files').files]; $('d-pay-files-hint').textContent = f.length ? '✓ ' + f.map((x) => x.name).join(', ') : 'Receipt, invoice or mobile money screenshot. Up to 5.'; });
   $('d-pay-no').addEventListener('click', () => { closePayBox(); $('d-msg').textContent = ''; });
   $('cal-prev').addEventListener('click', () => { S.from = add(S.from, -days()); loadCal(); });
@@ -1072,6 +1120,12 @@ import '../../styles/fonts.css';
   .tb-x-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.35rem 1.5rem; font-size: 0.9rem; }
   .tb-x-cats li { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px dotted #D9CDB8; padding: 0.2rem 0; }
   .tb-x-table td.tb-x-what { white-space: normal; min-width: 14rem; }
+  .tb-dates summary { cursor: pointer; list-style: none; }
+  .tb-dates summary::-webkit-details-marker { display: none; }
+  .tb-dates summary h3::after { content: ' ▸'; }
+  .tb-dates[open] summary h3::after { content: ' ▾'; }
+  .tb-dates[open] { gap: 0.6rem; }
+  .tb-dates input { width: 100%; box-sizing: border-box; min-width: 0; }
   .tb-way-now { font-size: 1rem !important; font-weight: 500; color: #10263A; }
   .tb-way-sel { width: 100%; min-width: 0; box-sizing: border-box; white-space: normal; }
   .tb-way-btn { width: 100%; }

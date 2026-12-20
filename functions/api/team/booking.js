@@ -1,7 +1,7 @@
 // Team booking page: add, change and cancel a booking. Every change goes straight into Beds24.
 // POST { action: 'create' | 'update' | 'cancel', ... }
 import { db, checkFiles } from '../../../lib/store.js';
-import { json, guard, b24, nextNumber, PAY, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim, PAY_WAYS } from '../../../lib/team.js';
+import { json, guard, b24, nextNumber, PAY, PROPERTY_ID, ROOMS, STAFF, MEALS, SOURCES, isDate, nightsBetween, clean, slim, PAY_WAYS, bookingsBetween, pickUnit } from '../../../lib/team.js';
 
 const STATUS = { confirmed: 'confirmed', hold: 'request', closed: 'black' };
 const roomOf = (id) => ROOMS.find((r) => r.id === Number(id));
@@ -101,6 +101,49 @@ export async function onRequestPost({ request, env }) {
     const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom4: b.way, ...(id === bk.id ? { notes } : {}) })) });
     if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
     return json({ ok: true });
+  }
+
+  // ---- change dates of a booking made by the team (all rooms of the booking move together) (Gatis, 20 Dec 2026) ----
+  // Each room keeps its tent if that tent is free on the new dates, otherwise it gets another free tent of the same type.
+  // The total price is the one the team typed (shared out over the rooms like before); booking-site bookings are refused.
+  if (b.action === 'dates') {
+    if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
+    const arrival = String(b.arrival || ''), departure = String(b.departure || '');
+    if (!isDate(arrival) || !isDate(departure)) return json({ error: 'Choose both dates.' }, 400);
+    const n = nightsBetween(arrival, departure);
+    if (n < 1) return json({ error: 'The leaving day must be after the arrival day.' }, 400);
+    if (n > 60) return json({ error: 'A stay can be 60 nights at most.' }, 400);
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    if (bk.status === 'cancelled') return json({ error: 'This booking is cancelled.' }, 400);
+    if (slim(bk).fromPlatform) return json({ error: 'This booking came from a booking site. Change the dates there; the system follows by itself.' }, 400);
+    // the whole booking: same Beds24 group, or the same camp booking number
+    const near = await bookingsBetween(env, bk.arrival, bk.departure);
+    const master = Number(bk.masterId || bk.id);
+    const group = near.filter((x) => x.status !== 'cancelled' && Number(x.propertyId || PROPERTY_ID) === PROPERTY_ID &&
+      (Number(x.id) === Number(bk.id) || Number(x.masterId) === master || Number(x.id) === master || (bk.custom2 && x.custom2 === bk.custom2)));
+    if (!group.some((x) => Number(x.id) === Number(bk.id))) group.push(bk);
+    const ids = new Set(group.map((x) => Number(x.id)));
+    const others = (await bookingsBetween(env, arrival, departure)).filter((x) => !ids.has(Number(x.id)));
+    const placed = [];
+    const body = [];
+    const oldTotal = group.reduce((t, x) => t + (Number(x.price) || 0), 0);
+    const newTotal = b.total === '' || b.total == null ? null : money(b.total);
+    for (const x of group) {
+      const moved = { ...x, arrival, departure };
+      const busy = [...others, ...placed];
+      const keepFree = Number(x.unitId) > 0 && !busy.some((o) => Number(o.roomId) === Number(x.roomId) && Number(o.unitId) === Number(x.unitId) && !['cancelled', 'inquiry'].includes(o.status) && o.arrival < departure && o.departure > arrival);
+      const unit = keepFree ? Number(x.unitId) : pickUnit(moved, busy);
+      if (!unit) return json({ error: `No free ${(roomOf(x.roomId) || {}).name || 'room'} for ${arrival} to ${departure}. Nothing was changed.` }, 409);
+      placed.push({ ...moved, unitId: unit, status: x.status });
+      const share = newTotal == null ? Number(x.price) || 0 : oldTotal > 0 ? newTotal * ((Number(x.price) || 0) / oldTotal) : newTotal / group.length;
+      body.push({ id: Number(x.id), arrival, departure, unitId: unit, price: money(share),
+        notes: [x.notes, `Dates changed from ${x.arrival}–${x.departure} to ${arrival}–${departure}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}`].filter(Boolean).join(' | ').slice(-900) });
+    }
+    const r = await b24(env, '/bookings', { method: 'POST', body });
+    const res = Array.isArray(r.data) ? r.data : [];
+    if (!r.ok || res.some((x) => x.success === false)) return json({ error: 'Beds24 did not save the new dates. Reload and try again.', detail: JSON.stringify(res.map((x) => x.errors || null)).slice(0, 300) }, 502);
+    return json({ ok: true, rooms: body.length });
   }
 
   if (b.action !== 'create' && b.action !== 'update') return json({ error: 'Unknown action.' }, 400);
