@@ -1,0 +1,348 @@
+---
+// Owner money page (Gatis, 20 Dec 2026). Only for the owner: its own password (OWNER_PASSWORD), not the team one.
+// Revenue (paid / not paid), platform fees, expenses and profit per month from December 2026, read live from Beds24
+// and the Expenses tab through functions/api/owner/. Same rules as the old Google Sheet "Revenue Overview".
+// Not linked from anywhere, noindex, left out of the sitemap, blocked in robots.txt.
+import '../../styles/fonts.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Camp Lilac Mikumi · money</title>
+<link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<div id="v-off" class="rv-center" hidden>
+  <img src="/images/logo-round.png" alt="" width="88" height="88" class="rv-logo-big" />
+  <h1>Not switched on yet</h1>
+  <p id="off-why">The owner password has not been set in Cloudflare.</p>
+</div>
+
+<div id="v-login" class="rv-center" hidden>
+  <img src="/images/logo-round.png" alt="" width="88" height="88" class="rv-logo-big" />
+  <h1>Camp Lilac Mikumi · money</h1>
+  <form id="f-login" class="rv-card">
+    <label for="l-pass">Owner password</label>
+    <input id="l-pass" type="password" autocomplete="current-password" required />
+    <button class="rv-btn" type="submit">Log in</button>
+    <p class="rv-msg" id="l-msg" role="alert"></p>
+  </form>
+</div>
+
+<div id="v-app" hidden>
+  <header class="rv-top">
+    <div class="rv-brand"><img src="/images/logo-round.png" alt="Camp Lilac Mikumi" width="34" height="34" /><span>Money</span></div>
+    <div class="rv-top-right">
+      <a href="/team/booking" class="rv-link">Bookings page</a>
+      <button type="button" class="rv-link" id="b-csv">Download for Excel</button>
+      <button type="button" class="rv-link" id="b-out">Log out</button>
+    </div>
+  </header>
+
+  <main class="rv-main">
+    <p class="rv-msg" id="app-msg" role="status">Loading…</p>
+
+    <section id="s-month" hidden>
+      <div class="rv-month-head">
+        <button type="button" class="rv-arrow" id="m-prev" aria-label="Previous month">‹</button>
+        <h1 id="m-title"></h1>
+        <button type="button" class="rv-arrow" id="m-next" aria-label="Next month">›</button>
+      </div>
+      <p class="rv-sub" id="m-sub"></p>
+
+      <div class="rv-tiles" id="m-tiles"></div>
+
+      <div class="rv-paybar-wrap">
+        <div class="rv-paybar" id="m-paybar"><span class="rv-pb-paid"></span><span class="rv-pb-open"></span></div>
+        <div class="rv-legend"><span><i class="rv-dot paid"></i>Paid</span><span><i class="rv-dot open"></i>Still to collect</span></div>
+      </div>
+
+      <div class="rv-grid">
+        <div class="rv-card">
+          <h2>Where the money came from</h2>
+          <div id="m-sources"></div>
+        </div>
+        <div class="rv-card">
+          <h2>Where the money went</h2>
+          <div id="m-cats"></div>
+          <p class="rv-hint" id="m-fx"></p>
+        </div>
+      </div>
+
+      <div class="rv-card">
+        <h2>Still to collect <span class="rv-count" id="m-due-n"></span></h2>
+        <p class="rv-hint">Bookings that check in this month and are not fully paid. Booking-site guests who already paid online are not here.</p>
+        <div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>No.</th><th>Guest</th><th>Check-in</th><th>Came from</th><th>How they pay</th><th class="num">Total</th><th class="num">Paid</th><th class="num">To collect</th></tr></thead><tbody id="m-due"></tbody></table></div>
+      </div>
+
+      <details class="rv-card" id="m-all-box">
+        <summary><h2>All bookings this month <span class="rv-count" id="m-all-n"></span></h2></summary>
+        <div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>No.</th><th>Guest</th><th>Check-in</th><th>Nights</th><th>Rooms</th><th>Came from</th><th>Payment</th><th class="num">Total</th><th class="num">Fees</th></tr></thead><tbody id="m-all"></tbody></table></div>
+      </details>
+
+      <details class="rv-card">
+        <summary><h2>All expenses this month <span class="rv-count" id="m-exp-n"></span></h2></summary>
+        <div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>Date</th><th>Category</th><th>What for</th><th class="num">Amount</th><th class="num">In USD</th><th>Paid with</th><th>Receipt</th></tr></thead><tbody id="m-exp"></tbody></table></div>
+      </details>
+    </section>
+
+    <section id="s-overview" hidden>
+      <h2 class="rv-h2">Month by month</h2>
+      <p class="rv-hint">Each booking counts once, in its check-in month. Cancelled bookings are left out. Partially paid: the deposit counts as paid. Profit = revenue − booking-site fees − expenses. Tap a month to open it.</p>
+      <div class="rv-table-wrap"><table class="rv-table rv-overview"><thead><tr><th>Month</th><th class="num">Bookings</th><th class="num">Revenue</th><th class="num">Paid</th><th class="num">To collect</th><th>Paid share</th><th class="num">Fees</th><th class="num">Expenses</th><th class="num">Profit</th><th class="num">Rooms filled</th></tr></thead><tbody id="o-rows"></tbody><tfoot id="o-foot"></tfoot></table></div>
+
+      <div class="rv-card rv-fx-card">
+        <h2>Exchange rate</h2>
+        <p id="fx-now"></p>
+        <form id="f-fx" class="rv-fx-form">
+          <label for="fx-in">Use my own rate (TZS for 1 USD)</label>
+          <div class="rv-row"><input id="fx-in" type="number" min="100" step="1" inputmode="numeric" placeholder="e.g. 2700" /><button class="rv-btn small" type="submit">Save</button><button class="rv-link" type="button" id="fx-live">Use live rate</button></div>
+          <p class="rv-msg" id="fx-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script is:inline>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const S = { data: null, month: null };
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const usd = (n, dec) => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 });
+  const mName = (m, short) => new Date(m + '-01T12:00:00Z').toLocaleDateString('en-GB', { month: short ? 'short' : 'long', year: 'numeric', timeZone: 'UTC' });
+  const day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const nights = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+  const way = (b) => (b.payWay === 'platform' ? `Paid to ${b.source}` : b.payWay === 'camp' ? 'Pays at the camp' : b.payWay === 'unknown' ? `Check ${b.source}` : 'Pays us directly');
+  const stateWord = (b) => (b.state === 'paid' ? 'Paid' : b.state === 'part' ? 'Partly paid' : 'Not paid');
+  const pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) : 0);
+
+  async function api(path, body) {
+    const res = await fetch('/api/owner/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  }
+  function show(v) { ['v-off', 'v-login', 'v-app'].forEach((id) => ($(id).hidden = id !== v)); }
+
+  async function start() {
+    const r = await api('session').catch(() => null);
+    if (!r || !r.ok) { show('v-off'); $('off-why').textContent = 'Could not reach the server. Try again.'; return; }
+    if (!r.data.configured) { show('v-off'); $('off-why').textContent = r.data.missing === 'password-too-short' ? 'The owner password must be at least 12 characters.' : 'The owner password has not been set in Cloudflare.'; return; }
+    if (!r.data.loggedIn) { show('v-login'); $('l-pass').focus(); return; }
+    show('v-app');
+    load();
+  }
+
+  async function load() {
+    $('app-msg').hidden = false; $('app-msg').textContent = 'Loading…';
+    const r = await api('summary').catch(() => null);
+    if (!r || !r.ok) {
+      if (r && r.data.login) return show('v-login');
+      $('app-msg').textContent = (r && r.data.error) || 'Could not load. Try again in a minute.';
+      return;
+    }
+    S.data = r.data;
+    $('app-msg').hidden = true;
+    const months = S.data.months.map((m) => m.month);
+    const now = S.data.today.slice(0, 7);
+    if (!S.month || !months.includes(S.month)) S.month = months.includes(now) ? now : months[0];
+    drawOverview(); drawMonth();
+    $('s-month').hidden = false; $('s-overview').hidden = false;
+  }
+
+  function tile(label, value, note, cls) {
+    return `<div class="rv-tile ${cls || ''}"><span>${esc(label)}</span><strong>${value}</strong>${note ? `<small>${note}</small>` : ''}</div>`;
+  }
+  function bars(obj, total, cls) {
+    const e = Object.entries(obj);
+    if (!e.length) return '<p class="rv-hint">Nothing yet.</p>';
+    const max = Math.max(...e.map(([, v]) => v));
+    return e.map(([k, v]) => `<div class="rv-bar-row"><span class="rv-bar-label">${esc(k)}</span><span class="rv-bar ${cls}"><i style="width:${max ? Math.max(2, (v / max) * 100) : 0}%"></i></span><span class="rv-bar-val">${usd(v)}<small>${pct(v, total)}%</small></span></div>`).join('');
+  }
+
+  function drawMonth() {
+    const list = S.data.months;
+    const i = list.findIndex((m) => m.month === S.month);
+    const m = list[i];
+    $('m-prev').disabled = i <= 0; $('m-next').disabled = i >= list.length - 1;
+    $('m-title').textContent = mName(m.month);
+    const future = m.month > S.data.today.slice(0, 7);
+    $('m-sub').textContent = `${m.bookings} booking${m.bookings === 1 ? '' : 's'} checking in${m.held ? ` · ${m.held} on hold (not counted)` : ''} · ${m.nights} of ${m.capacity} room-nights filled${future ? ' · future month: numbers grow as bookings come in' : ''}`;
+    $('m-tiles').innerHTML = [
+      tile('Revenue', usd(m.revenue), `${m.bookings} bookings`),
+      tile('Paid', usd(m.paid), `${pct(m.paid, m.revenue)}% of revenue`, 'paid'),
+      tile('Still to collect', usd(m.unpaid), `${m.unpaidBookings + m.partBookings} bookings`, m.unpaid > 0 ? 'open' : ''),
+      tile('Expenses', usd(m.expenses), m.expenseDetail.tzs ? `${m.expenseDetail.tzs.toLocaleString('en-US')} TZS${m.expenseDetail.usd ? ' + ' + usd(m.expenseDetail.usd) : ''}` : ''),
+      tile('Booking-site fees', usd(m.fees), 'commission Beds24 knows'),
+      tile('Profit', usd(m.profit), 'revenue − fees − expenses', m.profit >= 0 ? 'good' : 'bad'),
+      tile('Rooms filled', m.occupancy + '%', `${m.nights} room-nights`),
+    ].join('');
+    const p = pct(m.paid, m.revenue);
+    $('m-paybar').querySelector('.rv-pb-paid').style.width = p + '%';
+    $('m-paybar').querySelector('.rv-pb-open').style.width = (m.revenue ? 100 - p : 0) + '%';
+    $('m-sources').innerHTML = bars(m.bySource, m.revenue, 'src');
+    $('m-cats').innerHTML = bars(m.expenseDetail.byCategory, m.expenses, 'exp');
+    const fx = S.data.fx;
+    $('m-fx').textContent = m.expenseDetail.tzs ? `TZS turned into USD at ${Math.round(fx.rate).toLocaleString('en-US')} TZS = $1 (${fx.source === 'yours' ? 'your own rate' : fx.source === 'live' ? 'live rate' : 'fallback rate'}).` : '';
+
+    const due = m.list.filter((b) => b.toCollect > 0.009).sort((a, b) => a.arrival.localeCompare(b.arrival));
+    $('m-due-n').textContent = due.length ? `${due.length} · ${usd(due.reduce((n, b) => n + b.toCollect, 0))}` : '';
+    $('m-due').innerHTML = due.length ? due.map((b) => `<tr><td>${esc(b.number || '–')}</td><td>${esc(b.name)}${b.rooms > 1 ? ` <small>(${b.rooms} rooms)</small>` : ''}</td><td>${day(b.arrival)}</td><td>${esc(b.source)}</td><td>${esc(way(b))}</td><td class="num">${usd(b.total, true)}</td><td class="num">${b.paid ? usd(b.paid, true) : '–'}</td><td class="num strong">${usd(b.toCollect, true)}</td></tr>`).join('') : '<tr><td colspan="8">Everything is paid. 🎉</td></tr>';
+
+    $('m-all-n').textContent = m.list.length;
+    $('m-all').innerHTML = m.list.map((b) => `<tr class="st-${b.state}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${day(b.arrival)}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.rooms}</td><td>${esc(b.source)}</td><td><span class="rv-pill ${b.state}">${stateWord(b)}</span></td><td class="num">${usd(b.total, true)}</td><td class="num">${b.fees ? usd(b.fees, true) : ''}</td></tr>`).join('') || '<tr><td colspan="9">No bookings.</td></tr>';
+
+    const ex = m.expenseDetail.list;
+    $('m-exp-n').textContent = ex.length;
+    $('m-exp').innerHTML = ex.map((e) => `<tr><td>${day(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.what)}</td><td class="num">${e.currency === 'USD' ? usd(e.amount, true) : Number(e.amount).toLocaleString('en-US') + ' TZS'}</td><td class="num">${usd(e.usd, true)}</td><td>${esc(e.paidWith)}</td><td>${e.files ? '📎' : ''}</td></tr>`).join('') || '<tr><td colspan="7">No expenses entered.</td></tr>';
+    document.querySelectorAll('#o-rows tr').forEach((tr) => tr.classList.toggle('on', tr.dataset.m === S.month));
+  }
+
+  function drawOverview() {
+    const list = S.data.months;
+    $('o-rows').innerHTML = list.map((m) => { const p = pct(m.paid, m.revenue); return `<tr data-m="${m.month}" tabindex="0"><td><strong>${esc(mName(m.month, true))}</strong></td><td class="num">${m.bookings}</td><td class="num">${usd(m.revenue)}</td><td class="num">${usd(m.paid)}</td><td class="num">${m.unpaid ? usd(m.unpaid) : '–'}</td><td><span class="rv-mini"><i style="width:${p}%"></i></span><small>${m.revenue ? p + '%' : ''}</small></td><td class="num">${m.fees ? usd(m.fees) : '–'}</td><td class="num">${m.expenses ? usd(m.expenses) : '–'}</td><td class="num ${m.profit < 0 ? 'neg' : ''}"><strong>${usd(m.profit)}</strong></td><td class="num">${m.occupancy}%</td></tr>`; }).join('');
+    const t = list.reduce((a, m) => ({ bookings: a.bookings + m.bookings, revenue: a.revenue + m.revenue, paid: a.paid + m.paid, unpaid: a.unpaid + m.unpaid, fees: a.fees + m.fees, expenses: a.expenses + m.expenses, profit: a.profit + m.profit }), { bookings: 0, revenue: 0, paid: 0, unpaid: 0, fees: 0, expenses: 0, profit: 0 });
+    $('o-foot').innerHTML = `<tr><td>Total</td><td class="num">${t.bookings}</td><td class="num">${usd(t.revenue)}</td><td class="num">${usd(t.paid)}</td><td class="num">${usd(t.unpaid)}</td><td><small>${pct(t.paid, t.revenue)}%</small></td><td class="num">${usd(t.fees)}</td><td class="num">${usd(t.expenses)}</td><td class="num"><strong>${usd(t.profit)}</strong></td><td></td></tr>`;
+    const fx = S.data.fx;
+    $('fx-now').textContent = `Now using ${Math.round(fx.rate).toLocaleString('en-US')} TZS = $1 · ${fx.source === 'yours' ? 'your own rate' : fx.source === 'live' ? 'live rate, refreshed every 12 hours' : 'fallback rate (live rate not reachable)'}.`;
+  }
+
+  function csv() {
+    const rows = [['Month', 'Bookings', 'Paid bookings', 'Partly paid bookings', 'Unpaid bookings', 'Revenue USD', 'Paid USD', 'To collect USD', 'Booking-site fees USD', 'Expenses USD', 'Profit USD', 'Rooms filled %']];
+    for (const m of S.data.months) rows.push([mName(m.month), m.bookings, m.paidBookings, m.partBookings, m.unpaidBookings, m.revenue, m.paid, m.unpaid, m.fees, m.expenses, m.profit, m.occupancy]);
+    rows.push([]); rows.push(['Bookings']); rows.push(['Month', 'No.', 'Guest', 'Check-in', 'Check-out', 'Rooms', 'Came from', 'How they pay', 'Payment', 'Total USD', 'Paid USD', 'To collect USD', 'Fees USD']);
+    for (const m of S.data.months) for (const b of m.list) rows.push([m.month, b.number, b.name, b.arrival, b.departure, b.rooms, b.source, way(b), stateWord(b), b.total, b.paid, b.toCollect, b.fees]);
+    rows.push([]); rows.push(['Expenses']); rows.push(['Date', 'Category', 'What for', 'Amount', 'Currency', 'In USD', 'Paid with']);
+    for (const m of S.data.months) for (const e of m.expenseDetail.list) rows.push([e.date, e.category, e.what, e.amount, e.currency, e.usd, e.paidWith]);
+    const text = '\ufeff' + rows.map((r) => r.map((c) => { const s = String(c ?? ''); return /[",\n;]/.test(s) || /^[=+\-@]/.test(s) ? '"' + s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    a.download = `camp-lilac-money-${S.data.today}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  $('f-login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('l-msg').textContent = 'Checking…';
+    const r = await api('session', { password: $('l-pass').value }).catch(() => ({ ok: false, data: {} }));
+    $('l-pass').value = '';
+    if (!r.ok) { $('l-msg').textContent = r.data.error || 'Could not log in.'; return; }
+    $('l-msg').textContent = ''; show('v-app'); load();
+  });
+  $('b-out').addEventListener('click', async () => { await api('session', { logout: true }).catch(() => {}); show('v-login'); });
+  $('b-csv').addEventListener('click', () => S.data && csv());
+  $('m-prev').addEventListener('click', () => { const l = S.data.months, i = l.findIndex((m) => m.month === S.month); if (i > 0) { S.month = l[i - 1].month; drawMonth(); } });
+  $('m-next').addEventListener('click', () => { const l = S.data.months, i = l.findIndex((m) => m.month === S.month); if (i < l.length - 1) { S.month = l[i + 1].month; drawMonth(); } });
+  const pick = (tr) => { if (!tr) return; S.month = tr.dataset.m; drawMonth(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('o-rows').addEventListener('click', (e) => pick(e.target.closest('tr[data-m]')));
+  $('o-rows').addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(e.target.closest('tr[data-m]')); });
+  $('f-fx').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const rate = Number($('fx-in').value);
+    if (!(rate > 100)) { $('fx-msg').textContent = 'Write how many TZS one dollar is, e.g. 2700.'; return; }
+    $('fx-msg').textContent = 'Saving…';
+    const r = await api('rate', { rate });
+    $('fx-msg').textContent = r.ok ? 'Saved.' : r.data.error || 'Not saved.';
+    if (r.ok) { $('fx-in').value = ''; load(); }
+  });
+  $('fx-live').addEventListener('click', async () => { $('fx-msg').textContent = 'Saving…'; const r = await api('rate', { rate: 0 }); $('fx-msg').textContent = r.ok ? 'Back to the live rate.' : 'Not saved.'; if (r.ok) load(); });
+  start();
+})();
+</script>
+
+<style is:global>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #F4F0E8; color: #10263A; font-family: 'Jost', system-ui, sans-serif; font-size: 16px; }
+  h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; margin: 0; }
+  button, input { font: inherit; }
+  .rv-center { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; }
+  .rv-logo-big { border-radius: 50%; }
+  .rv-card { background: #FBF9F4; border: 1px solid #D9CDB8; border-radius: 14px; padding: 1rem 1.1rem; display: grid; gap: 0.6rem; }
+  .rv-center .rv-card { width: min(22rem, 90vw); text-align: left; }
+  .rv-card h2 { font-size: 1.35rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+  label { font-size: 0.9rem; color: #2D3E4E; }
+  input { border: 1px solid #B9AC94; border-radius: 10px; padding: 0.65rem 0.75rem; background: #fff; min-height: 46px; width: 100%; }
+  .rv-btn { background: #10263A; color: #fff; border: 0; border-radius: 10px; min-height: 46px; padding: 0 1.2rem; cursor: pointer; font-weight: 500; }
+  .rv-btn.small { min-height: 46px; flex: none; }
+  .rv-link { background: none; border: 0; color: #1F4E6E; text-decoration: underline; cursor: pointer; padding: 0.4rem 0.5rem; font-size: 0.92rem; white-space: nowrap; }
+  .rv-msg { margin: 0; min-height: 1.2em; color: #7A2E2E; }
+  #app-msg { color: #2D3E4E; padding: 1rem 0; }
+  .rv-hint { margin: 0; font-size: 0.85rem; color: #4A5866; }
+  .rv-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 1.25rem; background: #FBF9F4; border-bottom: 1px solid #E6DCCB; }
+  .rv-brand { display: flex; align-items: center; gap: 0.6rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; }
+  .rv-brand img { border-radius: 50%; }
+  .rv-top-right { display: flex; align-items: center; gap: 0.25rem; overflow-x: auto; }
+  .rv-main { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; display: grid; gap: 1.5rem; }
+  #s-month, #s-overview { display: grid; gap: 1rem; }
+  .rv-month-head { display: flex; align-items: center; gap: 0.75rem; }
+  .rv-month-head h1 { font-size: 2.3rem; min-width: 12ch; text-align: center; }
+  .rv-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #B9AC94; background: #FBF9F4; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #10263A; }
+  .rv-arrow:disabled { opacity: 0.35; cursor: default; }
+  .rv-sub { margin: -0.4rem 0 0; color: #4A5866; font-size: 0.92rem; }
+  .rv-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.7rem; }
+  .rv-tile { background: #fff; border: 1px solid #E6DCCB; border-radius: 14px; padding: 0.85rem 0.95rem; display: grid; gap: 0.15rem; }
+  .rv-tile span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5866; }
+  .rv-tile strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+  .rv-tile small { font-size: 0.8rem; color: #4A5866; }
+  .rv-tile.paid strong { color: #1E5B3A; }
+  .rv-tile.open strong { color: #8A5A12; }
+  .rv-tile.good { background: #EEF5F0; border-color: #BFD8C7; }
+  .rv-tile.good strong { color: #1E5B3A; }
+  .rv-tile.bad { background: #F8ECEC; border-color: #E2BDBD; }
+  .rv-tile.bad strong { color: #7A2E2E; }
+  .rv-paybar-wrap { display: grid; gap: 0.35rem; }
+  .rv-paybar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E6DCCB; }
+  .rv-pb-paid { background: #1E5B3A; } .rv-pb-open { background: #E3B85C; }
+  .rv-legend { display: flex; gap: 1rem; font-size: 0.82rem; color: #4A5866; }
+  .rv-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.35rem; vertical-align: -1px; }
+  .rv-dot.paid { background: #1E5B3A; } .rv-dot.open { background: #E3B85C; }
+  .rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+  .rv-bar-row { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr auto; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+  .rv-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-bar { height: 12px; background: #F0E9DC; border-radius: 999px; overflow: hidden; }
+  .rv-bar i { display: block; height: 100%; border-radius: 999px; }
+  .rv-bar.src i { background: #1F4E6E; } .rv-bar.exp i { background: #7D63A8; }
+  .rv-bar-val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rv-bar-val small { margin-left: 0.4rem; color: #4A5866; }
+  .rv-count { font-family: 'Jost', system-ui, sans-serif; font-size: 0.85rem; color: #4A5866; }
+  .rv-table-wrap { overflow-x: auto; }
+  .rv-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .rv-table th { text-align: left; font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: #4A5866; font-weight: 500; padding: 0.5rem 0.55rem; border-bottom: 1px solid #D9CDB8; white-space: nowrap; }
+  .rv-table td { padding: 0.55rem; border-bottom: 1px solid #EDE7DA; vertical-align: top; }
+  .rv-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rv-table td.strong { font-weight: 600; color: #8A5A12; }
+  .rv-table td.neg { color: #7A2E2E; }
+  .rv-table tfoot td { font-weight: 600; border-top: 2px solid #10263A; border-bottom: 0; }
+  .rv-overview tbody tr { cursor: pointer; }
+  .rv-overview tbody tr:hover, .rv-overview tbody tr.on { background: #EFE8DA; }
+  .rv-overview tbody tr.on td:first-child { box-shadow: inset 3px 0 0 #1F4E6E; }
+  .rv-mini { display: inline-block; width: 70px; height: 8px; background: #E3B85C; border-radius: 999px; overflow: hidden; vertical-align: middle; margin-right: 0.4rem; }
+  .rv-mini i { display: block; height: 100%; background: #1E5B3A; }
+  .rv-pill { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
+  .rv-pill.paid { background: #E1EFE6; color: #1E5B3A; } .rv-pill.part { background: #EFE3D6; color: #5C3A21; } .rv-pill.none { background: #F6EBD3; color: #8A5A12; }
+  .rv-h2 { font-size: 1.7rem; }
+  details.rv-card summary { cursor: pointer; list-style: none; }
+  details.rv-card summary::-webkit-details-marker { display: none; }
+  details.rv-card summary h2::before { content: '▸'; font-size: 0.9rem; margin-right: 0.2rem; }
+  details[open].rv-card summary h2::before { content: '▾'; }
+  .rv-fx-card { max-width: 34rem; }
+  .rv-fx-card p { margin: 0; }
+  .rv-fx-form { display: grid; gap: 0.4rem; }
+  .rv-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .rv-row input { flex: 1; min-width: 8rem; width: auto; }
+  @media (max-width: 640px) {
+    .rv-top { padding: 0.45rem 0.6rem; }
+    .rv-brand span { display: none; }
+    .rv-main { padding: 0.9rem 0.75rem 2.5rem; }
+    .rv-month-head h1 { font-size: 1.8rem; min-width: 0; flex: 1; }
+    .rv-tiles { grid-template-columns: repeat(2, 1fr); }
+    .rv-tile strong { font-size: 1.55rem; }
+    .rv-bar-row { grid-template-columns: 6.5rem 1fr auto; }
+  }
+</style>
+</body>
+</html>
