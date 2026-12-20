@@ -53,7 +53,7 @@ export async function onRequestGet({ request, env }) {
     const total = live.reduce((n, r) => n + r.price, 0);
     const paid = live.reduce((n, r) => n + (r.pay === 'paid' ? r.price : r.pay === 'part' ? Math.min(r.deposit, r.price) : 0), 0);
     // Fees: the commission Beds24 has; where it has none, Booking.com's 15% (as on every booking in the extranet) and Airbnb's 15.5% host fee.
-    const fees = live.reduce((n, r) => n + (r.commission > 0 ? r.commission : r.source === 'Booking.com' ? r.price * 0.15 : r.source === 'Airbnb' ? r.price * 0.155 : 0), 0);
+    const fees = live.reduce((n, r) => n + (r.commission > 0 ? r.commission : r.source === 'Booking.com' ? (r.price - (r.cityTax || 0)) * 0.15 : r.source === 'Airbnb' ? r.price * 0.155 : 0), 0);
     const state = live.every((r) => r.pay === 'paid') ? 'paid' : live.some((r) => r.pay === 'part' || r.pay === 'paid') ? 'part' : 'none';
     mo.bookings++;
     mo[state === 'paid' ? 'paidBookings' : state === 'part' ? 'partBookings' : 'unpaidBookings']++;
