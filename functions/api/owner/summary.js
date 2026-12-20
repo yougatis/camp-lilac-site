@@ -39,7 +39,8 @@ export async function onRequestGet({ request, env }) {
   // bookings: rooms of one group booking count as one booking, in the check-in month
   const groups = new Map();
   for (const r of rooms) {
-    const k = String(r.masterId || r.id);
+    // The booking number is shared by all rooms of one booking (also for bookings copied from the old sheet, which have no Beds24 group).
+    const k = r.number ? 'n' + r.number : 'g' + String(r.masterId || r.id);
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
   }
@@ -56,9 +57,10 @@ export async function onRequestGet({ request, env }) {
     mo.bookings++;
     mo[state === 'paid' ? 'paidBookings' : state === 'part' ? 'partBookings' : 'unpaidBookings']++;
     mo.revenue += total; mo.paid += paid; mo.fees += fees;
-    mo.bySource[first.source] = (mo.bySource[first.source] || 0) + total;
+    const src = first.source === 'Sheet' ? 'Direct / safari co. (old sheet)' : first.source;
+    mo.bySource[src] = (mo.bySource[src] || 0) + total;
     mo.list.push({
-      id: first.id, number: first.number, name: first.name, source: first.source, payWay: first.payWay, ref: first.ref,
+      id: first.id, number: first.number, name: first.name, source: first.source === 'Sheet' ? 'Old sheet' : first.source, payWay: first.payWay, ref: first.ref,
       arrival: first.arrival, departure: g.reduce((a, r) => (r.departure > a ? r.departure : a), first.departure),
       rooms: live.length, total: r2(total), paid: r2(paid), toCollect: r2(Math.max(0, total - paid)), fees: r2(fees), state,
     });
