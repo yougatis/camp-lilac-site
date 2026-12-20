@@ -418,7 +418,20 @@ import '../../styles/fonts.css';
   const kind = (b) => (b.status === 'black' ? 'closed' : b.status === 'request' || b.status === 'inquiry' ? 'hold' : 'booked');
   const cls = (b) => kind(b) + (kind(b) === 'booked' && b.pay ? ' ' + b.pay : '');
   const payText = (b) => (b.payWay === 'platform' && b.paidAuto ? 'Paid to ' + b.source : b.pay === 'paid' ? 'Paid' : b.pay === 'part' ? 'Partly paid' : b.payWay === 'camp' ? 'Pays at camp' : b.payWay === 'unknown' ? 'Check ' + b.source : 'Not paid');
-  const due = (b) => Math.max(0, (b.price || 0) - (b.deposit || 0));
+  // One booking can hold several rooms (one Booking.com / Expedia / Airbnb reservation, or one team booking).
+  // They share the camp booking number; failing that, the booking site's number or the Beds24 group.
+  // Totals and "still to pay" are always for the whole booking, so nobody collects only one room's price (Gatis, 20 Dec 2026).
+  const groupKey = (b) => (b.number ? 'n' + b.number : b.ref ? 'r' + b.source + b.ref : 'g' + (b.masterId || b.id));
+  function groupOf(b) {
+    const k = groupKey(b), seen = new Map();
+    for (const x of [...(S.all || []), ...(S.bookings || []), ...(S.today || []), ...(S.recent || [])]) if (x && !x.cancelled && x.status !== 'cancelled' && groupKey(x) === k) seen.set(String(x.id), x);
+    if (!seen.has(String(b.id))) seen.set(String(b.id), b);
+    return [...seen.values()];
+  }
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const groupTotal = (b) => r2(groupOf(b).reduce((n, x) => n + (x.price || 0), 0));
+  const groupDeposit = (b) => r2(groupOf(b).reduce((n, x) => n + (x.deposit || 0), 0));
+  const due = (b) => r2(Math.max(0, groupTotal(b) - groupDeposit(b)));
   // One plain sentence: has the guest paid the booking site, or does the camp collect the money?
   function howPays(b) {
     if (b.payWay === 'platform') return `Paid online to ${b.source}. Nothing to collect from the guest for the room.`;
@@ -433,8 +446,9 @@ import '../../styles/fonts.css';
     if (b.pay === 'paid') return 'paid';
     if (b.pay === 'part') return 'partly paid, rest to collect';
     if (b.payWay === 'unknown') return `check payment on ${b.source}`;
-    if (b.payWay === 'camp') return due(b) ? `$${due(b)} to collect at camp` : 'pays at camp';
-    return due(b) ? `$${due(b)} to pay` : '';
+    const whole = groupOf(b).length > 1 ? ` for all ${groupOf(b).length} rooms` : '';
+    if (b.payWay === 'camp') return due(b) ? `$${due(b)} to collect at camp${whole}` : 'pays at camp';
+    return due(b) ? `$${due(b)} to pay${whole}` : '';
   }
   const uses = (b, night) => b.arrival <= night && b.departure > night && b.status !== 'inquiry';
 
@@ -476,7 +490,7 @@ import '../../styles/fonts.css';
     const q = $('all-q').value.trim().toLowerCase();
     const list = S.all.filter((b) => !q || [b.number, b.name, b.company, b.id, unitName(b), b.source].join(' ').toLowerCase().includes(q));
     $('all-sub').textContent = `${list.length} booking${list.length === 1 ? '' : 's'}${q ? ' found' : ', from two months ago onward, by arrival date'}. Tap one to open it.`;
-    $('all-rows').innerHTML = list.map((b) => `<tr data-id="${b.id}" tabindex="0" class="${cls(b)}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${esc(unitName(b))}</td><td>${fmt(b.arrival, { day: 'numeric', month: 'short', year: '2-digit' })}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.price ? '$' + b.price : ''}</td><td>${esc(b.meal)}</td><td>${kind(b) === 'hold' ? 'Hold' : payText(b)}</td><td>${esc(b.source)}</td></tr>`).join('');
+    $('all-rows').innerHTML = list.map((b) => `<tr data-id="${b.id}" tabindex="0" class="${cls(b)}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${esc(unitName(b))}</td><td>${fmt(b.arrival, { day: 'numeric', month: 'short', year: '2-digit' })}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.price ? '$' + groupTotal(b) + (groupOf(b).length > 1 ? ` <small>(${groupOf(b).length} rooms)</small>` : '') : ''}</td><td>${esc(b.meal)}</td><td>${kind(b) === 'hold' ? 'Hold' : payText(b)}</td><td>${esc(b.source)}</td></tr>`).join('');
   }
 
   // ---- today ----
@@ -649,7 +663,7 @@ import '../../styles/fonts.css';
     const b = [...S.bookings, ...S.today, ...S.recent, ...(S.cancels || []), ...S.all].find((x) => String(x.id) === String(id));
     if (!b) return;
     S.detail = b;
-    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['How the guest pays', kind(b) === 'booked' ? howPays(b) : ''], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', b.price ? '$' + b.price : ''], ['Deposit paid', b.deposit ? '$' + b.deposit : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid && b.pay !== 'part' && b.payWay !== 'platform' ? '$' + due(b) : ''], [b.source + ' number', b.fromPlatform ? b.ref : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
+    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['How the guest pays', kind(b) === 'booked' ? howPays(b) : ''], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone], ['Meals', b.meal], ['Total', groupOf(b).length > 1 ? `$${groupTotal(b)} for the whole booking (${groupOf(b).length} rooms)` : b.price ? '$' + b.price : ''], ['This room', groupOf(b).length > 1 && b.price ? `$${b.price} (${unitName(b)})` : ''], ['Rooms in this booking', groupOf(b).length > 1 ? groupOf(b).map(unitName).join(', ') : ''], ['Deposit paid', groupDeposit(b) ? '$' + groupDeposit(b) : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid && b.pay !== 'part' && b.payWay !== 'platform' ? '$' + due(b) : ''], [b.source + ' number', b.fromPlatform ? b.ref : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
     $('panel-title').textContent = b.name;
     $('d-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
     $('d-actions').hidden = !!b.cancelled || kind(b) === 'closed' && b.fromPlatform;
