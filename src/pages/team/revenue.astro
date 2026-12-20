@@ -176,7 +176,7 @@ import '../../styles/fonts.css';
       tile('Paid', usd(m.paid), `${pct(m.paid, m.revenue)}% of revenue`, 'paid'),
       tile('Still to collect', usd(m.unpaid), `${m.unpaidBookings + m.partBookings} bookings`, m.unpaid > 0 ? 'open' : ''),
       tile('Expenses', usd(m.expenses), m.expenseDetail.tzs ? `${m.expenseDetail.tzs.toLocaleString('en-US')} TZS${m.expenseDetail.usd ? ' + ' + usd(m.expenseDetail.usd) : ''}` : ''),
-      tile('Booking-site fees', usd(m.fees), 'commission Beds24 knows'),
+      tile('Booking-site fees', usd(m.fees), 'Booking.com 15%, Airbnb 15.5%, Expedia as charged'),
       tile('Profit', usd(m.profit), 'revenue − fees − expenses', m.profit >= 0 ? 'good' : 'bad'),
       tile('Rooms filled', m.occupancy + '%', `${m.nights} room-nights`),
     ].join('');
