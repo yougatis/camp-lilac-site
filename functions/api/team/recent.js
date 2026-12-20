@@ -1,5 +1,5 @@
 // Team booking page: "New bookings" — what was booked on which day, from every source. GET ?days=14 (1 to 60).
-import { json, guard, bookingsMadeSince, ensureNumbers, ensureUnits, addDays, slim, connected } from '../../../lib/team.js';
+import { json, guard, bookingsMadeSince, bookingsCancelledSince, ensureNumbers, ensureUnits, addDays, slim, connected } from '../../../lib/team.js';
 
 // Everything already in Beds24 was loaded in bulk on 16 and 17 Dec 2026 (imports and the old sheet), so its
 // "made on" time is the loading time, not the real one. The list starts after that.
@@ -22,7 +22,14 @@ export async function onRequestGet({ request, env }) {
       .filter((b) => b.status !== 'black' && String(b.bookingTime || '') >= START && b.refererEditable !== 'Sheet' && b.refererEditable !== 'Closed by team')
       .map((b) => ({ ...slim(b), cancelled: b.status === 'cancelled' }))
       .sort((a, b) => String(b.booked).localeCompare(String(a.booked)));
-    return json({ days, bookings, at: new Date().toISOString() });
+    // Cancellations, on the day they happened — also of bookings made before the list starts (Gatis, 20 Dec 2026).
+    // Left out: closed rooms, old-sheet copies, and the test bookings made while building the page.
+    const gone = await bookingsCancelledSince(env, addDays(today, -days));
+    const cancellations = gone
+      .map((b) => ({ ...slim(b), cancelled: true, cancelledAt: String(b.cancelTime || b.modifiedTime || '') }))
+      .filter((b) => b.cancelledAt >= START && b.status !== 'black' && !/test/i.test(b.name) && !['Sheet', 'Closed by team', 'TEMP-BK'].includes(b.source))
+      .sort((a, b) => b.cancelledAt.localeCompare(a.cancelledAt));
+    return json({ days, bookings, cancellations, at: new Date().toISOString() });
   } catch (e) {
     return json({ error: String(e.message || e) }, 502);
   }
