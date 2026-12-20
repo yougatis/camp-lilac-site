@@ -196,14 +196,14 @@ import '../../styles/fonts.css';
           <div id="d-proof" class="tb-proof" hidden></div>
           <div id="d-way" class="tb-proof" hidden>
             <h3>How the guest pays</h3>
-            <div class="tb-row">
-              <select id="d-way-sel" aria-label="How the guest pays">
-                <option value="platform">Paid on the booking site</option>
-                <option value="camp">Pays at the camp</option>
-                <option value="direct">Pays us directly</option>
-              </select>
-              <button type="button" class="tb-ghost" id="d-way-save">Change</button>
-            </div>
+            <p class="tb-way-now" id="d-way-now"></p>
+            <label for="d-way-sel" class="tb-hint">Change it if it is wrong:</label>
+            <select id="d-way-sel" class="tb-way-sel">
+              <option value="platform">Paid on the booking site</option>
+              <option value="camp">Pays at the camp</option>
+              <option value="direct">Pays us directly</option>
+            </select>
+            <button type="button" class="tb-ghost tb-way-btn" id="d-way-save">Save change</button>
             <p class="tb-hint" id="d-way-msg">Uses the name chosen below.</p>
           </div>
           <div id="d-actions">
@@ -655,6 +655,7 @@ import '../../styles/fonts.css';
     loadProof(b);
     const showWay = kind(b) === 'booked';
     $('d-way').hidden = !showWay;
+    if (showWay) $('d-way-now').textContent = howPays(b);
     if (showWay) { $('d-way-sel').value = b.payWay === 'unknown' ? (b.fromPlatform ? 'platform' : 'direct') : b.payWay; $('d-way-msg').textContent = b.payWay === 'unknown' ? 'Not set yet. Choose, then press Change. Uses the name chosen below.' : 'Uses the name chosen below.'; }
   }
   async function saveWay() {
@@ -1046,6 +1047,9 @@ import '../../styles/fonts.css';
   .tb-x-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.35rem 1.5rem; font-size: 0.9rem; }
   .tb-x-cats li { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px dotted #D9CDB8; padding: 0.2rem 0; }
   .tb-x-table td.tb-x-what { white-space: normal; min-width: 14rem; }
+  .tb-way-now { font-size: 1rem !important; font-weight: 500; color: #10263A; }
+  .tb-way-sel { width: 100%; min-width: 0; box-sizing: border-box; white-space: normal; }
+  .tb-way-btn { width: 100%; }
   .tb-proof { border: 1px solid #D9CDB8; border-radius: 12px; background: #fff; padding: 0.8rem 0.9rem; display: grid; gap: 0.6rem; }
   .tb-proof h3 { margin: 0; font-family: 'Jost', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E6E; }
   .tb-proof-item { border-top: 1px solid #EDE7DA; padding-top: 0.5rem; }
