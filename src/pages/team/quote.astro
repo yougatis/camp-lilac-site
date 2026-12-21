@@ -7,13 +7,14 @@
 import Base from '../../layouts/Base.astro';
 import { quoteProducts, CUR_SIGN, QUOTE_VALID_DAYS } from '../../data/quotes';
 import { site } from '../../data/site';
-import { reviewScore, sources } from '../../data/reviews';
+import { reviewScore, sources, reviews } from '../../data/reviews';
 
 const data = {
   products: quoteProducts,
   sign: CUR_SIGN,
   validDays: QUOTE_VALID_DAYS,
   reviews: { score: reviewScore.score, count: reviewScore.count, logos: sources.map((x) => x.logo) },
+  quotes: ['Famille C.', 'Genevieve', 'Nassima & Karim'].map((n) => reviews.find((r) => r.name === n)!),
   company: {
     legal: 'Camp Lilac Mikumi Company Limited',
     licence: 'Licensed Tanzanian tour operator, licence no. 033597',
@@ -107,7 +108,7 @@ const data = {
       includedGroups: { h: string; items: string[] }[]; excludedFull: string[]; photos: string[]; inclShort: string;
     };
     const D = JSON.parse(document.getElementById('qt-data')!.textContent!) as {
-      products: Product[]; sign: Record<Cur, string>; validDays: number; reviews: { score: number; count: number; logos: string[] };
+      products: Product[]; sign: Record<Cur, string>; validDays: number; reviews: { score: number; count: number; logos: string[] }; quotes: { text: string; name: string; country: string; platform: string }[];
       company: { legal: string; licence: string; place: string; phone: string; email: string };
     };
     const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
@@ -287,7 +288,7 @@ const data = {
       const valid = parseIso($('f-valid').value);
       const organiser = $('f-organiser').value.trim() || 'Camp Lilac';
       const contact = [$('f-email').value.trim(), $('f-phone').value.trim()].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ');
-      const country = $('f-country').value.trim();
+      const country = $('f-country').value.trim().replace(/^not given.*$/i, '');
       const head = `<div class="qd-top"><img src="/images/logo-wide.png" alt=""><div class="qd-meta"><b>Your safari quote</b><br>${ref ? `Ref. ${esc(ref)} · ` : ''}${longDate(new Date())}${valid ? `<br>Valid until ${longDate(valid)}` : ''}</div></div>`;
       const foot = `<div class="qd-foot"><div><b>${esc(organiser)}</b>, your booking organiser<br>WhatsApp ${co.phone} · ${co.email}<br>${p.page}</div><div class="qd-r"><b>${co.legal}</b><br>${co.licence}<br>${co.place}</div></div>`;
       // The last page of every quote ends with the organiser's photo and the review score (Gatis, 11 Dec 2026:
@@ -345,16 +346,60 @@ const data = {
             <p><b>Cancellation:</b> ${c.cancel.charAt(0).toLowerCase()}${c.cancel.slice(1)}.</p>
             <p><b>Balance:</b> ${money(c.cur, c.balance)} on arrival, by card or payment link.</p>
             <p><b>Price:</b> fixed for this quote${valid ? ` until ${longDate(valid)}` : ''}. It can change only if government park fees or taxes change before your trip.</p></div>`;
-      const page3 = `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 3 · What you get</small><h1>${p.kind === 'luxury' ? 'Everything' : 'What is'} <em>included</em></h1>
+      const page5 = `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 5 · What you get</small><h1>${p.kind === 'luxury' ? 'Everything' : 'What is'} <em>included</em></h1>
           ${many ? '' : `<div class="qd-photos">${p.photos.map((x) => `<div style="background-image:url(${x})"></div>`).join('')}</div>`}
           <div class="qd-groups ${many ? 'qd-many' : ''}">${p.includedGroups.map((g) => `<div class="qd-group"><h2>${esc(g.h)}</h2><ul class="qd-in qd-small">${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
-            <div class="qd-group qd-not"><h2>Not included</h2><ul class="qd-in qd-small">${p.kind === 'standard' && c.route.startsWith('zanzibar') ? '<li>Ferry or flight between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+            <div class="qd-group qd-not"><h2>Not included</h2><ul class="qd-in qd-small">${p.kind === 'standard' && c.route.startsWith('zanzibar') ? '<li>Ferry or flight between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(p.flight[c.cur] ? x.replace(/about US\$\d+ to US\$\d+/, `about ${p.flight[c.cur]}`) : x)}</li>`).join('')}</ul></div>
             ${many ? terms : ''}
           </div>
           ${many ? '' : terms}
         </div>${foot}</div>`;
-      return page1 + page2 + page3.replace(foot, last);
+      // Pages 3 and 4: the stay, the vehicle and the animals, so the quote is not only text (Gatis, 21 Dec 2026).
+      const ph = (src: string, cls: string, cap: string, pos = 'center') => `<figure class="qd-ph ${cls}"><div style="background-image:url(${src});background-position:${pos}"></div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+      const lux = p.kind === 'luxury';
+      const quote = (r: { text: string; name: string; country: string; platform: string }) => `<blockquote class="qd-quote">“${esc(r.text)}”<cite>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ''} · ${esc(r.platform)}</cite></blockquote>`;
+      const page3 = p.nights > 0 ? `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 3 · Where you stay</small><h1>Your room <em>and your safari vehicle</em></h1>
+          <div class="qd-stay">
+            ${ph('/images/rooms/mv-cabin-1-1200.webp', 'qd-big1', `<b>${lux ? 'The Mountain View Cabin' : 'A Mountain View Cabin'}</b> A bathtub with a view of the Mikumi Mountains.`, 'center 60%')}
+            ${ph('/images/rooms/mv-tent-1-1200.webp', '', `<b>${lux ? 'Luxury Mountain View Tent' : 'Mountain View Tent'}</b> King-size bed, private bathroom, air conditioning.`)}
+            ${ph(lux ? '/images/wild/vehicle-corner-1346.webp' : '/images/wild/safari-hero-1200.webp', '', lux ? '<b>Your own Land Rover</b> Open-sided, private for your group, with your guide.' : '<b>Your own safari jeep</b> A private open-roof 4×4 with your driver-guide.')}
+          </div>
+          <div class="qd-staytxt">
+            <ul class="qd-in qd-small">
+              <li>${lux ? 'The Mountain View Cabin or a Luxury Mountain View Tent' : 'A luxury tent or cabin, just outside the park gate'}</li>
+              <li>King-size bed, private bathroom and air conditioning</li>
+              <li>A private deck facing the Mikumi Mountains</li>
+              <li>Open-air restaurant, Wi-Fi and a quiet camp at night</li>
+            </ul>
+            ${quote(D.quotes[0])}
+          </div>
+        </div>${foot}</div>` : `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 3 · Your day</small><h1>Your safari <em>vehicle</em></h1>
+          <div class="qd-stay">
+            ${ph('/images/wild/safari-hero-1200.webp', 'qd-big1', '<b>Your own safari jeep</b> A private open-roof 4×4 with your driver-guide, for your group only.')}
+            ${ph('/images/wild/pkg-2-1200.webp', '', '<b>Close to the animals</b> The roof opens for photos.')}
+            ${ph('/images/rooms/restaurant-dusk-1200.webp', '', '<b>Camp Lilac</b> Just outside the park gate.')}
+          </div>
+          <div class="qd-staytxt"><p class="qd-small">Your driver-guide is with you for the whole day, for your group only.</p>${quote(D.quotes[2])}</div>
+        </div>${foot}</div>`;
+      const page4 = `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 4 · The animals</small><h1>What you can see <em>in Mikumi</em></h1>
+          <div class="qd-wild">
+            ${ph('/images/wild/first-1-1200.webp', 'qd-w-big', 'Lions', 'center 40%')}
+            ${ph('/images/wild/leopard-face-800.webp', '', 'Leopard')}
+            ${ph('/images/wild/giraffe-portraits-800.webp', '', 'Giraffes', 'center 20%')}
+            ${ph('/images/wild/elephants-walk-800.webp', '', 'Elephants')}
+            ${ph('/images/wild/lioness-cubs-800.webp', '', 'A lioness and her cubs')}
+            ${ph('/images/wild/zebras-grazing-800.webp', '', 'Zebras')}
+            ${ph('/images/wild/giraffes-dusk-1200.webp', 'qd-w-wide', 'Evening on the plains')}
+            ${ph('/images/wild/buffalo-herd-800.webp', '', 'Buffalo')}
+          </div>
+          <p class="qd-small qd-wildtxt">Mikumi has open grass plains, so the animals are easy to see. Lions, elephants, giraffes, zebras, buffalo, hippos and many birds are seen on most drives. Leopards are rarer.</p>
+          ${quote(D.quotes[1])}
+        </div>${foot}</div>`;
+      return page1 + page2 + page3 + page4 + page5.replace(foot, last);
     }
 
     // ---------- refresh ----------
@@ -442,7 +487,7 @@ const data = {
     function apply(r: Read) {
       // A new request starts from empty fields, so nothing from the last guest stays behind.
       const set = (id: string, v: string | number | null | undefined) => { $(id).value = v !== null && v !== undefined ? String(v) : ''; };
-      set('f-name', r.name); set('f-country', r.country); set('f-email', r.email); set('f-phone', r.phone);
+      set('f-name', r.name); set('f-country', r.country && !/^not given/i.test(r.country) ? r.country : null); set('f-email', r.email); set('f-phone', r.phone);
       $('f-long').checked = true; $('f-short').checked = false; $<HTMLSelectElement>('f-route').value = 'zanzibar-ferry-train';
       if (r.product && D.products.some((p) => p.key === r.product)) { productSel.value = r.product; }
       fillCurrencies();
@@ -539,7 +584,8 @@ const data = {
         await (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts?.ready;
         await Promise.all([...holder.querySelectorAll('img')].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
         // Background photos are not <img>, so load them first as well.
-        await new Promise<void>((r) => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = c.p.hero; });
+        const bgs = [...holder.querySelectorAll<HTMLElement>('[style*="background-image"]')].map((e) => /url\(["']?([^"')]+)/.exec(e.style.backgroundImage)?.[1]).filter(Boolean) as string[];
+        await Promise.all([c.p.hero, ...bgs].map((u) => new Promise<void>((r) => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = u; })));
         const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
         const pages = [...holder.querySelectorAll<HTMLElement>('.qd-page')];
         for (let i = 0; i < pages.length; i++) {
@@ -702,4 +748,18 @@ const data = {
   .qd-many .qd-terms { margin-top: 0; align-self: start; }
   .qd-terms { margin-top: 12px; padding: 16px 20px; background: #f4f0e8; border: 1px solid rgba(201, 177, 130, 0.7); }
   .qd-terms p { font-size: 12.4px; margin-bottom: 3px; }
+  .qd-ph { margin: 0; position: relative; }
+  .qd-ph div { width: 100%; height: 100%; background-size: cover; background-position: center; }
+  .qd-ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; background: linear-gradient(transparent, rgba(16, 38, 58, 0.78)); color: #fbf9f4; font-size: 11.5px; line-height: 1.4; }
+  .qd-ph figcaption b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 18px; color: #fbf9f4; }
+  .qd-stay { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 380px 230px; gap: 10px; }
+  .qd-stay .qd-big1 { grid-column: 1 / -1; }
+  .qd-staytxt { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 20px; align-items: start; }
+  .qd-quote { margin: 0; padding: 4px 0 4px 16px; border-left: 2px solid #c9b182; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; line-height: 1.35; color: #10263a; }
+  .qd-quote cite { display: block; margin-top: 6px; font-family: 'Jost', sans-serif; font-style: normal; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #7d63a8; }
+  .qd-wild { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 158px; gap: 8px; }
+  .qd-w-big { grid-column: span 2; grid-row: span 2; }
+  .qd-w-wide { grid-column: span 2; }
+  .qd-wild figcaption { padding: 16px 10px 7px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .qd-wildtxt { margin: 16px 0 14px !important; }
 </style>

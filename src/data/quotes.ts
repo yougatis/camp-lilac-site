@@ -45,7 +45,7 @@ export type QuoteProduct = {
   daysLong: { title: string; text?: string; parts?: { t: string; d: string }[]; meals?: string; stay?: string }[]; // page 2
   includedGroups: { h: string; items: string[] }[]; // page 3
   excludedFull: string[]; // page 3
-  photos: string[]; // three photos across the top of page 3
+  photos: string[]; // three photos across the top of the last page
   inclShort: string; // one line for the WhatsApp message
 };
 
@@ -105,7 +105,7 @@ const luxury: QuoteProduct = {
   daysLong: lx.days.map((d) => ({ title: d.title, parts: d.moments })),
   includedGroups: lx.inclGroups,
   excludedFull: lx.excl,
-  photos: ['/images/rooms/mv-cabin-1-800.webp', '/images/wild/leopard-vehicle-800.webp', '/images/rooms/mv-tent-1-800.webp'],
+  photos: ['/images/wild/lunch-park-800.webp', '/images/rooms/restaurant-dusk-800.webp', '/images/rooms/hero-deck-800.webp'],
   inclShort: 'the journey to Mikumi (ferry and train tickets), your own safari vehicle and guide, 2 nights in a mountain-view cabin or luxury tent, all meals and drinks at the camp, park fees',
 };
 
@@ -157,7 +157,7 @@ const standard: QuoteProduct[] = safaris.map((s) => {
     daysLong: s.itinerary,
     includedGroups: [{ h: 'Included in the price', items: s.included }],
     excludedFull: s.excluded,
-    photos: [s.image.replace(/-1600\.jpg$/, '-800.webp'), '/images/rooms/mv-tent-1-800.webp', '/images/wild/elephant-800.webp'],
+    photos: [s.image.replace(/-1600\.jpg$/, '-800.webp'), '/images/rooms/hero-deck-800.webp', '/images/rooms/restaurant-dusk-800.webp'],
     inclShort: [
       'your own safari jeep and guide',
       ...(nights > 0 ? [`${nights} ${nights === 1 ? 'night' : 'nights'} in a luxury tent or cabin`] : []),
