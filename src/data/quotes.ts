@@ -47,6 +47,14 @@ export type QuoteProduct = {
   excludedFull: string[]; // page 3
   photos: string[]; // three photos across the top of the last page
   inclShort: string; // one line for the WhatsApp message
+  /** Full quote (Gatis, 21 Dec 2026): a cover photo, photos for each day (2 or 3; no photo is used twice in one quote),
+   *  meals per day, the safari vehicle and the rooms. Paths without a size get -1200.webp (big) or -800.webp added. */
+  cover: string;
+  coverPos: string;
+  dayPhotos: string[][];
+  dayMeals: string[];
+  vehicle: { img: string; name: string; text: string };
+  rooms: { img: string; name: string; text: string }[];
   /** Luxury only: the vehicle, guide and animals from the luxury landing page, for pages 3 and 4 of its quote. */
   lx?: { vehicle: { h: string; p: string[] }; guide: { h: string; p: string[] }; animals: { img: string; label: string }[] };
 };
@@ -108,11 +116,42 @@ const luxury: QuoteProduct = {
   includedGroups: lx.inclGroups,
   excludedFull: lx.excl,
   photos: ['/images/wild/lunch-park-800.webp', '/images/rooms/restaurant-dusk-800.webp', '/images/rooms/hero-deck-800.webp'],
+  cover: '/images/wild/elephants-plain-1600.webp',
+  coverPos: 'center 62%',
+  dayPhotos: [
+    ['/images/wild/safari-hero', '/images/wild/first-1', '/images/wild/giraffes-impala'],
+    ['/images/wild/lunch-park-1348.webp', '/images/wild/leopard-face', '/images/wild/elephants-walk'],
+    ['/images/rooms/hero-deck', '/images/wild/zebras-grazing', '/images/wild/giraffe-portraits'],
+  ],
+  dayMeals: ['Lunch and dinner', 'Breakfast, a chef’s lunch in the park, and dinner', 'Breakfast'],
+  vehicle: { img: '/images/wild/vehicle-corner-1346.webp', name: 'Your own Land Rover', text: 'Open sides, a canvas roof for shade, seats that rise row by row. Private for your group for both days.' },
+  rooms: [
+    { img: '/images/rooms/mv-cabin-1', name: 'The Mountain View Cabin', text: 'The bath by the window, facing the Mikumi Mountains.' },
+    { img: '/images/rooms/mv-tent-1', name: 'Luxury Mountain View Tent', text: 'King-size bed, private bathroom, air conditioning.' },
+    { img: '/images/rooms/mv-cabin-2', name: 'The cabin bedroom', text: 'Windows on two sides, and a deck of your own.' },
+    { img: '/images/rooms/restaurant-dusk', name: 'The restaurant', text: 'Dinner faces the Mikumi Mountains.' },
+  ],
   lx: { vehicle: lx.vehicle, guide: lx.guide, animals: lx.animals },
   inclShort: 'the journey to Mikumi (ferry and train tickets), your own safari vehicle and guide, 2 nights in a mountain-view cabin or luxury tent, all meals and drinks at the camp, park fees',
 };
 
 const heroPos: Record<string, string> = { '3-day-mikumi-safari': '50% 62%' };
+
+// Every standard safari can use every room (Gatis, 16 Dec 2026): one photo of each.
+const STD_ROOMS = [
+  { img: '/images/rooms/mv-cabin-1', name: 'Mountain View Cabin', text: 'A thatched cabin with a wide deck, a king-size bed and a bathtub with a view.' },
+  { img: '/images/rooms/mv-tent-1', name: 'Luxury Mountain View Tent', text: 'A luxury canvas tent facing the Mikumi Mountains, with sunset from your own deck.' },
+  { img: '/images/rooms/jungle-cabin-1', name: 'Jungle Cabin', text: 'A thatched cabin among the trees, with a wraparound deck and a marble bathroom.' },
+  { img: '/images/rooms/jungle-tent-1', name: 'Luxury Jungle Tent', text: 'A luxury canvas tent on a raised hardwood deck, among the trees.' },
+  { img: '/images/rooms/family-tent-1', name: 'Luxury Family Tent', text: 'Room for two adults and two children, with a private deck.' },
+];
+const W = (n: string) => `/images/wild/${n}`;
+const STD_DAY_PHOTOS: Record<number, string[][]> = {
+  1: [[W('first-1'), W('elephants-walk'), W('zebras-grazing')]],
+  2: [[W('first-1'), W('giraffes-impala'), W('zebras-grazing')], [W('elephants-walk'), W('leopard-face'), W('buffalo-herd')]],
+  3: [[W('first-1'), W('giraffes-impala'), W('zebras-grazing')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('giraffe-portraits'), W('buffalo-herd'), W('first-3')]],
+  4: [[W('first-1'), W('giraffes-impala'), W('zebras-grazing')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('sanje-waterfall'), W('first-4')], [W('giraffe-portraits'), W('buffalo-herd'), W('first-3')]],
+};
 
 const standard: QuoteProduct[] = safaris.map((s) => {
   const { usd, openEnded } = tiersOf(s);
@@ -160,7 +199,13 @@ const standard: QuoteProduct[] = safaris.map((s) => {
     daysLong: s.itinerary,
     includedGroups: [{ h: 'Included in the price', items: s.included }],
     excludedFull: s.excluded,
-    photos: [s.image.replace(/-1600\.jpg$/, '-800.webp'), '/images/rooms/hero-deck-800.webp', '/images/rooms/restaurant-dusk-800.webp'],
+    photos: ['/images/rooms/hero-deck-800.webp', '/images/wild/giraffes-dusk-800.webp', '/images/wild/zebra-line-800.webp'],
+    cover: s.image.replace(/-1600\.jpg$/, '-1200.webp'),
+    coverPos: heroPos[s.slug] ?? 'center',
+    dayPhotos: STD_DAY_PHOTOS[s.days],
+    dayMeals: s.itinerary.map((d) => (d.meals || '').replace(/, water( and soft drinks)?$/, '')),
+    vehicle: { img: '/images/wild/safari-hero', name: 'Your own safari jeep', text: 'A private open-roof 4×4 with your driver-guide, for your group only.' },
+    rooms: STD_ROOMS,
     inclShort: [
       'your own safari jeep and guide',
       ...(nights > 0 ? [`${nights} ${nights === 1 ? 'night' : 'nights'} in a luxury tent or cabin`] : []),

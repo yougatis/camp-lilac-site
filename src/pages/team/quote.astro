@@ -262,7 +262,7 @@ const data = {
     function notIncluded(c: Calc) {
       const p = c.p;
       let t = p.notIncluded.replace('{flight}', p.flight[c.cur] || p.flight.USD || '');
-      if (p.kind === 'standard' && c.route.startsWith('zanzibar')) t = `the ferry or flight between Zanzibar and Dar es Salaam (we book it for you); ${/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`;
+      if (p.kind === 'standard' && c.route.startsWith('zanzibar')) t = `${c.route === 'zanzibar-flight' ? 'the flights between Zanzibar and Mikumi (about US$150–270 per person each way; we book them for you)' : 'the ferry between Zanzibar and Dar es Salaam (we book it for you)'}; ${/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`;
       return t.charAt(0).toUpperCase() + t.slice(1);
     }
 
@@ -278,6 +278,60 @@ const data = {
         : c.rows ? `${money(c.cur, c.pp)} per adult.${c.kids ? ` ${money(c.cur, c.kidPp)} per child aged 5 to 15.` : ''}${c.free ? ' Children aged 0 to 4 are free.' : ''} ${money(c.cur, c.total)} in total.`
         : `${money(c.cur, c.pp)} per person. ${money(c.cur, c.total)} in total.`;
       return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.party}.\n${priceLine}\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${c.depPct}% deposit (${money(c.cur, c.deposit)}) by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
+    }
+
+    // ---------- the journey map (drawn here, no map service: real positions, simplified coast) ----------
+    function mapHtml(route: string, days: number, nights: number, udz: boolean) {
+      const W = 688, H = 600, L0 = 36.55, T0 = -5.6, K = W / 3.2;
+      const P = (lat: number, lon: number) => [Math.round((lon - L0) * K * 10) / 10, Math.round((T0 - lat) * K * 10) / 10];
+      const pts = (a: number[][]) => a.map(([la, lo]) => P(la, lo).join(',')).join(' ');
+      const path = (a: number[][]) => 'M' + a.map(([la, lo]) => P(la, lo).join(',')).join(' L');
+      const coast = [[-5.6, 38.95], [-6.0, 38.8], [-6.25, 38.86], [-6.44, 38.9], [-6.6, 39.12], [-6.76, 39.25], [-6.86, 39.33], [-7.02, 39.5], [-7.2, 39.42], [-7.45, 39.3], [-7.7, 39.24], [-7.95, 39.33], [-8.2, 39.3], [-8.45, 39.35]];
+      const land = [...coast, [-8.45, 36.55], [-5.6, 36.55]];
+      const znzI = [[-5.72, 39.3], [-5.86, 39.36], [-6.02, 39.46], [-6.15, 39.54], [-6.3, 39.56], [-6.44, 39.57], [-6.49, 39.51], [-6.4, 39.44], [-6.28, 39.38], [-6.2, 39.24], [-6.1, 39.19], [-5.95, 39.22], [-5.8, 39.26]];
+      const mikumiNP = [[-6.93, 37.06], [-7.02, 37.34], [-7.25, 37.56], [-7.58, 37.47], [-7.7, 37.22], [-7.52, 37.08], [-7.22, 37.06]];
+      const udzNP = [[-7.42, 36.55], [-7.62, 36.84], [-7.9, 36.95], [-8.1, 36.78], [-8.1, 36.55]];
+      const C = { znz: [-6.163, 39.19], dar: [-6.816, 39.28], mor: [-6.82, 37.66], camp: [-7.3938, 37.0287], udz: [-7.84, 36.88] };
+      const line = (a: number[][], color: string, dash = '', w = 3.2) => `<path d="${path(a)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+      const legs: string[] = [];
+      const ferry = [C.znz, [-6.45, 39.17], C.dar];
+      const sgr = [C.dar, [-6.78, 38.95], [-6.74, 38.45], [-6.8, 37.95], C.mor];
+      const car = [C.mor, [-6.97, 37.53], [-7.13, 37.38], [-7.3, 37.16], C.camp];
+      if (route === 'zanzibar-ferry-train') legs.push(line(ferry, '#3d7fa6', '7 6'), line(sgr, '#10263a'), line(car, '#c9a24f'));
+      if (route === 'dar-train') legs.push(line(sgr, '#10263a'), line(car, '#c9a24f'));
+      if (route === 'zanzibar-flight') { const [x1, y1] = P(C.znz[0], C.znz[1]); const [x2, y2] = P(C.camp[0], C.camp[1]); legs.push(`<path d="M${x1},${y1} Q${(x1 + x2) / 2},${Math.min(y1, y2) - 120} ${x2},${y2}" fill="none" stroke="#7d63a8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`); }
+      if (udz) legs.push(line([C.camp, [-7.6, 36.97], C.udz], '#c9a24f', '6 5'));
+      const dot = (k: keyof typeof C, r = 6, fill = '#10263a') => { const [x, y] = P(C[k][0], C[k][1]); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fbf9f4" stroke-width="2.5"/>`; };
+      const shown: (keyof typeof C)[] = ['camp', ...(route === 'zanzibar-ferry-train' ? ['znz', 'dar', 'mor'] as const : route === 'dar-train' ? ['dar', 'mor'] as const : route === 'zanzibar-flight' ? ['znz'] as const : []), ...(udz ? ['udz'] as const : [])];
+      const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        <rect width="${W}" height="${H}" fill="#c9dfea"/>
+        <polygon points="${pts(land)}" fill="#f0e6cf"/>
+        <polygon points="${pts(znzI)}" fill="#f0e6cf" stroke="#b9cfdb" stroke-width="1"/>
+        <polygon points="${pts(mikumiNP)}" fill="#d3e0bd"/>
+        ${udz ? `<polygon points="${pts(udzNP)}" fill="#c6d8b0"/>` : ''}
+        ${legs.join('')}
+        ${shown.filter((k) => k !== 'camp').map((k) => dot(k, 5.5)).join('')}${dot('camp', 9, '#7d63a8')}
+      </svg>`;
+      // Text sits on top as HTML, so it uses the quote's own fonts in the PDF.
+      const lab = (lat: number, lon: number, html: string, cls = '') => { const [x, y] = P(lat, lon); return `<div class="qd-ml ${cls}" style="left:${x}px;top:${y}px">${html}</div>`; };
+      const startK = route.startsWith('zanzibar') ? 'znz' : route === 'dar-train' ? 'dar' : null;
+      const lastDay = days;
+      const labels = [
+        lab(-7.25, 37.32, 'Mikumi<br>National Park', 'qd-ml-park'),
+        ...(udz ? [lab(-7.75, 36.68, 'Udzungwa<br>Mountains', 'qd-ml-park')] : []),
+        lab(-7.55, 39.58, 'Indian<br>Ocean', 'qd-ml-sea'),
+        lab(C.camp[0], C.camp[1], `<b>Camp Lilac</b><span>${days === 1 ? 'Day 1' : `Days 1–${days}${nights ? ` · ${nights} ${nights === 1 ? 'night' : 'nights'}` : ''}`}</span>`, 'qd-ml-camp'),
+        ...(shown.includes('mor') ? [lab(C.mor[0], C.mor[1], '<b>Morogoro</b><span>SGR station</span>', 'qd-ml-up')] : []),
+        ...(shown.includes('dar') ? [lab(C.dar[0], C.dar[1], `<b>Dar es Salaam</b>${startK === 'dar' ? `<span>Start: Day 1 · End: Day ${lastDay}</span>` : ''}`, 'qd-ml-dar')] : []),
+        ...(shown.includes('znz') ? [lab(C.znz[0], C.znz[1], `<b>Zanzibar</b><span>Start: Day 1 · End: Day ${lastDay}</span>`, 'qd-ml-znz')] : []),
+        ...(udz ? [lab(C.udz[0], C.udz[1], '<b>Sanje Waterfall</b><span>Day 3</span>', 'qd-ml-udz')] : []),
+      ];
+      const key = [
+        ...(route === 'zanzibar-ferry-train' ? [['#3d7fa6', '7 6', 'Ferry']] : []),
+        ...(route === 'zanzibar-flight' ? [['#7d63a8', '2 7', 'Flight']] : []),
+        ...(route === 'zanzibar-ferry-train' || route === 'dar-train' ? [['#10263a', '', 'SGR train'], ['#c9a24f', '', 'Our car']] : []),
+      ].map(([col, dash, t]) => `<span><svg width="34" height="8"><path d="M2,4 L32,4" stroke="${col}" stroke-width="3" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/></svg>${t}</span>`).join('');
+      return `<div class="qd-map">${svg}${labels.join('')}${key ? `<div class="qd-mkey">${key}</div>` : ''}</div>`;
     }
 
     // ---------- the quote document ----------
@@ -335,93 +389,189 @@ const data = {
           <p class="qd-note">The price can change only if government park fees or taxes change before your trip. We would tell you straight away.</p>
         </div></div>${foot}</div>`;
       if (!$('f-long').checked) return page1.replace(foot, last).replace('<div class="qd-page">', '<div class="qd-page qd-short">');
-      const many = p.includedGroups.reduce((n, g) => n + g.items.length, 0) > 14;
-      const page2 = `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 2 · Your days</small><h1>${esc(p.title[0])}: <em>day by day</em></h1>
-          ${p.daysLong.map((d, i) => `<div class="qd-day"><h3>${p.days === 1 ? '' : `<i>Day ${i + 1}</i>`}${esc(d.title.replace(/^Day \d+\s*—\s*/, ''))}</h3>${d.text ? `<p>${esc(d.text)}</p>` : ''}${(d.parts || []).map((m) => `<p class="qd-part"><b>${esc(m.t)}</b>${esc(m.d)}</p>`).join('')}${d.meals || d.stay ? `<p class="qd-m">${d.meals ? `<b>Meals:</b> ${esc(d.meals)}` : ''}${d.meals && d.stay ? ' &nbsp;·&nbsp; ' : ''}${d.stay ? `<b>Night:</b> ${esc(d.stay)}` : ''}</p>` : ''}</div>`).join('')}
-          <p class="qd-note">This is how the days usually run. Tell us how you like to travel and we can move things around.</p>
+      // ---------- the full quote: one idea per page (Gatis, 21 Dec 2026) ----------
+      // Cover, trip at a glance, a map of the journey, one page per day, the rooms, the price, what is included.
+      const lux = p.kind === 'luxury';
+      const R = c.route;
+      const fromZnz = R.startsWith('zanzibar');
+      const startName = fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'Camp Lilac, Mikumi';
+      const im = (src: string, big = false) => (/\.(webp|jpg|png)$/.test(src) ? src : `${src}-${big ? 1200 : 800}.webp`);
+      const ph = (src: string, cls: string, cap: string, pos = 'center') => `<figure class="qd-ph ${cls}"><div style="background-image:url(${src});background-position:${pos}"></div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+      const quote = (r: { text: string; name: string; country: string; platform: string }) => `<blockquote class="qd-quote">“${esc(r.text)}”<cite>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ''} · ${esc(r.platform)}</cite></blockquote>`;
+      const kick = (k: string, h: string) => `<small class="qd-k">${k}</small><h1>${h}</h1>`;
+      const page = (body: string) => `<div class="qd-page">${head}<div class="qd-p2">${body}</div>${foot}</div>`;
+
+      // The journey, from where the guest starts. Legs are drawn on the map and shown as icons.
+      type Mode = 'ferry' | 'train' | 'car' | 'plane';
+      const legs: { mode: Mode; a: string; b: string }[] = R === 'zanzibar-ferry-train'
+        ? [{ mode: 'ferry', a: 'znz', b: 'dar' }, { mode: 'train', a: 'dar', b: 'mor' }, { mode: 'car', a: 'mor', b: 'camp' }]
+        : R === 'zanzibar-flight' ? [{ mode: 'plane', a: 'znz', b: 'camp' }]
+        : R === 'dar-train' ? [{ mode: 'train', a: 'dar', b: 'mor' }, { mode: 'car', a: 'mor', b: 'camp' }] : [];
+      const MODE: Record<Mode, string> = { ferry: 'Ferry', train: 'SGR train', car: 'Our car', plane: 'Flight' };
+      const there = R === 'zanzibar-ferry-train' ? 'The ferry from Zanzibar to Dar es Salaam, the SGR train to Morogoro, and our car to Mikumi.'
+        : R === 'zanzibar-flight' ? 'A short flight from Zanzibar to Mikumi.'
+        : R === 'dar-train' ? 'The SGR train from Dar es Salaam to Morogoro, and our car to Mikumi.' : 'You make your own way to Camp Lilac in Mikumi.';
+      const back = R === 'zanzibar-ferry-train' ? 'Our car to Morogoro, the SGR train to Dar es Salaam, and the ferry back to Zanzibar.'
+        : R === 'zanzibar-flight' ? 'The flight back to Zanzibar.'
+        : R === 'dar-train' ? 'Our car to Morogoro and the SGR train back to Dar es Salaam.' : 'You leave from Camp Lilac in your own time.';
+
+      // Small line icons, drawn with SVG attributes only (the PDF maker ignores CSS inside SVG).
+      const ICON: Record<string, string> = {
+        ferry: '<path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M5 14l1-5h12l1 5"/><path d="M9 9V6h6v3"/>',
+        train: '<rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 10h12M9 20l1.5-4M15 20l-1.5-4"/>',
+        car: '<path d="M3 15v-3l2.5-5h13l2.5 5v3z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
+        plane: '<path d="M2 14l20-7-5 13-4-5z"/><path d="M13 15l9-8"/>',
+        drive: '<circle cx="7" cy="15" r="3.5"/><circle cx="17" cy="15" r="3.5"/><path d="M10.5 14h3M4.5 12l2-6h3l1 6M19.5 12l-2-6h-3l-1 6"/>',
+        bed: '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/>',
+        meal: '<path d="M6 3v6a2 2 0 0 0 4 0V3M8 11v10M16 3c-2.5 2-2.5 7 0 8v10"/>',
+        hike: '<path d="M2 20l6-10 4 6 3-4 7 8z"/>',
+        village: '<path d="M3 12l9-7 9 7M5 11v9h14v-9M10 20v-5h4v5"/>',
+        pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+      };
+      const ic = (k: string, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#7d63a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+      const chip = (k: string, t: string) => `<span class="qd-chip">${ic(k, 16)}<span>${t}</span></span>`;
+
+      // The days, with the travel lines following the guest's start.
+      const isTravel = (t: string) => /SGR|train|Morogoro|ferry|platform|airport|collects you from|hotel/i.test(t);
+      const sentences = (t: string) => t.split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => `${x} `);
+      const placeTitle = (t: string) => {
+        t = t.replace(/^(Day \d+|Morning|Afternoon)\s*—\s*/, '');
+        if (fromZnz) return t.replace(/Dar es Salaam/g, 'Zanzibar');
+        if (R === 'own') return t.replace(/^Dar es Salaam to /, 'Arrival in ').replace(/ to Dar es Salaam$/, ', and departure').replace(/ and return to Dar es Salaam/, ' and departure');
+        return t;
+      };
+      type Day = { title: string; parts: { t: string; d: string }[]; text: string; chips: string[]; meals: string; night: string; photos: string[] };
+      const N = p.days;
+      const days: Day[] = [];
+      for (let i = 0; i < N; i++) {
+        const first = i === 0; const lastD = i === N - 1;
+        const chips: string[] = [];
+        if (first) legs.forEach((l) => chips.push(chip(l.mode === 'plane' ? 'plane' : l.mode, MODE[l.mode])));
+        if (lux) {
+          const d = p.daysLong[i];
+          let title = d.title;
+          if (first && !fromZnz) title = 'Straight into the wild';
+          if (lastD && !fromZnz) title = 'A slow morning, and the journey back';
+          const parts = (d.parts || []).map((m, j) => {
+            if (first && j === 0) return { t: m.t, d: `${there}${R === 'own' ? '' : ' Your driver is waiting with a cold towel and fresh juice. In the car: cold drinks, hot coffee and something to eat.'}` };
+            if (lastD && /Your private car takes you back/.test(m.d)) return { t: m.t, d: `${back}${R === 'own' ? '' : ' Drinks and snacks for the road.'}` };
+            return m;
+          });
+          if (i === 1) chips.push(chip('drive', 'Game drives'), chip('meal', 'Lunch in the park'), chip('village', 'Maasai village, if you like'));
+          else if (first) chips.push(chip('drive', 'Game drive'));
+          days.push({ title, parts, text: '', chips, meals: p.dayMeals[i], night: lastD ? '' : 'Camp Lilac, your luxury suite', photos: p.dayPhotos[i] });
+        } else if (N === 1) {
+          // The 1-day safari: its morning and afternoon become one day.
+          const parts = p.daysLong.map((d) => ({ t: d.title.split(' — ')[0], d: sentences(d.text).filter((x) => !isTravel(x)).join('').trim() }));
+          parts.unshift({ t: 'Journey', d: there });
+          parts.push({ t: 'Back', d: back });
+          chips.push(chip('drive', 'Full-day game drive'));
+          days.push({ title: 'A full day in Mikumi National Park', parts, text: '', chips, meals: p.dayMeals.filter(Boolean).join(' · '), night: '', photos: p.dayPhotos[0] });
+        } else {
+          const d = p.daysLong[i];
+          const text = sentences(d.text).filter((x) => !isTravel(x)).join('').trim();
+          const parts = [] as { t: string; d: string }[];
+          if (first) parts.push({ t: 'Journey', d: there });
+          if (text) parts.push({ t: first || lastD ? 'In Mikumi' : 'The day', d: text });
+          if (lastD) parts.push({ t: 'Back', d: back });
+          if (/Udzungwa/.test(d.title)) chips.push(chip('hike', 'Waterfall hike'));
+          else if (/Maasai/.test(d.title)) chips.push(chip('village', 'Maasai boma'));
+          else if (!lastD || /drive/i.test(d.text)) chips.push(chip('drive', 'Game drive'));
+          days.push({ title: placeTitle(d.title), parts, text: '', chips, meals: p.dayMeals[i], night: d.stay ? 'Camp Lilac, luxury tent or cabin' : '', photos: p.dayPhotos[i] });
+        }
+        if (lastD && N > 1) [...legs].reverse().forEach((l) => days[i].chips.push(chip(l.mode, MODE[l.mode])));
+        if (first && N === 1) [...legs].reverse().forEach((l) => days[i].chips.push(chip(l.mode, MODE[l.mode])));
+      }
+
+      // 1. Cover
+      const facts = [
+        ['Your safari', esc(p.name)],
+        ['Dates', esc(c.dates)],
+        ['Guests', `${c.party}, private`],
+        ['Starts and ends', esc(startName)],
+        [c.flat ? 'Total price' : c.rows ? 'Price per adult' : 'Price per person', money(c.cur, c.flat ? c.total : c.pp)],
+      ];
+      const cover = `<div class="qd-page">${head}
+        <div class="qd-cover" style="background-image:url(${p.cover});background-position:${p.coverPos}"><div><small>A private quote for ${esc(c.name || 'you')}</small><h1>${esc(p.title[0])}<br><em>${esc(title2)}</em></h1></div></div>
+        <div class="qd-wrap qd-cwrap"><div class="qd-letter">
+            <p class="qd-dear">Dear ${esc(c.first || 'guest')},</p>
+            <p>Thank you for asking us to plan your safari. This quote is made for you: your dates, your group, and your journey from ${esc(fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'wherever you are')}.</p>
+            <p>On the next pages you will find the plan for each day, a map of the journey, your room and the price. Anything can be changed: just tell me.</p>
+            <div class="qd-sign"><img src="/images/team/merice.jpg" alt=""><div><b>${esc(organiser)}</b><span>Your booking and safari organiser</span></div></div>
+          </div>
+          <div class="qd-factbox">${facts.map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join('')}${country ? '' : ''}</div>
         </div>${foot}</div>`;
-      const terms = `<div class="qd-terms"><h2>Booking terms</h2>
-            <p><b>Deposit:</b> ${c.depPct}% (${money(c.cur, c.deposit)}) by card, through a secure payment link, holds your dates.</p>
+
+      // 2. At a glance
+      const d0 = parseIso($('f-from').value); const d1 = parseIso($('f-to').value) || d0;
+      const veh = [
+        ...(legs.some((l) => l.mode === 'car') ? [{ img: '/images/quote/alphard-760.webp', name: 'Toyota Alphard', text: 'Our transfer car between Morogoro station and the camp.' }] : []),
+        { img: im(p.vehicle.img), name: p.vehicle.name, text: p.vehicle.text },
+      ];
+      const glance = page(`${kick('Your trip at a glance', `${esc(p.title[0])}: <em>the plan</em>`)}
+        <div class="qd-glance"><div>
+          <p class="qd-se">${ic('pin', 16)}<b>Start:</b> ${esc(startName)}${d0 ? `, ${longDate(d0)}` : ''}</p>
+          ${days.map((d, i) => `<div class="qd-grow"><i>${N === 1 ? 'Your<br>day' : `Day<br>${i + 1}`}</i><div><h3>${esc(d.title)}</h3><p class="qd-chips">${d.chips.join('')}</p>
+            <p class="qd-gm">${d.meals ? `${ic('meal', 14)} ${esc(d.meals)}` : ''}${d.night ? ` &nbsp; ${ic('bed', 14)} ${esc(d.night)}` : ''}</p></div></div>`).join('')}
+          <p class="qd-se">${ic('pin', 16)}<b>End:</b> ${esc(startName)}${d1 ? `, ${longDate(d1)}` : ''}</p>
+        </div><div class="qd-vehs"><h2>Your vehicles</h2>${veh.map((v) => `${ph(v.img, '', '')}<p><b>${esc(v.name)}</b><br>${esc(v.text)}</p>`).join('')}</div></div>
+        ${N <= 4 ? `<div class="qd-gph">${ph(lux ? '/images/wild/lions-tree-1200.webp' : '/images/wild/elephants-plain-1200.webp', '', '', 'center 60%')}</div>` : ''}`);
+
+      // 3. Map
+      const mapPage = page(`${kick('Your journey', `From ${esc(fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'your start')} <em>to Mikumi and back</em>`)}
+        ${mapHtml(R, N, p.nights, p.key === '4-day-mikumi-udzungwa-safari')}
+        <div class="qd-legend">${days.map((d, i) => `<p><i>${N === 1 ? 'Day' : `Day ${i + 1}`}</i><span>${i === 0 && legs.length ? `${legs.map((l) => MODE[l.mode]).join(' → ')} to Mikumi. ` : ''}${esc(d.title)}.${i === N - 1 && N > 1 && legs.length && !d.title.includes(startName) ? ` Back to ${esc(startName)}.` : ''}${N === 1 && legs.length ? ` Back to ${esc(startName)} the same evening.` : ''}</span></p>`).join('')}</div>`);
+
+      // 4. One page per day
+      const dayPages = days.map((d, i) => {
+        const [a, b, cc] = d.photos;
+        const photos = cc
+          ? `<div class="qd-dph${lux || N === 1 ? '' : ' qd-dph-tall'}">${ph(im(a, true), 'qd-dbig', '')}${ph(im(b), '', '')}${ph(im(cc), '', '')}</div>`
+          : `<div class="qd-dph qd-dph2">${ph(im(a, true), '', '')}${ph(im(b, true), '', '')}</div>`;
+        return page(`${kick(N === 1 ? 'Your day' : `Day ${i + 1} of ${N}`, esc(d.title))}${photos}
+          <p class="qd-chips qd-dchips">${d.chips.join('')}</p>
+          <div class="qd-dparts">${d.parts.map((m) => `<p class="qd-part"><b>${esc(m.t)}</b>${esc(m.d)}</p>`).join('')}</div>
+          <p class="qd-m">${d.meals ? `${ic('meal', 15)} <b>Meals:</b> ${esc(d.meals)}` : ''}${d.night ? ` &nbsp;&nbsp; ${ic('bed', 15)} <b>Night:</b> ${esc(d.night)}` : ''}</p>`);
+      });
+
+      // 5. Where you stay (not for the 1-day safari)
+      const rooms = p.rooms;
+      const stayPage = p.nights === 0 ? '' : page(`${kick('Where you stay', lux ? 'A luxury suite <em>facing the Mikumi Mountains</em>' : 'Camp Lilac: <em>choose your room</em>')}
+        <div class="qd-rooms ${rooms.length === 5 ? 'qd-rooms5' : ''}">${rooms.map((r, i) => ph(im(r.img, i === 0), i === 0 ? 'qd-rbig' : '', `<b>${esc(r.name)}</b> ${esc(r.text)}`, i === 0 ? 'center 60%' : 'center')).join('')}</div>
+        <div class="qd-staytxt"><ul class="qd-in qd-small">
+          <li>Just outside the gate of Mikumi National Park</li><li>King-size bed, private bathroom and air conditioning</li><li>Open-air restaurant facing the Mikumi Mountains</li><li>Wi-Fi in the restaurant</li></ul>${quote(D.quotes[0])}</div>`);
+
+      // 6. The price
+      const pricePage = page(`${kick('Your price', `One price, <em>${lux ? 'everything included' : 'no surprises'}</em>`)}
+        <div class="qd-pp"><div class="qd-price${c.rows ? ' qd-kp' : ''}"><small>${c.flat ? 'Total price' : c.rows ? 'Price per adult' : 'Price per person'}</small><div class="qd-big">${money(c.cur, c.flat ? c.total : c.pp)}</div><small class="qd-sub">${esc(c.party)}${lux ? ', everything included' : ''}</small>
+            ${c.rows ? `<div class="qd-rowp"><span>${c.adults} × adult</span><b>${money(c.cur, Math.round(c.pp * c.adults * 100) / 100)}</b></div>` : ''}
+            ${c.rows && c.kids ? `<div class="qd-rowp"><span>${c.kids} × child 5 to 15, ${money(c.cur, c.kidPp)}</span><b>${money(c.cur, Math.round(c.kidPp * c.kids * 100) / 100)}</b></div>` : ''}
+            ${c.rows && c.free ? `<div class="qd-rowp"><span>${c.free} × child 0 to 4</span><b>Free</b></div>` : ''}
+            ${c.flat ? '' : `<div class="qd-rowp"><span>Total</span><b>${money(c.cur, c.total)}</b></div>`}
+            <div class="qd-rowp"><span>Deposit to book (${c.depPct}%)</span><b>${money(c.cur, c.deposit)}</b></div>
+            <div class="qd-rowp"><span>Balance, on arrival</span><b>${money(c.cur, c.balance)}</b></div></div>
+          <div><div class="qd-book"><h2>How to book</h2>
+            <p class="qd-step"><i>1</i>Reply “yes” to ${esc(organiser.split(/\s+/)[0])}.</p>
+            <p class="qd-step"><i>2</i>You get a secure card payment link for the deposit.</p>
+            <p class="qd-step"><i>3</i>You receive your written confirmation.</p></div>
+          <div class="qd-terms"><h2>Booking terms</h2>
+            <p><b>Deposit:</b> ${c.depPct}% (${money(c.cur, c.deposit)}) by card holds your dates.</p>
             <p><b>Cancellation:</b> ${c.cancel.charAt(0).toLowerCase()}${c.cancel.slice(1)}.</p>
             <p><b>Balance:</b> ${money(c.cur, c.balance)} on arrival, by card or payment link.</p>
-            <p><b>Price:</b> fixed for this quote${valid ? ` until ${longDate(valid)}` : ''}. It can change only if government park fees or taxes change before your trip.</p></div>`;
-      const page5 = `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 5 · What you get</small><h1>${p.kind === 'luxury' ? 'Everything' : 'What is'} <em>included</em></h1>
+            <p><b>Price:</b> fixed${valid ? ` until ${longDate(valid)}` : ''}. It changes only if government park fees or taxes change.</p></div></div></div>
+        <p class="qd-note"><b>Not included:</b> ${esc(notIncluded(c))}</p>
+        <div class="qd-pstrip">${lux ? ph('/images/wild/lioness-cubs-1200.webp', '', '') : ph('/images/rooms/restaurant-dusk-1200.webp', '', '<b>Dinner at Camp Lilac</b> The open restaurant at dusk.')}</div>`);
+
+      // 7. Included (last page, with the organiser block)
+      const many = p.includedGroups.reduce((n, g) => n + g.items.length, 0) > 14;
+      const notList = `${p.kind === 'standard' && fromZnz ? `<li>${R === 'zanzibar-flight' ? 'Flights between Zanzibar and Mikumi, about US$150–270 per person each way (we book them for you)' : 'Ferry between Zanzibar and Dar es Salaam (we book it for you)'}</li>` : ''}${p.excludedFull.map((x) => `<li>${esc(p.flight[c.cur] ? x.replace(/about US\$\d+ to US\$\d+/, `about ${p.flight[c.cur]}`) : x)}</li>`).join('')}`;
+      const inclPage = page(`${kick('What you get', `${lux ? 'Everything' : 'What is'} <em>included</em>`)}
           ${many ? '' : `<div class="qd-photos">${p.photos.map((x) => `<div style="background-image:url(${x})"></div>`).join('')}</div>`}
           <div class="qd-groups ${many ? 'qd-many' : ''}">${p.includedGroups.map((g) => `<div class="qd-group"><h2>${esc(g.h)}</h2><ul class="qd-in qd-small">${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
-            <div class="qd-group qd-not"><h2>Not included</h2><ul class="qd-in qd-small">${p.kind === 'standard' && c.route.startsWith('zanzibar') ? '<li>Ferry or flight between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(p.flight[c.cur] ? x.replace(/about US\$\d+ to US\$\d+/, `about ${p.flight[c.cur]}`) : x)}</li>`).join('')}</ul></div>
-            ${many ? terms : ''}
-          </div>
-          ${many ? '' : terms}
-        </div>${foot}</div>`;
-      // Pages 3 and 4: the stay, the vehicle and the animals, so the quote is not only text (Gatis, 21 Dec 2026).
-      const ph = (src: string, cls: string, cap: string, pos = 'center') => `<figure class="qd-ph ${cls}"><div style="background-image:url(${src});background-position:${pos}"></div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
-      const lux = p.kind === 'luxury';
-      const quote = (r: { text: string; name: string; country: string; platform: string }) => `<blockquote class="qd-quote">“${esc(r.text)}”<cite>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ''} · ${esc(r.platform)}</cite></blockquote>`;
-      // The luxury quote follows the luxury landing page: its suite photos, its Land Rover, the lunch in the park
-      // and its animal tiles (Gatis, 21 Dec 2026: "that one is a bit different").
-      const X = p.lx;
-      const lxPage3 = X ? `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 3 · Your suite and your vehicle</small><h1>A luxury suite, <em>and your own Land Rover</em></h1>
-          <div class="qd-stay qd-stay-lx">
-            ${ph('/images/rooms/mv-cabin-1-1200.webp', 'qd-big1', '<b>The Mountain View Cabin</b> The bath by the window, facing the Mikumi Mountains.', 'center 60%')}
-            ${ph('/images/rooms/mv-tent-1-1200.webp', '', '<b>Luxury Mountain View Tent</b> King-size bed, private bathroom, air conditioning.')}
-            ${ph('/images/rooms/restaurant-dusk-1200.webp', '', '<b>Dinner faces the Mikumi Mountains</b> The open restaurant at dusk.')}
-          </div>
-          <div class="qd-veh">
-            ${ph('/images/wild/vehicle-corner-1346.webp', '', '')}
-            <div><h2>${esc(X.vehicle.h)}</h2>${X.vehicle.p.map((t) => `<p class="qd-small">${esc(t)}</p>`).join('')}
-              <h2 class="qd-h2b">Your guide: ${esc(X.guide.h.charAt(0).toLowerCase() + X.guide.h.slice(1))}</h2><p class="qd-small">${esc(X.guide.p[0])}</p></div>
-          </div>
-        </div>${foot}</div>` : '';
-      const lxPage4 = X ? `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 4 · Two days in the park</small><h1>Lunch in the park, <em>and the animals</em></h1>
-          <div class="qd-lunch">${ph('/images/wild/lunch-park-1348.webp', '', '<b>Day 2: a chef’s lunch at a set table in the park</b>', 'center 55%')}</div>
-          <div class="qd-tiles">${X.animals.map((a) => `<figure><div style="background-image:url(/images/wild/${a.img}-sq-480.webp)"></div><figcaption>${esc(a.label)}</figcaption></figure>`).join('')}</div>
-          ${quote(D.quotes[2])}
-        </div>${foot}</div>` : '';
-      const page3 = p.nights > 0 ? `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 3 · Where you stay</small><h1>Your room <em>and your safari vehicle</em></h1>
-          <div class="qd-stay">
-            ${ph('/images/rooms/mv-cabin-1-1200.webp', 'qd-big1', `<b>${lux ? 'The Mountain View Cabin' : 'A Mountain View Cabin'}</b> A bathtub with a view of the Mikumi Mountains.`, 'center 60%')}
-            ${ph('/images/rooms/mv-tent-1-1200.webp', '', `<b>${lux ? 'Luxury Mountain View Tent' : 'Mountain View Tent'}</b> King-size bed, private bathroom, air conditioning.`)}
-            ${ph(lux ? '/images/wild/vehicle-corner-1346.webp' : '/images/wild/safari-hero-1200.webp', '', lux ? '<b>Your own Land Rover</b> Open-sided, private for your group, with your guide.' : '<b>Your own safari jeep</b> A private open-roof 4×4 with your driver-guide.')}
-          </div>
-          <div class="qd-staytxt">
-            <ul class="qd-in qd-small">
-              <li>${lux ? 'The Mountain View Cabin or a Luxury Mountain View Tent' : 'A luxury tent or cabin, just outside the park gate'}</li>
-              <li>King-size bed, private bathroom and air conditioning</li>
-              <li>A private deck facing the Mikumi Mountains</li>
-              <li>Open-air restaurant, Wi-Fi and a quiet camp at night</li>
-            </ul>
-            ${quote(D.quotes[0])}
-          </div>
-        </div>${foot}</div>` : `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 3 · Your day</small><h1>Your safari <em>vehicle</em></h1>
-          <div class="qd-stay">
-            ${ph('/images/wild/safari-hero-1200.webp', 'qd-big1', '<b>Your own safari jeep</b> A private open-roof 4×4 with your driver-guide, for your group only.')}
-            ${ph('/images/wild/pkg-2-1200.webp', '', '<b>Close to the animals</b> The roof opens for photos.')}
-            ${ph('/images/rooms/restaurant-dusk-1200.webp', '', '<b>Camp Lilac</b> Just outside the park gate.')}
-          </div>
-          <div class="qd-staytxt"><p class="qd-small">Your driver-guide is with you for the whole day, for your group only.</p>${quote(D.quotes[2])}</div>
-        </div>${foot}</div>`;
-      const page4 = `<div class="qd-page">${head}
-        <div class="qd-p2"><small class="qd-k">Page 4 · The animals</small><h1>What you can see <em>in Mikumi</em></h1>
-          <div class="qd-wild">
-            ${ph('/images/wild/first-1-1200.webp', 'qd-w-big', 'Lions', 'center 40%')}
-            ${ph('/images/wild/leopard-face-800.webp', '', 'Leopard')}
-            ${ph('/images/wild/giraffe-portraits-800.webp', '', 'Giraffes', 'center 20%')}
-            ${ph('/images/wild/elephants-walk-800.webp', '', 'Elephants')}
-            ${ph('/images/wild/lioness-cubs-800.webp', '', 'A lioness and her cubs')}
-            ${ph('/images/wild/zebras-grazing-800.webp', '', 'Zebras')}
-            ${ph('/images/wild/giraffes-dusk-1200.webp', 'qd-w-wide', 'Evening on the plains')}
-            ${ph('/images/wild/buffalo-herd-800.webp', '', 'Buffalo')}
-          </div>
-          <p class="qd-small qd-wildtxt">Mikumi has open grass plains, so the animals are easy to see. Lions, elephants, giraffes, zebras, buffalo, hippos and many birds are seen on most drives. Leopards are rarer.</p>
-          ${quote(D.quotes[1])}
-        </div>${foot}</div>`;
-      return X ? page1 + page2 + lxPage3 + lxPage4 + page5.replace(foot, last) : page1 + page2 + page3 + page4 + page5.replace(foot, last);
+            <div class="qd-group qd-not"><h2>Not included</h2><ul class="qd-in qd-small">${notList}</ul></div></div>
+          ${quote(D.quotes[lux ? 2 : 1])}`).replace(foot, last);
+
+      return [cover, glance, mapPage, ...dayPages, stayPage, pricePage, inclPage].filter(Boolean).join('');
     }
 
     // ---------- refresh ----------
@@ -794,4 +944,78 @@ const data = {
   .qd-tiles figure { margin: 0; }
   .qd-tiles div { height: 128px; background-size: cover; background-position: center; }
   .qd-tiles figcaption { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #7d63a8; margin-top: 5px; }
+  /* Full quote, Dec 2026 */
+  .qd-cover { height: 470px; margin: 0 53px; background-size: cover; position: relative; }
+  .qd-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(16, 38, 58, 0.82), rgba(16, 38, 58, 0) 60%); }
+  .qd-cover div { position: absolute; z-index: 1; left: 34px; bottom: 28px; color: #fbf9f4; }
+  .qd-cover small { display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 9px; }
+  .qd-cover h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1.02; color: #fbf9f4; }
+  .qd-cover h1 em { font-style: italic; color: #d9c9f2; }
+  .qd-cwrap { grid-template-columns: 1fr 270px; padding-top: 30px; }
+  .qd-letter p { margin-bottom: 11px !important; font-size: 13.8px; }
+  .qd-letter .qd-dear { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #7d63a8; }
+  .qd-sign { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+  .qd-sign img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; }
+  .qd-sign b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 19px; line-height: 22px; }
+  .qd-sign span { font-size: 11.5px; }
+  .qd-factbox { background: #f1ecf7; padding: 18px 20px; border-top: 2px solid #c9b182; }
+  .qd-factbox div { padding: 6px 0; border-bottom: 1px solid rgba(125, 99, 168, 0.2); font-size: 13px; line-height: 1.35; }
+  .qd-factbox div:last-child { border: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; }
+  .qd-factbox span { display: block; font-family: 'Jost', sans-serif; font-size: 9.6px; letter-spacing: 0.2em; text-transform: uppercase; color: #7d63a8; font-weight: 500; }
+  .qd-glance { display: grid; grid-template-columns: 1fr 230px; gap: 30px; }
+  .qd-se { display: flex; align-items: center; gap: 7px; font-size: 13px; margin: 2px 0 14px !important; }
+  .qd-se b { font-weight: 500; }
+  .qd-grow { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(201, 177, 130, 0.6); }
+  .qd-grow:last-of-type { border-bottom: 1px solid rgba(201, 177, 130, 0.6); margin-bottom: 14px; }
+  .qd-grow > i { width: 54px; height: 54px; border-radius: 50%; background: #f1ecf7; color: #7d63a8; font-style: normal; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; text-align: center; line-height: 1.25; padding-top: 14px; }
+  .qd-grow h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 19px; line-height: 1.2; margin-bottom: 6px; }
+  .qd-chips { display: block; margin: 0 0 4px !important; line-height: 0; }
+  .qd-chip { display: inline-block; height: 24px; line-height: 22px; border: 1px solid rgba(125, 99, 168, 0.35); border-radius: 12px; padding: 0 10px 0 7px; margin: 0 6px 5px 0; font-size: 11.2px; white-space: nowrap; }
+  .qd-chip svg { display: inline-block; vertical-align: top; margin: 3px 5px 0 0; }
+  .qd-chip span { display: inline-block; vertical-align: top; height: 22px; line-height: 22px; }
+  .qd-gm { font-size: 11.8px; line-height: 18px; color: #2d3e4e; }
+  .qd-gm svg, .qd-m svg { display: inline-block; vertical-align: -3px; }
+  .qd-gph .qd-ph { height: 250px; margin-top: 6px; }
+  .qd-vehs h2 { margin-bottom: 10px; }
+  .qd-vehs .qd-ph { height: 150px; }
+  .qd-vehs p { font-size: 12px; margin: 7px 0 16px !important; }
+  .qd-map { position: relative; width: 688px; height: 600px; overflow: hidden; }
+  .qd-map > svg { display: block; }
+  .qd-ml { position: absolute; transform: translate(12px, -50%); font-size: 11px; line-height: 1.25; color: #10263a; white-space: nowrap; }
+  .qd-ml b { display: block; font-weight: 500; font-size: 12.5px; line-height: 17px; height: 17px; }
+  .qd-ml span { display: block; color: #7d63a8; font-size: 10.5px; line-height: 15px; height: 15px; letter-spacing: 0.04em; }
+  .qd-ml-camp { transform: translate(-50%, 16px); text-align: center; background: #fbf9f4; padding: 5px 10px; border: 1px solid #7d63a8; }
+  .qd-ml-camp b { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; line-height: 22px; height: 22px; }
+  .qd-ml-up { transform: translate(-50%, -150%); text-align: center; }
+  .qd-ml-dar { transform: translate(-105%, 10px); text-align: right; }
+  .qd-ml-znz { transform: translate(-108%, -125%); text-align: right; background: #fbf9f4; padding: 4px 8px; }
+  .qd-ml-udz { transform: translate(-50%, 12px); text-align: center; }
+  .qd-ml-park { transform: translate(-50%, -50%); text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #4f6a35; }
+  .qd-ml-sea { transform: translate(-50%, -50%); text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: #3d7fa6; }
+  .qd-mkey { position: absolute; left: 14px; top: 14px; background: rgba(251, 249, 244, 0.94); padding: 8px 12px; display: grid; gap: 4px; font-size: 11px; }
+  .qd-mkey span { display: flex; align-items: center; gap: 8px; }
+  .qd-legend { margin-top: 16px; display: grid; gap: 7px; }
+  .qd-legend p { display: grid; grid-template-columns: 64px 1fr; gap: 10px; font-size: 13px; }
+  .qd-legend i { font-style: normal; font-weight: 500; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #7d63a8; line-height: 19px; }
+  .qd-dph { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 280px 165px; gap: 10px; margin-bottom: 16px; }
+  .qd-dph .qd-dbig { grid-column: 1 / -1; }
+  .qd-dparts p, .qd-p2 .qd-m, .qd-legend p, .qd-glance p { max-width: none; }
+  /* html2canvas draws text a few pixels lower than the browser: nudge it back in the PDF only. */
+  .qt-render .qd-chip span { position: relative; top: -3px; }
+  .qt-render .qd-m svg, .qt-render .qd-gm svg, .qt-render .qd-se svg { position: relative; top: 4px; }
+  .qt-render .qd-ml-camp { padding: 3px 10px 9px; }
+  .qd-dph-tall { grid-template-rows: 340px 200px; }
+  .qd-dph2 { grid-template-rows: 420px; }
+  .qd-dph2 .qd-ph { height: 420px; }
+  .qd-dchips { margin-bottom: 14px !important; }
+  .qd-dparts .qd-part { font-size: 13px; line-height: 1.48; margin-bottom: 6px !important; padding-left: 100px !important; }
+  .qd-m { font-size: 12.2px; color: #2d3e4e; margin-top: 12px !important; border-top: 1px solid rgba(201, 177, 130, 0.6); padding-top: 10px !important; }
+  .qd-rooms { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 340px 200px 200px; gap: 10px; }
+  .qd-rooms .qd-rbig { grid-column: 1 / -1; }
+  .qd-rooms:not(.qd-rooms5) { grid-template-rows: 360px 230px; grid-template-columns: 1fr 1fr 1fr; }
+  .qd-rooms5 { grid-template-rows: 300px 190px 190px; }
+  .qd-pp { display: grid; grid-template-columns: 290px 1fr; gap: 26px; margin-bottom: 8px; }
+  .qd-pp .qd-book { margin-top: 0; }
+  .qd-pp .qd-terms { margin-top: 14px; }
+  .qd-pstrip .qd-ph { height: 330px; margin-top: 22px; }
 </style>
