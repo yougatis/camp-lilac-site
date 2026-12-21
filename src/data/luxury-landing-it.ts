@@ -79,7 +79,7 @@ export function itLanding(): LpText {
         h: 'In safari',
         items: [
           'Una Land Rover da safari aperta sui lati, solo per il vostro gruppo',
-          'Una guida con più di 5 anni di safari, che parla un inglese fluente, con voi entrambi i giorni',
+          'Una guida che parla italiano, con più di 5 anni di safari, con voi entrambi i giorni',
           'Game drive il pomeriggio del primo giorno',
           'Game drive di un’intera giornata il secondo giorno',
           'Ingressi al Parco Nazionale di Mikumi per entrambi i giorni di safari',
@@ -131,7 +131,7 @@ export function itLanding(): LpText {
     cmpUs: 'Questo safari',
     cmpRows: [
       { k: 'Veicolo', them: 'Spesso un 4×4 più vecchio, a volte condiviso con sconosciuti', us: 'Una Land Rover aperta sui lati con sedili rialzati, solo per voi' },
-      { k: 'Guida', them: 'Spesso un autista che fa anche da guida; l’inglese varia', us: 'Una guida con più di 5 anni di safari e un inglese fluente' },
+      { k: 'Guida', them: 'Spesso un autista che fa anche da guida', us: 'Una guida che parla italiano, con più di 5 anni di safari' },
       { k: 'Ritmo', them: 'Percorso e orari fissi', us: 'Il vostro ritmo: restate con i leoni quanto volete' },
       { k: 'Pranzo', them: 'Un cestino o una sosta lungo la strada', us: 'Il pranzo dello chef a un tavolo apparecchiato nel parco' },
       { k: 'Camera', them: 'Spesso un hotel o un lodge di fascia media in paese', us: 'Una suite di lusso di fronte ai monti Mikumi' },
@@ -153,10 +153,10 @@ export function itLanding(): LpText {
     },
     guide: {
       k: 'La guida',
-      h: 'Più di 5 anni di safari, inglese fluente',
+      h: 'Una guida che parla italiano',
       p: [
-        'Le nostre guide accompagnano safari da cinque anni o più e parlano un inglese fluente. Sanno dove riposano i leoni nelle ore calde, e quando aspettare in silenzio invece di proseguire.',
-        'Gli ospiti le citano spesso per nome nelle recensioni. Chiedete loro qualsiasi cosa: sono lì per questo.',
+        'Per gli ospiti italiani c’è una guida che parla italiano, con cinque anni o più di safari alle spalle. Sa dove riposano i leoni nelle ore calde, e quando aspettare in silenzio invece di proseguire.',
+        'Gli ospiti citano spesso le nostre guide per nome nelle recensioni. Chiedete pure qualsiasi cosa: sono lì per questo.',
       ],
     },
     vehAlt: 'Immagine creata con l’IA a partire dalle foto della nostra Land Rover: il veicolo fermo sull’erba secca tra le acacie, visto di tre quarti, con il tetto in tela e le file di sedili rialzati',
