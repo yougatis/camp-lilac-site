@@ -359,6 +359,28 @@ const data = {
       const ph = (src: string, cls: string, cap: string, pos = 'center') => `<figure class="qd-ph ${cls}"><div style="background-image:url(${src});background-position:${pos}"></div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
       const lux = p.kind === 'luxury';
       const quote = (r: { text: string; name: string; country: string; platform: string }) => `<blockquote class="qd-quote">“${esc(r.text)}”<cite>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ''} · ${esc(r.platform)}</cite></blockquote>`;
+      // The luxury quote follows the luxury landing page: its suite photos, its Land Rover, the lunch in the park
+      // and its animal tiles (Gatis, 21 Dec 2026: "that one is a bit different").
+      const X = p.lx;
+      const lxPage3 = X ? `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 3 · Your suite and your vehicle</small><h1>A luxury suite, <em>and your own Land Rover</em></h1>
+          <div class="qd-stay qd-stay-lx">
+            ${ph('/images/rooms/mv-cabin-1-1200.webp', 'qd-big1', '<b>The Mountain View Cabin</b> The bath by the window, facing the Mikumi Mountains.', 'center 60%')}
+            ${ph('/images/rooms/mv-tent-1-1200.webp', '', '<b>Luxury Mountain View Tent</b> King-size bed, private bathroom, air conditioning.')}
+            ${ph('/images/rooms/restaurant-dusk-1200.webp', '', '<b>Dinner faces the Mikumi Mountains</b> The open restaurant at dusk.')}
+          </div>
+          <div class="qd-veh">
+            ${ph('/images/wild/vehicle-corner-1346.webp', '', '')}
+            <div><h2>${esc(X.vehicle.h)}</h2>${X.vehicle.p.map((t) => `<p class="qd-small">${esc(t)}</p>`).join('')}
+              <h2 class="qd-h2b">Your guide: ${esc(X.guide.h.charAt(0).toLowerCase() + X.guide.h.slice(1))}</h2><p class="qd-small">${esc(X.guide.p[0])}</p></div>
+          </div>
+        </div>${foot}</div>` : '';
+      const lxPage4 = X ? `<div class="qd-page">${head}
+        <div class="qd-p2"><small class="qd-k">Page 4 · Two days in the park</small><h1>Lunch in the park, <em>and the animals</em></h1>
+          <div class="qd-lunch">${ph('/images/wild/lunch-park-1348.webp', '', '<b>Day 2: a chef’s lunch at a set table in the park</b>', 'center 55%')}</div>
+          <div class="qd-tiles">${X.animals.map((a) => `<figure><div style="background-image:url(/images/wild/${a.img}-sq-480.webp)"></div><figcaption>${esc(a.label)}</figcaption></figure>`).join('')}</div>
+          ${quote(D.quotes[2])}
+        </div>${foot}</div>` : '';
       const page3 = p.nights > 0 ? `<div class="qd-page">${head}
         <div class="qd-p2"><small class="qd-k">Page 3 · Where you stay</small><h1>Your room <em>and your safari vehicle</em></h1>
           <div class="qd-stay">
@@ -399,7 +421,7 @@ const data = {
           <p class="qd-small qd-wildtxt">Mikumi has open grass plains, so the animals are easy to see. Lions, elephants, giraffes, zebras, buffalo, hippos and many birds are seen on most drives. Leopards are rarer.</p>
           ${quote(D.quotes[1])}
         </div>${foot}</div>`;
-      return page1 + page2 + page3 + page4 + page5.replace(foot, last);
+      return X ? page1 + page2 + lxPage3 + lxPage4 + page5.replace(foot, last) : page1 + page2 + page3 + page4 + page5.replace(foot, last);
     }
 
     // ---------- refresh ----------
@@ -762,4 +784,14 @@ const data = {
   .qd-w-wide { grid-column: span 2; }
   .qd-wild figcaption { padding: 16px 10px 7px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
   .qd-wildtxt { margin: 16px 0 14px !important; }
+  .qd-stay-lx { grid-template-rows: 330px 200px; }
+  .qd-veh { display: grid; grid-template-columns: 300px 1fr; gap: 22px; margin-top: 18px; align-items: start; }
+  .qd-veh .qd-ph { height: 200px; }
+  .qd-veh p { margin-bottom: 6px !important; }
+  .qd-h2b { margin-top: 10px !important; }
+  .qd-lunch .qd-ph { height: 360px; }
+  .qd-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0 20px; }
+  .qd-tiles figure { margin: 0; }
+  .qd-tiles div { height: 128px; background-size: cover; background-position: center; }
+  .qd-tiles figcaption { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #7d63a8; margin-top: 5px; }
 </style>

@@ -47,6 +47,8 @@ export type QuoteProduct = {
   excludedFull: string[]; // page 3
   photos: string[]; // three photos across the top of the last page
   inclShort: string; // one line for the WhatsApp message
+  /** Luxury only: the vehicle, guide and animals from the luxury landing page, for pages 3 and 4 of its quote. */
+  lx?: { vehicle: { h: string; p: string[] }; guide: { h: string; p: string[] }; animals: { img: string; label: string }[] };
 };
 
 const tiersOf = (s: (typeof safaris)[number]) => {
@@ -80,8 +82,8 @@ const luxury: QuoteProduct = {
   },
   openEnded: true,
   minGuests: 2,
-  hero: '/images/rooms/restaurant-dusk-1200.webp',
-  heroPos: 'center 55%',
+  hero: '/images/wild/elephants-plain-1200.webp', // the luxury landing page's own hero
+  heroPos: 'center 62%',
   page: 'www.camp-lilac.com/luxury-safari',
   included: [
     { b: 'Getting here and back:', t: 'ferry tickets from Zanzibar, SGR train tickets, and a private car between Morogoro station and the camp.' },
@@ -106,6 +108,7 @@ const luxury: QuoteProduct = {
   includedGroups: lx.inclGroups,
   excludedFull: lx.excl,
   photos: ['/images/wild/lunch-park-800.webp', '/images/rooms/restaurant-dusk-800.webp', '/images/rooms/hero-deck-800.webp'],
+  lx: { vehicle: lx.vehicle, guide: lx.guide, animals: lx.animals },
   inclShort: 'the journey to Mikumi (ferry and train tickets), your own safari vehicle and guide, 2 nights in a mountain-view cabin or luxury tent, all meals and drinks at the camp, park fees',
 };
 
