@@ -35,6 +35,10 @@ import '../../styles/fonts.css';
 <div id="v-app" hidden>
   <header class="rv-top">
     <div class="rv-brand"><img src="/images/logo-round.png" alt="Camp Lilac Mikumi" width="34" height="34" /><span>Money</span></div>
+    <nav class="rv-tabs" aria-label="Sections">
+      <button type="button" data-tab="rev" class="on">Revenue</button>
+      <button type="button" data-tab="bal">Company balances</button>
+    </nav>
     <div class="rv-top-right">
       <a href="/team/booking" class="rv-link">Bookings page</a>
       <button type="button" class="rv-link" id="b-csv">Download for Excel</button>
@@ -46,12 +50,14 @@ import '../../styles/fonts.css';
     <p class="rv-msg" id="app-msg" role="status">Loading…</p>
 
     <section id="s-owed" class="rv-owed" hidden>
+      <h1 class="rv-h1">Company balances</h1>
+      <p class="rv-hint">What each company or guest owes Camp Lilac, from December 2026. Booking-site guests who paid online are not here. Each booking counts in its check-in month.</p>
       <div class="rv-card rv-kihindo" id="o-kihindo"></div>
-      <details class="rv-card">
-        <summary><h2>Who owes us <span class="rv-count" id="o-owed-n"></span></h2></summary>
-        <p class="rv-hint">Unpaid money per company or guest, for bookings that pay us (not booking-site guests who paid online). From December 2026. Tap a name to see the bookings.</p>
+      <div class="rv-card">
+        <h2>Everyone else who owes us <span class="rv-count" id="o-owed-n"></span></h2>
+        <p class="rv-hint">Tap a name to see it month by month and the bookings behind it.</p>
         <div id="o-owed"></div>
-      </details>
+      </div>
     </section>
 
     <section id="s-month" hidden>
@@ -158,8 +164,7 @@ import '../../styles/fonts.css';
     const months = S.data.months.map((m) => m.month);
     const now = S.data.today.slice(0, 7);
     if (!S.month || !months.includes(S.month)) S.month = months.includes(now) ? now : months[0];
-    drawOverview(); drawMonth(); drawOwed();
-    $('s-month').hidden = false; $('s-overview').hidden = false; $('s-owed').hidden = false;
+    drawOverview(); drawMonth(); drawOwed(); showTab(S.tab || 'rev');
   }
 
   function tile(label, value, note, cls) {
@@ -210,16 +215,29 @@ import '../../styles/fonts.css';
     document.querySelectorAll('#o-rows tr').forEach((tr) => tr.classList.toggle('on', tr.dataset.m === S.month));
   }
 
+  function showTab(t) {
+    S.tab = t;
+    document.querySelectorAll('.rv-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+    $('s-month').hidden = t !== 'rev'; $('s-overview').hidden = t !== 'rev'; $('s-owed').hidden = t !== 'bal';
+    $('b-csv').hidden = t !== 'rev';
+  }
+  // One company, month by month: bookings, total, paid, owed (by check-in month).
+  function monthRows(x) {
+    const by = {};
+    for (const b of x.bookings) { const m = b.arrival.slice(0, 7); const r = (by[m] = by[m] || { n: 0, total: 0, paid: 0, owed: 0 }); r.n++; r.total += b.total; r.paid += b.paid; r.owed += b.toCollect; }
+    const ms = Object.keys(by).sort();
+    return `<div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>Month</th><th class="num">Bookings</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Owed</th></tr></thead><tbody>${ms.map((m) => `<tr><td><strong>${esc(mName(m, true))}</strong></td><td class="num">${by[m].n}</td><td class="num">${usd(by[m].total, true)}</td><td class="num">${by[m].paid ? usd(by[m].paid, true) : '–'}</td><td class="num ${by[m].owed > 0.009 ? 'strong' : ''}">${by[m].owed > 0.009 ? usd(by[m].owed, true) : 'paid'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${x.bookings.length}</td><td class="num">${usd(x.total, true)}</td><td class="num">${usd(x.paid, true)}</td><td class="num">${usd(x.owed, true)}</td></tr></tfoot></table></div>`;
+  }
   function owedRows(x) {
     return `<div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>No.</th><th>Booked as</th><th>Dates</th><th>Rooms</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Owed</th></tr></thead><tbody>${x.bookings.map((b) => `<tr><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${day(b.arrival)} – ${day(b.departure)}</td><td>${b.rooms}</td><td class="num">${usd(b.total, true)}</td><td class="num">${b.paid ? usd(b.paid, true) : '–'}</td><td class="num ${b.toCollect > 0.009 ? 'strong' : ''}">${b.toCollect > 0.009 ? usd(b.toCollect, true) : 'paid'}</td></tr>`).join('')}</tbody></table></div>`;
   }
   function drawOwed() {
     const all = S.data.balances || [];
     const k = all.find((x) => x.name === S.data.kihindo);
-    $('o-kihindo').innerHTML = k ? `<div class="rv-k-head"><div><span class="rv-k-label">Kihindo balance</span><strong class="rv-k-num ${k.owed > 0.009 ? 'owe' : ''}">${usd(k.owed, true)}</strong><small>owed to Camp Lilac · includes every booking named Kihindo and Ian Tours</small></div><div class="rv-k-split"><span>Already stayed <b>${usd(k.owedStayed, true)}</b></span><span>Coming stays <b>${usd(k.owedAhead, true)}</b></span><span>Paid so far <b>${usd(k.paid, true)}</b> of ${usd(k.total, true)}</span></div></div><details><summary class="rv-link">See the ${k.bookings.length} Kihindo bookings</summary>${owedRows(k)}</details>` : '<h2>Kihindo balance</h2><p class="rv-hint">No Kihindo bookings from December 2026.</p>';
+    $('o-kihindo').innerHTML = k ? `<div class="rv-k-head"><div><span class="rv-k-label">Kihindo balance</span><strong class="rv-k-num ${k.owed > 0.009 ? 'owe' : ''}">${usd(k.owed, true)}</strong><small>owed to Camp Lilac · includes every booking named Kihindo and Ian Tours</small></div><div class="rv-k-split"><span>Already stayed <b>${usd(k.owedStayed, true)}</b></span><span>Coming stays <b>${usd(k.owedAhead, true)}</b></span><span>Paid so far <b>${usd(k.paid, true)}</b> of ${usd(k.total, true)}</span></div></div><h3 class="rv-h3">Month by month</h3>${monthRows(k)}<details><summary class="rv-link">See the ${k.bookings.length} Kihindo bookings</summary>${owedRows(k)}</details>` : '<h2>Kihindo balance</h2><p class="rv-hint">No Kihindo bookings from December 2026.</p>';
     const rest = all.filter((x) => x.name !== S.data.kihindo);
     $('o-owed-n').textContent = rest.length ? `${rest.length} · ${usd(rest.reduce((n, x) => n + x.owed, 0))}` : '';
-    $('o-owed').innerHTML = rest.length ? rest.map((x) => `<details class="rv-owe-row"><summary><span>${esc(x.name)}</span><span class="rv-owe-sum">${usd(x.owed, true)}<small>${x.owedStayed > 0.009 ? ` · ${usd(x.owedStayed, true)} already stayed` : ''}</small></span></summary>${owedRows(x)}</details>`).join('') : '<p class="rv-hint">Nobody else owes anything.</p>';
+    $('o-owed').innerHTML = rest.length ? rest.map((x) => `<details class="rv-owe-row"><summary><span>${esc(x.name)}</span><span class="rv-owe-sum">${usd(x.owed, true)}<small>${x.owedStayed > 0.009 ? ` · ${usd(x.owedStayed, true)} already stayed` : ''}</small></span></summary><h3 class="rv-h3">Month by month</h3>${monthRows(x)}<h3 class="rv-h3">Bookings</h3>${owedRows(x)}</details>`).join('') : '<p class="rv-hint">Nobody else owes anything.</p>';
   }
 
   function drawOverview() {
@@ -255,6 +273,7 @@ import '../../styles/fonts.css';
   });
   $('b-out').addEventListener('click', async () => { await api('session', { logout: true }).catch(() => {}); show('v-login'); });
   $('b-csv').addEventListener('click', () => S.data && csv());
+  document.querySelectorAll('.rv-tabs button').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.tab); window.scrollTo({ top: 0 }); }));
   $('m-prev').addEventListener('click', () => { const l = S.data.months, i = l.findIndex((m) => m.month === S.month); if (i > 0) { S.month = l[i - 1].month; drawMonth(); } });
   $('m-next').addEventListener('click', () => { const l = S.data.months, i = l.findIndex((m) => m.month === S.month); if (i < l.length - 1) { S.month = l[i + 1].month; drawMonth(); } });
   const pick = (tr) => { if (!tr) return; S.month = tr.dataset.m; drawMonth(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -351,6 +370,12 @@ import '../../styles/fonts.css';
   details.rv-card summary h2::before { content: '▸'; font-size: 0.9rem; margin-right: 0.2rem; }
   details[open].rv-card summary h2::before { content: '▾'; }
   .rv-owed { display: grid; gap: 1rem; }
+  .rv-tabs { display: flex; gap: 0.25rem; margin-right: auto; margin-left: 1.5rem; }
+  .rv-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.55rem 0.8rem; font: inherit; font-size: 0.95rem; color: #2D3E4E; cursor: pointer; white-space: nowrap; }
+  .rv-tabs button.on { border-bottom-color: #1F4E6E; color: #10263A; font-weight: 500; }
+  .rv-h1 { font-size: 2.3rem; }
+  .rv-h3 { margin: 0.6rem 0 0.2rem; font-family: 'Jost', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E6E; }
+  .rv-owe-row[open] { padding-bottom: 0.8rem; }
   .rv-kihindo { border: 2px solid #1F4E6E; background: #fff; }
   .rv-k-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: flex-end; }
   .rv-k-head > div:first-child { display: grid; gap: 0.15rem; }
@@ -374,6 +399,8 @@ import '../../styles/fonts.css';
   @media (max-width: 640px) {
     .rv-top { padding: 0.45rem 0.6rem; }
     .rv-brand span { display: none; }
+    .rv-tabs { margin-left: 0.25rem; }
+    .rv-tabs button { padding: 0.5rem 0.45rem; font-size: 0.88rem; }
     .rv-main { padding: 0.9rem 0.75rem 2.5rem; }
     .rv-month-head h1 { font-size: 1.8rem; min-width: 0; flex: 1; }
     .rv-tiles { grid-template-columns: repeat(2, 1fr); }
