@@ -395,7 +395,9 @@ const data = {
       const R = c.route;
       const fromZnz = R.startsWith('zanzibar');
       const startName = fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'Camp Lilac, Mikumi';
-      const im = (src: string, big = false) => (/\.(webp|jpg|png)$/.test(src) ? src : `${src}-${big ? 1200 : 800}.webp`);
+      // A photo can carry its crop after '#', e.g. '/images/wild/own-giraffe#center 62%'.
+      const im = (src: string, big = false) => { const f = src.split('#')[0]; return /\.(webp|jpg|png)$/.test(f) ? f : `${f}-${big ? 1200 : 800}.webp`; };
+      const pos = (src: string) => src.split('#')[1] || 'center';
       const ph = (src: string, cls: string, cap: string, pos = 'center') => `<figure class="qd-ph ${cls}"><div style="background-image:url(${src});background-position:${pos}"></div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
       const quote = (r: { text: string; name: string; country: string; platform: string }) => `<blockquote class="qd-quote">“${esc(r.text)}”<cite>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ''} · ${esc(r.platform)}</cite></blockquote>`;
       const kick = (k: string, h: string) => `<small class="qd-k">${k}</small><h1>${h}</h1>`;
@@ -515,7 +517,7 @@ const data = {
             <p class="qd-gm">${d.meals ? `${ic('meal', 14)} ${esc(d.meals)}` : ''}${d.night ? ` &nbsp; ${ic('bed', 14)} ${esc(d.night)}` : ''}</p></div></div>`).join('')}
           <p class="qd-se">${ic('pin', 16)}<b>End:</b> ${esc(startName)}${d1 ? `, ${longDate(d1)}` : ''}</p>
         </div><div class="qd-vehs"><h2>Your vehicles</h2>${veh.map((v) => `${ph(v.img, '', '')}<p><b>${esc(v.name)}</b><br>${esc(v.text)}</p>`).join('')}</div></div>
-        ${N <= 4 ? `<div class="qd-gph">${ph(lux ? '/images/wild/lions-tree-1200.webp' : '/images/wild/elephants-plain-1200.webp', '', '', 'center 60%')}</div>` : ''}`);
+        ${N <= 4 ? `<div class="qd-gph">${ph(lux ? '/images/wild/giraffe-group-1200.webp' : '/images/wild/giraffes-dusk-1200.webp', '', '', lux ? 'center 45%' : 'center 60%')}</div>` : ''}`);
 
       // 3. Map
       const mapPage = page(`${kick('Your journey', `From ${esc(fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'your start')} <em>to Mikumi and back</em>`)}
@@ -526,8 +528,8 @@ const data = {
       const dayPages = days.map((d, i) => {
         const [a, b, cc] = d.photos;
         const photos = cc
-          ? `<div class="qd-dph${lux || N === 1 ? '' : ' qd-dph-tall'}">${ph(im(a, true), 'qd-dbig', '')}${ph(im(b), '', '')}${ph(im(cc), '', '')}</div>`
-          : `<div class="qd-dph qd-dph2">${ph(im(a, true), '', '')}${ph(im(b, true), '', '')}</div>`;
+          ? `<div class="qd-dph${lux || N === 1 ? '' : ' qd-dph-tall'}">${ph(im(a, true), 'qd-dbig', '', pos(a))}${ph(im(b), '', '', pos(b))}${ph(im(cc), '', '', pos(cc))}</div>`
+          : `<div class="qd-dph qd-dph2">${ph(im(a, true), '', '', pos(a))}${ph(im(b, true), '', '', pos(b))}</div>`;
         return page(`${kick(N === 1 ? 'Your day' : `Day ${i + 1} of ${N}`, esc(d.title))}${photos}
           <p class="qd-chips qd-dchips">${d.chips.join('')}</p>
           <div class="qd-dparts">${d.parts.map((m) => `<p class="qd-part"><b>${esc(m.t)}</b>${esc(m.d)}</p>`).join('')}</div>

@@ -121,7 +121,7 @@ const luxury: QuoteProduct = {
   dayPhotos: [
     ['/images/wild/safari-hero', '/images/wild/first-1', '/images/wild/giraffes-impala'],
     ['/images/wild/lunch-park-1348.webp', '/images/wild/leopard-face', '/images/wild/elephants-walk'],
-    ['/images/rooms/hero-deck', '/images/wild/zebras-grazing', '/images/wild/giraffe-portraits'],
+    ['/images/rooms/hero-deck', '/images/wild/zebra-line', '/images/wild/own-giraffe#center 62%'],
   ],
   dayMeals: ['Lunch and dinner', 'Breakfast, a chef’s lunch in the park, and dinner', 'Breakfast'],
   vehicle: { img: '/images/wild/vehicle-corner-1346.webp', name: 'Your own Land Rover', text: 'Open sides, a canvas roof for shade, seats that rise row by row. Private for your group for both days.' },
@@ -147,10 +147,10 @@ const STD_ROOMS = [
 ];
 const W = (n: string) => `/images/wild/${n}`;
 const STD_DAY_PHOTOS: Record<number, string[][]> = {
-  1: [[W('first-1'), W('elephants-walk'), W('zebras-grazing')]],
-  2: [[W('first-1'), W('giraffes-impala'), W('zebras-grazing')], [W('elephants-walk'), W('leopard-face'), W('buffalo-herd')]],
-  3: [[W('first-1'), W('giraffes-impala'), W('zebras-grazing')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('giraffe-portraits'), W('buffalo-herd'), W('first-3')]],
-  4: [[W('first-1'), W('giraffes-impala'), W('zebras-grazing')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('sanje-waterfall'), W('first-4')], [W('giraffe-portraits'), W('buffalo-herd'), W('first-3')]],
+  1: [[W('first-1'), W('elephants-walk'), W('zebra-line')]],
+  2: [[W('first-1'), W('giraffe-group'), W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('buffalo-herd')]],
+  3: [[W('first-1'), W('giraffe-group'), W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [`${W('own-giraffe')}#center 62%`, W('buffalo-herd'), W('first-3')]],
+  4: [[W('first-1'), W('giraffe-group'), W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('sanje-waterfall'), W('first-4')], [`${W('own-giraffe')}#center 62%`, W('buffalo-herd'), W('first-3')]],
 };
 
 const standard: QuoteProduct[] = safaris.map((s) => {
@@ -199,7 +199,7 @@ const standard: QuoteProduct[] = safaris.map((s) => {
     daysLong: s.itinerary,
     includedGroups: [{ h: 'Included in the price', items: s.included }],
     excludedFull: s.excluded,
-    photos: ['/images/rooms/hero-deck-800.webp', '/images/wild/giraffes-dusk-800.webp', '/images/wild/zebra-line-800.webp'],
+    photos: ['/images/rooms/hero-deck-800.webp', '/images/wild/elephants-plain-800.webp', '/images/wild/giraffes-impala-800.webp'],
     cover: s.image.replace(/-1600\.jpg$/, '-1200.webp'),
     coverPos: heroPos[s.slug] ?? 'center',
     dayPhotos: STD_DAY_PHOTOS[s.days],
