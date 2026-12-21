@@ -474,6 +474,8 @@ import '../../styles/fonts.css';
   const uses = (b, night) => b.arrival <= night && b.departure > night && b.status !== 'inquiry';
 
   // ---- new bookings: what came in, by the day it was made ----
+  // Beds24 times are UTC ("…Z"); the camp is UTC+3.
+  const campTime = (iso) => { const t = Date.parse(iso); return isNaN(t) ? String(iso).slice(11, 16) : new Date(t + 3 * 3600000).toISOString().slice(11, 16) + ' camp time'; };
   async function loadRecent() {
     const r = await api('recent?days=' + S.recentDays);
     if (!r.ok) { $('new-lists').innerHTML = `<p class="tb-none">${esc(r.data.error || 'Could not load.')}</p>`; return; }
@@ -491,7 +493,7 @@ import '../../styles/fonts.css';
     const t = campToday();
     const title = (d) => (d === t ? 'Today' : d === add(t, -1) ? 'Yesterday' : d ? fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Date not known');
     const card = (b) => b.ev === 'cancel'
-      ? `<button type="button" class="tb-item tb-cancel-ev" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>Cancelled the booking for ${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })}${b.at ? ' · at ' + esc(b.at.slice(11, 16)) : ''}</small></span><em class="tb-cancel-tag">Cancelled · ${esc(b.source)}</em></button>`
+      ? `<button type="button" class="tb-item tb-cancel-ev" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>Cancelled the booking for ${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })}${b.at ? ' · at ' + esc(campTime(b.at)) : ''}</small></span><em class="tb-cancel-tag">Cancelled · ${esc(b.source === 'Sheet' ? 'old sheet' : b.source)}</em></button>`
       : `<button type="button" class="tb-item ${b.cancelled ? 'gone' : cls(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ' · $' + b.price : ''}</small></span><em>${esc(b.cancelled ? 'Cancelled' : kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
     const daysList = Object.keys(byDay).sort().reverse();
     const head = (list) => { const n = list.filter((b) => b.ev === 'new').length, c = list.filter((b) => b.ev === 'cancel').length; return [n ? `${n} new` : '', c ? `${c} cancelled` : ''].filter(Boolean).join(' · '); };
