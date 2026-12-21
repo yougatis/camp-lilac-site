@@ -245,6 +245,14 @@ import '../../styles/fonts.css';
               <input id="d-pay-files" class="tb-hide" type="file" accept="image/*,application/pdf" multiple />
               <p class="tb-hint" id="d-pay-files-hint">Receipt, invoice or mobile money screenshot. Up to 5.</p>
             </div>
+            <div class="tb-sec" id="d-part-wrap" hidden>
+              <h3>Amount paid</h3>
+              <div class="tb-row">
+                <div><label for="d-part-amount">Paid now (USD)</label><input id="d-part-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100" /></div>
+                <div><label for="d-part-in">Paid in</label><select id="d-part-in"><option value="">Choose…</option><option value="USD">US dollars</option><option value="TZS">Tanzanian shillings</option><option value="MIX">Both</option></select></div>
+              </div>
+              <p class="tb-hint" id="d-part-left"></p>
+            </div>
             <p class="tb-or" id="d-pay-or"><span>or</span></p>
             <div class="tb-sec">
               <h3 id="d-pay-note-label">Write payment confirmation</h3>
@@ -448,7 +456,7 @@ import '../../styles/fonts.css';
   // One plain sentence: has the guest paid the booking site, or does the camp collect the money?
   function howPays(b) {
     if (b.payWay === 'platform') return `Paid online to ${b.source}. Nothing to collect from the guest for the room.`;
-    if (b.pay === 'part') return `${b.payWay === 'camp' ? `Booked on ${b.source}, pays at the camp` : 'Pays us directly'} – partly paid, the rest still to collect (see the payment note).`;
+    if (b.pay === 'part') return `${b.payWay === 'camp' ? `Booked on ${b.source}, pays at the camp` : 'Pays us directly'} – partly paid${groupDeposit(b) ? ` ($${groupDeposit(b)})` : ''}, $${due(b)} still to collect.`;
     if (b.payWay === 'camp') return b.pay === 'paid' ? `Booked on ${b.source}, paid to us.` : `Booked on ${b.source}, but pays at the camp${due(b) ? ` – collect $${due(b)}` : ''}.`;
     if (b.payWay === 'unknown') return `Booked on ${b.source}. ${b.source} does not say if it is paid – check the booking on ${b.source}, then choose below.`;
     return b.pay === 'paid' ? 'Pays us directly – paid.' : `Pays us directly${due(b) ? ` – $${due(b)} still to collect` : ''}.`;
@@ -457,7 +465,7 @@ import '../../styles/fonts.css';
   function payShort(b) {
     if (b.payWay === 'platform') return `paid to ${b.source}`;
     if (b.pay === 'paid') return 'paid';
-    if (b.pay === 'part') return 'partly paid, rest to collect';
+    if (b.pay === 'part') return `partly paid · $${due(b)} still to collect`;
     if (b.payWay === 'unknown') return `check payment on ${b.source}`;
     const whole = groupOf(b).length > 1 ? ` for all ${groupOf(b).length} rooms` : '';
     if (b.payWay === 'camp') return due(b) ? `$${due(b)} to collect at camp${whole}` : 'pays at camp';
@@ -676,7 +684,7 @@ import '../../styles/fonts.css';
     const b = [...S.bookings, ...S.today, ...S.recent, ...(S.cancels || []), ...S.all].find((x) => String(x.id) === String(id));
     if (!b) return;
     S.detail = b;
-    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['How the guest pays', kind(b) === 'booked' ? howPays(b) : ''], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone || (b.source === 'Booking.com' ? 'Booking.com does not send it – press "Show number" in the Booking.com reservation' : '')], ['Email', b.email], ['Meals', b.meal], ['Total', groupOf(b).length > 1 ? `$${groupTotal(b)} for the whole booking (${groupOf(b).length} rooms)` : b.price ? '$' + b.price : ''], ['This room', groupOf(b).length > 1 && b.price ? `$${b.price} (${unitName(b)})` : ''], ['Rooms in this booking', groupOf(b).length > 1 ? groupOf(b).map(unitName).join(', ') : ''], ['Deposit paid', groupDeposit(b) ? '$' + groupDeposit(b) : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid && b.pay !== 'part' && b.payWay !== 'platform' ? '$' + due(b) : ''], [b.source + ' number', b.fromPlatform ? b.ref : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
+    const rows = [['Booking number', b.number], ['Room', unitName(b)], ['Room type', (roomOf(b.roomId) || {}).name], ['Dates', `${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} (${nights(b.arrival, b.departure)} nights)`], ['Status', kind(b) === 'hold' ? 'Hold, not confirmed' : kind(b) === 'closed' ? 'Closed' : 'Confirmed'], ['Came from', b.source], ['How the guest pays', kind(b) === 'booked' ? howPays(b) : ''], ['Guests', b.numAdult + b.numChild || ''], ['Phone', b.phone || (b.source === 'Booking.com' ? 'Booking.com does not send it – press "Show number" in the Booking.com reservation' : '')], ['Email', b.email], ['Meals', b.meal], ['Total', groupOf(b).length > 1 ? `$${groupTotal(b)} for the whole booking (${groupOf(b).length} rooms)` : b.price ? '$' + b.price : ''], ['This room', groupOf(b).length > 1 && b.price ? `$${b.price} (${unitName(b)})` : ''], ['Rooms in this booking', groupOf(b).length > 1 ? groupOf(b).map(unitName).join(', ') : ''], ['Paid so far', groupDeposit(b) && b.pay !== 'paid' ? '$' + groupDeposit(b) : ''], ['Payment', kind(b) === 'booked' ? (b.pay === 'paid' ? (b.paidAuto ? 'Paid through ' + b.source : 'Paid in full') : b.pay === 'part' ? 'Partially paid' : 'Not paid yet') : ''], ['Still to pay', b.price && !b.paid && b.payWay !== 'platform' ? '$' + due(b) : ''], [b.source + ' number', b.fromPlatform ? b.ref : ''], ['Booked on', b.booked ? String(b.booked).slice(0, 10) : ''], ['Note', b.notes], ['Beds24 number', b.id]];
     $('panel-title').textContent = b.name;
     $('d-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
     $('d-actions').hidden = !!b.cancelled || kind(b) === 'closed' && b.fromPlatform;
@@ -794,11 +802,14 @@ import '../../styles/fonts.css';
       S.payTo = to;
       const full = to === 'paid';
       $('d-payq').textContent = full ? 'Mark as paid' : 'Mark as partially paid';
-      $('d-paysub').textContent = full ? `${b.name} · add a receipt or write the confirmation` : `${b.name} · write how much was paid and how`;
+      $('d-paysub').textContent = full ? `${b.name} · add a receipt or write the confirmation` : `${b.name} · write how much was paid; it is taken off what is still to pay`;
       $('d-pay-file-wrap').hidden = !full || !S.hasFiles;
       $('d-pay-or').hidden = !full || !S.hasFiles;
       $('d-pay-files-hint').textContent = 'Receipt, invoice or mobile money screenshot. Up to 5.';
-      $('d-pay-note-label').textContent = full ? 'Write payment confirmation' : 'How much was paid and how?';
+      $('d-pay-note-label').textContent = full ? 'Write payment confirmation' : 'Note (optional): e.g. 300,000 TZS by M-Pesa, rest on arrival';
+      $('d-part-wrap').hidden = full;
+      $('d-part-amount').value = ''; $('d-part-in').value = '';
+      $('d-part-left').textContent = full ? '' : `Whole booking: $${groupTotal(b)}${groupDeposit(b) ? ` · already paid: $${groupDeposit(b)}` : ''} · still to pay: $${due(b)}`;
       $('d-pay-note').placeholder = full ? 'e.g. M-Pesa message, or bank reference and amount' : 'e.g. $100 deposit by M-Pesa, rest on arrival';
       $('d-pay-save').textContent = full ? 'Save as paid' : 'Save as partially paid';
       $('d-paybox').hidden = false;
@@ -816,14 +827,17 @@ import '../../styles/fonts.css';
     const note = $('d-pay-note').value.trim();
     const hasFile = to === 'paid' && $('d-pay-files').files.length > 0;
     if (to === 'paid' && !hasFile && note.length < 4) return ($('d-msg').textContent = 'Add a receipt or write the payment confirmation.');
-    if (to === 'part' && note.length < 4) return ($('d-msg').textContent = 'Write how much was paid and how.');
+    const amount = Number($('d-part-amount').value);
+    if (to === 'part' && !(amount > 0)) return ($('d-msg').textContent = 'Write how many dollars were paid.');
+    if (to === 'part' && !$('d-part-in').value) return ($('d-msg').textContent = 'Choose if it was paid in dollars or shillings.');
+    if (to === 'part' && amount >= due(b) && due(b) > 0) return ($('d-msg').textContent = `That is the whole amount still to pay ($${due(b)}). Use "Mark as paid" instead.`);
     $('d-pay-save').disabled = true;
     const say = (t) => ($('d-msg').textContent = t);
     try {
       const files = hasFile ? await upload($('d-pay-files'), say) : [];
       say('Saving… please wait.');
       rememberName($('d-staff').value);
-      const r = await api('booking', { action: 'paid', id: b.id, pay: to, note, files, staff: $('d-staff').value });
+      const r = await api('booking', { action: 'paid', id: b.id, pay: to, note, files, amount: to === 'part' ? amount : undefined, paidIn: to === 'part' ? $('d-part-in').value : undefined, staff: $('d-staff').value });
       if (!r.ok) throw new Error(r.data.error || 'Not saved. Try again.');
       closePayBox(); closePanel(); status(to === 'paid' ? 'Marked as paid.' : 'Marked as partially paid.');
       await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);

@@ -34,6 +34,12 @@ function common(b) {
   };
 }
 
+// All rooms of one booking: the Beds24 group, plus rooms with the same camp booking number (old-sheet bookings have no group).
+async function groupIds(env, bk) {
+  const master = Number(bk.masterId || bk.id);
+  const near = await bookingsBetween(env, bk.arrival, bk.departure);
+  return [...new Set([Number(bk.id), ...near.filter((x) => x.status !== 'cancelled' && (Number(x.id) === master || Number(x.masterId) === master || (bk.custom2 && x.custom2 === bk.custom2))).map((x) => Number(x.id))])];
+}
 async function fetchOwn(env, id) {
   const r = await b24(env, '/bookings', { query: { id: Number(id), propertyId: PROPERTY_ID } });
   const bk = r.ok ? (r.data?.data || []).find((x) => Number(x.id) === Number(id)) : null;
@@ -71,19 +77,24 @@ export async function onRequestPost({ request, env }) {
     const note = clean(b.note, 600);
     const files = pay === 'paid' ? await checkFiles(env, b.files) : [];
     if (pay === 'paid' && !files.length && note.length < 4) return json({ error: 'Add a receipt or write the payment confirmation (for example the M-Pesa message or bank reference).' }, 400);
-    if (pay === 'part' && note.length < 4) return json({ error: 'Write how much was paid and how (for example: $100 by M-Pesa).' }, 400);
+    // Part payment (Gatis, 21 Dec 2026): the dollar amount is required and is taken off what is still to pay.
+    const amount = pay === 'part' ? money(b.amount) : 0;
+    const paidIn = { USD: 'in US dollars', TZS: 'in Tanzanian shillings', MIX: 'partly in dollars, partly in shillings' }[b.paidIn] || '';
+    if (pay === 'part' && !(amount > 0)) return json({ error: 'Write how many dollars were paid.' }, 400);
+    if (pay === 'part' && !paidIn) return json({ error: 'Choose how it was paid: dollars or shillings.' }, 400);
     const d = pay === 'none' ? null : await db(env);
     if (pay !== 'none' && !d) return json({ error: 'Receipt storage is not switched on yet.' }, 503);
-    const stamp = `${pay === 'paid' ? 'Marked paid' : pay === 'part' ? 'Marked partially paid' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}${note ? ' (' + note.slice(0, 120) + ')' : ''}${files.length ? ' [receipt]' : ''}`;
+    const what = pay === 'part' ? `$${amount} paid ${paidIn}${note ? '; ' + note.slice(0, 120) : ''}` : note.slice(0, 120);
+    const stamp = `${pay === 'paid' ? 'Marked paid' : pay === 'part' ? 'Part payment' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}${what ? ' (' + what + ')' : ''}${files.length ? ' [receipt]' : ''}`;
     const notes = [bk.notes, stamp].filter(Boolean).join(' | ').slice(-900);
     // All rooms of a group booking are paid together.
     const master = Number(bk.masterId || bk.id);
-    const g = await b24(env, '/bookings', { query: { masterId: master, propertyId: PROPERTY_ID } });
-    const targets = [...new Set([bk.id, master, ...((g.data?.data || []).filter((x) => Number(x.masterId) === master).map((x) => x.id))])];
-    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: PAY[pay], ...(id === bk.id ? { notes } : {}) })) });
+    const targets = await groupIds(env, bk);
+    // The part payment is added to the deposit of the room that was opened; "still to pay" = whole booking − all deposits.
+    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: PAY[pay], ...(id === Number(bk.id) ? { notes, ...(amount ? { deposit: money((Number(bk.deposit) || 0) + amount) } : {}) } : {}) })) });
     if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
-    if (d) await d.prepare('INSERT INTO payments (booking_id, pay, note, files, staff, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(master, pay, note, JSON.stringify(files), b.staff, new Date().toISOString()).run();
+    if (d) await d.prepare('INSERT INTO payments (booking_id, pay, note, files, staff, created_at, amount) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(master, pay, pay === 'part' ? what : note, JSON.stringify(files), b.staff, new Date().toISOString(), amount || null).run();
     return json({ ok: true, id: bk.id, paid, pay });
   }
 
@@ -93,12 +104,10 @@ export async function onRequestPost({ request, env }) {
     if (!PAY_WAYS.includes(b.way)) return json({ error: 'Choose how the guest pays.' }, 400);
     const bk = await fetchOwn(env, b.id);
     if (!bk) return json({ error: 'Booking not found.' }, 404);
-    const master = Number(bk.masterId || bk.id);
-    const g = await b24(env, '/bookings', { query: { masterId: master, propertyId: PROPERTY_ID } });
-    const targets = [...new Set([bk.id, master, ...((g.data?.data || []).filter((x) => Number(x.masterId) === master).map((x) => x.id))])];
+    const targets = await groupIds(env, bk);
     const words = { platform: 'paid on booking site', camp: 'pays at the camp', direct: 'pays us directly' };
     const notes = [bk.notes, `How guest pays: ${words[b.way]} (${b.staff}, ${new Date().toISOString().slice(0, 10)})`].filter(Boolean).join(' | ').slice(-900);
-    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom4: b.way, ...(id === bk.id ? { notes } : {}) })) });
+    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom4: b.way, ...(id === Number(bk.id) ? { notes } : {}) })) });
     if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
     return json({ ok: true });
   }
