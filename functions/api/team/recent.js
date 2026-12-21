@@ -23,11 +23,12 @@ export async function onRequestGet({ request, env }) {
       .map((b) => ({ ...slim(b), cancelled: b.status === 'cancelled' }))
       .sort((a, b) => String(b.booked).localeCompare(String(a.booked)));
     // Cancellations, on the day they happened — also of bookings made before the list starts (Gatis, 20 Dec 2026).
-    // Left out: closed rooms, old-sheet copies, and the test bookings made while building the page.
+    // Left out: closed rooms, temporary copies, and the test bookings made while building the page.
+    // Old-sheet bookings ARE shown: they are real bookings (Gatis, 21 Dec 2026: #635 was cancelled and did not show).
     const gone = await bookingsCancelledSince(env, addDays(today, -days));
     const cancellations = gone
       .map((b) => ({ ...slim(b), cancelled: true, cancelledAt: String(b.cancelTime || b.modifiedTime || '') }))
-      .filter((b) => b.cancelledAt >= START && b.status !== 'black' && !/test/i.test(b.name) && !['Sheet', 'Closed by team', 'TEMP-BK'].includes(b.source))
+      .filter((b) => b.cancelledAt >= START && b.status !== 'black' && !/test/i.test(b.name) && !['Closed by team', 'TEMP-BK'].includes(b.source) && !/temporary|copied automatically/i.test(String(b.notes || '')))
       .sort((a, b) => b.cancelledAt.localeCompare(a.cancelledAt));
     return json({ days, bookings, cancellations, at: new Date().toISOString() });
   } catch (e) {
