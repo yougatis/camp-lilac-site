@@ -94,5 +94,23 @@ export async function onRequestGet({ request, env }) {
       expenseDetail: { tzs: x.expenses.tzs, usd: r2(x.expenses.usdOnly), byCategory: Object.fromEntries(Object.entries(x.expenses.byCategory).map(([k, v]) => [k, r2(v)]).sort((a, b) => b[1] - a[1])), list: x.expenses.list },
     };
   });
-  return json({ today, fx, months: out });
+  // Who owes us (Gatis, 21 Dec 2026): unpaid money per company / guest, for bookings that do not pay a booking site.
+  // Everything with "Kihindo" in the name, and "Ian" (Ian Tours / Ian Adventure), is one company: Kihindo.
+  const KIHINDO = 'Kihindo (incl. Ian Tours)';
+  const who = (b) => (/kihindo|\bian\b/i.test(b.name) ? KIHINDO : String(b.name || 'Unknown').trim().replace(/\s+/g, ' '));
+  const bal = new Map();
+  for (const m of out) for (const b of m.list) {
+    if (b.payWay === 'platform') continue;
+    const k = who(b);
+    const key = k === KIHINDO ? k : k.toLowerCase();
+    if (!bal.has(key)) bal.set(key, { name: k, total: 0, paid: 0, owed: 0, owedStayed: 0, owedAhead: 0, bookings: [] });
+    const x = bal.get(key);
+    x.total += b.total; x.paid += b.paid; x.owed += b.toCollect;
+    if (b.departure <= today) x.owedStayed += b.toCollect; else x.owedAhead += b.toCollect;
+    x.bookings.push({ number: b.number, name: b.name, arrival: b.arrival, departure: b.departure, rooms: b.rooms, total: b.total, paid: b.paid, toCollect: b.toCollect, state: b.state, source: b.source });
+  }
+  const balances = [...bal.values()].map((x) => ({ ...x, total: r2(x.total), paid: r2(x.paid), owed: r2(x.owed), owedStayed: r2(x.owedStayed), owedAhead: r2(x.owedAhead), bookings: x.bookings.sort((a, b) => a.arrival.localeCompare(b.arrival)) }))
+    .filter((x) => x.name === KIHINDO || x.owed > 0.009)
+    .sort((a, b) => (a.name === KIHINDO ? -1 : b.name === KIHINDO ? 1 : b.owed - a.owed));
+  return json({ today, fx, months: out, balances, kihindo: KIHINDO });
 }
