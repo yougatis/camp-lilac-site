@@ -7,12 +7,14 @@
 import Base from '../../layouts/Base.astro';
 import { quoteProducts, CUR_SIGN, QUOTE_VALID_DAYS } from '../../data/quotes';
 import { site } from '../../data/site';
+import { startCosts } from '../../data/safaris';
 import { reviewScore, sources, reviews } from '../../data/reviews';
 
 const data = {
   products: quoteProducts,
   sign: CUR_SIGN,
   validDays: QUOTE_VALID_DAYS,
+  flyIn: startCosts.flyInPrice,
   reviews: { score: reviewScore.score, count: reviewScore.count, logos: sources.map((x) => x.logo) },
   quotes: ['Famille C.', 'Genevieve', 'Nassima & Karim'].map((n) => reviews.find((r) => r.name === n)!),
   company: {
@@ -58,9 +60,20 @@ const data = {
         <label>Last day<input id="f-to" type="date" /></label>
         <label class="qt-wide">Dates as the guest sees them (leave empty to use the two dates)<input id="f-dates" placeholder="e.g. between 7 and 24 August 2027, to be agreed" /></label>
         <label class="qt-wide">Getting here<select id="f-route">
-          <option value="zanzibar-ferry-train">From Zanzibar by ferry and train</option>
-          <option value="zanzibar-flight">From Zanzibar by flight</option>
-          <option value="dar-train">From Dar es Salaam by train</option>
+          <option value="zanzibar-ferry-train">From Zanzibar: ferry, SGR train, our car from Morogoro</option>
+          <option value="zanzibar-ferry-car">From Zanzibar: ferry, then a private car from Dar es Salaam</option>
+          <option value="zanzibar-flight">From Zanzibar: flight to Mikumi</option>
+          <option value="dar-train">From Dar es Salaam: SGR train, our car from Morogoro</option>
+          <option value="dar-car">From Dar es Salaam: private car</option>
+          <option value="own">Guest makes their own way</option>
+        </select></label>
+        <label class="qt-wide">Getting back<select id="f-back">
+          <option value="same">The same way back</option>
+          <option value="zanzibar-ferry-train">To Zanzibar: our car to Morogoro, SGR train, ferry</option>
+          <option value="zanzibar-ferry-car">To Zanzibar: private car to Dar es Salaam, then the ferry</option>
+          <option value="zanzibar-flight">To Zanzibar: flight from Mikumi</option>
+          <option value="dar-train">To Dar es Salaam: our car to Morogoro, SGR train</option>
+          <option value="dar-car">To Dar es Salaam: private car</option>
           <option value="own">Guest makes their own way</option>
         </select></label>
         <label class="qt-wide">Cancellation<select id="f-cancel"></select></label>
@@ -132,10 +145,33 @@ const data = {
     };
     const ROUTE_LABEL: Record<string, string> = {
       'zanzibar-ferry-train': 'Ferry and train from Zanzibar',
+      'zanzibar-ferry-car': 'Ferry and private car from Zanzibar',
       'zanzibar-flight': 'Flight from Zanzibar',
       'dar-train': 'Train from Dar es Salaam',
+      'dar-car': 'Private car from Dar es Salaam',
       own: 'Your own way to Mikumi',
     };
+    // The journey (Gatis, 21 Dec 2026): Mercy picks how the guests come AND how they go back, in any combination.
+    // Each way is a list of legs from the start place to the camp; the way back uses the same legs reversed.
+    type Mode = 'ferry' | 'train' | 'car' | 'plane';
+    type Leg = { mode: Mode; a: string; b: string };
+    const WAYS: Record<string, { place: 'znz' | 'dar' | 'camp'; legs: Leg[]; there: string; back: string }> = {
+      'zanzibar-ferry-train': { place: 'znz', legs: [{ mode: 'ferry', a: 'znz', b: 'dar' }, { mode: 'train', a: 'dar', b: 'mor' }, { mode: 'car', a: 'mor', b: 'camp' }],
+        there: 'The ferry from Zanzibar to Dar es Salaam, the SGR train to Morogoro, and our car to Mikumi.', back: 'Our car to Morogoro, the SGR train to Dar es Salaam, and the ferry back to Zanzibar.' },
+      'zanzibar-ferry-car': { place: 'znz', legs: [{ mode: 'ferry', a: 'znz', b: 'dar' }, { mode: 'car', a: 'dar', b: 'camp' }],
+        there: 'The ferry from Zanzibar to Dar es Salaam, then a private car straight to Mikumi.', back: 'A private car to Dar es Salaam, and the ferry back to Zanzibar.' },
+      'zanzibar-flight': { place: 'znz', legs: [{ mode: 'plane', a: 'znz', b: 'camp' }], there: 'A short flight from Zanzibar to Mikumi.', back: 'The flight back to Zanzibar.' },
+      'dar-train': { place: 'dar', legs: [{ mode: 'train', a: 'dar', b: 'mor' }, { mode: 'car', a: 'mor', b: 'camp' }],
+        there: 'The SGR train from Dar es Salaam to Morogoro, and our car to Mikumi.', back: 'Our car to Morogoro and the SGR train back to Dar es Salaam.' },
+      'dar-car': { place: 'dar', legs: [{ mode: 'car', a: 'dar', b: 'camp' }], there: 'A private car from Dar es Salaam straight to Mikumi.', back: 'A private car back to Dar es Salaam.' },
+      own: { place: 'camp', legs: [], there: 'You make your own way to Camp Lilac in Mikumi.', back: 'You leave from Camp Lilac in your own time.' },
+    };
+    const PLACE = { znz: 'Zanzibar', dar: 'Dar es Salaam', camp: 'Camp Lilac, Mikumi' };
+    const ways = (c: { route: string; back: string }) => [c.route, c.back];
+    const usesFerry = (c: { route: string; back: string }) => ways(c).some((w) => w.startsWith('zanzibar-ferry'));
+    const usesFlight = (c: { route: string; back: string }) => ways(c).includes('zanzibar-flight');
+    const usesCar = (c: { route: string; back: string }) => ways(c).some((w) => w.endsWith('-car'));
+    const usesTrain = (c: { route: string; back: string }) => ways(c).some((w) => w.endsWith('-train'));
 
     // ---------- form ----------
     const productSel = $<HTMLSelectElement>('f-product');
@@ -170,7 +206,7 @@ const data = {
     }
 
     type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; adults: number; kids: number; free: number; kidPp: number; kidOff: number; party: string; flat: boolean; rows: boolean; pp: number; total: number; deposit: number; depPct: number; balance: number;
-      cancel: string; dates: string; name: string; first: string; route: string };
+      cancel: string; dates: string; name: string; first: string; route: string; back: string };
     function calc(): Calc {
       const p = product();
       const cur = ($<HTMLSelectElement>('f-cur').value || 'USD') as Cur;
@@ -250,28 +286,41 @@ const data = {
       }
       const dates = $('f-dates').value.trim() || dateRange(from, to) || 'to be agreed';
       const route = $<HTMLSelectElement>('f-route').value;
-      if (p.kind === 'standard' && route.startsWith('zanzibar')) warn.push(p.nights > 0 ? 'From Zanzibar the ferry or flight is extra on this safari. The train tickets are included. The quote says so.' : 'From Zanzibar the ferry or flight and the train tickets are extra on this safari. The quote says so.');
-      if (p.kind === 'luxury' && route === 'zanzibar-flight') warn.push('The flight is extra on the luxury safari. The quote says so.');
+      const backSel = $<HTMLSelectElement>('f-back').value;
+      const back = backSel === 'same' ? route : backSel;
+      const rb = { route, back };
+      if (p.kind === 'standard') {
+        if (usesFerry(rb)) warn.push('The ferry between Zanzibar and Dar es Salaam is extra on this safari. The quote says so.');
+        if (usesFlight(rb)) warn.push('The flights between Zanzibar and Mikumi are extra on this safari. The quote says so.');
+        if (route === 'zanzibar-flight' && back === 'zanzibar-flight' && p.nights > 0) warn.push(`Flying in and out: the website price without train and transfer is US$${(D as unknown as { flyIn: Record<number, number> }).flyIn[p.days]} per person (2 guests). Type it as the price if that is what you offer.`);
+        if (usesCar(rb)) warn.push(p.nights > 0 ? 'Private car from Dar es Salaam: not in the website price. The website adds US$150 per car for there and back. Type the new price or total.' : 'The private car is not offered on the 1-day safari (6–8 hours each way). Check with Gatis.');
+        if (p.nights === 0 && (usesTrain(rb) || usesFerry(rb))) warn.push('1-day safari: check with Gatis whether the train tickets are in the price.');
+      }
+      if (p.kind === 'luxury' && usesFlight(rb)) warn.push('The flight is extra on the luxury safari. The quote says so.');
       const name = $('f-name').value.trim();
       const cancel = $<HTMLSelectElement>('f-cancel').value === 'nonref'
         ? 'The deposit is non-refundable'
         : `Free cancellation up to ${p.freeCancelDays} days before arrival`;
-      return { ok, warn, p, cur, guests: adults + nKids, adults, kids, free, kidPp, kidOff, party, flat, rows: nKids > 0 && !flat, pp, total, deposit, depPct, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route };
+      return { ok, warn, p, cur, guests: adults + nKids, adults, kids, free, kidPp, kidOff, party, flat, rows: nKids > 0 && !flat, pp, total, deposit, depPct, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route, back };
     }
 
     function notIncluded(c: Calc) {
       const p = c.p;
       let t = p.notIncluded.replace('{flight}', p.flight[c.cur] || p.flight.USD || '');
-      if (p.kind === 'standard' && c.route.startsWith('zanzibar')) t = `${c.route === 'zanzibar-flight' ? 'the flights between Zanzibar and Mikumi (about US$150–270 per person each way; we book them for you)' : 'the ferry between Zanzibar and Dar es Salaam (we book it for you)'}; ${/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`;
+      const ex = p.kind !== 'standard' ? [] : [
+        ...(usesFerry(c) ? ['the ferry between Zanzibar and Dar es Salaam (we book it for you)'] : []),
+        ...(usesFlight(c) ? ['the flights between Zanzibar and Mikumi (about US$150–270 per person each way; we book them for you)'] : []),
+      ];
+      if (ex.length) t = `${ex.join('; ')}; ${/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`;
       return t.charAt(0).toUpperCase() + t.slice(1);
     }
 
     function standardMessage(c: Calc) {
       const p = c.p;
       const extra = p.kind === 'luxury'
-        ? (c.route === 'zanzibar-flight' ? `\n\nThe flight from Zanzibar is extra, about ${p.flight[c.cur] || p.flight.USD} per person each way.` : '')
-        : p.nights > 0 ? (c.route.startsWith('zanzibar') ? `\n\nNot in the price: the ferry or flight from Zanzibar. We book it for you.` : '')
-        : `\n\nNot in the price: train tickets${c.route.startsWith('zanzibar') ? ' and the ferry or flight from Zanzibar' : ''}. We book them for you.`;
+        ? (usesFlight(c) ? `\n\nThe flight from Zanzibar is extra, about ${p.flight[c.cur] || p.flight.USD} per person each way.` : '')
+        : p.nights > 0 ? (usesFerry(c) || usesFlight(c) ? `\n\nNot in the price: the ${usesFerry(c) && usesFlight(c) ? 'ferry and the flight' : usesFerry(c) ? 'ferry' : 'flight'} to or from Zanzibar. We book it for you.` : '')
+        : `\n\nNot in the price: train tickets${usesFerry(c) || usesFlight(c) ? ' and the ferry or flight from Zanzibar' : ''}. We book them for you.`;
       const hasDates = !!($('f-from').value && $('f-to').value) && !$('f-dates').value.trim();
       const close = hasDates ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best? I will check them straight away.';
       const priceLine = c.flat ? `${money(c.cur, c.total)} in total for your group.`
@@ -281,7 +330,7 @@ const data = {
     }
 
     // ---------- the journey map (drawn here, no map service: real positions, simplified coast) ----------
-    function mapHtml(route: string, days: number, nights: number, udz: boolean) {
+    function mapHtml(here: string, back: string, days: number, nights: number, udz: boolean) {
       const W = 688, H = 600, L0 = 36.55, T0 = -5.6, K = W / 3.2;
       const P = (lat: number, lon: number) => [Math.round((lon - L0) * K * 10) / 10, Math.round((T0 - lat) * K * 10) / 10];
       const pts = (a: number[][]) => a.map(([la, lo]) => P(la, lo).join(',')).join(' ');
@@ -291,18 +340,29 @@ const data = {
       const znzI = [[-5.72, 39.3], [-5.86, 39.36], [-6.02, 39.46], [-6.15, 39.54], [-6.3, 39.56], [-6.44, 39.57], [-6.49, 39.51], [-6.4, 39.44], [-6.28, 39.38], [-6.2, 39.24], [-6.1, 39.19], [-5.95, 39.22], [-5.8, 39.26]];
       const mikumiNP = [[-6.93, 37.06], [-7.02, 37.34], [-7.25, 37.56], [-7.58, 37.47], [-7.7, 37.22], [-7.52, 37.08], [-7.22, 37.06]];
       const udzNP = [[-7.42, 36.55], [-7.62, 36.84], [-7.9, 36.95], [-8.1, 36.78], [-8.1, 36.55]];
-      const C = { znz: [-6.163, 39.19], dar: [-6.816, 39.28], mor: [-6.82, 37.66], camp: [-7.3938, 37.0287], udz: [-7.84, 36.88] };
-      const line = (a: number[][], color: string, dash = '', w = 3.2) => `<path d="${path(a)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-      const legs: string[] = [];
-      const ferry = [C.znz, [-6.45, 39.17], C.dar];
-      const sgr = [C.dar, [-6.78, 38.95], [-6.74, 38.45], [-6.8, 37.95], C.mor];
-      const car = [C.mor, [-6.97, 37.53], [-7.13, 37.38], [-7.3, 37.16], C.camp];
-      if (route === 'zanzibar-ferry-train') legs.push(line(ferry, '#3d7fa6', '7 6'), line(sgr, '#10263a'), line(car, '#c9a24f'));
-      if (route === 'dar-train') legs.push(line(sgr, '#10263a'), line(car, '#c9a24f'));
-      if (route === 'zanzibar-flight') { const [x1, y1] = P(C.znz[0], C.znz[1]); const [x2, y2] = P(C.camp[0], C.camp[1]); legs.push(`<path d="M${x1},${y1} Q${(x1 + x2) / 2},${Math.min(y1, y2) - 120} ${x2},${y2}" fill="none" stroke="#7d63a8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`); }
-      if (udz) legs.push(line([C.camp, [-7.6, 36.97], C.udz], '#c9a24f', '6 5'));
-      const dot = (k: keyof typeof C, r = 6, fill = '#10263a') => { const [x, y] = P(C[k][0], C[k][1]); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fbf9f4" stroke-width="2.5"/>`; };
-      const shown: (keyof typeof C)[] = ['camp', ...(route === 'zanzibar-ferry-train' ? ['znz', 'dar', 'mor'] as const : route === 'dar-train' ? ['dar', 'mor'] as const : route === 'zanzibar-flight' ? ['znz'] as const : []), ...(udz ? ['udz'] as const : [])];
+      const C: Record<string, number[]> = { znz: [-6.163, 39.19], dar: [-6.816, 39.28], mor: [-6.82, 37.66], camp: [-7.3938, 37.0287], udz: [-7.84, 36.88] };
+      const ROUTE: Record<string, number[][]> = {
+        'ferry:znz-dar': [C.znz, [-6.45, 39.17], C.dar],
+        'train:dar-mor': [C.dar, [-6.78, 38.95], [-6.74, 38.45], [-6.8, 37.95], C.mor],
+        'car:mor-camp': [C.mor, [-6.97, 37.53], [-7.13, 37.38], [-7.3, 37.16], C.camp],
+        // The road from Dar es Salaam: west to Chalinze, then Morogoro and on to Mikumi.
+        'car:dar-camp': [C.dar, [-6.72, 38.95], [-6.63, 38.36], [-6.72, 37.95], C.mor, [-6.97, 37.53], [-7.13, 37.38], [-7.3, 37.16], C.camp],
+      };
+      const STYLE: Record<Mode, [string, string]> = { ferry: ['#3d7fa6', '7 6'], train: ['#10263a', ''], car: ['#c9a24f', ''], plane: ['#7d63a8', '2 7'] };
+      const line = (a: number[][], [color, dash]: [string, string], w = 3.2) => `<path d="${path(a)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+      const all = new Map<string, Leg>();
+      for (const w of [here, back]) for (const l of WAYS[w].legs) all.set(`${l.mode}:${l.a}-${l.b}`, l);
+      // The private car from Dar es Salaam runs on top of the car from Morogoro: draw the long road first.
+      const keys = [...all.keys()].sort((x, y) => (x === 'car:dar-camp' ? -1 : y === 'car:dar-camp' ? 1 : 0));
+      const legs = keys.map((k) => {
+        const l = all.get(k)!;
+        if (l.mode === 'plane') { const [x1, y1] = P(C.znz[0], C.znz[1]); const [x2, y2] = P(C.camp[0], C.camp[1]); return `<path d="M${x1},${y1} Q${(x1 + x2) / 2},${Math.min(y1, y2) - 120} ${x2},${y2}" fill="none" stroke="#7d63a8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`; }
+        return line(ROUTE[k], STYLE[l.mode], k === 'car:dar-camp' ? 4.5 : 3.2);
+      });
+      if (udz) legs.push(line([C.camp, [-7.6, 36.97], C.udz], ['#c9a24f', '6 5']));
+      const used = new Set<string>(['camp']);
+      for (const l of all.values()) { used.add(l.a); used.add(l.b); }
+      const dot = (k: string, r = 5.5, fill = '#10263a') => { const [x, y] = P(C[k][0], C[k][1]); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fbf9f4" stroke-width="2.5"/>`; };
       const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
         <rect width="${W}" height="${H}" fill="#c9dfea"/>
         <polygon points="${pts(land)}" fill="#f0e6cf"/>
@@ -310,27 +370,24 @@ const data = {
         <polygon points="${pts(mikumiNP)}" fill="#d3e0bd"/>
         ${udz ? `<polygon points="${pts(udzNP)}" fill="#c6d8b0"/>` : ''}
         ${legs.join('')}
-        ${shown.filter((k) => k !== 'camp').map((k) => dot(k, 5.5)).join('')}${dot('camp', 9, '#7d63a8')}
+        ${[...used].filter((k) => k !== 'camp').map((k) => dot(k)).join('')}${dot('camp', 9, '#7d63a8')}
       </svg>`;
       // Text sits on top as HTML, so it uses the quote's own fonts in the PDF.
       const lab = (lat: number, lon: number, html: string, cls = '') => { const [x, y] = P(lat, lon); return `<div class="qd-ml ${cls}" style="left:${x}px;top:${y}px">${html}</div>`; };
-      const startK = route.startsWith('zanzibar') ? 'znz' : route === 'dar-train' ? 'dar' : null;
-      const lastDay = days;
+      const se = (k: string) => [WAYS[here].place === k ? 'Start: Day 1' : '', WAYS[back].place === k ? `End: Day ${days}` : ''].filter(Boolean).join(' · ');
       const labels = [
         lab(-7.25, 37.32, 'Mikumi<br>National Park', 'qd-ml-park'),
         ...(udz ? [lab(-7.75, 36.68, 'Udzungwa<br>Mountains', 'qd-ml-park')] : []),
         lab(-7.55, 39.58, 'Indian<br>Ocean', 'qd-ml-sea'),
         lab(C.camp[0], C.camp[1], `<b>Camp Lilac</b><span>${days === 1 ? 'Day 1' : `Days 1–${days}${nights ? ` · ${nights} ${nights === 1 ? 'night' : 'nights'}` : ''}`}</span>`, 'qd-ml-camp'),
-        ...(shown.includes('mor') ? [lab(C.mor[0], C.mor[1], '<b>Morogoro</b><span>SGR station</span>', 'qd-ml-up')] : []),
-        ...(shown.includes('dar') ? [lab(C.dar[0], C.dar[1], `<b>Dar es Salaam</b>${startK === 'dar' ? `<span>Start: Day 1 · End: Day ${lastDay}</span>` : ''}`, 'qd-ml-dar')] : []),
-        ...(shown.includes('znz') ? [lab(C.znz[0], C.znz[1], `<b>Zanzibar</b><span>Start: Day 1 · End: Day ${lastDay}</span>`, 'qd-ml-znz')] : []),
+        ...(used.has('mor') ? [lab(C.mor[0], C.mor[1], '<b>Morogoro</b><span>SGR station</span>', 'qd-ml-up')] : []),
+        ...(used.has('dar') ? [lab(C.dar[0], C.dar[1], `<b>Dar es Salaam</b>${se('dar') ? `<span>${se('dar')}</span>` : ''}`, 'qd-ml-dar')] : []),
+        ...(used.has('znz') ? [lab(C.znz[0], C.znz[1], `<b>Zanzibar</b>${se('znz') ? `<span>${se('znz')}</span>` : ''}`, 'qd-ml-znz')] : []),
         ...(udz ? [lab(C.udz[0], C.udz[1], '<b>Sanje Waterfall</b><span>Day 3</span>', 'qd-ml-udz')] : []),
       ];
-      const key = [
-        ...(route === 'zanzibar-ferry-train' ? [['#3d7fa6', '7 6', 'Ferry']] : []),
-        ...(route === 'zanzibar-flight' ? [['#7d63a8', '2 7', 'Flight']] : []),
-        ...(route === 'zanzibar-ferry-train' || route === 'dar-train' ? [['#10263a', '', 'SGR train'], ['#c9a24f', '', 'Our car']] : []),
-      ].map(([col, dash, t]) => `<span><svg width="34" height="8"><path d="M2,4 L32,4" stroke="${col}" stroke-width="3" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/></svg>${t}</span>`).join('');
+      const modes = new Set([...all.values()].map((l) => l.mode));
+      const key = (['ferry', 'plane', 'train', 'car'] as Mode[]).filter((m) => modes.has(m))
+        .map((m) => `<span><svg width="34" height="8"><path d="M2,4 L32,4" stroke="${STYLE[m][0]}" stroke-width="3" stroke-linecap="round"${STYLE[m][1] ? ` stroke-dasharray="${STYLE[m][1]}"` : ''}/></svg>${{ ferry: 'Ferry', plane: 'Flight', train: 'SGR train', car: 'Car' }[m]}</span>`).join('');
       return `<div class="qd-map">${svg}${labels.join('')}${key ? `<div class="qd-mkey">${key}</div>` : ''}</div>`;
     }
 
@@ -350,12 +407,18 @@ const data = {
       const last = `<div class="qd-foot qd-last"><div class="qd-lastrow"><div class="qd-who"><img src="/images/team/merice.jpg" alt=""><div><b>${esc(organiser)}</b><span>Your booking and safari organiser</span><span>Replies within 1 hour · WhatsApp ${co.phone}</span><span>${co.email} · ${p.page}</span></div></div>
         <div class="qd-rev"><b>${D.reviews.score}</b><div class="qd-stars"><i>★★★★★</i><span>${D.reviews.count} guest reviews</span></div>${D.reviews.logos.map((x) => `<img src="${x}" alt="">`).join('')}</div></div>
         <p class="qd-legal">${co.legal} · ${co.licence} · ${co.place}</p></div>`;
-      const title2 = p.kind !== 'luxury' ? p.title[1] : c.route.startsWith('zanzibar') ? 'from Zanzibar' : c.route === 'dar-train' ? 'from Dar es Salaam' : 'in Mikumi National Park';
+      const startP = WAYS[c.route].place;
+      const title2 = p.kind !== 'luxury' ? p.title[1] : startP === 'znz' ? 'from Zanzibar' : startP === 'dar' ? 'from Dar es Salaam' : 'in Mikumi National Park';
       const included = p.kind !== 'luxury' ? p.included : [
-        { b: 'Getting here and back:', t: c.route.startsWith('zanzibar')
-          ? `${c.route === 'zanzibar-flight' ? 'the SGR train tickets' : 'ferry tickets from Zanzibar, SGR train tickets,'} and a private car between Morogoro station and the camp.`
-          : c.route === 'dar-train' ? 'SGR train tickets from Dar es Salaam and a private car between Morogoro station and the camp.'
-          : 'a private car between Morogoro station and the camp.' },
+        { b: 'Getting here and back:', t: (() => {
+          const bits = [
+            ...(usesFerry(c) ? ['ferry tickets between Zanzibar and Dar es Salaam'] : []),
+            ...(usesTrain(c) ? ['SGR train tickets between Dar es Salaam and Morogoro', 'our car between Morogoro station and the camp'] : []),
+            ...(usesCar(c) ? ['a private car between Dar es Salaam and the camp'] : []),
+          ];
+          const t = bits.length ? bits.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'the journey is arranged by you';
+          return `${t}.`;
+        })() },
         ...p.included.slice(1),
       ];
       const page1 = `<div class="qd-page">${head}
@@ -365,7 +428,7 @@ const data = {
           <div class="qd-facts">
             <div><span>Dates</span>${esc(c.dates)}</div>
             <div><span>Guests</span>${c.party}, private safari</div>
-            <div><span>Getting here</span>${ROUTE_LABEL[c.route]}</div>
+            <div><span>Getting here</span>${ROUTE_LABEL[c.route]}${c.back !== c.route ? `; back: ${ROUTE_LABEL[c.back].charAt(0).toLowerCase()}${ROUTE_LABEL[c.back].slice(1).replace(/ from /, ' to ').replace('Your own way to Mikumi', 'your own way')}` : ''}</div>
             <div><span>Where you stay</span>${p.nights > 0 ? `Camp Lilac, Mikumi, ${p.nights} ${p.nights === 1 ? 'night' : 'nights'}` : 'Day safari, no overnight stay'}</div>
           </div>
           <h2>${p.kind === 'luxury' ? 'Everything included' : 'Included in the price'}</h2>
@@ -392,9 +455,11 @@ const data = {
       // ---------- the full quote: one idea per page (Gatis, 21 Dec 2026) ----------
       // Cover, trip at a glance, a map of the journey, one page per day, the rooms, the price, what is included.
       const lux = p.kind === 'luxury';
-      const R = c.route;
-      const fromZnz = R.startsWith('zanzibar');
-      const startName = fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'Camp Lilac, Mikumi';
+      const R = c.route; const B = c.back;
+      const HW = WAYS[R]; const BW = WAYS[B];
+      const fromZnz = HW.place === 'znz'; const toZnz = BW.place === 'znz';
+      const startName = PLACE[HW.place]; const endName = PLACE[BW.place];
+      const sameEnds = HW.place === BW.place;
       // A photo can carry its crop after '#', e.g. '/images/wild/own-giraffe#center 62%'.
       const im = (src: string, big = false) => { const f = src.split('#')[0]; return /\.(webp|jpg|png)$/.test(f) ? f : `${f}-${big ? 1200 : 800}.webp`; };
       const pos = (src: string) => src.split('#')[1] || 'center';
@@ -403,19 +468,12 @@ const data = {
       const kick = (k: string, h: string) => `<small class="qd-k">${k}</small><h1>${h}</h1>`;
       const page = (body: string) => `<div class="qd-page">${head}<div class="qd-p2">${body}</div>${foot}</div>`;
 
-      // The journey, from where the guest starts. Legs are drawn on the map and shown as icons.
-      type Mode = 'ferry' | 'train' | 'car' | 'plane';
-      const legs: { mode: Mode; a: string; b: string }[] = R === 'zanzibar-ferry-train'
-        ? [{ mode: 'ferry', a: 'znz', b: 'dar' }, { mode: 'train', a: 'dar', b: 'mor' }, { mode: 'car', a: 'mor', b: 'camp' }]
-        : R === 'zanzibar-flight' ? [{ mode: 'plane', a: 'znz', b: 'camp' }]
-        : R === 'dar-train' ? [{ mode: 'train', a: 'dar', b: 'mor' }, { mode: 'car', a: 'mor', b: 'camp' }] : [];
-      const MODE: Record<Mode, string> = { ferry: 'Ferry', train: 'SGR train', car: 'Our car', plane: 'Flight' };
-      const there = R === 'zanzibar-ferry-train' ? 'The ferry from Zanzibar to Dar es Salaam, the SGR train to Morogoro, and our car to Mikumi.'
-        : R === 'zanzibar-flight' ? 'A short flight from Zanzibar to Mikumi.'
-        : R === 'dar-train' ? 'The SGR train from Dar es Salaam to Morogoro, and our car to Mikumi.' : 'You make your own way to Camp Lilac in Mikumi.';
-      const back = R === 'zanzibar-ferry-train' ? 'Our car to Morogoro, the SGR train to Dar es Salaam, and the ferry back to Zanzibar.'
-        : R === 'zanzibar-flight' ? 'The flight back to Zanzibar.'
-        : R === 'dar-train' ? 'Our car to Morogoro and the SGR train back to Dar es Salaam.' : 'You leave from Camp Lilac in your own time.';
+      // The journey: how the guests come (day 1) and how they go back (last day). Legs are drawn on the map and shown as icons.
+      const legs = HW.legs;
+      const legsBack = [...BW.legs].reverse();
+      const MODE: Record<Mode, string> = { ferry: 'Ferry', train: 'SGR train', car: 'Car', plane: 'Flight' };
+      const there = HW.there;
+      const back = BW.back;
 
       // Small line icons, drawn with SVG attributes only (the PDF maker ignores CSS inside SVG).
       const ICON: Record<string, string> = {
@@ -436,11 +494,12 @@ const data = {
       // The days, with the travel lines following the guest's start.
       const isTravel = (t: string) => /SGR|train|Morogoro|ferry|platform|airport|collects you from|hotel/i.test(t);
       const sentences = (t: string) => t.split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => `${x} `);
-      const placeTitle = (t: string) => {
+      // The standard day titles are written for Dar es Salaam: the first day takes the start, the last day the end.
+      const placeTitle = (t: string, i: number) => {
         t = t.replace(/^(Day \d+|Morning|Afternoon)\s*—\s*/, '');
-        if (fromZnz) return t.replace(/Dar es Salaam/g, 'Zanzibar');
-        if (R === 'own') return t.replace(/^Dar es Salaam to /, 'Arrival in ').replace(/ to Dar es Salaam$/, ', and departure').replace(/ and return to Dar es Salaam/, ' and departure');
-        return t;
+        const place = i === 0 ? HW.place : i === N - 1 ? BW.place : 'dar';
+        if (place === 'camp') return t.replace(/^Dar es Salaam to /, 'Arrival in ').replace(/ to Dar es Salaam$/, ', and departure').replace(/ and return to Dar es Salaam/, ' and departure');
+        return t.replace(/Dar es Salaam/g, PLACE[place]);
       };
       type Day = { title: string; parts: { t: string; d: string }[]; text: string; chips: string[]; meals: string; night: string; photos: string[] };
       const N = p.days;
@@ -453,10 +512,10 @@ const data = {
           const d = p.daysLong[i];
           let title = d.title;
           if (first && !fromZnz) title = 'Straight into the wild';
-          if (lastD && !fromZnz) title = 'A slow morning, and the journey back';
+          if (lastD && !toZnz) title = 'A slow morning, and the journey back';
           const parts = (d.parts || []).map((m, j) => {
             if (first && j === 0) return { t: m.t, d: `${there}${R === 'own' ? '' : ' Your driver is waiting with a cold towel and fresh juice. In the car: cold drinks, hot coffee and something to eat.'}` };
-            if (lastD && /Your private car takes you back/.test(m.d)) return { t: m.t, d: `${back}${R === 'own' ? '' : ' Drinks and snacks for the road.'}` };
+            if (lastD && /Your private car takes you back/.test(m.d)) return { t: m.t, d: `${back}${B === 'own' ? '' : ' Drinks and snacks for the road.'}` };
             return m;
           });
           if (i === 1) chips.push(chip('drive', 'Game drives'), chip('meal', 'Lunch in the park'), chip('village', 'Maasai village, if you like'));
@@ -479,10 +538,9 @@ const data = {
           if (/Udzungwa/.test(d.title)) chips.push(chip('hike', 'Waterfall hike'));
           else if (/Maasai/.test(d.title)) chips.push(chip('village', 'Maasai boma'));
           else if (!lastD || /drive/i.test(d.text)) chips.push(chip('drive', 'Game drive'));
-          days.push({ title: placeTitle(d.title), parts, text: '', chips, meals: p.dayMeals[i], night: d.stay ? 'Camp Lilac, luxury tent or cabin' : '', photos: p.dayPhotos[i] });
+          days.push({ title: placeTitle(d.title, i), parts, text: '', chips, meals: p.dayMeals[i], night: d.stay ? 'Camp Lilac, luxury tent or cabin' : '', photos: p.dayPhotos[i] });
         }
-        if (lastD && N > 1) [...legs].reverse().forEach((l) => days[i].chips.push(chip(l.mode, MODE[l.mode])));
-        if (first && N === 1) [...legs].reverse().forEach((l) => days[i].chips.push(chip(l.mode, MODE[l.mode])));
+        if (lastD) legsBack.forEach((l) => days[i].chips.push(chip(l.mode, MODE[l.mode])));
       }
 
       // 1. Cover
@@ -490,14 +548,14 @@ const data = {
         ['Your safari', esc(p.name)],
         ['Dates', esc(c.dates)],
         ['Guests', `${c.party}, private`],
-        ['Starts and ends', esc(startName)],
+        ...(sameEnds ? [['Starts and ends', esc(startName)]] : [['Starts', esc(startName)], ['Ends', esc(endName)]]),
         [c.flat ? 'Total price' : c.rows ? 'Price per adult' : 'Price per person', money(c.cur, c.flat ? c.total : c.pp)],
       ];
       const cover = `<div class="qd-page">${head}
         <div class="qd-cover" style="background-image:url(${p.cover});background-position:${p.coverPos}"><div><small>A private quote for ${esc(c.name || 'you')}</small><h1>${esc(p.title[0])}<br><em>${esc(title2)}</em></h1></div></div>
         <div class="qd-wrap qd-cwrap"><div class="qd-letter">
             <p class="qd-dear">Dear ${esc(c.first || 'guest')},</p>
-            <p>Thank you for asking us to plan your safari. This quote is made for you: your dates, your group, and your journey from ${esc(fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'wherever you are')}.</p>
+            <p>Thank you for asking us to plan your safari. This quote is made for you: your dates, your group, and your journey from ${esc(HW.place === 'camp' ? 'wherever you are' : startName)}.</p>
             <p>On the next pages you will find the plan for each day, a map of the journey, your room and the price. Anything can be changed: just tell me.</p>
             <div class="qd-sign"><img src="/images/team/merice.jpg" alt=""><div><b>${esc(organiser)}</b><span>Your booking and safari organiser</span></div></div>
           </div>
@@ -507,7 +565,7 @@ const data = {
       // 2. At a glance
       const d0 = parseIso($('f-from').value); const d1 = parseIso($('f-to').value) || d0;
       const veh = [
-        ...(legs.some((l) => l.mode === 'car') ? [{ img: '/images/quote/alphard-760.webp', name: 'Toyota Alphard', text: 'Our transfer car between Morogoro station and the camp.' }] : []),
+        ...([...legs, ...legsBack].some((l) => l.mode === 'car') ? [{ img: '/images/quote/alphard-760.webp', name: 'Toyota Alphard', text: usesCar(c) ? 'Our transfer car, from Morogoro station or Dar es Salaam to the camp.' : 'Our transfer car between Morogoro station and the camp.' }] : []),
         { img: im(p.vehicle.img), name: p.vehicle.name, text: p.vehicle.text },
       ];
       const glance = page(`${kick('Your trip at a glance', `${esc(p.title[0])}: <em>the plan</em>`)}
@@ -515,14 +573,14 @@ const data = {
           <p class="qd-se">${ic('pin', 16)}<b>Start:</b> ${esc(startName)}${d0 ? `, ${longDate(d0)}` : ''}</p>
           ${days.map((d, i) => `<div class="qd-grow"><i>${N === 1 ? 'Your<br>day' : `Day<br>${i + 1}`}</i><div><h3>${esc(d.title)}</h3><p class="qd-chips">${d.chips.join('')}</p>
             <p class="qd-gm">${d.meals ? `${ic('meal', 14)} ${esc(d.meals)}` : ''}${d.night ? ` &nbsp; ${ic('bed', 14)} ${esc(d.night)}` : ''}</p></div></div>`).join('')}
-          <p class="qd-se">${ic('pin', 16)}<b>End:</b> ${esc(startName)}${d1 ? `, ${longDate(d1)}` : ''}</p>
+          <p class="qd-se">${ic('pin', 16)}<b>End:</b> ${esc(endName)}${d1 ? `, ${longDate(d1)}` : ''}</p>
         </div><div class="qd-vehs"><h2>Your vehicles</h2>${veh.map((v) => `${ph(v.img, '', '')}<p><b>${esc(v.name)}</b><br>${esc(v.text)}</p>`).join('')}</div></div>
-        ${N <= 4 ? `<div class="qd-gph">${ph(lux ? '/images/wild/giraffe-group-1200.webp' : '/images/wild/giraffes-dusk-1200.webp', '', '', lux ? 'center 45%' : 'center 60%')}</div>` : ''}`);
+        ${N <= 4 ? `<div class="qd-gph">${ph(lux ? '/images/wild/giraffe-group-1200.webp' : '/images/wild/giraffes-dusk-1200.webp', '', '', lux ? 'center 8%' : 'center 60%')}</div>` : ''}`);
 
       // 3. Map
-      const mapPage = page(`${kick('Your journey', `From ${esc(fromZnz ? 'Zanzibar' : R === 'dar-train' ? 'Dar es Salaam' : 'your start')} <em>to Mikumi and back</em>`)}
-        ${mapHtml(R, N, p.nights, p.key === '4-day-mikumi-udzungwa-safari')}
-        <div class="qd-legend">${days.map((d, i) => `<p><i>${N === 1 ? 'Day' : `Day ${i + 1}`}</i><span>${i === 0 && legs.length ? `${legs.map((l) => MODE[l.mode]).join(' → ')} to Mikumi. ` : ''}${esc(d.title)}.${i === N - 1 && N > 1 && legs.length && !d.title.includes(startName) ? ` Back to ${esc(startName)}.` : ''}${N === 1 && legs.length ? ` Back to ${esc(startName)} the same evening.` : ''}</span></p>`).join('')}</div>`);
+      const mapPage = page(`${kick('Your journey', HW.place === 'camp' && BW.place === 'camp' ? 'Mikumi <em>and Camp Lilac</em>' : sameEnds ? `From ${esc(startName)} <em>to Mikumi and back</em>` : `From ${esc(HW.place === 'camp' ? 'your start' : startName)} to Mikumi, <em>back to ${esc(BW.place === 'camp' ? 'your next stop' : endName)}</em>`)}
+        ${mapHtml(R, B, N, p.nights, p.key === '4-day-mikumi-udzungwa-safari')}
+        <div class="qd-legend">${days.map((d, i) => `<p><i>${N === 1 ? 'Day' : `Day ${i + 1}`}</i><span>${i === 0 && legs.length ? `${legs.map((l) => MODE[l.mode]).join(' → ')} to Mikumi. ` : ''}${esc(d.title)}.${i === N - 1 && legsBack.length ? ` ${legsBack.map((l) => MODE[l.mode]).join(' → ')} back to ${esc(endName)}${N === 1 ? ', the same evening' : ''}.` : ''}</span></p>`).join('')}</div>`);
 
       // 4. One page per day
       const dayPages = days.map((d, i) => {
@@ -566,7 +624,7 @@ const data = {
 
       // 7. Included (last page, with the organiser block)
       const many = p.includedGroups.reduce((n, g) => n + g.items.length, 0) > 14;
-      const notList = `${p.kind === 'standard' && fromZnz ? `<li>${R === 'zanzibar-flight' ? 'Flights between Zanzibar and Mikumi, about US$150–270 per person each way (we book them for you)' : 'Ferry between Zanzibar and Dar es Salaam (we book it for you)'}</li>` : ''}${p.excludedFull.map((x) => `<li>${esc(p.flight[c.cur] ? x.replace(/about US\$\d+ to US\$\d+/, `about ${p.flight[c.cur]}`) : x)}</li>`).join('')}`;
+      const notList = `${p.kind === 'standard' && usesFerry(c) ? '<li>Ferry between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.kind === 'standard' && usesFlight(c) ? '<li>Flights between Zanzibar and Mikumi, about US$150–270 per person each way (we book them for you)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(p.flight[c.cur] ? x.replace(/about US\$\d+ to US\$\d+/, `about ${p.flight[c.cur]}`) : x)}</li>`).join('')}`;
       const inclPage = page(`${kick('What you get', `${lux ? 'Everything' : 'What is'} <em>included</em>`)}
           ${many ? '' : `<div class="qd-photos">${p.photos.map((x) => `<div style="background-image:url(${x})"></div>`).join('')}</div>`}
           <div class="qd-groups ${many ? 'qd-many' : ''}">${p.includedGroups.map((g) => `<div class="qd-group"><h2>${esc(g.h)}</h2><ul class="qd-in qd-small">${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
@@ -650,7 +708,7 @@ const data = {
       const arriving = (get('Arriving by') || '').toLowerCase();
       const product = /luxury/i.test(safari) ? 'luxury' : /1-day/i.test(safari) ? '1-day-mikumi-safari' : /2-day/i.test(safari) ? '2-day-mikumi-safari'
         : /3-day/i.test(safari) ? '3-day-mikumi-safari' : /4-day/i.test(safari) ? '4-day-mikumi-udzungwa-safari' : null;
-      const route = /zanzibar/.test(arriving) ? (/fl(y|ight)|plane/.test(arriving) ? 'zanzibar-flight' : 'zanzibar-ferry-train') : /dar/.test(arriving) ? 'dar-train' : arriving ? 'own' : null;
+      const route = /zanzibar/.test(arriving) ? (/fl(y|ight)|plane/.test(arriving) ? 'zanzibar-flight' : /\bcar\b|drive/.test(arriving) ? 'zanzibar-ferry-car' : 'zanzibar-ferry-train') : /dar/.test(arriving) ? (/\bcar\b|drive/.test(arriving) ? 'dar-car' : 'dar-train') : arriving ? 'own' : null;
       const int = (v: string | null) => (v && /^\d+$/.test(v) ? parseInt(v, 10) : null);
       const date = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
       const shown = /price shown:\s*([^)\n]+)/i.exec(text)?.[1] || safari;
@@ -662,7 +720,7 @@ const data = {
       // A new request starts from empty fields, so nothing from the last guest stays behind.
       const set = (id: string, v: string | number | null | undefined) => { $(id).value = v !== null && v !== undefined ? String(v) : ''; };
       set('f-name', r.name); set('f-country', r.country && !/^not given/i.test(r.country) ? r.country : null); set('f-email', r.email); set('f-phone', r.phone);
-      $('f-long').checked = true; $('f-short').checked = false; $<HTMLSelectElement>('f-route').value = 'zanzibar-ferry-train';
+      $('f-long').checked = true; $('f-short').checked = false; $<HTMLSelectElement>('f-route').value = 'zanzibar-ferry-train'; $<HTMLSelectElement>('f-back').value = 'same';
       if (r.product && D.products.some((p) => p.key === r.product)) { productSel.value = r.product; }
       fillCurrencies();
       set('f-guests', r.adults && r.adults > 0 ? r.adults : 2);

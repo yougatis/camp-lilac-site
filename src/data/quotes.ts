@@ -121,7 +121,7 @@ const luxury: QuoteProduct = {
   dayPhotos: [
     ['/images/wild/safari-hero', '/images/wild/first-1', '/images/wild/giraffes-impala'],
     ['/images/wild/lunch-park-1348.webp', '/images/wild/leopard-face', '/images/wild/elephants-walk'],
-    ['/images/rooms/hero-deck', '/images/wild/zebra-line', '/images/wild/own-giraffe#center 62%'],
+    ['/images/rooms/hero-deck', '/images/wild/zebra-line', '/images/wild/own-giraffe#center 50%'],
   ],
   dayMeals: ['Lunch and dinner', 'Breakfast, a chef’s lunch in the park, and dinner', 'Breakfast'],
   vehicle: { img: '/images/wild/vehicle-corner-1346.webp', name: 'Your own Land Rover', text: 'Open sides, a canvas roof for shade, seats that rise row by row. Private for your group for both days.' },
@@ -148,9 +148,9 @@ const STD_ROOMS = [
 const W = (n: string) => `/images/wild/${n}`;
 const STD_DAY_PHOTOS: Record<number, string[][]> = {
   1: [[W('first-1'), W('elephants-walk'), W('zebra-line')]],
-  2: [[W('first-1'), W('giraffe-group'), W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('buffalo-herd')]],
-  3: [[W('first-1'), W('giraffe-group'), W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [`${W('own-giraffe')}#center 62%`, W('buffalo-herd'), W('first-3')]],
-  4: [[W('first-1'), W('giraffe-group'), W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('sanje-waterfall'), W('first-4')], [`${W('own-giraffe')}#center 62%`, W('buffalo-herd'), W('first-3')]],
+  2: [[W('first-1'), `${W('giraffe-group')}#center 0%`, W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('buffalo-herd')]],
+  3: [[W('first-1'), `${W('giraffe-group')}#center 0%`, W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [`${W('own-giraffe')}#center 50%`, W('buffalo-herd'), W('first-3')]],
+  4: [[W('first-1'), `${W('giraffe-group')}#center 0%`, W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('sanje-waterfall'), W('first-4')], [`${W('own-giraffe')}#center 50%`, W('buffalo-herd'), W('first-3')]],
 };
 
 const standard: QuoteProduct[] = safaris.map((s) => {
