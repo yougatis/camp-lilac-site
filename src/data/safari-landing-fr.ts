@@ -104,7 +104,7 @@ export const safariUiFr: SafariUi = {
   bookH2: 'Réserver est simple, <em>demander ne coûte rien</em>',
   step3: { t: 'Un acompte réserve vos dates', d: 'Il se règle en ligne par carte, via un lien de paiement sécurisé que nous vous envoyons. Au camp, nous acceptons les espèces et les cartes.' },
   step4: { t: 'Nous organisons le trajet', d: 'Billets de train, prises en charge, ferries et vols : dites-nous comment vous voulez voyager et nous nous en occupons.' },
-  routeOpts: ['En train depuis Dar es Salaam', 'En ferry depuis Zanzibar', 'En avion depuis Zanzibar (en sus)', 'Nous sommes déjà sur la route', 'Je ne sais pas encore'],
+  routeOpts: ['En train depuis Dar es Salaam', 'En ferry depuis Zanzibar', 'En avion depuis Zanzibar (billets d’avion non compris)', 'Nous sommes déjà sur la route', 'Je ne sais pas encore'],
   tiersH: 'Prix par personne, selon la taille du groupe',
   tiersNote: 'Le 4×4 et le guide sont privés pour votre groupe, quelle que soit sa taille.',
   tiersNote7: 'Sept personnes ou plus : demandez-nous le prix.',

@@ -104,7 +104,7 @@ export const safariUiEs: SafariUi = {
   bookH2: 'Reservar es fácil, <em>preguntar no cuesta nada</em>',
   step3: { t: 'Un depósito reserva sus fechas', d: 'Se paga en línea con tarjeta, mediante un enlace de pago seguro que les enviamos. En el campamento aceptamos efectivo y tarjetas.' },
   step4: { t: 'Organizamos el viaje', d: 'Billetes de tren, recogidas, ferris y vuelos: dígannos cómo quieren viajar y nos ocupamos de todo.' },
-  routeOpts: ['En tren desde Dar es Salaam', 'En ferry desde Zanzíbar', 'En avión desde Zanzíbar (aparte)', 'Ya estamos de viaje', 'Aún no lo sé'],
+  routeOpts: ['En tren desde Dar es Salaam', 'En ferry desde Zanzíbar', 'En avión desde Zanzíbar (billetes de avión no incluidos)', 'Ya estamos de viaje', 'Aún no lo sé'],
   tiersH: 'Precio por persona, según el tamaño del grupo',
   tiersNote: 'El 4×4 y el guía son privados para su grupo, sea cual sea su tamaño.',
   tiersNote7: 'Siete o más personas: pregúntennos el precio.',

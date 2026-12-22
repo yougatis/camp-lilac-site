@@ -43,7 +43,7 @@ export function enLanding(v: LpMarket): LpText {
   pills: ['Private vehicle', 'Private guide', 'All inclusive', 'Luxury suite'],
   priceLabel: 'Everything included',
   per: 'per person',
-  heroFine: 'Minimum two guests. The ferry and train from Zanzibar are included; flying is optional and extra.',
+  heroFine: `Minimum two guests. The ferry and train from Zanzibar are included. Flight tickets are not included: if you prefer to fly, add about ${F} per person each way.`,
   ctaDates: 'Check my dates',
   ctaWa: 'Ask on WhatsApp',
   trust: (score, count) => `${score} from ${count} guest reviews`,
@@ -228,7 +228,7 @@ export function enLanding(v: LpMarket): LpText {
   routes: [
     { k: 'Included', t: 'Ferry, then the train', d: 'The morning ferry to Dar es Salaam, then the electric train to Morogoro, where your driver is waiting.', p: 'Ferry and train tickets are in the price' },
     { k: 'Included', t: 'Ferry, then a private car', d: 'The ferry to Dar es Salaam, then a private car all the way to Mikumi.', p: 'The ferry and the car are in the price' },
-    { k: 'Fastest', t: 'Fly', d: 'A short flight by light aircraft, and we are waiting when you land. The fare depends on the time of day you fly.', p: `About ${F} per person each way, on top` },
+    { k: 'Fastest', t: 'Fly', d: 'A short flight by light aircraft, and we are waiting when you land. The fare depends on the time of day you fly.', p: `Flight tickets are not included in the ${M}: about ${F} per person each way, on top` },
   ],
   zanNote: 'Staying in Dar es Salaam instead? The train is in the price from there too. Tell us where you are staying and we organise every step.',
 
@@ -257,10 +257,13 @@ export function enLanding(v: LpMarket): LpText {
   fRoute: uk ? 'From Zanzibar, you would like to' : 'How will you get here?',
   routeOpts: [
     { v: 'ferry', l: uk ? 'Take the ferry and train' : 'Ferry and train from Zanzibar' },
-    { v: 'fly', l: uk ? 'Fly (extra)' : 'Fly from Zanzibar (extra)' },
+    { v: 'fly', l: uk ? 'Fly (flight tickets not included)' : 'Fly from Zanzibar (flight tickets not included)' },
     ...(uk ? [] : [{ v: 'dar', l: 'I start in Dar es Salaam' }]),
     { v: 'unsure', l: 'Not sure yet' },
   ],
+  flyNote: `Flight tickets are not included in the ${M}. If you choose to fly, you pay them on top: about ${F} per person each way.`,
+  fCountry: 'Country',
+  fCountryPh: 'Choose your country',
   fNext: 'Next',
   fBack: 'Back',
   fName: 'Your name',

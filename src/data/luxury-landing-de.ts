@@ -36,7 +36,7 @@ export function deLanding(): LpText {
     pills: ['Privates Fahrzeug', 'Privater Guide', 'Alles inklusive', 'Luxussuite'],
     priceLabel: 'Alles inklusive',
     per: 'pro Person',
-    heroFine: 'Mindestens zwei Personen. Fähre und Zug ab Sansibar sind inklusive; der Flug ist optional und kostet extra.',
+    heroFine: `Mindestens zwei Personen. Fähre und Zug ab Sansibar sind inklusive. Flugtickets sind nicht inklusive: Wenn Sie lieber fliegen, kommen etwa ${F} pro Person und Strecke dazu.`,
     ctaDates: 'Termine prüfen',
     ctaWa: 'Per WhatsApp fragen',
     trust: (score, count) => `${String(score).replace('.', ',')} aus ${count} Gästebewertungen`,
@@ -220,7 +220,7 @@ export function deLanding(): LpText {
     routes: [
       { k: 'Inklusive', t: 'Fähre, dann Zug', d: 'Die Morgenfähre nach Daressalam, dann der elektrische Zug nach Morogoro, wo Ihr Fahrer wartet.', p: 'Fähr- und Zugtickets sind im Preis enthalten' },
       { k: 'Inklusive', t: 'Fähre, dann Privatwagen', d: 'Die Fähre nach Daressalam, dann ein Privatwagen bis nach Mikumi.', p: 'Fähre und Wagen sind im Preis enthalten' },
-      { k: 'Am schnellsten', t: 'Fliegen', d: 'Ein kurzer Flug im Kleinflugzeug, und wir warten bei der Landung auf Sie. Der Preis hängt von der Tageszeit des Fluges ab.', p: `Etwa ${F} pro Person und Strecke, zusätzlich` },
+      { k: 'Am schnellsten', t: 'Fliegen', d: 'Ein kurzer Flug im Kleinflugzeug, und wir warten bei der Landung auf Sie. Der Preis hängt von der Tageszeit des Fluges ab.', p: `Flugtickets sind nicht in den ${M} enthalten: etwa ${F} pro Person und Strecke, zusätzlich` },
     ],
     zanNote: 'Sie wohnen in Daressalam? Auch von dort ist der Zug im Preis enthalten. Sagen Sie uns, wo Sie wohnen, und wir organisieren jeden Schritt.',
 
@@ -248,10 +248,13 @@ export function deLanding(): LpText {
     fRoute: 'Wie reisen Sie an?',
     routeOpts: [
       { v: 'ferry', l: 'Fähre und Zug ab Sansibar' },
-      { v: 'fly', l: 'Flug ab Sansibar (extra)' },
+      { v: 'fly', l: 'Flug ab Sansibar (Flugtickets nicht inklusive)' },
       { v: 'dar', l: 'Ich starte in Daressalam' },
       { v: 'unsure', l: 'Weiß ich noch nicht' },
     ],
+    flyNote: `Flugtickets sind nicht in den ${M} enthalten. Wenn Sie fliegen möchten, zahlen Sie sie zusätzlich: etwa ${F} pro Person und Strecke.`,
+    fCountry: 'Land',
+    fCountryPh: 'Wählen Sie Ihr Land',
     fNext: 'Weiter',
     fBack: 'Zurück',
     fName: 'Ihr Name',

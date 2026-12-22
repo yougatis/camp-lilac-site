@@ -36,7 +36,7 @@ export function itLanding(): LpText {
     pills: ['Veicolo privato', 'Guida privata', 'Tutto incluso', 'Suite di lusso'],
     priceLabel: 'Tutto incluso',
     per: 'a persona',
-    heroFine: 'Minimo due persone. Traghetto e treno da Zanzibar sono inclusi; il volo è facoltativo e si paga a parte.',
+    heroFine: `Minimo due persone. Traghetto e treno da Zanzibar sono inclusi. I biglietti aerei non sono inclusi: se preferite volare, si aggiungono circa ${FL.from}–${FL.to} € a persona a tratta.`,
     ctaDates: 'Verifica le date',
     ctaWa: 'Scrivici su WhatsApp',
     trust: (score, count) => `${String(score).replace('.', ',')} su ${count} recensioni degli ospiti`,
@@ -220,7 +220,7 @@ export function itLanding(): LpText {
     routes: [
       { k: 'Incluso', t: 'Traghetto, poi treno', d: 'Il traghetto del mattino per Dar es Salaam, poi il treno elettrico per Morogoro, dove vi aspetta il vostro autista.', p: 'I biglietti di traghetto e treno sono nel prezzo' },
       { k: 'Incluso', t: 'Traghetto, poi auto privata', d: 'Il traghetto per Dar es Salaam, poi un’auto privata fino a Mikumi.', p: 'Il traghetto e l’auto sono nel prezzo' },
-      { k: 'Il più rapido', t: 'In volo', d: 'Un breve volo su un piccolo aereo, e al vostro atterraggio ci siamo noi. La tariffa dipende dall’orario del volo.', p: `Circa ${F} a persona a tratta, in più` },
+      { k: 'Il più rapido', t: 'In volo', d: 'Un breve volo su un piccolo aereo, e al vostro atterraggio ci siamo noi. La tariffa dipende dall’orario del volo.', p: `Biglietti aerei non inclusi nei ${M}: circa ${FL.from}–${FL.to} € a persona a tratta, in più` },
     ],
     zanNote: 'Siete a Dar es Salaam? Anche da lì il treno è nel prezzo. Diteci dove alloggiate e organizziamo ogni passaggio.',
 
@@ -248,10 +248,13 @@ export function itLanding(): LpText {
     fRoute: 'Come arrivate?',
     routeOpts: [
       { v: 'ferry', l: 'Traghetto e treno da Zanzibar' },
-      { v: 'fly', l: 'Volo da Zanzibar (extra)' },
+      { v: 'fly', l: 'Volo da Zanzibar (biglietti aerei non inclusi)' },
       { v: 'dar', l: 'Parto da Dar es Salaam' },
       { v: 'unsure', l: 'Non lo so ancora' },
     ],
+    flyNote: `I biglietti aerei non sono inclusi nei ${M}. Se scegliete di volare, si pagano in più: circa ${FL.from}–${FL.to} € a persona a tratta.`,
+    fCountry: 'Paese',
+    fCountryPh: 'Scegliete il vostro Paese',
     fNext: 'Avanti',
     fBack: 'Indietro',
     fName: 'Il vostro nome',

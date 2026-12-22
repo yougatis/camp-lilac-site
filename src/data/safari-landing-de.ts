@@ -104,7 +104,7 @@ export const safariUiDe: SafariUi = {
   bookH2: 'Einfach zu buchen, <em>anfragen kostet nichts</em>',
   step3: { t: 'Eine Anzahlung sichert Ihre Termine', d: 'Sie zahlen online per Karte, über einen sicheren Zahlungslink, den wir Ihnen schicken. Im Camp nehmen wir Bargeld und Karten.' },
   step4: { t: 'Wir organisieren die Reise', d: 'Zugtickets, Abholungen, Fähren und Flüge: Sagen Sie uns, wie Sie reisen möchten, und wir kümmern uns darum.' },
-  routeOpts: ['Mit dem Zug ab Dar es Salaam', 'Mit der Fähre ab Sansibar', 'Mit dem Flugzeug ab Sansibar (extra)', 'Wir sind schon unterwegs', 'Weiß ich noch nicht'],
+  routeOpts: ['Mit dem Zug ab Dar es Salaam', 'Mit der Fähre ab Sansibar', 'Mit dem Flugzeug ab Sansibar (Flugtickets nicht inklusive)', 'Wir sind schon unterwegs', 'Weiß ich noch nicht'],
   tiersH: 'Preis pro Person nach Gruppengröße',
   tiersNote: 'Geländewagen und Guide sind bei jeder Gruppengröße privat für Ihre Gruppe.',
   tiersNote7: 'Sieben oder mehr Personen: Fragen Sie uns nach dem Preis.',

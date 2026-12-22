@@ -36,7 +36,7 @@ export function frLanding(): LpText {
     pills: ['Véhicule privé', 'Guide privé', 'Tout compris', 'Suite de luxe'],
     priceLabel: 'Tout compris',
     per: 'par personne',
-    heroFine: 'Minimum deux personnes. Le ferry et le train depuis Zanzibar sont compris ; le vol est facultatif et en supplément.',
+    heroFine: `Minimum deux personnes. Le ferry et le train depuis Zanzibar sont compris. Les billets d’avion ne sont pas compris : si vous préférez l’avion, ajoutez environ ${F} par personne et par trajet.`,
     ctaDates: 'Vérifier mes dates',
     ctaWa: 'Écrire sur WhatsApp',
     trust: (score, count) => `${String(score).replace('.', ',')} sur ${count} avis de voyageurs`,
@@ -220,7 +220,7 @@ export function frLanding(): LpText {
     routes: [
       { k: 'Compris', t: 'Le ferry, puis le train', d: 'Le ferry du matin pour Dar es Salaam, puis le train électrique pour Morogoro, où votre chauffeur vous attend.', p: 'Les billets de ferry et de train sont dans le prix' },
       { k: 'Compris', t: 'Le ferry, puis une voiture privée', d: 'Le ferry pour Dar es Salaam, puis une voiture privée jusqu’à Mikumi.', p: 'Le ferry et la voiture sont dans le prix' },
-      { k: 'Le plus rapide', t: 'En avion', d: 'Un court vol en petit avion, et nous sommes là quand vous atterrissez. Le tarif dépend de l’heure du vol.', p: `Environ ${F} par personne et par trajet, en plus` },
+      { k: 'Le plus rapide', t: 'En avion', d: 'Un court vol en petit avion, et nous sommes là quand vous atterrissez. Le tarif dépend de l’heure du vol.', p: `Billets d’avion non compris dans les ${M} : environ ${F} par personne et par trajet, en plus` },
     ],
     zanNote: 'Vous séjournez plutôt à Dar es Salaam ? De là aussi, le train est dans le prix. Dites-nous où vous logez et nous organisons chaque étape.',
 
@@ -248,10 +248,13 @@ export function frLanding(): LpText {
     fRoute: 'Comment venez-vous ?',
     routeOpts: [
       { v: 'ferry', l: 'Ferry et train depuis Zanzibar' },
-      { v: 'fly', l: 'Vol depuis Zanzibar (en supplément)' },
+      { v: 'fly', l: 'Vol depuis Zanzibar (billets d’avion non compris)' },
       { v: 'dar', l: 'Je pars de Dar es Salaam' },
       { v: 'unsure', l: 'Je ne sais pas encore' },
     ],
+    flyNote: `Les billets d’avion ne sont pas compris dans les ${M}. Si vous choisissez l’avion, ils se paient en plus : environ ${F} par personne et par trajet.`,
+    fCountry: 'Pays',
+    fCountryPh: 'Choisissez votre pays',
     fNext: 'Suivant',
     fBack: 'Retour',
     fName: 'Votre nom',

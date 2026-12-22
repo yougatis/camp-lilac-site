@@ -152,6 +152,8 @@ export interface SafariPageOpts {
     currency: string; // 'GBP'
     /** Dollar price -> price shown on this page, for every price of the package. */
     prices: Record<number, number>;
+    /** Flight from Zanzibar per person each way, in this page's currency. */
+    flight?: { from: number; to: number };
     tag: string; // short code in messages to the team, e.g. 'UK'
     /** Ad pages are hidden from Google and carry no links away from the page. */
     hooks: { a: string; b: string; c: string; d: string };
@@ -310,6 +312,8 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
     steps: [base.steps[0], base.steps[1], ui.step3, ui.step4],
 
     routeOpts: (['train', 'ferry', 'fly', 'road', 'unsure'] as const).map((v, i) => ({ v, l: ui.routeOpts[i] })),
+    // Flights are never added into a price here (Gatis, 17 Dec 2026), only said to be on top.
+    flyNote: `${ui.starts.flyAdd.replace('{lo}', `${market ? market.cur : 'US$'}${market?.flight ? market.flight.from : startCosts.flightEachWay[0]}`).replace('{hi}', String(market?.flight ? market.flight.to : startCosts.flightEachWay[1]))}.`,
     guestOpts: ['1', '2', '3', '4', '5+'],
     nights,
     team: {

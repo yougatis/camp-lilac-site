@@ -104,7 +104,7 @@ export const safariUiIt: SafariUi = {
   bookH2: 'Prenotare è semplice, <em>chiedere non costa nulla</em>',
   step3: { t: 'Un acconto blocca le date', d: 'Si paga online con carta, tramite un link di pagamento sicuro che vi mandiamo. Al campo accettiamo contanti e carte.' },
   step4: { t: 'Organizziamo noi il viaggio', d: 'Biglietti del treno, pickup, traghetti e voli: diteci come volete viaggiare e pensiamo a tutto.' },
-  routeOpts: ['In treno da Dar es Salaam', 'In traghetto da Zanzibar', 'In aereo da Zanzibar (extra)', 'Siamo già in viaggio', 'Non lo so ancora'],
+  routeOpts: ['In treno da Dar es Salaam', 'In traghetto da Zanzibar', 'In aereo da Zanzibar (biglietti aerei non inclusi)', 'Siamo già in viaggio', 'Non lo so ancora'],
   tiersH: 'Prezzo a persona, secondo il numero di persone',
   tiersNote: 'La jeep e la guida sono private per il vostro gruppo, qualunque sia il numero.',
   tiersNote7: 'Sette o più persone: chiedeteci il prezzo.',

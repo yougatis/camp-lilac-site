@@ -36,7 +36,7 @@ export function esLanding(): LpText {
     pills: ['Vehículo privado', 'Guía privado', 'Todo incluido', 'Suite de lujo'],
     priceLabel: 'Todo incluido',
     per: 'por persona',
-    heroFine: 'Mínimo dos personas. El ferri y el tren desde Zanzíbar están incluidos; el vuelo es opcional y se paga aparte.',
+    heroFine: `Mínimo dos personas. El ferri y el tren desde Zanzíbar están incluidos. Los billetes de avión no están incluidos: si prefiere volar, añada unos ${F} por persona y trayecto.`,
     ctaDates: 'Consultar fechas',
     ctaWa: 'Preguntar por WhatsApp',
     trust: (score, count) => `${String(score).replace('.', ',')} en ${count} opiniones de huéspedes`,
@@ -220,7 +220,7 @@ export function esLanding(): LpText {
     routes: [
       { k: 'Incluido', t: 'Ferri y después tren', d: 'El ferri de la mañana a Dar es Salaam, y después el tren eléctrico a Morogoro, donde le espera su conductor.', p: 'Los billetes de ferri y tren están en el precio' },
       { k: 'Incluido', t: 'Ferri y después coche privado', d: 'El ferri a Dar es Salaam, y después un coche privado hasta Mikumi.', p: 'El ferri y el coche están en el precio' },
-      { k: 'Lo más rápido', t: 'En avión', d: 'Un vuelo corto en avioneta, y le esperamos al aterrizar. La tarifa depende de la hora del vuelo.', p: `Unos ${F} por persona y trayecto, aparte` },
+      { k: 'Lo más rápido', t: 'En avión', d: 'Un vuelo corto en avioneta, y le esperamos al aterrizar. La tarifa depende de la hora del vuelo.', p: `Billetes de avión no incluidos en los ${M}: unos ${F} por persona y trayecto, aparte` },
     ],
     zanNote: '¿Se aloja en Dar es Salaam? Desde allí el tren también está en el precio. Díganos dónde se aloja y organizamos cada paso.',
 
@@ -248,10 +248,13 @@ export function esLanding(): LpText {
     fRoute: '¿Cómo llega?',
     routeOpts: [
       { v: 'ferry', l: 'Ferri y tren desde Zanzíbar' },
-      { v: 'fly', l: 'Vuelo desde Zanzíbar (aparte)' },
+      { v: 'fly', l: 'Vuelo desde Zanzíbar (billetes de avión no incluidos)' },
       { v: 'dar', l: 'Salgo de Dar es Salaam' },
       { v: 'unsure', l: 'Aún no lo sé' },
     ],
+    flyNote: `Los billetes de avión no están incluidos en los ${M}. Si elige volar, se pagan aparte: unos ${F} por persona y trayecto.`,
+    fCountry: 'País',
+    fCountryPh: 'Elija su país',
     fNext: 'Siguiente',
     fBack: 'Atrás',
     fName: 'Su nombre',

@@ -94,6 +94,10 @@ export interface LpText {
   fGuests: string;
   fRoute: string;
   routeOpts: { v: string; l: string }[];
+  /** Said wherever flying is offered: the flight tickets are NOT in the package price (Gatis, 22 Dec 2026). */
+  flyNote: string;
+  fCountry: string;
+  fCountryPh: string;
   fNext: string;
   fBack: string;
   fName: string;

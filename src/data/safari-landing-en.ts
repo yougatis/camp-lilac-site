@@ -101,7 +101,7 @@ export const safariUiEn: SafariUi = {
   bookH2: 'Easy to book, <em>nothing to pay to ask</em>',
   step3: { t: 'A deposit holds your dates', d: 'Paid online by card, through a secure payment link we send you. Cash and cards are accepted at the camp.' },
   step4: { t: 'We organise the journey', d: 'Train tickets, pickups, ferries and flights: tell us how you want to travel and we arrange it.' },
-  routeOpts: ['Train from Dar es Salaam', 'Ferry from Zanzibar', 'Fly from Zanzibar (extra)', 'Already on the road', 'Not sure yet'],
+  routeOpts: ['Train from Dar es Salaam', 'Ferry from Zanzibar', 'Fly from Zanzibar (flight tickets not included)', 'Already on the road', 'Not sure yet'],
   tiersH: 'Price per person, by group size',
   tiersNote: 'The jeep and the guide are private for your group at every size.',
   tiersNote7: 'Seven or more guests: ask us for the price.',
@@ -199,6 +199,7 @@ export function safariLandingUk(): LpText {
       cur: '£',
       currency: 'GBP',
       prices: S3_GBP,
+      flight: { from: 115, to: 210 }, // same range as in the text of this page
       tag: 'UK',
       hooks: { a: 'Going to Zanzibar?', b: 'All the way to Africa, and no safari?', c: 'What does £385 buy on safari?', d: 'Going to Zanzibar?' },
       h1: ['3-Day Private Safari', 'from Zanzibar or Dar es Salaam'],
