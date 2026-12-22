@@ -697,7 +697,7 @@ const data = {
 
     // ---------- reading a request ----------
     type Read = { name?: string | null; email?: string | null; phone?: string | null; country?: string | null; date_from?: string | null; date_to?: string | null;
-      dates_note?: string | null; cur?: Cur; adults?: number | null; children?: number | null; product?: string | null; route?: string | null;
+      dates_note?: string | null; cur?: Cur; adults?: number | null; children?: number | null; ages?: number[]; childrenText?: string | null; product?: string | null; route?: string | null;
       wants_formal_offer?: boolean; questions?: string[]; summary?: string | null };
     /** Reads the fixed layout of the website's own booking-request emails ("Name: …", "Check-in: …"). */
     function readFormEmail(text: string): Read | null {
@@ -709,12 +709,18 @@ const data = {
       const product = /luxury/i.test(safari) ? 'luxury' : /1-day/i.test(safari) ? '1-day-mikumi-safari' : /2-day/i.test(safari) ? '2-day-mikumi-safari'
         : /3-day/i.test(safari) ? '3-day-mikumi-safari' : /4-day/i.test(safari) ? '4-day-mikumi-udzungwa-safari' : null;
       const route = /zanzibar/.test(arriving) ? (/fl(y|ight)|plane/.test(arriving) ? 'zanzibar-flight' : /\bcar\b|drive/.test(arriving) ? 'zanzibar-ferry-car' : 'zanzibar-ferry-train') : /dar/.test(arriving) ? (/\bcar\b|drive/.test(arriving) ? 'dar-car' : 'dar-train') : arriving ? 'own' : null;
+      // Children arrive as "2 (ages 6, 10)" from the website forms; a plain "2" or free text is also possible.
+      const kidsText = get('Children');
+      const kidsNums = (kidsText?.match(/\d+/g) || []).map(Number);
+      const kidsCount = kidsNums[0] || 0;
+      const kidsAges = kidsNums.slice(1);
+      const agesOk = kidsCount > 0 && kidsAges.every((n) => n <= 17) && (/^\s*4\+/.test(kidsText!) ? kidsAges.length >= 4 : kidsAges.length === kidsCount);
       const int = (v: string | null) => (v && /^\d+$/.test(v) ? parseInt(v, 10) : null);
       const date = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
       const shown = /price shown:\s*([^)\n]+)/i.exec(text)?.[1] || safari;
       const cur = /£/.test(shown) ? 'GBP' : /€/.test(shown) ? 'EUR' : 'USD';
       return { cur, name: get('Name'), email, phone: get('WhatsApp') || get('Phone'), country: get('Country'), date_from: date(get('Check-in')), date_to: date(get('Check-out')),
-        adults: int(get('Adults')), children: int(get('Children')), product, route, questions: [], summary: get('Notes') };
+        adults: int(get('Adults')), children: kidsCount || (kidsText && !/^(0|no|none)\b/i.test(kidsText) ? 1 : null), ages: agesOk ? kidsAges : undefined, childrenText: kidsText, product, route, questions: [], summary: get('Notes') };
     }
     function apply(r: Read) {
       // A new request starts from empty fields, so nothing from the last guest stays behind.
@@ -724,7 +730,7 @@ const data = {
       if (r.product && D.products.some((p) => p.key === r.product)) { productSel.value = r.product; }
       fillCurrencies();
       set('f-guests', r.adults && r.adults > 0 ? r.adults : 2);
-      set('f-kids', null);
+      set('f-kids', r.ages?.length ? r.ages.join(', ') : null);
       set('f-from', r.date_from); set('f-to', null);
       if (r.date_from) { const a = parseIso(r.date_from)!; $('f-to').value = iso(new Date(a.getFullYear(), a.getMonth(), a.getDate() + product().nights)); }
       $('f-dates').value = !r.date_from && r.dates_note ? r.dates_note : '';
@@ -739,7 +745,9 @@ const data = {
       refTouched = false; msgTouched = false; ppTouched = false; totalTouched = false; depTouched = false;
       refresh();
       const notes: string[] = [];
-      if (r.children) notes.push(`The request has ${r.children} ${r.children === 1 ? 'child' : 'children'}. Type each child's age in the field "Children's ages". If you do not know the ages, ask the guest.`);
+      if (r.ages?.length) notes.push(`Children's ages filled in from the request: ${r.ages.join(', ')}. Check the price for children.`);
+      else if (r.childrenText && r.children) notes.push(`The request says about children: "${r.childrenText}". Type each child's age in the field "Children's ages". If you do not know the ages, ask the guest.`);
+      else if (r.children) notes.push(`The request has ${r.children} ${r.children === 1 ? 'child' : 'children'}. Type each child's age in the field "Children's ages". If you do not know the ages, ask the guest.`);
       if (r.summary) notes.push(r.summary);
       return notes;
     }

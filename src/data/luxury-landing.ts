@@ -91,11 +91,17 @@ export interface LpText {
   formSteps: [string, string];
   fDate: string;
   fFlex: string;
-  fGuests: string;
+  fGuests: string; // adults only: children have their own row
+  fKids: string;
+  fAges: string;
+  fAgesPh: string;
+  fAgesNote: string;
   fRoute: string;
   routeOpts: { v: string; l: string }[];
   /** Said wherever flying is offered: the flight tickets are NOT in the package price (Gatis, 22 Dec 2026). */
   flyNote: string;
+  fNotes: string;
+  fNotesPh: string;
   fCountry: string;
   fCountryPh: string;
   fNext: string;

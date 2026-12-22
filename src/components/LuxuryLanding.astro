@@ -299,6 +299,10 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
             <div class="lp-field" role="radiogroup" aria-labelledby="lp-g-l"><span id="lp-g-l">{t.fGuests}</span>
               <div class="lp-seg">{(t.guestOpts ?? ['2', '3', '4', '5+']).map((g) => (<label><input type="radio" name="guests" value={g} checked={g === '2'} /><span>{g}</span></label>))}</div>
             </div>
+            <div class="lp-field" role="radiogroup" aria-labelledby="lp-k-l"><span id="lp-k-l">{t.fKids}</span>
+              <div class="lp-seg lp-seg--kids">{['0', '1', '2', '3', '4+'].map((k) => (<label><input type="radio" name="kids" value={k} checked={k === '0'} /><span>{k}</span></label>))}</div>
+            </div>
+            <label class="lp-field" data-ages hidden><span>{t.fAges}</span><input name="ages" maxlength="80" placeholder={t.fAgesPh} autocomplete="off" /><small>{t.fAgesNote}</small></label>
             <div class="lp-field" role="radiogroup" aria-labelledby="lp-r-l"><span id="lp-r-l">{t.fRoute}</span>
               <div class="lp-chips">{t.routeOpts.map((o, i) => (<label><input type="radio" name="route" value={o.v} checked={i === t.routeOpts.length - 1} /><span>{o.l}</span></label>))}</div>
               <p class="lp-flywarn" data-flywarn role="status" hidden>{t.flyNote}</p>
@@ -318,6 +322,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
               </select></label>
             <label class="lp-field"><span>{t.fPhone}</span><input name="phone" type="tel" required autocomplete="tel" placeholder={t.fPhonePh} pattern={PHONE_RE} title={t.fPhoneHint} /><small>{t.fPhoneHint}</small></label>
             <label class="lp-field"><span>{t.fEmail}</span><input name="email" type="email" required autocomplete="email" /></label>
+            <label class="lp-field"><span>{t.fNotes}</span><textarea name="notes" rows="3" maxlength="1500" placeholder={t.fNotesPh}></textarea></label>
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="lp-hp" aria-hidden="true" />
             <input type="hidden" name="source" value="" />
             <input type="hidden" name="source_detail" value="" />
@@ -397,7 +402,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         setTimeout(function () { figs.forEach(function (f) { var r = f.parentElement.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) f.classList.add('is-in'); }); }, 1200);
       }
 
-      // Two-step form. Step 1: arrival date, guests, route from Zanzibar. Step 2: name, country, WhatsApp, email.
+      // Two-step form. Step 1: arrival date, adults, children, route from Zanzibar. Step 2: name, country, WhatsApp, email, notes.
       var form = document.getElementById('lp-form');
       if (!form) return;
       var s1 = form.querySelector('[data-step="1"]'), s2 = form.querySelector('[data-step="2"]');
@@ -423,6 +428,12 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
       var showFly = function () { var r = form.querySelector('input[name="route"]:checked'); fly.hidden = !(r && r.value === 'fly'); };
       form.querySelectorAll('input[name="route"]').forEach(function (r) { r.addEventListener('change', showFly); });
       showFly();
+      // Children: ask their ages (the child price depends on them).
+      var agesBox = form.querySelector('[data-ages]'), ages = form.elements.namedItem('ages');
+      var kidsNow = function () { var r = form.querySelector('input[name="kids"]:checked'); return r ? r.value : '0'; };
+      var showAges = function () { var on = kidsNow() !== '0'; agesBox.hidden = !on; ages.required = on; if (!on) ages.value = ''; };
+      form.querySelectorAll('input[name="kids"]').forEach(function (r) { r.addEventListener('change', showAges); });
+      showAges();
       form.querySelector('[data-back]').addEventListener('click', function () { s2.hidden = true; s1.hidden = false; ci.focus(); });
 
       var addDays = function (s, n) { var d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
@@ -434,13 +445,14 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
         var g = function (k) { return String(fd.get(k) || '').trim(); };
         if (g('website')) { location.href = thanks; return; } // honeypot: bots get a fake success
         var guests = g('guests') || '2', route = g('route') || 'unsure', flex = !!fd.get('flexible');
-        var notes = team.prefix + [flex ? team.flexible : '', guests === '5+' ? team.five : '', team.from].filter(Boolean).join(' ');
+        var notes = team.prefix + [flex ? team.flexible : '', guests === '5+' ? team.five : '', team.from].filter(Boolean).join(' ') + (g('notes') ? ' Guest note: ' + g('notes') : '');
+        var kids = kidsNow() === '0' ? '' : kidsNow() + ' (ages ' + g('ages') + ')';
         var L = team.labels;
-        var text = team.waIntro + '\n' + L.name + ': ' + g('name') + '\n' + L.email + ': ' + g('email') + '\nCountry: ' + g('country') + '\n' + L.wa + ': ' + g('phone') + '\n' + L.arrive + ': ' + g('checkin') + '\n' + L.guests + ': ' + guests + '\n' + L.safari + ': ' + team.safari + '\n' + L.route + ': ' + team.routes[route] + '\n' + L.flex + ': ' + (flex ? L.yes : L.no) + '\n' + L.ad + ': ' + code;
+        var text = team.waIntro + '\n' + L.name + ': ' + g('name') + '\n' + L.email + ': ' + g('email') + '\nCountry: ' + g('country') + '\n' + L.wa + ': ' + g('phone') + '\n' + L.arrive + ': ' + g('checkin') + '\n' + L.guests + ': ' + guests + ' adults' + (kids ? ', children: ' + kids : '') + '\n' + L.safari + ': ' + team.safari + '\n' + L.route + ': ' + team.routes[route] + '\n' + L.flex + ': ' + (flex ? L.yes : L.no) + '\n' + L.ad + ': ' + code + (g('notes') ? '\nNotes: ' + g('notes') : '');
         try { sessionStorage.setItem('cl-wa-text', text); } catch (err) {}
         var payload = {
           name: g('name'), email: g('email'), phone: g('phone'), country: g('country') || team.noCountry,
-          checkin: g('checkin'), checkout: addDays(g('checkin'), nights), adults: guests === '5+' ? '5' : guests, children: '',
+          checkin: g('checkin'), checkout: addDays(g('checkin'), nights), adults: guests === '5+' ? '5' : guests, children: kids,
           room: team.room, safari: team.safari, offer: '', arrival: team.routes[route], message: notes,
           source: g('source'), source_detail: g('source_detail'), website: ''
         };
@@ -741,6 +753,9 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-field { display: block; margin-bottom: 20px; }
   .lp-field > span { display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 9px; color: rgba(244, 240, 232, 0.85); }
   .lp-field input[type='date'], .lp-field input[type='tel'], .lp-field input[type='email'], .lp-field input:not([type]) { width: 100%; box-sizing: border-box; padding: 13px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid rgba(244, 240, 232, 0.4); border-radius: 0; min-height: 52px; }
+  .lp-field textarea { width: 100%; box-sizing: border-box; padding: 13px 12px; font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--paper); border: 1px solid rgba(244, 240, 232, 0.4); border-radius: 0; resize: vertical; }
+  .lp-field[hidden] { display: none; }
+  .lp-seg.lp-seg--kids { grid-template-columns: repeat(5, 1fr); }
   .lp-field select { width: 100%; box-sizing: border-box; padding: 13px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid rgba(244, 240, 232, 0.4); border-radius: 0; min-height: 52px; }
   .lp-field select:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
   .lp-flywarn { margin: 12px 0 0; padding: 12px 14px; border-left: 3px solid var(--gold); background: rgba(244, 240, 232, 0.1); color: var(--paper); font-size: 0.92rem; line-height: 1.5; }
