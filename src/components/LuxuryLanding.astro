@@ -20,6 +20,17 @@ import { countryOptions } from '../data/countries';
 interface Props { t: LpText }
 const { t } = Astro.props;
 const countries = countryOptions(t.lang);
+// Required tick before sending (Gatis, 22 Dec 2026): agreeing to the privacy policy, which says the request is also
+// sent to Meta to measure our ads. With the tick, /api/booking sends the Lead to Meta even when the cookie banner was declined.
+const AGREE: Record<string, [string, string, string]> = {
+  en: ['I agree to the', 'terms and privacy policy', '/privacy'],
+  it: ['Accetto i', 'termini e l’informativa sulla privacy', '/it/privacy'],
+  fr: ['J’accepte les', 'conditions et la politique de confidentialité (en anglais)', '/privacy'],
+  de: ['Ich stimme den', 'Bedingungen und der Datenschutzerklärung (auf Englisch) zu', '/privacy'],
+  es: ['Acepto los', 'términos y la política de privacidad (en inglés)', '/privacy'],
+  ru: ['Я принимаю', 'условия и политику конфиденциальности (на английском)', '/privacy'],
+};
+const agree = AGREE[(t.lang || 'en').slice(0, 2)] ?? AGREE.en;
 
 const waDefault = `${site.whatsapp}?text=${encodeURIComponent(t.waText.replace('{ad}', t.adPrefix))}`;
 const set = (p: string, ws: number[]) => ws.map((w) => `${p}-${w}.webp ${w}w`).join(', ');
@@ -323,6 +334,7 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
             <label class="lp-field"><span>{t.fPhone}</span><input name="phone" type="tel" required autocomplete="tel" placeholder={t.fPhonePh} pattern={PHONE_RE} title={t.fPhoneHint} /><small>{t.fPhoneHint}</small></label>
             <label class="lp-field"><span>{t.fEmail}</span><input name="email" type="email" required autocomplete="email" /></label>
             <label class="lp-field"><span>{t.fNotes}</span><textarea name="notes" rows="3" maxlength="1500" placeholder={t.fNotesPh}></textarea></label>
+            <label class="lp-check lp-agree"><input type="checkbox" name="agree" value="yes" required /><span>{agree[0]} <a href={agree[2]} target="_blank" rel="noopener">{agree[1]}</a></span></label>
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="lp-hp" aria-hidden="true" />
             <input type="hidden" name="source" value="" />
             <input type="hidden" name="source_detail" value="" />
@@ -456,6 +468,11 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
           room: team.room, safari: team.safari, offer: '', arrival: team.routes[route], message: notes,
           source: g('source'), source_detail: g('source_detail'), website: ''
         };
+        var leadId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+        try { sessionStorage.setItem('cl-lead-id', leadId); } catch (err) {}
+        var ck = function (n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+        payload.agree = fd.get('agree') ? 'yes' : ''; payload.lead_id = leadId; payload.page_url = location.href; payload.fbp = ck('_fbp'); payload.fbc = ck('_fbc');
+        if (!payload.fbc) { try { var fc = new URLSearchParams(location.search).get('fbclid'); if (fc) payload.fbc = 'fb.1.' + Date.now() + '.' + fc; } catch (err) {} }
         var btn = s2.querySelector('button[type="submit"]');
         btn.disabled = true; btn.textContent = fSending; status.hidden = true;
         try {
@@ -764,6 +781,9 @@ const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8
   .lp-field small { display: block; font-size: 0.75rem; color: rgba(244, 240, 232, 0.65); margin-top: 6px; }
   .lp-check { display: flex; gap: 10px; align-items: center; margin: -6px 0 22px; font-size: 0.92rem; font-weight: 300; color: rgba(244, 240, 232, 0.9); }
   .lp-check input { width: 18px; height: 18px; accent-color: var(--lilac); }
+  .lp-agree { align-items: flex-start; margin: 4px 0 18px; line-height: 1.45; }
+  .lp-agree input { flex: none; margin-top: 2px; }
+  .lp-agree a { color: var(--paper); text-decoration: underline; }
   .lp-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .lp-seg label, .lp-chips label { position: relative; }
   .lp-seg input, .lp-chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
