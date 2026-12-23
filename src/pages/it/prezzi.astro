@@ -47,12 +47,12 @@ const wa = `${site.whatsapp}?text=${encodeURIComponent('Buongiorno! Vorremmo un 
 
         <h2>Safari: a persona</h2>
         <table class="rates">
-          <tr><th>Pacchetto</th><th>Giorni</th><th>1 persona</th><th>2 o più persone</th></tr>
+          <tr><th>Pacchetto</th><th>Giorni</th><th>1 persona</th><th>2 persone</th><th>Gruppi di 6</th></tr>
           {safaris.map((s) => (
-            <tr><td><a href={L(`/safaris/${s.slug}`)}>{safariIt(s).name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '—'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '—'}</td></tr>
+            <tr><td><a href={L(`/safaris/${s.slug}`)}>{safariIt(s).name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '—'}</td><td class="price">{s.tiers ? `US$${(s.tiers.find((t) => /^2\b/.test(t.people)) ?? s.tiers[1]).price}` : '—'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '—'}</td></tr>
           ))}
         </table>
-        <p class="meta">Safari di 1 giorno da Dar es Salaam in treno SGR (in giornata): da US$214 a persona per 2 o più persone, biglietti del treno andata e ritorno inclusi. I prezzi dei safari di più giorni comprendono le notti a Camp Lilac e partono con il treno SGR da Dar es Salaam.</p>
+        <p class="meta">I prezzi sono a persona. I gruppi da 3 a 5 persone pagano un prezzo intermedio: vedete la pagina di ogni safari. Safari di 1 giorno da Dar es Salaam in treno SGR (in giornata): da US$214 a persona per 2 o più persone, biglietti del treno andata e ritorno inclusi. I prezzi dei safari di più giorni comprendono le notti a Camp Lilac e partono con il treno SGR da Dar es Salaam.</p>
 
         <h2>Incluso in ogni soggiorno</h2>
         <ul>

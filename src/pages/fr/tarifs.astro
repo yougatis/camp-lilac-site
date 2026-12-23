@@ -49,12 +49,12 @@ const sameDay = day1?.variants?.[1]?.price?.match(/\d+/)?.[0];
 
         <h2>Safaris — par personne</h2>
         <table class="rates">
-          <tr><th>Formule</th><th>Jours</th><th>1 personne</th><th>2 ou plus</th></tr>
+          <tr><th>Formule</th><th>Jours</th><th>1 personne</th><th>2 personnes</th><th>Groupes de 6</th></tr>
           {safaris.map((safari) => { const s = frSafari(safari); return (
-            <tr><td><a href={lf(`/safaris/${s.slug}`)}>{s.name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '—'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '—'}</td></tr>
+            <tr><td><a href={lf(`/safaris/${s.slug}`)}>{s.name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '—'}</td><td class="price">{s.tiers ? `US$${(s.tiers.find((t) => /^2\b/.test(t.people)) ?? s.tiers[1]).price}` : '—'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '—'}</td></tr>
           ); })}
         </table>
-        <p class="meta">{sameDay && <>Safari à la journée depuis Dar es Salaam en train SGR (aller-retour dans la journée) : à partir de US${sameDay} par personne à partir de 2 personnes. </>}Les prix des safaris de plusieurs jours comprennent les nuits à Camp Lilac et commencent avec le train SGR depuis Dar es Salaam.</p>
+        <p class="meta">Les prix sont par personne. Les groupes de 3 à 5 personnes paient un prix intermédiaire : voir la page de chaque safari. {sameDay && <>Safari à la journée depuis Dar es Salaam en train SGR (aller-retour dans la journée) : à partir de US${sameDay} par personne à partir de 2 personnes. </>}Les prix des safaris de plusieurs jours comprennent les nuits à Camp Lilac et commencent avec le train SGR depuis Dar es Salaam.</p>
 
         <h2>Compris dans chaque séjour</h2>
         <ul>

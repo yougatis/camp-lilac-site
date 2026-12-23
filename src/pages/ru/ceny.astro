@@ -51,12 +51,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', url: `${s
 
         <h2>Сафари: с человека</h2>
         <table class="rates">
-          <tr><th>Программа</th><th>Дней</th><th>1 человек</th><th>2 и более</th></tr>
+          <tr><th>Программа</th><th>Дней</th><th>1 человек</th><th>2 человека</th><th>Группа из 6</th></tr>
           {safaris.map((s) => (
-            <tr><td><a href={L(`/safaris/${s.slug}`)}>{safariRu(s).name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '–'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '–'}</td></tr>
+            <tr><td><a href={L(`/safaris/${s.slug}`)}>{safariRu(s).name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '–'}</td><td class="price">{s.tiers ? `US$${(s.tiers.find((t) => /^2\b/.test(t.people)) ?? s.tiers[1]).price}` : '–'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '–'}</td></tr>
           ))}
         </table>
-        <p class="meta">Сафари одним днём из Дар-эс-Салама на поезде SGR (с возвращением в тот же день): от US${sameDay} с человека при группе от 2 человек. Цены многодневных сафари включают ночи в Camp Lilac и начинаются с поезда SGR из Дар-эс-Салама.</p>
+        <p class="meta">Цены указаны с человека. Группы от 3 до 5 человек платят промежуточную цену: смотрите страницу каждого сафари. Сафари одним днём из Дар-эс-Салама на поезде SGR (с возвращением в тот же день): от US${sameDay} с человека при группе от 2 человек. Цены многодневных сафари включают ночи в Camp Lilac и начинаются с поезда SGR из Дар-эс-Салама.</p>
 
         <h2>Включено в любое проживание</h2>
         <ul>

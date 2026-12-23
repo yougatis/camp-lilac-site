@@ -51,12 +51,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', url: `${s
 
         <h2>Safaris: pro Person</h2>
         <table class="rates">
-          <tr><th>Paket</th><th>Tage</th><th>1 Person</th><th>2 oder mehr</th></tr>
+          <tr><th>Paket</th><th>Tage</th><th>1 Person</th><th>2 Personen</th><th>Gruppen von 6</th></tr>
           {safaris.map((s) => (
-            <tr><td><a href={L(`/safaris/${s.slug}`)}>{safariDe(s).name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '–'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '–'}</td></tr>
+            <tr><td><a href={L(`/safaris/${s.slug}`)}>{safariDe(s).name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '–'}</td><td class="price">{s.tiers ? `US$${(s.tiers.find((t) => /^2\b/.test(t.people)) ?? s.tiers[1]).price}` : '–'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '–'}</td></tr>
           ))}
         </table>
-        <p class="meta">Tagessafari ab Dar es Salaam mit dem SGR-Zug (am selben Tag zurück): ab US${sameDay} pro Person ab 2 Personen. Die Preise für mehrtägige Safaris enthalten die Nächte im Camp Lilac und beginnen mit dem SGR-Zug ab Dar es Salaam.</p>
+        <p class="meta">Die Preise gelten pro Person. Gruppen von 3 bis 5 Personen zahlen einen Preis dazwischen: siehe die Seite der jeweiligen Safari. Tagessafari ab Dar es Salaam mit dem SGR-Zug (am selben Tag zurück): ab US${sameDay} pro Person ab 2 Personen. Die Preise für mehrtägige Safaris enthalten die Nächte im Camp Lilac und beginnen mit dem SGR-Zug ab Dar es Salaam.</p>
 
         <h2>In jedem Aufenthalt enthalten</h2>
         <ul>

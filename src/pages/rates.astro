@@ -40,12 +40,12 @@ const description =
 
         <h2>Safaris — per person</h2>
         <table class="rates">
-          <tr><th>Package</th><th>Days</th><th>1 person</th><th>2 or more</th></tr>
+          <tr><th>Package</th><th>Days</th><th>1 person</th><th>2 guests</th><th>Groups of 6</th></tr>
           {safaris.map((s) => (
-            <tr><td><a href={`/safaris/${s.slug}`}>{s.name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '—'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '—'}</td></tr>
+            <tr><td><a href={`/safaris/${s.slug}`}>{s.name}</a></td><td>{s.days}</td><td class="price">{s.tiers ? `US$${s.tiers[0].price}` : '—'}</td><td class="price">{s.tiers ? `US$${(s.tiers.find((t) => /^2\b/.test(t.people)) ?? s.tiers[1]).price}` : '—'}</td><td class="price">{s.tiers ? `US$${s.tiers[s.tiers.length - 1].price}` : '—'}</td></tr>
           ))}
         </table>
-        <p class="meta">1-day safari from Dar es Salaam by SGR train (same day): from US$214 per person for 2 or more, train tickets both ways included. Multi-day prices include the nights at Camp Lilac and start with the SGR train from Dar es Salaam.</p>
+        <p class="meta">Prices are per person. Groups of 3 to 5 pay a price in between: see each safari page. 1-day safari from Dar es Salaam by SGR train (same day): from US$214 per person for 2 or more, train tickets both ways included. Multi-day prices include the nights at Camp Lilac and start with the SGR train from Dar es Salaam.</p>
 
         <h2>Included in every stay</h2>
         <ul>
