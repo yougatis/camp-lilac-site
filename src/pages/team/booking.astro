@@ -195,6 +195,11 @@ import '../../styles/fonts.css';
         <div id="detail" hidden>
           <dl id="d-list"></dl>
           <div id="d-proof" class="tb-proof" hidden></div>
+          <div id="d-meal" class="tb-proof" hidden>
+            <h3>Meal plan</h3>
+            <select id="d-meal-sel" aria-label="Meal plan"></select>
+            <p class="tb-hint" id="d-meal-msg">Saves as soon as you change it.</p>
+          </div>
           <details id="d-dates" class="tb-proof tb-dates" hidden>
             <summary><h3>Change dates or price</h3></summary>
             <div class="tb-row">
@@ -717,6 +722,14 @@ import '../../styles/fonts.css';
     S.ask = null; $('d-confirm').hidden = true; closePayBox();
     panelMode('detail');
     loadProof(b);
+    const canMeal = kind(b) === 'booked' && !b.cancelled && b.status !== 'cancelled';
+    $('d-meal').hidden = !canMeal;
+    if (canMeal) {
+      const cur = mealOf(b).k;
+      $('d-meal-sel').innerHTML = (cur === 'none' || cur === 'mix' ? `<option value="">${cur === 'mix' ? 'Full / half board (mixed)' : 'Choose…'}</option>` : '') + S.meals.map((m) => `<option value="${esc(m)}">${esc(m === 'Breakfast' ? 'Breakfast only' : m)}</option>`).join('');
+      $('d-meal-sel').value = cur === 'bb' ? 'Breakfast' : cur === 'hb' ? 'Half board' : cur === 'fb' ? 'Full board' : '';
+      $('d-meal-msg').textContent = groupOf(b).length > 1 ? `Saves as soon as you change it, for all ${groupOf(b).length} rooms of this booking.` : 'Saves as soon as you change it.';
+    }
     const canMove = !b.fromPlatform && !b.cancelled && b.status !== 'cancelled';
     $('d-dates').hidden = !canMove; $('d-dates').open = false;
     if (canMove) {
@@ -753,6 +766,19 @@ import '../../styles/fonts.css';
     if (!r.ok) return ($('d-new-msg').textContent = r.data.error || 'Not saved. Try again.');
     closePanel(); status('Saved. If the dates changed, the booking sites update by themselves in a few minutes.');
     await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
+  }
+  async function saveMeal() {
+    const b = S.detail, meal = $('d-meal-sel').value;
+    if (!b || !meal) return;
+    $('d-meal-sel').disabled = true; $('d-meal-msg').textContent = 'Saving…';
+    const name = $('d-staff').value || (() => { try { return localStorage.getItem('cl-team-name') || ''; } catch { return ''; } })();
+    const r = await api('booking', { action: 'meal', id: b.id, meal, staff: name }).catch(() => ({ ok: false, data: {} }));
+    $('d-meal-sel').disabled = false;
+    if (!r.ok) return ($('d-meal-msg').textContent = r.data.error || 'Not saved. Try again.');
+    for (const x of groupOf(b)) x.meal = meal;
+    b.meal = meal;
+    $('d-meal-msg').textContent = '✓ Saved: ' + (meal === 'Breakfast' ? 'Breakfast only' : meal) + '.';
+    renderToday(); loadCal(); loadAll();
   }
   async function saveWay() {
     const b = S.detail;
@@ -974,6 +1000,7 @@ import '../../styles/fonts.css';
   $('x-del-yes').addEventListener('click', delExp);
   $('d-pay-save').addEventListener('click', savePay);
   $('d-way-save').addEventListener('click', saveWay);
+  $('d-meal-sel').addEventListener('change', saveMeal);
   $('d-new-in').addEventListener('change', moveChanged);
   $('d-new-out').addEventListener('change', moveChanged);
   $('d-new-save').addEventListener('click', saveDates);

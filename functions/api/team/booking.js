@@ -98,6 +98,19 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, id: bk.id, paid, pay });
   }
 
+  // ---- meal plan (Gatis, 23 Dec 2026): one dropdown, saves at once, for all rooms of the booking (Beds24 custom1) ----
+  if (b.action === 'meal') {
+    if (!MEALS.includes(b.meal)) return json({ error: 'Choose a meal plan.' }, 400);
+    const who = STAFF.includes(b.staff) ? b.staff : 'Other';
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    const targets = await groupIds(env, bk);
+    const notes = [bk.notes, `Meal plan: ${b.meal} (${who}, ${new Date().toISOString().slice(0, 10)})`].filter(Boolean).join(' | ').slice(-900);
+    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom1: b.meal, ...(id === Number(bk.id) ? { notes } : {}) })) });
+    if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
+    return json({ ok: true, rooms: targets.length });
+  }
+
   // ---- how the guest pays: paid on the booking site / pays at the camp / pays us directly (Beds24 custom4, whole group) ----
   if (b.action === 'payway') {
     if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
