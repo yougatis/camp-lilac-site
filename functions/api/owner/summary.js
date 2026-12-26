@@ -51,7 +51,12 @@ export async function onRequestGet({ request, env }) {
     if (g.every((r) => r.held)) { mo.held++; continue; }
     const live = g.filter((r) => !r.held);
     const total = live.reduce((n, r) => n + r.price, 0);
-    const paid = live.reduce((n, r) => n + (r.pay === 'paid' ? r.price : r.pay === 'part' ? Math.min(r.deposit, r.price) : 0), 0);
+    // Part payments are saved on the room that was opened, but they pay for the whole booking:
+    // add up all deposits of the part-paid rooms and cap at their total, not room by room (fix 26 Dec 2026, #613: $414 showed as $290).
+    const fullPaid = live.filter((r) => r.pay === 'paid').reduce((n, r) => n + r.price, 0);
+    const partRooms = live.filter((r) => r.pay !== 'paid');
+    const deposits = partRooms.reduce((n, r) => n + (Number(r.deposit) || 0), 0);
+    const paid = fullPaid + Math.min(deposits, partRooms.reduce((n, r) => n + r.price, 0));
     // Fees: the commission Beds24 has; where it has none, Booking.com's 15% (as on every booking in the extranet) and Airbnb's 15.5% host fee.
     const fees = live.reduce((n, r) => n + (r.commission > 0 ? r.commission : r.source === 'Booking.com' ? (r.price - (r.cityTax || 0)) * 0.15 : r.source === 'Airbnb' ? r.price * 0.155 : 0), 0);
     const state = live.every((r) => r.pay === 'paid') ? 'paid' : live.some((r) => r.pay === 'part' || r.pay === 'paid') ? 'part' : 'none';
