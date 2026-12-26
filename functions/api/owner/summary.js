@@ -100,9 +100,9 @@ export async function onRequestGet({ request, env }) {
     };
   });
   // Who owes us (Gatis, 21 Dec 2026): unpaid money per company / guest, for bookings that do not pay a booking site.
-  // Everything with "Kihindo" in the name, and "Ian" (Ian Tours / Ian Adventure), is one company: Kihindo.
-  const KIHINDO = 'Kihindo (incl. Ian Tours)';
-  const who = (b) => (/kihindo|\bian\b/i.test(b.name) ? KIHINDO : String(b.name || 'Unknown').trim().replace(/\s+/g, ' '));
+  // "Kihindo" and "Ian" (Ian Adventures) bookings are one company: Kihindo. Jackson Kihindo is separate.
+  const KIHINDO = 'Kihindo (incl. Ian Adventures)';
+  const who = (b) => (/kihindo|\bian\b/i.test(b.name) && !/jackson/i.test(b.name) ? KIHINDO : String(b.name || 'Unknown').trim().replace(/\s+/g, ' '));
   const bal = new Map();
   for (const m of out) for (const b of m.list) {
     if (b.payWay === 'platform') continue;
