@@ -213,6 +213,24 @@ import '../../styles/fonts.css';
             <button type="button" class="tb-main" id="d-new-save">Save changes</button>
             <p class="tb-hint" id="d-new-msg">Uses the name chosen below. All rooms of this booking move together.</p>
           </details>
+          <details id="d-rooms" class="tb-proof tb-dates" hidden>
+            <summary><h3>Change rooms</h3></summary>
+            <div id="d-rooms-list" class="tb-rooms-list"></div>
+            <div id="d-rooms-ask" class="tb-rooms-ask" hidden>
+              <p id="d-rooms-ask-text"></p>
+              <button type="button" class="tb-danger" id="d-rooms-yes">Yes, remove it</button>
+              <button type="button" class="tb-ghost" id="d-rooms-no">No</button>
+            </div>
+            <h4 class="tb-rooms-h">Add a room</h4>
+            <div class="tb-row">
+              <div><label for="d-add-type">Room type</label><select id="d-add-type"></select></div>
+              <div><label for="d-add-price">Price for this room, whole stay (USD)</label><input id="d-add-price" type="number" min="0" step="any" inputmode="decimal" /></div>
+            </div>
+            <label for="d-add-adults">Guests in this room</label>
+            <input id="d-add-adults" type="number" min="1" max="4" value="2" inputmode="numeric" />
+            <button type="button" class="tb-main" id="d-add-save">Add room</button>
+            <p class="tb-hint" id="d-rooms-msg">Uses the name chosen below. A free tent is picked for you.</p>
+          </details>
           <div id="d-way" class="tb-proof" hidden>
             <h3>How the guest pays</h3>
             <p class="tb-way-now" id="d-way-now"></p>
@@ -499,7 +517,7 @@ import '../../styles/fonts.css';
     const t = campToday();
     const title = (d) => (d === t ? 'Today' : d === add(t, -1) ? 'Yesterday' : d ? fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Date not known');
     const card = (b) => b.ev === 'cancel'
-      ? `<button type="button" class="tb-item tb-cancel-ev" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>Cancelled the booking for ${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })}${b.at ? ' · at ' + esc(campTime(b.at)) : ''}</small></span><em class="tb-cancel-tag">Cancelled · ${esc(b.source === 'Sheet' ? 'old sheet' : b.source)}</em></button>`
+      ? `<button type="button" class="tb-item tb-cancel-ev" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${/Room removed from booking/.test(b.notes || '') ? 'Took one room off the booking:' : 'Cancelled the booking for'} ${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })}${b.at ? ' · at ' + esc(campTime(b.at)) : ''}</small></span><em class="tb-cancel-tag">${/Room removed from booking/.test(b.notes || '') ? 'Room removed' : 'Cancelled'} · ${esc(b.source === 'Sheet' ? 'old sheet' : b.source)}</em></button>`
       : `<button type="button" class="tb-item ${b.cancelled ? 'gone' : cls(b)}" data-id="${b.id}"><span><strong>${esc(b.name)}${b.number ? ' · No. ' + esc(b.number) : ''}</strong><small>${esc(unitName(b))} · ${fmt(b.arrival, { day: 'numeric', month: 'short' })} to ${fmt(b.departure, { day: 'numeric', month: 'short', year: 'numeric' })} · ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${b.price ? ' · $' + b.price : ''}</small></span><em>${esc(b.cancelled ? 'Cancelled' : kind(b) === 'hold' ? 'Hold' : b.source)}</em></button>`;
     const daysList = Object.keys(byDay).sort().reverse();
     const head = (list) => { const n = list.filter((b) => b.ev === 'new').length, c = list.filter((b) => b.ev === 'cancel').length; return [n ? `${n} new` : '', c ? `${c} cancelled` : ''].filter(Boolean).join(' · '); };
@@ -738,6 +756,15 @@ import '../../styles/fonts.css';
       $('d-new-nights').textContent = `Now: ${nights(b.arrival, b.departure)} night${nights(b.arrival, b.departure) === 1 ? '' : 's'}${groupOf(b).length > 1 ? `, ${groupOf(b).length} rooms` : ''}.`;
       $('d-new-msg').textContent = 'Uses the name chosen below. All rooms of this booking move together.';
     }
+    // Rooms: take one off or add one (team bookings only; Gatis, 28 Dec 2026)
+    $('d-rooms').hidden = !canMove || kind(b) === 'closed'; $('d-rooms').open = false; $('d-rooms-ask').hidden = true; S.removeId = null;
+    if (canMove) {
+      const g = groupOf(b), many = g.length > 1;
+      $('d-rooms-list').innerHTML = g.map((x) => `<div class="tb-room-line"><span><strong>${esc(unitName(x))}</strong>${x.price ? ' · $' + x.price : ''}${x.numAdult ? ' · ' + (x.numAdult + (x.numChild || 0)) + ' guests' : ''}</span>${many ? `<button type="button" class="tb-ghost tb-room-x" data-rid="${x.id}">Remove</button>` : ''}</div>`).join('') + (many ? '' : '<p class="tb-hint">Only one room. To remove it, cancel the booking.</p>');
+      $('d-add-type').innerHTML = S.rooms.map((r) => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+      addTypeChanged();
+      $('d-rooms-msg').textContent = 'Uses the name chosen below. A free tent is picked for you.';
+    }
     const showWay = kind(b) === 'booked' && !b.cancelled;
     $('d-way').hidden = !showWay;
     if (showWay) $('d-way-now').textContent = howPays(b);
@@ -765,6 +792,43 @@ import '../../styles/fonts.css';
     $('d-new-save').disabled = false;
     if (!r.ok) return ($('d-new-msg').textContent = r.data.error || 'Not saved. Try again.');
     closePanel(); status('Saved. If the dates changed, the booking sites update by themselves in a few minutes.');
+    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
+  }
+  function addTypeChanged() {
+    const b = S.detail, r = roomOf($('d-add-type').value);
+    if (!b || !r) return;
+    $('d-add-price').value = r.price * nights(b.arrival, b.departure);
+    $('d-add-adults').max = r.max; if (Number($('d-add-adults').value) > r.max) $('d-add-adults').value = r.max;
+  }
+  function askRemove(rid) {
+    const b = S.detail, x = groupOf(b).find((y) => String(y.id) === String(rid));
+    if (!x) return;
+    S.removeId = x.id;
+    $('d-rooms-ask-text').textContent = `Remove ${unitName(x)} from this booking? The room becomes free again${x.price ? ' and the total goes down by $' + x.price : ''}.${x.deposit ? ' The $' + x.deposit + ' already paid stays on the booking.' : ''}`;
+    $('d-rooms-ask').hidden = false;
+  }
+  async function doRemove() {
+    const b = S.detail;
+    if (!b || !S.removeId) return;
+    if (!$('d-staff').value) return ($('d-rooms-msg').textContent = 'Choose your name below first.');
+    rememberName($('d-staff').value);
+    $('d-rooms-yes').disabled = true; $('d-rooms-msg').textContent = 'Removing… please wait.';
+    const r = await api('booking', { action: 'removeroom', id: b.id, roomBookingId: S.removeId, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
+    $('d-rooms-yes').disabled = false;
+    if (!r.ok) return ($('d-rooms-msg').textContent = r.data.error || 'Not saved. Try again.');
+    closePanel(); status('Room removed. The booking sites update by themselves in a few minutes. Check the total price is right.');
+    await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
+  }
+  async function doAddRoom() {
+    const b = S.detail;
+    if (!b) return;
+    if (!$('d-staff').value) return ($('d-rooms-msg').textContent = 'Choose your name below first.');
+    rememberName($('d-staff').value);
+    $('d-add-save').disabled = true; $('d-rooms-msg').textContent = 'Finding a free tent and saving… please wait.';
+    const r = await api('booking', { action: 'addroom', id: b.id, roomId: $('d-add-type').value, price: $('d-add-price').value, numAdult: $('d-add-adults').value, staff: $('d-staff').value }).catch(() => ({ ok: false, data: {} }));
+    $('d-add-save').disabled = false;
+    if (!r.ok) return ($('d-rooms-msg').textContent = r.data.error || 'Not saved. Try again.');
+    closePanel(); status(`Room added: ${r.data.unit}. The booking sites update by themselves in a few minutes.`);
     await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
   }
   async function saveMeal() {
@@ -1004,6 +1068,11 @@ import '../../styles/fonts.css';
   $('d-new-in').addEventListener('change', moveChanged);
   $('d-new-out').addEventListener('change', moveChanged);
   $('d-new-save').addEventListener('click', saveDates);
+  $('d-add-type').addEventListener('change', addTypeChanged);
+  $('d-add-save').addEventListener('click', doAddRoom);
+  $('d-rooms-list').addEventListener('click', (e) => { const t = e.target.closest('[data-rid]'); if (t) askRemove(t.dataset.rid); });
+  $('d-rooms-yes').addEventListener('click', doRemove);
+  $('d-rooms-no').addEventListener('click', () => { $('d-rooms-ask').hidden = true; S.removeId = null; });
   $('d-pay-files').addEventListener('change', () => { const f = [...$('d-pay-files').files]; $('d-pay-files-hint').textContent = f.length ? '✓ ' + f.map((x) => x.name).join(', ') : 'Receipt, invoice or mobile money screenshot. Up to 5.'; });
   $('d-pay-no').addEventListener('click', () => { closePayBox(); $('d-msg').textContent = ''; });
   $('cal-prev').addEventListener('click', () => { S.from = add(S.from, -days()); loadCal(); });
@@ -1182,6 +1251,11 @@ import '../../styles/fonts.css';
   .tb-x-cats li { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px dotted #D9CDB8; padding: 0.2rem 0; }
   .tb-x-table td.tb-x-what { white-space: normal; min-width: 14rem; }
   .tb-dates summary { cursor: pointer; list-style: none; }
+  .tb-room-line { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .tb-room-x { width: auto; margin: 0; padding: .35rem .8rem; }
+  .tb-rooms-ask { margin: .6rem 0; padding: .7rem; border-radius: 8px; background: #fbeee9; }
+  .tb-rooms-ask button { width: auto; margin: .3rem .4rem 0 0; }
+  .tb-rooms-h { margin: 1rem 0 .3rem; font-size: .95rem; }
   .tb-dates summary::-webkit-details-marker { display: none; }
   .tb-dates summary h3::after { content: ' ▸'; }
   .tb-dates[open] summary h3::after { content: ' ▾'; }

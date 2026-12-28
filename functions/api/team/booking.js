@@ -168,6 +168,62 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, rooms: body.length });
   }
 
+  // ---- take one room off a team booking (Gatis, 28 Dec 2026: #644 arrived with 2 guests, needed 1 room) ----
+  // The room is cancelled in Beds24 (so it is free again); the rest of the booking stays. Money already paid moves to a room that stays.
+  if (b.action === 'removeroom') {
+    if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    if (slim(bk).fromPlatform) return json({ error: 'This booking came from a booking site. Change the rooms there.' }, 400);
+    const ids = await groupIds(env, bk);
+    const target = Number(b.roomBookingId);
+    if (!ids.includes(target)) return json({ error: 'That room is not part of this booking. Reload and try again.' }, 400);
+    if (ids.length < 2) return json({ error: 'This booking has only one room. To remove it, cancel the booking.' }, 400);
+    const tb = target === Number(bk.id) ? bk : await fetchOwn(env, target);
+    if (!tb) return json({ error: 'Room not found.' }, 404);
+    const keep = ids.find((x) => x !== target);
+    const day = new Date().toISOString().slice(0, 10);
+    const unit = ((roomOf(tb.roomId) || {}).units || [])[Number(tb.unitId) - 1] || (roomOf(tb.roomId) || {}).name || 'room';
+    const body = [{ id: target, status: 'cancelled', deposit: 0, notes: [tb.notes, `Room removed from booking ${tb.custom2 ? 'No. ' + tb.custom2 : ''} on team page: ${b.staff}, ${day}`].filter(Boolean).join(' | ').slice(-900) }];
+    const dep = Number(tb.deposit) || 0;
+    if (dep > 0) {
+      const kb = await fetchOwn(env, keep);
+      body.push({ id: keep, deposit: money((Number(kb?.deposit) || 0) + dep), notes: [kb?.notes, `$${dep} paid moved here from removed room ${unit} (${b.staff}, ${day})`].filter(Boolean).join(' | ').slice(-900) });
+    }
+    const r = await b24(env, '/bookings', { method: 'POST', body });
+    if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it. Reload and try again.' }, 502);
+    return json({ ok: true, removed: target, price: Number(tb.price) || 0, left: ids.length - 1 });
+  }
+
+  // ---- add one more room to a team booking: same guest, same dates, the first free tent of the chosen type ----
+  if (b.action === 'addroom') {
+    if (!STAFF.includes(b.staff)) return json({ error: 'Choose your name.' }, 400);
+    const room = roomOf(b.roomId);
+    if (!room) return json({ error: 'Choose a room type.' }, 400);
+    const bk = await fetchOwn(env, b.id);
+    if (!bk) return json({ error: 'Booking not found.' }, 404);
+    if (bk.status === 'cancelled') return json({ error: 'This booking is cancelled.' }, 400);
+    if (slim(bk).fromPlatform) return json({ error: 'This booking came from a booking site. Add rooms there.' }, 400);
+    if (!bk.custom2) return json({ error: 'This booking has no booking number, so a room cannot be added to it. Make a new booking instead.' }, 400);
+    const near = await bookingsBetween(env, bk.arrival, bk.departure);
+    const unit = pickUnit({ roomId: room.id, arrival: bk.arrival, departure: bk.departure }, near);
+    if (!unit) return json({ error: `No free ${room.name} for these dates.` }, 409);
+    const day = new Date().toISOString().slice(0, 10);
+    const adults = Math.max(1, Math.min(room.max, Number(b.numAdult) || 1));
+    const nb = {
+      roomId: room.id, unitId: unit, status: bk.status, arrival: bk.arrival, departure: bk.departure,
+      firstName: bk.firstName || '', lastName: bk.lastName || '', company: bk.company || '', phone: bk.phone || '', email: bk.email || '',
+      custom1: bk.custom1 || '', custom2: bk.custom2, custom3: bk.custom3 || '', custom4: bk.custom4 || '', refererEditable: bk.refererEditable || bk.referer || 'Direct',
+      numAdult: adults, numChild: 0, price: money(b.price), deposit: 0,
+      notes: `Room added to booking No. ${bk.custom2} on team page: ${b.staff}, ${day}`,
+      actions: { checkAvailability: true },
+    };
+    const r = await b24(env, '/bookings', { method: 'POST', body: [nb] });
+    const one = (Array.isArray(r.data) ? r.data : [])[0] || {};
+    if (!r.ok || one.success === false || !one?.new?.id) return json({ error: 'Not saved. The room may no longer be free. Reload and try again.', detail: JSON.stringify(one.errors || one.warnings || r.status).slice(0, 300) }, 409);
+    return json({ ok: true, id: one.new.id, unit: room.units[unit - 1] });
+  }
+
   if (b.action !== 'create' && b.action !== 'update') return json({ error: 'Unknown action.' }, 400);
   const c = common(b);
   if (c.error) return json({ error: c.error }, 400);
