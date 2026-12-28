@@ -248,6 +248,7 @@ import '../../styles/fonts.css';
             <select id="d-staff"></select>
             <button type="button" class="tb-main" id="d-paid" data-pay="paid">Mark as paid</button>
             <button type="button" class="tb-ghost tb-wide-btn" id="d-part" data-pay="part">Mark as partially paid</button>
+            <button type="button" class="tb-ghost tb-wide-btn" id="d-partfix" data-pay="fix">Change partial payment</button>
             <button type="button" class="tb-ghost tb-wide-btn" id="d-unpaid" data-pay="none">Mark as NOT paid</button>
             <button type="button" class="tb-danger" id="d-cancel">Cancel this booking</button>
           </div>
@@ -272,7 +273,7 @@ import '../../styles/fonts.css';
             <div class="tb-sec" id="d-part-wrap" hidden>
               <h3>Amount paid</h3>
               <div class="tb-row">
-                <div><label for="d-part-amount">Paid now (USD)</label><input id="d-part-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100" /></div>
+                <div><label for="d-part-amount" id="d-part-label">Paid now (USD)</label><input id="d-part-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100" /></div>
                 <div><label for="d-part-in">Paid in</label><select id="d-part-in"><option value="">Choose…</option><option value="USD">US dollars</option><option value="TZS">Tanzanian shillings</option><option value="MIX">Both</option></select></div>
               </div>
               <p class="tb-hint" id="d-part-left"></p>
@@ -734,7 +735,9 @@ import '../../styles/fonts.css';
     $('d-cancel').hidden = b.fromPlatform;
     const canPay = kind(b) === 'booked' && !b.paidAuto;
     $('d-paid').hidden = !canPay || b.pay === 'paid';
-    $('d-part').hidden = !canPay || b.pay === 'part';
+    $('d-part').hidden = !canPay;
+    $('d-part').textContent = b.pay === 'part' ? 'Add another partial payment' : 'Mark as partially paid';
+    $('d-partfix').hidden = !canPay || b.pay !== 'part';
     $('d-unpaid').hidden = !canPay || b.pay === '';
     $('d-msg').textContent = b.cancelled ? `This booking was cancelled${b.cancelledAt ? ' on ' + fmt(b.cancelledAt.slice(0, 10), { day: 'numeric', month: 'short' }) : ''}. The room is free again.` : b.fromPlatform ? `This booking came from ${b.source}. It can only be changed or cancelled there.` : '';
     S.ask = null; $('d-confirm').hidden = true; closePayBox();
@@ -866,7 +869,7 @@ import '../../styles/fonts.css';
     if (!r || !r.ok || S.detail !== b) return;
     const recs = r.data.records || [];
     if (!recs.length) return;
-    const word = { paid: 'Paid in full', part: 'Partially paid', none: 'Not paid' };
+    const word = { paid: 'Paid in full', part: 'Partially paid', none: 'Not paid', partfix: 'Partial payment changed' };
     box.innerHTML = '<h3>Payment proof</h3>' + recs.map((x) => `<div class="tb-proof-item"><p><strong>${word[x.pay] || x.pay}</strong> · ${esc(x.staff)} · ${esc(String(x.created_at).slice(0, 10))}</p>${x.note ? `<p>${esc(x.note)}</p>` : ''}${x.files.length ? `<p class="tb-proof-links">${fileLinks(x.files)}</p>` : ''}</div>`).join('');
     box.hidden = false;
   }
@@ -878,10 +881,10 @@ import '../../styles/fonts.css';
     $('d-q').textContent = question;
     $('d-yes').textContent = yesText;
     $('d-confirm').hidden = false;
-    ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = true));
+    ['d-paid', 'd-part', 'd-partfix', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = true));
     $('d-no').focus();
   }
-  function unask() { S.ask = null; $('d-confirm').hidden = true; ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = false)); }
+  function unask() { S.ask = null; $('d-confirm').hidden = true; ['d-paid', 'd-part', 'd-partfix', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = false)); }
   async function runAsk() {
     const run = S.ask;
     if (!run) return;
@@ -901,11 +904,12 @@ import '../../styles/fonts.css';
   }
   function closePayBox() {
     S.payTo = null; $('d-paybox').hidden = true; $('d-pay-files').value = ''; $('d-pay-note').value = '';
-    ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = false));
+    ['d-paid', 'd-part', 'd-partfix', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = false));
   }
   function paid(e) {
-    const b = S.detail, to = e.currentTarget.dataset.pay;
+    const b = S.detail, raw = e.currentTarget.dataset.pay, fix = raw === 'fix', to = fix ? 'part' : raw;
     const words = { paid: 'paid', part: 'partially paid', none: 'NOT paid' }[to];
+    S.payFix = fix;
     if (to === 'paid' || to === 'part') {
       if (!$('d-staff').value) return ($('d-msg').textContent = 'Choose your name first.');
       $('d-msg').textContent = '';
@@ -918,16 +922,18 @@ import '../../styles/fonts.css';
       $('d-pay-files-hint').textContent = 'Receipt, invoice or mobile money screenshot. Up to 5.';
       $('d-pay-note-label').textContent = full ? 'Write payment confirmation' : 'Note (optional)';
       $('d-part-wrap').hidden = full;
-      $('d-part-amount').value = ''; $('d-part-in').value = '';
+      $('d-part-amount').value = fix ? groupDeposit(b) || '' : ''; $('d-part-in').value = '';
+      $('d-part-label').textContent = fix ? 'Total paid so far (USD)' : 'Paid now (USD)';
+      if (fix) { $('d-payq').textContent = 'Change partial payment'; $('d-paysub').textContent = `${b.name} · write the correct total paid so far for the whole booking`; }
       $('d-part-left').textContent = full ? '' : `Whole booking: $${groupTotal(b)}${groupDeposit(b) ? ` · already paid: $${groupDeposit(b)}` : ''} · still to pay: $${due(b)}`;
       $('d-pay-note').placeholder = full ? 'e.g. M-Pesa message, or bank reference and amount' : 'e.g. 275,000 TZS by M-Pesa, rest on arrival';
-      $('d-pay-save').textContent = full ? 'Save as paid' : 'Save as partially paid';
+      $('d-pay-save').textContent = full ? 'Save as paid' : fix ? 'Save the new amount' : 'Save as partially paid';
       $('d-paybox').hidden = false;
-      ['d-paid', 'd-part', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = true));
+      ['d-paid', 'd-part', 'd-partfix', 'd-unpaid', 'd-cancel'].forEach((id) => ($(id).disabled = true));
       $('d-pay-note').focus({ preventScroll: true }); $('d-paybox').scrollIntoView({ block: 'nearest' });
       return;
     }
-    ask(`Are you sure you want to mark this booking (${b.name}) as ${words}?`, { paid: 'Yes, it is paid', part: 'Yes, partially paid', none: 'Yes, not paid' }[to],
+    ask(`Are you sure you want to mark this booking (${b.name}) as ${words}?${groupDeposit(b) ? ` This clears the $${groupDeposit(b)} marked as paid so far.` : ''}`, { paid: 'Yes, it is paid', part: 'Yes, partially paid', none: 'Yes, not paid' }[to],
       async () => { const r = await api('booking', { action: 'paid', id: b.id, pay: to, staff: $('d-staff').value }); r.done = `Marked as ${words}.`; return r; });
   }
 
@@ -940,16 +946,18 @@ import '../../styles/fonts.css';
     const amount = Number($('d-part-amount').value);
     if (to === 'part' && !(amount > 0)) return ($('d-msg').textContent = 'Write how many dollars were paid.');
     if (to === 'part' && !$('d-part-in').value) return ($('d-msg').textContent = 'Choose if it was paid in dollars or shillings.');
-    if (to === 'part' && amount >= due(b) && due(b) > 0) return ($('d-msg').textContent = `That is the whole amount still to pay ($${due(b)}). Use "Mark as paid" instead.`);
+    const fix = !!S.payFix;
+    if (to === 'part' && fix && amount >= groupTotal(b)) return ($('d-msg').textContent = `That is the whole price ($${groupTotal(b)}). Use "Mark as paid" instead.`);
+    if (to === 'part' && !fix && amount >= due(b) && due(b) > 0) return ($('d-msg').textContent = `That is the whole amount still to pay ($${due(b)}). Use "Mark as paid" instead.`);
     $('d-pay-save').disabled = true;
     const say = (t) => ($('d-msg').textContent = t);
     try {
       const files = hasFile ? await upload($('d-pay-files'), say) : [];
       say('Saving… please wait.');
       rememberName($('d-staff').value);
-      const r = await api('booking', { action: 'paid', id: b.id, pay: to, note, files, amount: to === 'part' ? amount : undefined, paidIn: to === 'part' ? $('d-part-in').value : undefined, staff: $('d-staff').value });
+      const r = await api('booking', { action: 'paid', id: b.id, pay: to, note, files, amount: to === 'part' ? amount : undefined, set: fix || undefined, paidIn: to === 'part' ? $('d-part-in').value : undefined, staff: $('d-staff').value });
       if (!r.ok) throw new Error(r.data.error || 'Not saved. Try again.');
-      closePayBox(); closePanel(); status(to === 'paid' ? 'Marked as paid.' : 'Marked as partially paid.');
+      closePayBox(); closePanel(); status(to === 'paid' ? 'Marked as paid.' : fix ? 'Partial payment changed.' : 'Marked as partially paid.');
       await Promise.all([loadToday(), loadCal(), loadRecent(), loadAll()]);
     } catch (err) {
       say(err.message || 'No answer. The internet may have dropped. Try again.');
@@ -1107,7 +1115,7 @@ import '../../styles/fonts.css';
   $('b-rooms').addEventListener('click', (e) => { if (e.target.classList.contains('r-del')) { S.lines.splice(Number(e.target.dataset.i), 1); renderRooms(); } });
   $('f-book').addEventListener('submit', save);
   $('d-cancel').addEventListener('click', cancel);
-  ['d-paid', 'd-part', 'd-unpaid'].forEach((id) => $(id).addEventListener('click', paid));
+  ['d-paid', 'd-part', 'd-partfix', 'd-unpaid'].forEach((id) => $(id).addEventListener('click', paid));
   $('d-yes').addEventListener('click', runAsk);
   $('d-no').addEventListener('click', unask);
   $('all-q').addEventListener('input', renderAll);

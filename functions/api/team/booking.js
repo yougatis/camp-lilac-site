@@ -78,23 +78,30 @@ export async function onRequestPost({ request, env }) {
     const files = pay === 'paid' ? await checkFiles(env, b.files) : [];
     if (pay === 'paid' && !files.length && note.length < 4) return json({ error: 'Add a receipt or write the payment confirmation (for example the M-Pesa message or bank reference).' }, 400);
     // Part payment (Gatis, 21 Dec 2026): the dollar amount is required and is taken off what is still to pay.
+    // set: true = correct the partial payment (Gatis, 28 Dec 2026): the amount becomes the TOTAL paid so far for the whole booking.
+    const setPart = pay === 'part' && b.set === true;
     const amount = pay === 'part' ? money(b.amount) : 0;
     const paidIn = { USD: 'in US dollars', TZS: 'in Tanzanian shillings', MIX: 'partly in dollars, partly in shillings' }[b.paidIn] || '';
-    if (pay === 'part' && !(amount > 0)) return json({ error: 'Write how many dollars were paid.' }, 400);
+    if (pay === 'part' && !(amount > 0)) return json({ error: setPart ? 'Write the dollars paid so far. If nothing was paid, use "Mark as NOT paid".' : 'Write how many dollars were paid.' }, 400);
     if (pay === 'part' && !paidIn) return json({ error: 'Choose how it was paid: dollars or shillings.' }, 400);
     const d = pay === 'none' ? null : await db(env);
     if (pay !== 'none' && !d) return json({ error: 'Receipt storage is not switched on yet.' }, 503);
-    const what = pay === 'part' ? `$${amount} paid ${paidIn}${note ? '; ' + note.slice(0, 120) : ''}` : note.slice(0, 120);
-    const stamp = `${pay === 'paid' ? 'Marked paid' : pay === 'part' ? 'Part payment' : 'Marked not paid'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}${what ? ' (' + what + ')' : ''}${files.length ? ' [receipt]' : ''}`;
+    const what = setPart ? `corrected: $${amount} paid in total so far ${paidIn}${note ? '; ' + note.slice(0, 120) : ''}` : pay === 'part' ? `$${amount} paid ${paidIn}${note ? '; ' + note.slice(0, 120) : ''}` : note.slice(0, 120);
+    const stamp = `${pay === 'paid' ? 'Marked paid' : setPart ? 'Part payment changed' : pay === 'part' ? 'Part payment' : 'Marked not paid (payments cleared)'}: ${b.staff}, ${new Date().toISOString().slice(0, 10)}${what ? ' (' + what + ')' : ''}${files.length ? ' [receipt]' : ''}`;
     const notes = [bk.notes, stamp].filter(Boolean).join(' | ').slice(-900);
     // All rooms of a group booking are paid together.
     const master = Number(bk.masterId || bk.id);
     const targets = await groupIds(env, bk);
     // The part payment is added to the deposit of the room that was opened; "still to pay" = whole booking − all deposits.
-    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: PAY[pay], ...(id === Number(bk.id) ? { notes, ...(amount ? { deposit: money((Number(bk.deposit) || 0) + amount) } : {}) } : {}) })) });
+    // Not paid clears every payment of the booking; a correction puts the new total on this room and 0 on the others.
+    const depFor = (id) => {
+      if (pay === 'none' || setPart) return { deposit: id === Number(bk.id) && setPart ? amount : 0 };
+      return id === Number(bk.id) && amount ? { deposit: money((Number(bk.deposit) || 0) + amount) } : {};
+    };
+    const r = await b24(env, '/bookings', { method: 'POST', body: targets.map((id) => ({ id, custom3: PAY[pay], ...depFor(id), ...(id === Number(bk.id) ? { notes } : {}) })) });
     if (!r.ok || (r.data || []).some((x) => x.success === false)) return json({ error: 'Beds24 did not save it.' }, 502);
     if (d) await d.prepare('INSERT INTO payments (booking_id, pay, note, files, staff, created_at, amount) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(master, pay, pay === 'part' ? what : note, JSON.stringify(files), b.staff, new Date().toISOString(), amount || null).run();
+      .bind(master, setPart ? 'partfix' : pay, pay === 'part' ? what : note, JSON.stringify(files), b.staff, new Date().toISOString(), setPart ? null : amount || null).run();
     return json({ ok: true, id: bk.id, paid, pay });
   }
 
