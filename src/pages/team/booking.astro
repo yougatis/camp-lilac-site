@@ -174,8 +174,7 @@ import '../../styles/fonts.css';
           <div id="b-guest">
             <div class="tb-sec" id="b-saf" hidden>
             <h3>Safari price</h3>
-            <fieldset id="b-saf-mode">
-              <legend class="tb-hide">How is the price given?</legend>
+            <fieldset id="b-saf-mode" aria-label="How is the price given?">
               <label><input type="radio" name="sm" value="one" checked /> One price for the whole safari</label>
               <label><input type="radio" name="sm" value="split" /> Safari and rooms separately</label>
             </fieldset>
@@ -189,8 +188,7 @@ import '../../styles/fonts.css';
             <div class="tb-sec">
             <h3 id="b-pay-h">4 · Price and deposit</h3>
             <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
-            <fieldset id="b-saf-paid" hidden>
-              <legend class="tb-hide">What has the guest paid?</legend>
+            <fieldset id="b-saf-paid" aria-label="What has the guest paid?" hidden>
               <label><input type="radio" name="sp" value="dep" checked /> Only the deposit is paid</label>
               <label><input type="radio" name="sp" value="full" /> The safari is paid in full</label>
             </fieldset>
