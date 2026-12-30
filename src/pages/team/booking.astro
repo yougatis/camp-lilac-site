@@ -122,8 +122,9 @@ import '../../styles/fonts.css';
           <h2 class="tb-saf-h">Confirmed safaris <span id="s-conf-n"></span></h2>
           <div id="s-conf"></div>
           <h2 class="tb-saf-h">Safari requests <span id="s-req-n"></span></h2>
+          <div class="tb-saf-chips" id="s-chips"></div>
           <div id="s-req"></div>
-          <details class="tb-saf-lost"><summary>Lost requests <span id="s-lost-n"></span></summary><div id="s-lost"></div></details>
+          <details class="tb-saf-lost"><summary>Said no / no answer <span id="s-lost-n"></span></summary><div id="s-lost"></div></details>
         </section>
 
         <section id="tab-exp" hidden>
@@ -171,8 +172,29 @@ import '../../styles/fonts.css';
           </div>
 
           <div id="b-guest">
+            <div class="tb-sec" id="b-saf" hidden>
+            <h3>Safari price</h3>
+            <fieldset id="b-saf-mode">
+              <legend class="tb-hide">How is the price given?</legend>
+              <label><input type="radio" name="sm" value="one" checked /> One price for the whole safari</label>
+              <label><input type="radio" name="sm" value="split" /> Safari and rooms separately</label>
+            </fieldset>
+            <div id="b-saf-one"><label for="b-saf-total">Safari price, rooms included (USD)</label><input id="b-saf-total" type="number" min="0" step="any" inputmode="decimal" /></div>
+            <div class="tb-row" id="b-saf-split" hidden>
+              <div><label for="b-saf-safari">Safari (USD)</label><input id="b-saf-safari" type="number" min="0" step="any" inputmode="decimal" /></div>
+              <div><label for="b-saf-rooms">Rooms (USD)</label><input id="b-saf-rooms" type="number" min="0" step="any" inputmode="decimal" /></div>
+            </div>
+            <p class="tb-hint">This is everything the guest pays. The calendar booking gets this total.</p>
+            </div>
             <div class="tb-sec">
-            <h3>4 · Guest</h3>
+            <h3 id="b-pay-h">4 · Price and deposit</h3>
+            <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
+            <div><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
+            <div class="tb-total"><span>Still to pay</span><strong id="b-due">$0</strong></div>
+            <div><label for="b-pay">Payment</label><select id="b-pay"><option value="none">Not paid yet</option><option value="part">Partially paid</option><option value="paid">Paid in full</option></select></div>
+            </div>
+            <div class="tb-sec">
+            <h3>5 · Guest</h3>
             <label for="b-name">Guest or company name</label>
             <input id="b-name" type="text" autocomplete="off" />
             <label class="tb-check"><input id="b-company" type="checkbox" /> This is a company</label>
@@ -182,19 +204,13 @@ import '../../styles/fonts.css';
             </div>
             </div>
             <div class="tb-sec">
-            <h3>5 · Meals and payment</h3>
-            <div class="tb-row">
-              <div><label for="b-meal">Meals</label><select id="b-meal"></select></div>
-              <div><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
-            </div>
-            <div><label for="b-pay">Payment</label><select id="b-pay"><option value="none">Not paid yet</option><option value="part">Partially paid</option><option value="paid">Paid in full</option></select></div>
-            <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
-            <div class="tb-total"><span>Still to pay</span><strong id="b-due">$0</strong></div>
+            <h3>6 · Meals</h3>
+            <div><label for="b-meal">Meals</label><select id="b-meal"></select></div>
             </div>
           </div>
 
           <div class="tb-sec">
-          <h3>6 · Note and your name</h3>
+          <h3>7 · Note and your name</h3>
           <label for="b-note">Note (optional)</label>
           <input id="b-note" type="text" autocomplete="off" />
           <label for="b-staff">Your name</label>
@@ -307,6 +323,17 @@ import '../../styles/fonts.css';
 
         <div id="s-detail" hidden>
           <dl id="s-list"></dl>
+          <div id="s-stage" class="tb-proof" hidden>
+            <h3>Where is it in the process?</h3>
+            <select id="s-stage-sel" aria-label="Where is it in the process?">
+              <option value="request">New: not answered yet</option>
+              <option value="quote">Quote sent</option>
+              <option value="talking">Talking with the guest</option>
+              <option value="waiting">Waiting for the deposit</option>
+              <option value="lost">Said no / no answer</option>
+            </select>
+            <p class="tb-hint" id="s-stage-msg">Saves as soon as you change it.</p>
+          </div>
           <div id="s-money" class="tb-proof" hidden>
             <h3>Safari money</h3>
             <label for="s-rev">Safari revenue (USD): everything the guest pays, rooms included</label>
@@ -328,11 +355,9 @@ import '../../styles/fonts.css';
             <div class="tb-row"><div><input id="s-link-no" type="text" inputmode="numeric" placeholder="e.g. 739" /></div><div><button type="button" class="tb-ghost" id="s-link">Tie to this booking</button></div></div>
           </div>
           <div id="s-actions">
-            <label for="s-staff">Your name</label>
-            <select id="s-staff"></select>
+            <div><label for="s-staff">Your name</label>
+            <select id="s-staff"></select></div>
             <button type="button" class="tb-ghost tb-wide-btn" id="s-edit">Change the request details</button>
-            <button type="button" class="tb-ghost tb-wide-btn" id="s-lostbtn">Mark as lost (guest did not book)</button>
-            <button type="button" class="tb-ghost tb-wide-btn" id="s-back" hidden>Back to requests</button>
             <button type="button" class="tb-ghost tb-wide-btn" id="s-unlink" hidden>Not confirmed after all</button>
             <button type="button" class="tb-danger" id="s-del">Remove from the list (junk or test)</button>
           </div>
@@ -733,7 +758,7 @@ import '../../styles/fonts.css';
         <select id="r-${i}" data-i="${i}" class="r-room">${S.free.filter((f) => !others(l).includes(key(f))).map((f) => `<option value="${key(f)}"${key(f) === key(l) ? ' selected' : ''}>${esc(f.label)} · $${f.price} a night</option>`).join('')}</select>
         <div class="tb-row"${closed ? ' hidden' : ''}>
           <div><label for="g-${i}">Guests</label><input id="g-${i}" data-i="${i}" class="r-guests" type="number" min="1" max="${l.max}" value="${l.guests}" inputmode="numeric" /></div>
-          <div><label for="p-${i}">Price for the stay (USD)</label><input id="p-${i}" data-i="${i}" class="r-price" type="number" min="0" step="1" value="${l.total}" inputmode="decimal" /></div>
+          <div class="r-price-wrap"><label for="p-${i}">Price for the stay (USD)</label><input id="p-${i}" data-i="${i}" class="r-price" type="number" min="0" step="1" value="${l.total}" inputmode="decimal" /></div>
         </div>
         ${S.lines.length > 1 ? `<button type="button" class="tb-link r-del" data-i="${i}">Remove this room</button>` : ''}
       </div>`).join('') : `<p class="tb-none">${n >= 1 ? 'No room is free for these dates.' : 'Choose the dates first.'}</p>`;
@@ -748,7 +773,23 @@ import '../../styles/fonts.css';
     const a = $('b-in').value;
     if (a && (a < S.from || a >= add(S.from, days()))) { S.from = a; loadCal(); } else renderGrid();
   }
+  // Safari confirmation: the typed safari price (one number, or safari + rooms) is shared over the chosen rooms.
+  const safMode = () => document.querySelector('input[name=sm]:checked').value;
+  function safPrice() {
+    const one = safMode() === 'one';
+    const rooms = one ? null : Math.max(0, Number($('b-saf-rooms').value) || 0);
+    const total = one ? Math.max(0, Number($('b-saf-total').value) || 0) : (Math.max(0, Number($('b-saf-safari').value) || 0) + rooms);
+    return { total: r2(total), rooms };
+  }
+  function applySafPrice() {
+    if (!S.safariId || !S.lines.length) return;
+    const { total } = safPrice();
+    const w = S.lines.map((l) => (roomOf(l.roomId) || {}).price || 1), sum = w.reduce((a, b) => a + b, 0);
+    let left = total;
+    S.lines.forEach((l, i) => { l.total = i === S.lines.length - 1 ? r2(left) : r2(total * w[i] / sum); left -= l.total; });
+  }
   function totals() {
+    applySafPrice();
     const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0), dep = Number($('b-dep').value) || 0;
     $('b-total').textContent = '$' + total + (S.lines.length > 1 ? ` for ${S.lines.length} rooms` : '');
     $('b-due').textContent = '$' + Math.max(0, total - dep);
@@ -757,6 +798,7 @@ import '../../styles/fonts.css';
     S.lines = []; S.free = []; S.pick = []; S.want = pre && pre.roomId ? pre : null; S.reqId = uuid(); S.review = false;
     S.safariId = pre && pre.safari ? pre.safari.id : null;
     $('f-book').reset(); fillSelects();
+    $('b-saf').hidden = !S.safariId; $('f-book').classList.toggle('saf-mode', !!S.safariId); $('b-saf-one').hidden = false; $('b-saf-split').hidden = true;
     const a = (pre && pre.date) || campToday();
     $('b-in').value = a; $('b-out').value = add(a, 1);
     $('b-in').min = add(campToday(), -1);
@@ -764,7 +806,7 @@ import '../../styles/fonts.css';
     if (S.safariId) {
       const x = pre.safari;
       if (x.to && x.to > a) $('b-out').value = x.to;
-      $('b-name').value = x.name; $('b-phone').value = x.phone || '';
+      $('b-name').value = 'CLS: ' + x.name; $('b-phone').value = x.phone || '';
       if ([...$('b-source').options].some((o) => o.value === 'Website') && x.origin !== 'manual') $('b-source').value = 'Website';
       $('b-note').value = ('Safari: ' + String(x.package || '').split(' — ')[0]).slice(0, 200);
     }
@@ -786,6 +828,7 @@ import '../../styles/fonts.css';
     if (!S.lines.length) return (msg.textContent = 'Choose a room.');
     if (!closed && !$('b-name').value.trim()) return (msg.textContent = 'Write the guest or company name.');
     if (!$('b-staff').value) return (msg.textContent = 'Choose your name.');
+    if (S.safariId && !closed) { applySafPrice(); if (!(safPrice().total > 0)) return (msg.textContent = 'Write the safari price.'); }
     const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0);
     if (!S.review) {
       // First press shows what will be saved; the second press saves it.
@@ -801,7 +844,7 @@ import '../../styles/fonts.css';
       name: $('b-name').value, isCompany: $('b-company').checked, phone: $('b-phone').value, source: $('b-source').value,
       meal: $('b-meal').value, deposit: $('b-dep').value, note: $('b-note').value, pay: $('b-pay').value,
       rooms: S.lines.map((l) => ({ roomId: l.roomId, unitId: l.unitId, numAdult: l.guests, price: l.total })),
-      safariId: S.safariId || undefined,
+      safariId: S.safariId || undefined, roomPart: S.safariId && safPrice().rooms != null ? safPrice().rooms : undefined,
     };
     let r;
     try { r = await api('booking', body); } catch { r = { ok: false, data: { error: 'No answer. The internet may have dropped. Press "Save now" again: it will not create a second booking.' } }; }
@@ -1055,6 +1098,7 @@ import '../../styles/fonts.css';
   }
 
   // ---- safaris (Gatis, 30 Dec 2026) ----
+  const STAGE = { request: 'New', quote: 'Quote sent', talking: 'Talking', waiting: 'Waiting for deposit', lost: 'Said no' }, STAGES = ['request', 'quote', 'talking', 'waiting'];
   const safPack = (x) => String(x.package || 'Safari').split(' — ')[0];
   const safDates = (x) => (x.from ? `${fmt(x.from, { day: 'numeric', month: 'short' })}${x.to && x.to !== x.from ? ' to ' + fmt(x.to, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}` : 'no dates yet');
   async function loadSaf() {
@@ -1062,10 +1106,14 @@ import '../../styles/fonts.css';
     const r = await api('safaris').catch(() => null);
     if (!r || !r.ok) { $('s-req').innerHTML = `<p class="tb-hint">${esc((r && r.data.error) || 'Could not load. Try again.')}</p>`; return; }
     S.saf = r.data.safaris || [];
-    const item = (x) => `<button type="button" class="tb-item ${x.status === 'confirmed' ? 'booked paid' : x.status === 'lost' ? 'gone' : 'hold'}" data-s="${x.id}"><span><strong>${esc(x.name)}${x.number ? ' · No. ' + esc(x.number) : ''}</strong><small>${esc(safPack(x))} · ${esc(safDates(x))} · ${x.adults || '?'} adult${x.adults === 1 ? '' : 's'}${x.children ? ' + ' + esc(x.children) : ''}${x.status !== 'confirmed' ? ' · asked ' + esc(fmt(String(x.receivedAt).slice(0, 10), { day: 'numeric', month: 'short' })) : ''}</small></span><em>${x.status === 'confirmed' ? (x.expenses == null ? 'Money not filled in' : 'Money filled in') : x.status === 'lost' ? 'Lost' : esc(x.origin === 'manual' ? 'By hand' : 'Website')}</em></button>`;
+    const item = (x) => `<button type="button" class="tb-item ${x.status === 'confirmed' ? 'booked paid' : x.status === 'lost' ? 'gone' : 'hold'}" data-s="${x.id}"><span><strong>${esc(x.name)}${x.number ? ' · No. ' + esc(x.number) : ''}</strong><small>${esc(safPack(x))} · ${esc(safDates(x))} · ${x.adults || '?'} adult${x.adults === 1 ? '' : 's'}${x.children ? ' + ' + esc(x.children) : ''}${x.status !== 'confirmed' ? ' · asked ' + esc(fmt(String(x.receivedAt).slice(0, 10), { day: 'numeric', month: 'short' })) : ''}</small></span><em class="tb-stage st-${x.status}">${x.status === 'confirmed' ? (x.expenses == null ? 'Money not filled in' : 'Money filled in') : STAGE[x.status] || 'New'}</em></button>`;
     const conf = S.saf.filter((x) => x.status === 'confirmed').sort((a, b) => String(b.from).localeCompare(String(a.from)));
-    const req = S.saf.filter((x) => x.status === 'request'), lost = S.saf.filter((x) => x.status === 'lost');
-    $('s-conf-n').textContent = `· ${conf.length}`; $('s-req-n').textContent = `· ${req.length}`; $('s-lost-n').textContent = `· ${lost.length}`;
+    const open = S.saf.filter((x) => x.status !== 'confirmed' && x.status !== 'lost'), lost = S.saf.filter((x) => x.status === 'lost');
+    const counts = Object.fromEntries(STAGES.map((k) => [k, open.filter((x) => x.status === k).length]));
+    if (S.safFilter && !counts[S.safFilter]) S.safFilter = '';
+    $('s-chips').innerHTML = `<button type="button" data-f="" ${!S.safFilter ? 'aria-pressed="true"' : ''}>All · ${open.length}</button>` + STAGES.map((k) => `<button type="button" data-f="${k}" ${S.safFilter === k ? 'aria-pressed="true"' : ''}>${STAGE[k]} · ${counts[k]}</button>`).join('');
+    const req = (S.safFilter ? open.filter((x) => x.status === S.safFilter) : open).sort((a, b) => STAGES.indexOf(a.status) - STAGES.indexOf(b.status) || String(b.receivedAt).localeCompare(String(a.receivedAt)));
+    $('s-conf-n').textContent = `· ${conf.length}`; $('s-req-n').textContent = `· ${open.length}`; $('s-lost-n').textContent = `· ${lost.length}`;
     $('s-conf').innerHTML = conf.length ? conf.map(item).join('') : '<p class="tb-hint">None yet. A safari is confirmed when its deposit is paid and it is in the calendar.</p>';
     $('s-req').innerHTML = req.length ? req.map(item).join('') : '<p class="tb-hint">No open requests.</p>';
     $('s-lost').innerHTML = lost.map(item).join('');
@@ -1075,13 +1123,14 @@ import '../../styles/fonts.css';
     if (!x) return;
     S.safOpen = x;
     const conf = x.status === 'confirmed';
-    const rows = [['Status', conf ? 'Confirmed' : x.status === 'lost' ? 'Lost' : 'Request'], ['Booking number', x.number], ['Safari', x.package], ['Dates', safDates(x)], ['Adults', x.adults || ''], ['Children', x.children], ['Getting here', x.arriving], ['WhatsApp', x.phone], ['Email', x.email], ['Country', x.country], ['Notes', x.notes], ['Asked on', String(x.receivedAt).slice(0, 10)], ['Came from', x.origin === 'manual' ? x.source || 'Typed by hand' : 'Website' + (x.source ? ' · ' + x.source : '')]];
+    const rows = [['Status', conf ? 'Confirmed' : ''], ['Booking number', x.number], ['Safari', x.package], ['Dates', safDates(x)], ['Adults', x.adults || ''], ['Children', x.children], ['Getting here', x.arriving], ['WhatsApp', x.phone], ['Email', x.email], ['Country', x.country], ['Notes', x.notes], ['Asked on', String(x.receivedAt).slice(0, 10)], ['Came from', x.origin === 'manual' ? x.source || 'Typed by hand' : 'Website' + (x.source ? ' · ' + x.source : '')]];
     $('panel-title').textContent = x.name;
     $('s-list').innerHTML = rows.filter((r) => r[1] !== '' && r[1] != null).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
     $('s-money').hidden = !conf; $('s-confirm').hidden = conf;
     if (conf) { $('s-rev').value = x.revenue ?? ''; $('s-room').value = x.roomPart ?? ''; $('s-exp').value = x.expenses ?? ''; $('s-expnote').value = x.expensesNote || ''; }
     $('s-link-no').value = '';
-    $('s-edit').hidden = false; $('s-lostbtn').hidden = x.status !== 'request'; $('s-back').hidden = x.status !== 'lost'; $('s-unlink').hidden = !conf; $('s-del').hidden = conf;
+    $('s-stage').hidden = conf; if (!conf) { $('s-stage-sel').value = STAGE[x.status] ? x.status : 'request'; $('s-stage-msg').textContent = 'Saves as soon as you change it.'; }
+    $('s-edit').hidden = false; $('s-unlink').hidden = !conf; $('s-del').hidden = conf;
     $('s-msg').textContent = ''; S.safAsk = null; $('s-del').textContent = 'Remove from the list (junk or test)'; $('s-unlink').textContent = 'Not confirmed after all';
     panelMode('saf');
     $('panel').scrollTop = 0;
@@ -1233,8 +1282,17 @@ import '../../styles/fonts.css';
   $('s-link').addEventListener('click', () => safDo({ action: 'link', number: $('s-link-no').value }, (d) => `Safari confirmed and tied to the booking (${d.rooms} room${d.rooms === 1 ? '' : 's'}, $${d.total}).`));
   $('s-money-save').addEventListener('click', () => safDo({ action: 'money', revenue: $('s-rev').value, roomPart: $('s-room').value, expenses: $('s-exp').value, expensesNote: $('s-expnote').value }, (d) => (d.synced ? 'Saved. The booking price in the calendar was changed to match.' : 'Saved.')));
   $('s-edit').addEventListener('click', () => openSafForm(S.safOpen));
-  $('s-lostbtn').addEventListener('click', () => safDo({ action: 'status', status: 'lost' }, 'Marked as lost.', false));
-  $('s-back').addEventListener('click', () => safDo({ action: 'status', status: 'request' }, 'Back in the requests.', false));
+  $('s-stage-sel').addEventListener('change', async () => {
+    const x = S.safOpen, st = $('s-stage-sel').value;
+    if (!x) return;
+    $('s-stage-sel').disabled = true; $('s-stage-msg').textContent = 'Saving…';
+    const r = await api('safaris', { action: 'status', id: x.id, status: st }).catch(() => ({ ok: false, data: {} }));
+    $('s-stage-sel').disabled = false;
+    if (!r.ok) { $('s-stage-sel').value = x.status; return ($('s-stage-msg').textContent = r.data.error || 'Not saved. Try again.'); }
+    x.status = st; $('s-stage-msg').textContent = '✓ Saved: ' + STAGE[st] + '.';
+    loadSaf();
+  });
+  $('s-chips').addEventListener('click', (e) => { const t = e.target.closest('[data-f]'); if (t) { S.safFilter = t.dataset.f; loadSaf(); } });
   $('s-unlink').addEventListener('click', () => { if (S.safAsk !== 'unlink') { S.safAsk = 'unlink'; $('s-unlink').textContent = 'Press again: back to a request'; $('s-msg').textContent = 'The safari goes back to the requests. The booking in the calendar stays: cancel it there if needed.'; return; } safDo({ action: 'unlink' }, 'Back in the requests. The calendar booking was not changed.', false); });
   $('s-del').addEventListener('click', () => { if (S.safAsk !== 'del') { S.safAsk = 'del'; $('s-del').textContent = 'Press again to remove'; return; } safDo({ action: 'delete' }, 'Removed from the list.'); });
   $('x-new').addEventListener('click', openExpForm);
@@ -1275,6 +1333,8 @@ import '../../styles/fonts.css';
   $('b-out').addEventListener('change', () => { S.keep = S.lines.map((l) => l.roomId + ':' + l.unitId); S.lines = []; refreshPick(); });
   $('b-status').addEventListener('change', renderRooms);
   $('b-dep').addEventListener('input', totals);
+  ['b-saf-total', 'b-saf-safari', 'b-saf-rooms'].forEach((id) => $(id).addEventListener('input', () => { S.review = false; $('b-save').textContent = 'Check and save'; totals(); }));
+  document.querySelectorAll('input[name=sm]').forEach((r) => r.addEventListener('change', () => { const one = safMode() === 'one'; $('b-saf-one').hidden = !one; $('b-saf-split').hidden = one; totals(); }));
   $('b-add').addEventListener('click', () => {
     const used = S.lines.map((l) => l.roomId + ':' + l.unitId), f = S.free.find((x) => !used.includes(x.roomId + ':' + x.unitId));
     if (f) { S.lines.push({ ...f, guests: Math.min(2, f.max), total: f.price * nights($('b-in').value, $('b-out').value) }); renderRooms(); }
@@ -1438,6 +1498,22 @@ import '../../styles/fonts.css';
   .tb-saf-lost { margin-top: 1.4rem; }
   .tb-saf-lost summary { cursor: pointer; }
   #s-money label, #s-confirm label { display: block; margin-top: .6rem; }
+  #s-detail { display: grid; gap: 1.1rem; }
+  #s-detail[hidden] { display: none; }
+  #s-list { margin: 0; }
+  #s-actions { display: grid; gap: 0.9rem; margin-top: 0.4rem; padding-top: 1.1rem; border-top: 1px solid #D9CDB8; }
+  #s-actions .tb-danger { margin-top: 0.8rem; }
+  #s-confirm .tb-main { margin-bottom: 0.2rem; }
+  #s-confirm label { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid #EDE7DA; }
+  .tb-saf-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.7rem; }
+  .tb-saf-chips button { border: 1px solid #D9CDB8; background: #FBF9F4; border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.88rem; color: #2D3E4E; }
+  .tb-saf-chips button[aria-pressed] { background: #10263A; border-color: #10263A; color: #fff; }
+  .tb-stage.st-request { background: #F6D9D0; color: #7A2E1D; }
+  .tb-stage.st-quote { background: #DCE8F2; color: #1F4E6E; }
+  .tb-stage.st-talking { background: #E8E0F3; color: #4B3476; }
+  .tb-stage.st-waiting { background: #F6E7C4; color: #6B4B00; }
+  #b-saf fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  .saf-mode .r-price-wrap { display: none; }
   .tb-room-line { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid rgba(0,0,0,.08); }
   .tb-room-x { width: auto; margin: 0; padding: .35rem .8rem; }
   .tb-rooms-ask { margin: .6rem 0; padding: .7rem; border-radius: 8px; background: #fbeee9; }

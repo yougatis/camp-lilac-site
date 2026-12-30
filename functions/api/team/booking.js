@@ -293,8 +293,8 @@ export async function onRequestPost({ request, env }) {
     try {
       const d = await db(env);
       const total = body.reduce((n, x) => n + (Number(x.price) || 0), 0);
-      if (d) await d.prepare("UPDATE safaris SET status = 'confirmed', booking_number = ?, booking_ids = ?, revenue = COALESCE(revenue, ?), date_from = ?, date_to = ?, staff = ?, updated_at = ? WHERE id = ? AND deleted_at IS NULL")
-        .bind(number, JSON.stringify(ids), total, b.arrival, b.departure, c.staff, new Date().toISOString(), Number(b.safariId)).run();
+      if (d) await d.prepare("UPDATE safaris SET status = 'confirmed', booking_number = ?, booking_ids = ?, revenue = ?, room_part = ?, date_from = ?, date_to = ?, staff = ?, updated_at = ? WHERE id = ? AND deleted_at IS NULL")
+        .bind(number, JSON.stringify(ids), total, b.roomPart === undefined || b.roomPart === null || b.roomPart === '' ? null : money(b.roomPart), b.arrival, b.departure, c.staff, new Date().toISOString(), Number(b.safariId)).run();
     } catch {}
   }
   await env.TEAM_KV.put('idem:' + reqId, JSON.stringify(out), { expirationTtl: 86400 });

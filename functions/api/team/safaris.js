@@ -77,7 +77,7 @@ export async function onRequestPost({ request, env }) {
 
   // ---- request / lost (confirmed only happens through a booking) ----
   if (b.action === 'status') {
-    if (!['request', 'lost'].includes(b.status)) return json({ error: 'Unknown status.' }, 400);
+    if (!['request', 'quote', 'talking', 'waiting', 'lost'].includes(b.status)) return json({ error: 'Unknown status.' }, 400);
     if (s.status === 'confirmed') return json({ error: 'This safari is confirmed. Take it off the booking first ("Not confirmed after all").' }, 400);
     await d.prepare('UPDATE safaris SET status = ?, updated_at = ? WHERE id = ?').bind(b.status, now, s.id).run();
     return json({ ok: true });
@@ -102,7 +102,7 @@ export async function onRequestPost({ request, env }) {
 
   // ---- not confirmed after all: back to a request (the calendar booking is NOT touched) ----
   if (b.action === 'unlink') {
-    await d.prepare("UPDATE safaris SET status = 'request', booking_number = '', booking_ids = '[]', updated_at = ? WHERE id = ?").bind(now, s.id).run();
+    await d.prepare("UPDATE safaris SET status = 'waiting', booking_number = '', booking_ids = '[]', updated_at = ? WHERE id = ?").bind(now, s.id).run();
     return json({ ok: true });
   }
 
