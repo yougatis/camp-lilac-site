@@ -94,6 +94,13 @@ import '../../styles/fonts.css';
         <div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>No.</th><th>Guest</th><th>Check-in</th><th>Came from</th><th>How they pay</th><th class="num">Total</th><th class="num">Paid</th><th class="num">To collect</th></tr></thead><tbody id="m-due"></tbody></table></div>
       </div>
 
+      <details class="rv-card" id="m-saf-box" open>
+        <summary><h2>Safaris this month <span class="rv-count" id="m-saf-n"></span></h2></summary>
+        <p class="rv-hint" id="m-saf-sum"></p>
+        <div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>No.</th><th>Guest</th><th>Starts</th><th>Safari</th><th class="num">Revenue</th><th class="num">Of which rooms</th><th class="num">Expenses</th><th class="num">Profit</th></tr></thead><tbody id="m-saf"></tbody></table></div>
+        <p class="rv-hint">Safari revenue is already inside "Revenue" above (it is the price of the booking in the calendar). Safari expenses come off the profit. Tap a row to read the expense summary.</p>
+      </details>
+
       <details class="rv-card" id="m-all-box">
         <summary><h2>All bookings this month <span class="rv-count" id="m-all-n"></span></h2></summary>
         <div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>No.</th><th>Guest</th><th>Check-in</th><th>Nights</th><th>Rooms</th><th>Came from</th><th>Payment</th><th class="num">Total</th><th class="num">Fees</th></tr></thead><tbody id="m-all"></tbody></table></div>
@@ -107,7 +114,7 @@ import '../../styles/fonts.css';
 
     <section id="s-overview" hidden>
       <h2 class="rv-h2">Month by month</h2>
-      <p class="rv-hint">Each booking counts once, in its check-in month. Cancelled bookings are left out. Partially paid: the deposit counts as paid. Profit = revenue − booking-site fees − expenses. Tap a month to open it.</p>
+      <p class="rv-hint">Each booking counts once, in its check-in month. Cancelled bookings are left out. Partially paid: the deposit counts as paid. Profit = revenue − booking-site fees − expenses − safari costs. Tap a month to open it.</p>
       <div class="rv-table-wrap"><table class="rv-table rv-overview"><thead><tr><th>Month</th><th class="num">Bookings</th><th class="num">Revenue</th><th class="num">Paid</th><th class="num">To collect</th><th>Paid share</th><th class="num">Fees</th><th class="num">Expenses</th><th class="num">Profit</th><th class="num">Rooms filled</th></tr></thead><tbody id="o-rows"></tbody><tfoot id="o-foot"></tfoot></table></div>
 
       <div class="rv-card rv-fx-card">
@@ -192,7 +199,8 @@ import '../../styles/fonts.css';
       tile('Still to collect', usd(m.unpaid), `${m.unpaidBookings + m.partBookings} bookings`, m.unpaid > 0 ? 'open' : ''),
       tile('Expenses', usd(m.expenses), m.expenseDetail.tzs ? `${m.expenseDetail.tzs.toLocaleString('en-US')} TZS${m.expenseDetail.usd ? ' + ' + usd(m.expenseDetail.usd) : ''}` : ''),
       tile('Booking-site fees', usd(m.fees), 'Booking.com 15%, Airbnb 15.5%, Expedia as charged'),
-      tile('Profit', usd(m.profit), 'revenue − fees − expenses', m.profit >= 0 ? 'good' : 'bad'),
+      ...(m.safari && m.safari.count ? [tile('Safari profit', usd(m.safari.profit), `${m.safari.count} safari${m.safari.count === 1 ? '' : 's'} · ${usd(m.safari.revenue)} − ${usd(m.safari.expenses)} costs`, m.safari.profit >= 0 ? 'good' : 'bad')] : []),
+      tile('Profit', usd(m.profit), m.safari && m.safari.expenses ? 'revenue − fees − expenses − safari costs' : 'revenue − fees − expenses', m.profit >= 0 ? 'good' : 'bad'),
       tile('Rooms filled', m.occupancy + '%', `${m.nights} room-nights`),
     ].join('');
     const p = pct(m.paid, m.revenue);
@@ -210,6 +218,11 @@ import '../../styles/fonts.css';
     $('m-all-n').textContent = m.list.length;
     $('m-all').innerHTML = m.list.map((b) => `<tr class="st-${b.state}"><td>${esc(b.number || '–')}</td><td>${esc(b.name)}</td><td>${day(b.arrival)}</td><td>${nights(b.arrival, b.departure)}</td><td>${b.rooms}</td><td>${esc(b.source)}</td><td><span class="rv-pill ${b.state}">${stateWord(b)}</span></td><td class="num">${usd(b.total, true)}</td><td class="num">${b.fees ? usd(b.fees, true) : ''}</td></tr>`).join('') || '<tr><td colspan="9">No bookings.</td></tr>';
 
+    const sf = (m.safari && m.safari.list) || [];
+    $('m-saf-box').hidden = !sf.length;
+    $('m-saf-n').textContent = sf.length;
+    $('m-saf-sum').textContent = sf.length ? `Revenue ${usd(m.safari.revenue, true)} · expenses ${usd(m.safari.expenses, true)} · profit ${usd(m.safari.profit, true)}` : '';
+    $('m-saf').innerHTML = sf.map((x) => `<tr tabindex="0" onclick="const n=this.nextElementSibling;if(n&&n.classList.contains('rv-saf-note'))n.hidden=!n.hidden"><td>${esc(x.number || '–')}</td><td>${esc(x.name)}</td><td>${day(x.from)}</td><td>${esc(String(x.package || '').split(' — ')[0])}</td><td class="num">${x.revenue == null ? '–' : usd(x.revenue, true)}</td><td class="num">${x.roomPart == null ? '–' : usd(x.roomPart, true)}</td><td class="num">${x.expenses == null ? 'not typed yet' : usd(x.expenses, true)}</td><td class="num">${x.profit == null ? '–' : usd(x.profit, true)}</td></tr>${x.note ? `<tr class="rv-saf-note" hidden><td colspan="8" style="white-space:pre-wrap">${esc(x.note)}</td></tr>` : ''}`).join('');
     const ex = m.expenseDetail.list;
     $('m-exp-n').textContent = ex.length;
     $('m-exp').innerHTML = ex.map((e) => `<tr><td>${day(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.what)}</td><td class="num">${e.currency === 'USD' ? usd(e.amount, true) : Number(e.amount).toLocaleString('en-US') + ' TZS'}</td><td class="num">${usd(e.usd, true)}</td><td>${esc(e.paidWith)}</td><td>${e.files ? '📎' : ''}</td></tr>`).join('') || '<tr><td colspan="7">No expenses entered.</td></tr>';

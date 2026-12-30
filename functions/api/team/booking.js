@@ -288,6 +288,15 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Not saved. A room is no longer free, or Beds24 refused the booking. Reload the calendar and try again.', detail: why, status: r.status }, 409);
   }
   const out = { ok: true, ids, number };
+  // Made from the Safari tab: the safari becomes "confirmed" and is tied to this booking; its revenue starts as the booking total.
+  if (b.safariId && !c.closed) {
+    try {
+      const d = await db(env);
+      const total = body.reduce((n, x) => n + (Number(x.price) || 0), 0);
+      if (d) await d.prepare("UPDATE safaris SET status = 'confirmed', booking_number = ?, booking_ids = ?, revenue = COALESCE(revenue, ?), date_from = ?, date_to = ?, staff = ?, updated_at = ? WHERE id = ? AND deleted_at IS NULL")
+        .bind(number, JSON.stringify(ids), total, b.arrival, b.departure, c.staff, new Date().toISOString(), Number(b.safariId)).run();
+    } catch {}
+  }
   await env.TEAM_KV.put('idem:' + reqId, JSON.stringify(out), { expirationTtl: 86400 });
   return json(out);
 }

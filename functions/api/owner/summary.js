@@ -87,12 +87,28 @@ export async function onRequestGet({ request, env }) {
     }
   }
 
+  // Safaris (Gatis, 30 Dec 2026): confirmed safaris from the Safari tab, in the month they start.
+  // Their revenue is already inside "revenue" through the calendar booking (the Safari tab keeps the two equal), so only
+  // the safari expenses are new here: they come off the profit. Safari costs are no longer typed into the Expenses tab.
+  if (d) {
+    const { results } = await d.prepare("SELECT id, name, package, date_from, date_to, booking_number, revenue, room_part, expenses, expenses_note FROM safaris WHERE deleted_at IS NULL AND status = 'confirmed' ORDER BY date_from").all();
+    for (const s of results || []) {
+      const mo = M[monthKey(s.date_from)];
+      if (!mo) continue;
+      (mo.safaris ||= []).push({ id: s.id, name: s.name, package: s.package, from: s.date_from, to: s.date_to, number: s.booking_number,
+        revenue: s.revenue, roomPart: s.room_part, expenses: s.expenses, note: s.expenses_note, profit: s.revenue != null ? r2(s.revenue - (s.expenses || 0)) : null });
+    }
+  }
+
   const out = months.map((m) => {
     const x = M[m];
     const exp = r2(x.expenses.usd);
+    const saf = x.safaris || [];
+    const safRev = r2(saf.reduce((n, y) => n + (y.revenue || 0), 0)), safExp = r2(saf.reduce((n, y) => n + (y.expenses || 0), 0));
     return {
       month: m, bookings: x.bookings, paidBookings: x.paidBookings, partBookings: x.partBookings, unpaidBookings: x.unpaidBookings, held: x.held,
-      revenue: r2(x.revenue), paid: r2(x.paid), unpaid: r2(x.revenue - x.paid), fees: r2(x.fees), expenses: exp, profit: r2(x.revenue - x.fees - exp),
+      revenue: r2(x.revenue), paid: r2(x.paid), unpaid: r2(x.revenue - x.paid), fees: r2(x.fees), expenses: exp, profit: r2(x.revenue - x.fees - exp - safExp),
+      safari: { count: saf.length, revenue: safRev, expenses: safExp, profit: r2(safRev - safExp), list: saf },
       occupancy: x.capacity ? Math.round((x.nights / x.capacity) * 1000) / 10 : 0, nights: x.nights, capacity: x.capacity,
       bySource: Object.fromEntries(Object.entries(x.bySource).map(([k, v]) => [k, r2(v)]).sort((a, b) => b[1] - a[1])),
       list: x.list.sort((a, b) => a.arrival.localeCompare(b.arrival)),
@@ -102,7 +118,7 @@ export async function onRequestGet({ request, env }) {
   // Who owes us (Gatis, 21 Dec 2026): unpaid money per company / guest, for bookings that do not pay a booking site.
   // "Kihindo" and "Ian" (Ian Adventures) bookings are one company: Kihindo. Jackson Kihindo is separate.
   const KIHINDO = 'Kihindo (incl. Ian Adventures)';
-  const who = (b) => (/kihindo|\bian\b/i.test(b.name) && !/jackson/i.test(b.name) ? KIHINDO : String(b.name || 'Unknown').trim().replace(/\s+/g, ' '));
+  const who = (b) => (/kihindo|\bian\s+(adventures?|tours?)\b/i.test(b.name) && !/jackson/i.test(b.name) ? KIHINDO : String(b.name || 'Unknown').trim().replace(/\s+/g, ' '));
   const bal = new Map();
   for (const m of out) for (const b of m.list) {
     if (b.payWay === 'platform') continue;

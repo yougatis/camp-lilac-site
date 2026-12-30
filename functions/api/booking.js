@@ -1,6 +1,7 @@
 // Website booking requests -> Google Apps Script in the info@camp-lilac.com Google account.
 // The script saves each request as a row in the sheet "Camp Lilac - Website booking requests"
 // and emails it to info@camp-lilac.com. Its URL is kept in the Cloudflare variable BOOKING_SCRIPT_URL.
+import { addSafariRequest, wantsSafari } from '../../lib/store.js';
 const FIELDS = ['name', 'email', 'phone', 'country', 'checkin', 'checkout', 'adults', 'children', 'room', 'safari', 'offer', 'arrival', 'message', 'source', 'source_detail'];
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -72,6 +73,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
   try {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(clean) });
     const out = await r.json().catch(() => ({}));
+    // Safari requests also go into the team page's Safari tab (Gatis, 30 Dec 2026). Never lets a guest's request fail.
+    if (out.ok && wantsSafari(clean.safari)) {
+      const p2 = addSafariRequest(env, clean).catch(() => {});
+      if (waitUntil) waitUntil(p2); else await p2;
+    }
     if (out.ok && d.agree === 'yes') {
       const p = sendLeadToMeta(request, env, d, clean);
       if (waitUntil) waitUntil(p); else await p;
