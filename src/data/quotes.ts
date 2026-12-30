@@ -153,7 +153,7 @@ const STD_DAY_PHOTOS: Record<number, string[][]> = {
   4: [[W('first-1'), `${W('giraffe-group')}#center 0%`, W('zebra-line')], [W('elephants-walk'), W('leopard-face'), W('lioness-cubs')], [W('sanje-waterfall'), W('first-4')], [`${W('own-giraffe')}#center 50%`, W('buffalo-herd'), W('first-3')]],
 };
 
-const standard: QuoteProduct[] = safaris.map((s) => {
+const toProduct = (s: (typeof safaris)[number]): QuoteProduct => {
   const { usd, openEnded } = tiersOf(s);
   const nights = s.days - 1;
   const is3 = s.slug === '3-day-mikumi-safari';
@@ -214,6 +214,70 @@ const standard: QuoteProduct[] = safaris.map((s) => {
       ...(nights > 0 ? ['train tickets from Dar es Salaam and transfers from Morogoro station'] : []),
     ].join(', '),
   };
-});
+};
+const standard: QuoteProduct[] = safaris.map(toProduct);
 
-export const quoteProducts: QuoteProduct[] = [luxury, ...standard];
+// Quote-only package (Gatis, 30 Dec 2026, asked for by Mercy): 2 days and 1 night, but the guests enter the park on ONE
+// of the two days only. Not on the website. US$370 per person for 2-3 guests; the other group sizes keep the same ratios
+// as the normal 2-day safari (619 / 394 / 360 / 340), rounded to the nearest US$5. All meals, the SGR train tickets and
+// the Morogoro transfers are included, like in the normal 2-day safari.
+const two = safaris.find((x) => x.slug === '2-day-mikumi-safari')!;
+const R = (n: string) => `/images/rooms/${n}`;
+const oneDrive = (driveDay: 1 | 2): QuoteProduct => {
+  const itinerary = driveDay === 1
+    ? [
+        {
+          title: 'Day 1 — Dar es Salaam to Mikumi National Park',
+          text: 'We collect you from your hotel or the ferry and drive you to the SGR station for the train to Morogoro (1.5 hours). Your driver-guide meets you on the platform and takes you straight to Mikumi. Your game drive in the park starts late in the morning and runs until late afternoon, with a break for lunch. In the evening, dinner at the camp.',
+          meals: 'Lunch and dinner, water and soft drinks',
+          stay: two.itinerary[0].stay,
+        },
+        {
+          title: 'Day 2 — A slow morning at the camp and return to Dar es Salaam',
+          text: 'Breakfast and a free morning at the camp, with no early start. Lunch at the camp before you leave. Then the 2-hour drive to Morogoro for the afternoon train to Dar es Salaam. On arrival we drop you at your hotel or the airport.',
+          meals: 'Breakfast and lunch, water and soft drinks',
+        },
+      ]
+    : [
+        {
+          title: 'Day 1 — Dar es Salaam to Mikumi',
+          text: 'We collect you from your hotel or the ferry and drive you to the SGR station for the train to Morogoro (1.5 hours). Your driver meets you on the platform and brings you to Camp Lilac, about 2 hours away. Lunch at the camp, then a free afternoon to rest and settle in. In the evening, dinner at the camp.',
+          meals: 'Lunch and dinner, water and soft drinks',
+          stay: two.itinerary[0].stay,
+        },
+        {
+          title: 'Day 2 — Game drive and return to Dar es Salaam',
+          text: 'After an early breakfast, your game drive in Mikumi National Park: from the early morning, when the predators are still moving, into the early afternoon. Lunch back at the camp. Then the 2-hour drive to Morogoro for the afternoon train to Dar es Salaam. On arrival we drop you at your hotel or the airport.',
+          meals: 'Breakfast and lunch, water and soft drinks',
+        },
+      ];
+  const drive = [W('first-1'), `${W('giraffe-group')}#center 0%`, W('zebra-line')];
+  const camp = [R('hero-ridge'), R('mv-tent-2'), R('jungle-cabin-2')];
+  const base = toProduct({
+    ...two,
+    tiers: [
+      { people: '1 person', price: 580 },
+      { people: '2 people', price: 370 },
+      { people: '3 people', price: 370 },
+      { people: '4 people', price: 340 },
+      { people: '5 people', price: 340 },
+      { people: '6 or more', price: 320 },
+    ],
+    itinerary,
+    included: [`One day of game drives in Mikumi National Park (day ${driveDay})`, ...two.included],
+  });
+  return {
+    ...base,
+    key: `2-day-one-drive-day-${driveDay}`,
+    name: `2-Day, 1-Night Mikumi Safari, ONE game-drive day (drive on day ${driveDay})`,
+    short: '2-day safari one drive day',
+    title: ['2-Day Private Safari', 'one day in Mikumi National Park, one night at the camp'],
+    page: 'www.camp-lilac.com/safaris',
+    included: base.included.map((x) => (/Park fees/.test(x.b) ? { b: x.b, t: 'Mikumi National Park entry fees for your game-drive day, and VAT.' } : x)),
+    dayPhotos: driveDay === 1 ? [drive, camp] : [camp, drive],
+    inclShort: base.inclShort.replace('your own safari jeep and guide', 'your own safari jeep and guide for one day of game drives'),
+  };
+};
+
+const [std1, ...stdRest] = standard;
+export const quoteProducts: QuoteProduct[] = [luxury, std1, oneDrive(1), oneDrive(2), ...stdRest];

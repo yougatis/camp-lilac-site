@@ -292,7 +292,8 @@ const data = {
       if (p.kind === 'standard') {
         if (usesFerry(rb)) warn.push('The ferry between Zanzibar and Dar es Salaam is extra on this safari. The quote says so.');
         if (usesFlight(rb)) warn.push('The flights between Zanzibar and Mikumi are extra on this safari. The quote says so.');
-        if (route === 'zanzibar-flight' && back === 'zanzibar-flight' && p.nights > 0) warn.push(`Flying in and out: the website price without train and transfer is US$${(D as unknown as { flyIn: Record<number, number> }).flyIn[p.days]} per person (2 guests). Type it as the price if that is what you offer.`);
+        if (route === 'zanzibar-flight' && back === 'zanzibar-flight' && p.nights > 0 && /^2-day-one-drive/.test(p.key)) warn.push('Flying in and out: there is no set price without train and transfer for this package. Ask Gatis, then type the price.');
+        else if (route === 'zanzibar-flight' && back === 'zanzibar-flight' && p.nights > 0) warn.push(`Flying in and out: the website price without train and transfer is US$${(D as unknown as { flyIn: Record<number, number> }).flyIn[p.days]} per person (2 guests). Type it as the price if that is what you offer.`);
         if (usesCar(rb)) warn.push(p.nights > 0 ? 'Private car from Dar es Salaam: not in the website price. The website adds US$150 per car for there and back. Type the new price or total.' : 'The private car is not offered on the 1-day safari (6–8 hours each way). Check with Gatis.');
         if (p.nights === 0 && (usesTrain(rb) || usesFerry(rb))) warn.push('1-day safari: check with Gatis whether the train tickets are in the price.');
       }
@@ -537,7 +538,7 @@ const data = {
           if (lastD) parts.push({ t: 'Back', d: back });
           if (/Udzungwa/.test(d.title)) chips.push(chip('hike', 'Waterfall hike'));
           else if (/Maasai/.test(d.title)) chips.push(chip('village', 'Maasai boma'));
-          else if (!lastD || /drive/i.test(d.text)) chips.push(chip('drive', 'Game drive'));
+          else if (/^2-day-one-drive/.test(p.key) ? /game drive/i.test(d.text) : !lastD || /drive/i.test(d.text)) chips.push(chip('drive', 'Game drive'));
           days.push({ title: placeTitle(d.title, i), parts, text: '', chips, meals: p.dayMeals[i], night: d.stay ? 'Camp Lilac, luxury tent or cabin' : '', photos: p.dayPhotos[i] });
         }
         if (lastD) legsBack.forEach((l) => days[i].chips.push(chip(l.mode, MODE[l.mode])));
