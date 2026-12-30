@@ -189,9 +189,14 @@ import '../../styles/fonts.css';
             <div class="tb-sec">
             <h3 id="b-pay-h">4 · Price and deposit</h3>
             <div class="tb-total"><span>Total</span><strong id="b-total">$0</strong></div>
-            <div><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
-            <div class="tb-total"><span>Still to pay</span><strong id="b-due">$0</strong></div>
-            <div><label for="b-pay">Payment</label><select id="b-pay"><option value="none">Not paid yet</option><option value="part">Partially paid</option><option value="paid">Paid in full</option></select></div>
+            <fieldset id="b-saf-paid" hidden>
+              <legend class="tb-hide">What has the guest paid?</legend>
+              <label><input type="radio" name="sp" value="dep" checked /> Only the deposit is paid</label>
+              <label><input type="radio" name="sp" value="full" /> The safari is paid in full</label>
+            </fieldset>
+            <div id="b-dep-wrap"><label for="b-dep">Deposit paid (USD)</label><input id="b-dep" type="number" min="0" step="1" inputmode="decimal" value="0" /></div>
+            <div class="tb-total"><span id="b-due-l">Still to pay</span><strong id="b-due">$0</strong></div>
+            <div id="b-pay-wrap"><label for="b-pay">Payment</label><select id="b-pay"><option value="none">Not paid yet</option><option value="part">Partially paid</option><option value="paid">Paid in full</option></select></div>
             </div>
             <div class="tb-sec">
             <h3>5 · Guest</h3>
@@ -755,7 +760,7 @@ import '../../styles/fonts.css';
     $('b-rooms').innerHTML = S.free.length ? S.lines.map((l, i) => `
       <div class="tb-line">
         <label for="r-${i}">Room${S.lines.length > 1 ? ' ' + (i + 1) : ''} (only free rooms are shown)</label>
-        <select id="r-${i}" data-i="${i}" class="r-room">${S.free.filter((f) => !others(l).includes(key(f))).map((f) => `<option value="${key(f)}"${key(f) === key(l) ? ' selected' : ''}>${esc(f.label)} · $${f.price} a night</option>`).join('')}</select>
+        <select id="r-${i}" data-i="${i}" class="r-room">${S.free.filter((f) => !others(l).includes(key(f))).map((f) => `<option value="${key(f)}"${key(f) === key(l) ? ' selected' : ''}>${esc(f.label)}${S.safariId ? '' : ` · $${f.price} a night`}</option>`).join('')}</select>
         <div class="tb-row"${closed ? ' hidden' : ''}>
           <div><label for="g-${i}">Guests</label><input id="g-${i}" data-i="${i}" class="r-guests" type="number" min="1" max="${l.max}" value="${l.guests}" inputmode="numeric" /></div>
           <div class="r-price-wrap"><label for="p-${i}">Price for the stay (USD)</label><input id="p-${i}" data-i="${i}" class="r-price" type="number" min="0" step="1" value="${l.total}" inputmode="decimal" /></div>
@@ -793,12 +798,20 @@ import '../../styles/fonts.css';
     const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0), dep = Number($('b-dep').value) || 0;
     $('b-total').textContent = '$' + total + (S.lines.length > 1 ? ` for ${S.lines.length} rooms` : '');
     $('b-due').textContent = '$' + Math.max(0, total - dep);
+    if (S.safariId) {
+      // Safari: two plain choices instead of the payment list (Gatis, 30 Dec 2026).
+      const full = document.querySelector('input[name=sp]:checked').value === 'full';
+      $('b-dep-wrap').hidden = full;
+      $('b-pay').value = full ? 'paid' : dep > 0 ? 'part' : 'none';
+      $('b-due-l').textContent = full ? 'Still to pay' : 'To pay on arrival';
+      $('b-due').textContent = '$' + (full ? 0 : Math.max(0, total - dep));
+    }
   }
   function openForm(pre) {
     S.lines = []; S.free = []; S.pick = []; S.want = pre && pre.roomId ? pre : null; S.reqId = uuid(); S.review = false;
     S.safariId = pre && pre.safari ? pre.safari.id : null;
     $('f-book').reset(); fillSelects();
-    $('b-saf').hidden = !S.safariId; $('f-book').classList.toggle('saf-mode', !!S.safariId); $('b-saf-one').hidden = false; $('b-saf-split').hidden = true;
+    $('b-saf').hidden = !S.safariId; $('b-saf-paid').hidden = !S.safariId; $('b-pay-wrap').hidden = !!S.safariId; $('b-dep-wrap').hidden = false; $('b-due-l').textContent = 'Still to pay'; $('f-book').classList.toggle('saf-mode', !!S.safariId); $('b-saf-one').hidden = false; $('b-saf-split').hidden = true;
     const a = (pre && pre.date) || campToday();
     $('b-in').value = a; $('b-out').value = add(a, 1);
     $('b-in').min = add(campToday(), -1);
@@ -828,7 +841,7 @@ import '../../styles/fonts.css';
     if (!S.lines.length) return (msg.textContent = 'Choose a room.');
     if (!closed && !$('b-name').value.trim()) return (msg.textContent = 'Write the guest or company name.');
     if (!$('b-staff').value) return (msg.textContent = 'Choose your name.');
-    if (S.safariId && !closed) { applySafPrice(); if (!(safPrice().total > 0)) return (msg.textContent = 'Write the safari price.'); }
+    if (S.safariId && !closed) { applySafPrice(); if (!(safPrice().total > 0)) return (msg.textContent = 'Write the safari price.'); const full = document.querySelector('input[name=sp]:checked').value === 'full'; if (!full && !(Number($('b-dep').value) > 0)) return (msg.textContent = 'Write how much deposit was paid, or choose "The safari is paid in full".'); if (!full && Number($('b-dep').value) >= safPrice().total) return (msg.textContent = 'The deposit is the whole price. Choose "The safari is paid in full".'); }
     const total = S.lines.reduce((s, l) => s + (Number(l.total) || 0), 0);
     if (!S.review) {
       // First press shows what will be saved; the second press saves it.
@@ -842,7 +855,7 @@ import '../../styles/fonts.css';
     const body = {
       action: 'create', requestId: S.reqId, status: st, arrival: a, departure: b, staff: $('b-staff').value,
       name: $('b-name').value, isCompany: $('b-company').checked, phone: $('b-phone').value, source: $('b-source').value,
-      meal: $('b-meal').value, deposit: $('b-dep').value, note: $('b-note').value, pay: $('b-pay').value,
+      meal: $('b-meal').value, deposit: S.safariId && $('b-pay').value === 'paid' ? 0 : $('b-dep').value, note: $('b-note').value, pay: $('b-pay').value,
       rooms: S.lines.map((l) => ({ roomId: l.roomId, unitId: l.unitId, numAdult: l.guests, price: l.total })),
       safariId: S.safariId || undefined, roomPart: S.safariId && safPrice().rooms != null ? safPrice().rooms : undefined,
     };
@@ -1334,6 +1347,7 @@ import '../../styles/fonts.css';
   $('b-status').addEventListener('change', renderRooms);
   $('b-dep').addEventListener('input', () => { const d = Number($('b-dep').value) || 0; if (d > 0 && $('b-pay').value === 'none') $('b-pay').value = 'part'; if (d === 0 && $('b-pay').value === 'part') $('b-pay').value = 'none'; totals(); });
   ['b-saf-total', 'b-saf-safari', 'b-saf-rooms'].forEach((id) => $(id).addEventListener('input', () => { S.review = false; $('b-save').textContent = 'Check and save'; totals(); }));
+  document.querySelectorAll('input[name=sp]').forEach((r) => r.addEventListener('change', totals));
   document.querySelectorAll('input[name=sm]').forEach((r) => r.addEventListener('change', () => { const one = safMode() === 'one'; $('b-saf-one').hidden = !one; $('b-saf-split').hidden = one; totals(); }));
   $('b-add').addEventListener('click', () => {
     const used = S.lines.map((l) => l.roomId + ':' + l.unitId), f = S.free.find((x) => !used.includes(x.roomId + ':' + x.unitId));
@@ -1512,6 +1526,8 @@ import '../../styles/fonts.css';
   .tb-stage.st-quote { background: #DCE8F2; color: #1F4E6E; }
   .tb-stage.st-talking { background: #E8E0F3; color: #4B3476; }
   .tb-stage.st-waiting { background: #F6E7C4; color: #6B4B00; }
+  #b-saf-paid { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  #b-saf-paid[hidden] { display: none; }
   #b-saf fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
   .saf-mode .r-price-wrap { display: none; }
   .tb-room-line { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid rgba(0,0,0,.08); }
