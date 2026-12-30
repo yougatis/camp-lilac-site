@@ -155,7 +155,7 @@ import '../../styles/fonts.css';
           <p class="tb-nights" id="b-nights"></p>
           </div>
 
-          <div class="tb-sec">
+          <div class="tb-sec" id="b-what">
           <h3>2 · What is it?</h3>
           <fieldset id="b-status">
             <legend class="tb-hide">What is it?</legend>
@@ -811,7 +811,7 @@ import '../../styles/fonts.css';
     S.lines = []; S.free = []; S.pick = []; S.want = pre && pre.roomId ? pre : null; S.reqId = uuid(); S.review = false;
     S.safariId = pre && pre.safari ? pre.safari.id : null;
     $('f-book').reset(); fillSelects();
-    $('b-saf').hidden = !S.safariId; $('b-saf-paid').hidden = !S.safariId; $('b-pay-wrap').hidden = !!S.safariId; $('b-dep-wrap').hidden = false; $('b-due-l').textContent = 'Still to pay'; $('f-book').classList.toggle('saf-mode', !!S.safariId); $('b-saf-one').hidden = false; $('b-saf-split').hidden = true;
+    $('b-what').hidden = !!S.safariId; $('b-saf').hidden = !S.safariId; $('b-saf-paid').hidden = !S.safariId; $('b-pay-wrap').hidden = !!S.safariId; $('b-dep-wrap').hidden = false; $('b-due-l').textContent = 'Still to pay'; $('f-book').classList.toggle('saf-mode', !!S.safariId); $('b-saf-one').hidden = false; $('b-saf-split').hidden = true;
     const a = (pre && pre.date) || campToday();
     $('b-in').value = a; $('b-out').value = add(a, 1);
     $('b-in').min = add(campToday(), -1);
@@ -1491,6 +1491,7 @@ import '../../styles/fonts.css';
   #b-guest[hidden] { display: none; }
   .tb-panel form#f-book, .tb-panel form#f-exp { gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
   .tb-sec { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 0.6rem; background: #fff; border: 1px solid #D9CDB8; border-radius: 12px; padding: 0.9rem 0.9rem 1rem; }
+  .tb-sec[hidden] { display: none; }
   .tb-sec h3 { margin: 0 0 0.15rem; padding-bottom: 0.45rem; border-bottom: 1px solid #E6DCCB; font-family: 'Jost', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E6E; }
   .tb-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   #x-detail dl { display: grid; grid-template-columns: 8rem 1fr; gap: 0.4rem 0.75rem; margin: 0; }
