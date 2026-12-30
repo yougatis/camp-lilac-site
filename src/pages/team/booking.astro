@@ -1332,7 +1332,7 @@ import '../../styles/fonts.css';
   $('b-in').addEventListener('change', () => { if (!$('b-out').value || $('b-out').value <= $('b-in').value) $('b-out').value = add($('b-in').value, 1); S.keep = S.lines.map((l) => l.roomId + ':' + l.unitId); S.lines = []; refreshPick(); });
   $('b-out').addEventListener('change', () => { S.keep = S.lines.map((l) => l.roomId + ':' + l.unitId); S.lines = []; refreshPick(); });
   $('b-status').addEventListener('change', renderRooms);
-  $('b-dep').addEventListener('input', totals);
+  $('b-dep').addEventListener('input', () => { const d = Number($('b-dep').value) || 0; if (d > 0 && $('b-pay').value === 'none') $('b-pay').value = 'part'; if (d === 0 && $('b-pay').value === 'part') $('b-pay').value = 'none'; totals(); });
   ['b-saf-total', 'b-saf-safari', 'b-saf-rooms'].forEach((id) => $(id).addEventListener('input', () => { S.review = false; $('b-save').textContent = 'Check and save'; totals(); }));
   document.querySelectorAll('input[name=sm]').forEach((r) => r.addEventListener('change', () => { const one = safMode() === 'one'; $('b-saf-one').hidden = !one; $('b-saf-split').hidden = one; totals(); }));
   $('b-add').addEventListener('click', () => {
