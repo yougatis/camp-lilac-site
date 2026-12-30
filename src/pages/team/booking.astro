@@ -1496,7 +1496,7 @@ import '../../styles/fonts.css';
     .tb-bar { font-size: 0.85rem; }
   }
   /* Narrow phone: five tabs fit on one line with short names. */
-  @media (max-width: 599px) { .tb-lg { display: none; } .tb-tabs button { padding: 0.5rem 0.45rem; } }
+  @media (max-width: 599px) { .tb-lg { display: none; } .tb-tabs { overflow-x: auto; scrollbar-width: none; } .tb-tabs button { padding: 0.5rem 0.4rem; font-size: 0.85rem; } }
   @media (max-height: 520px) { .tb-top { position: static; } }
   @media (min-width: 900px) {
     .tb-panel { width: 23rem; flex: none; border-left: 1px solid #D9CDB8; position: sticky; top: 4.2rem; max-height: calc(100vh - 4.2rem); overflow-y: auto; }
