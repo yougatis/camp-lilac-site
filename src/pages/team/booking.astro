@@ -119,12 +119,18 @@ import '../../styles/fonts.css';
             <button type="button" class="tb-main" id="s-new">+ Add safari request</button>
           </div>
           <p class="tb-sub">Safari requests from the website come in here by themselves. When the deposit is paid, confirm the safari: it goes into the calendar.</p>
-          <h2 class="tb-saf-h">Confirmed safaris <span id="s-conf-n"></span></h2>
-          <div id="s-conf"></div>
-          <h2 class="tb-saf-h">Safari requests <span id="s-req-n"></span></h2>
-          <div class="tb-saf-chips" id="s-chips"></div>
-          <div id="s-req"></div>
-          <details class="tb-saf-lost"><summary>Said no / no answer <span id="s-lost-n"></span></summary><div id="s-lost"></div></details>
+          <div class="tb-saf-tabs" id="s-tabs" role="tablist">
+            <button type="button" data-v="req" aria-pressed="true">Requests <span id="s-req-n"></span></button>
+            <button type="button" data-v="conf">Confirmed <span id="s-conf-n"></span></button>
+            <button type="button" data-v="past">Past safaris <span id="s-past-n"></span></button>
+          </div>
+          <div id="s-view-req">
+            <div class="tb-saf-chips" id="s-chips"></div>
+            <div id="s-req"></div>
+            <details class="tb-saf-lost"><summary>Said no / no answer <span id="s-lost-n"></span></summary><div id="s-lost"></div></details>
+          </div>
+          <div id="s-view-conf" hidden><p class="tb-hint">Deposit paid and in the calendar. Not finished yet.</p><div id="s-conf"></div></div>
+          <div id="s-view-past" hidden><p class="tb-hint">Finished safaris. Fill in the safari money here.</p><div id="s-past"></div></div>
         </section>
 
         <section id="tab-exp" hidden>
@@ -1117,15 +1123,20 @@ import '../../styles/fonts.css';
     const r = await api('safaris').catch(() => null);
     if (!r || !r.ok) { $('s-req').innerHTML = `<p class="tb-hint">${esc((r && r.data.error) || 'Could not load. Try again.')}</p>`; return; }
     S.saf = r.data.safaris || [];
-    const item = (x) => `<button type="button" class="tb-item ${x.status === 'confirmed' ? 'booked paid' : x.status === 'lost' ? 'gone' : 'hold'}" data-s="${x.id}"><span><strong>${esc(x.name)}${x.number ? ' · No. ' + esc(x.number) : ''}</strong><small>${esc(safPack(x))} · ${esc(safDates(x))} · ${x.adults || '?'} adult${x.adults === 1 ? '' : 's'}${x.children ? ' + ' + esc(x.children) : ''}${x.status !== 'confirmed' ? ' · asked ' + esc(fmt(String(x.receivedAt).slice(0, 10), { day: 'numeric', month: 'short' })) : ''}</small></span><em class="tb-stage st-${x.status}">${x.status === 'confirmed' ? (x.expenses == null ? 'Money not filled in' : 'Money filled in') : STAGE[x.status] || 'New'}</em></button>`;
-    const conf = S.saf.filter((x) => x.status === 'confirmed').sort((a, b) => String(b.from).localeCompare(String(a.from)));
+    const item = (x) => `<button type="button" class="tb-item ${x.status === 'confirmed' ? 'booked paid' : x.status === 'lost' ? 'gone' : 'hold'}" data-s="${x.id}"><span><strong>${esc(x.name)}${x.number ? ' · No. ' + esc(x.number) : ''}</strong><small>${esc(safPack(x))} · ${esc(safDates(x))} · ${x.adults || '?'} adult${x.adults === 1 ? '' : 's'}${x.children ? ' + ' + esc(x.children) : ''}${x.status !== 'confirmed' ? ' · asked ' + esc(fmt(String(x.receivedAt).slice(0, 10), { day: 'numeric', month: 'short' })) : ''}</small></span><em class="tb-stage st-${x.status}${x.status === 'confirmed' && isPast(x) && x.expenses == null ? ' st-todo' : ''}">${x.status === 'confirmed' ? (isPast(x) ? (x.expenses == null ? 'Money not filled in' : 'Money filled in') : 'Confirmed') : STAGE[x.status] || 'New'}</em></button>`;
+    // Past = the safari's last day is before today (camp time). Only then do we nag about the money.
+    const today = campToday(), isPast = (x) => !!(x.to || x.from) && (x.to || x.from) < today;
+    const allConf = S.saf.filter((x) => x.status === 'confirmed');
+    const conf = allConf.filter((x) => !isPast(x)).sort((a, b) => String(a.from).localeCompare(String(b.from)));
+    const past = allConf.filter(isPast).sort((a, b) => String(b.from).localeCompare(String(a.from)));
     const open = S.saf.filter((x) => x.status !== 'confirmed' && x.status !== 'lost'), lost = S.saf.filter((x) => x.status === 'lost');
     const counts = Object.fromEntries(STAGES.map((k) => [k, open.filter((x) => x.status === k).length]));
     if (S.safFilter && !counts[S.safFilter]) S.safFilter = '';
     $('s-chips').innerHTML = `<button type="button" data-f="" ${!S.safFilter ? 'aria-pressed="true"' : ''}>All · ${open.length}</button>` + STAGES.map((k) => `<button type="button" data-f="${k}" ${S.safFilter === k ? 'aria-pressed="true"' : ''}>${STAGE[k]} · ${counts[k]}</button>`).join('');
     const req = (S.safFilter ? open.filter((x) => x.status === S.safFilter) : open).sort((a, b) => STAGES.indexOf(a.status) - STAGES.indexOf(b.status) || String(b.receivedAt).localeCompare(String(a.receivedAt)));
-    $('s-conf-n').textContent = `· ${conf.length}`; $('s-req-n').textContent = `· ${open.length}`; $('s-lost-n').textContent = `· ${lost.length}`;
-    $('s-conf').innerHTML = conf.length ? conf.map(item).join('') : '<p class="tb-hint">None yet. A safari is confirmed when its deposit is paid and it is in the calendar.</p>';
+    $('s-conf-n').textContent = `· ${conf.length}`; $('s-past-n').textContent = `· ${past.length}`;
+    $('s-past').innerHTML = past.length ? past.map(item).join('') : '<p class="tb-hint">No finished safaris yet.</p>'; $('s-req-n').textContent = `· ${open.length}`; $('s-lost-n').textContent = `· ${lost.length}`;
+    $('s-conf').innerHTML = conf.length ? conf.map(item).join('') : '<p class="tb-hint">None right now. A safari is confirmed when its deposit is paid and it is in the calendar.</p>';
     $('s-req').innerHTML = req.length ? req.map(item).join('') : '<p class="tb-hint">No open requests.</p>';
     $('s-lost').innerHTML = lost.map(item).join('');
   }
@@ -1288,7 +1299,7 @@ import '../../styles/fonts.css';
   }));
   $('s-new').addEventListener('click', () => openSafForm(null));
   $('f-saf').addEventListener('submit', saveSaf);
-  ['s-conf', 's-req', 's-lost'].forEach((id) => $(id).addEventListener('click', (e) => { const t = e.target.closest('[data-s]'); if (t) openSaf(t.dataset.s); }));
+  ['s-conf', 's-past', 's-req', 's-lost'].forEach((id) => $(id).addEventListener('click', (e) => { const t = e.target.closest('[data-s]'); if (t) openSaf(t.dataset.s); }));
   $('s-book').addEventListener('click', () => { const x = S.safOpen; if (x) openForm({ date: x.from && x.from >= add(campToday(), -1) ? x.from : campToday(), safari: x }); });
   $('s-link').addEventListener('click', () => safDo({ action: 'link', number: $('s-link-no').value }, (d) => `Safari confirmed and tied to the booking (${d.rooms} room${d.rooms === 1 ? '' : 's'}, $${d.total}).`));
   $('s-money-save').addEventListener('click', () => safDo({ action: 'money', revenue: $('s-rev').value, roomPart: $('s-room').value, expenses: $('s-exp').value, expensesNote: $('s-expnote').value }, (d) => (d.synced ? 'Saved. The booking price in the calendar was changed to match.' : 'Saved.')));
@@ -1302,6 +1313,12 @@ import '../../styles/fonts.css';
     if (!r.ok) { $('s-stage-sel').value = x.status; return ($('s-stage-msg').textContent = r.data.error || 'Not saved. Try again.'); }
     x.status = st; $('s-stage-msg').textContent = '✓ Saved: ' + STAGE[st] + '.';
     loadSaf();
+  });
+  $('s-tabs').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-v]');
+    if (!t) return;
+    $('s-tabs').querySelectorAll('button').forEach((b) => (b === t ? b.setAttribute('aria-pressed', 'true') : b.removeAttribute('aria-pressed')));
+    ['req', 'conf', 'past'].forEach((v) => ($('s-view-' + v).hidden = v !== t.dataset.v));
   });
   $('s-chips').addEventListener('click', (e) => { const t = e.target.closest('[data-f]'); if (t) { S.safFilter = t.dataset.f; loadSaf(); } });
   $('s-unlink').addEventListener('click', () => { if (S.safAsk !== 'unlink') { S.safAsk = 'unlink'; $('s-unlink').textContent = 'Press again: back to a request'; $('s-msg').textContent = 'The safari goes back to the requests. The booking in the calendar stays: cancel it there if needed.'; return; } safDo({ action: 'unlink' }, 'Back in the requests. The calendar booking was not changed.', false); });
@@ -1506,6 +1523,12 @@ import '../../styles/fonts.css';
   .tb-x-cats li { display: flex; justify-content: space-between; gap: 0.75rem; border-bottom: 1px dotted #D9CDB8; padding: 0.2rem 0; }
   .tb-x-table td.tb-x-what { white-space: normal; min-width: 14rem; }
   .tb-dates summary { cursor: pointer; list-style: none; }
+  .tb-saf-tabs { display: flex; gap: 0.4rem; margin: 1rem 0 1rem; border-bottom: 1px solid #D9CDB8; }
+  .tb-saf-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.6rem 0.9rem; min-height: 44px; color: #2D3E4E; font-size: 1rem; white-space: nowrap; }
+  .tb-saf-tabs button[aria-pressed] { border-color: #1F4E6E; color: #10263A; font-weight: 600; }
+  .tb-saf-tabs span { font-weight: 400; opacity: .6; }
+  .tb-stage.st-todo { background: #F6D9D0; color: #7A2E1D; }
+  @media (max-width: 599px) { .tb-saf-tabs button { padding: 0.5rem 0.5rem; font-size: 0.92rem; } }
   .tb-saf-h { margin: 1.4rem 0 .5rem; font-size: 1.05rem; }
   .tb-saf-h span, .tb-saf-lost summary span { font-weight: 400; opacity: .6; }
   .tb-saf-lost { margin-top: 1.4rem; }
