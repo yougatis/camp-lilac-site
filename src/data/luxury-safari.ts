@@ -4,6 +4,11 @@
 // Package facts come from Gatis (3–4 Dec 2026). Price lowered from US$890 to US$790 on 4 Dec 2026.
 import type { Lang } from './i18n';
 
+/** Gatis, 2 Jan 2027: hide the luxury safari for now and sell only the standard safaris. While true, nothing on the
+ *  website links to or mentions the luxury safari (safaris pages, home pages, booking forms, standard safari pages) and its
+ *  own pages are hidden from Google. The pages themselves still open by direct link, because running ads point at them.
+ *  The team's quote tool keeps the package. Set to false to bring everything back. */
+export const LX_HIDDEN = true;
 /** Dollar price (English and Russian pages). Gatis, 9 Dec 2026: US$776, to match £595. Was US$790. */
 export const LX_PRICE = 776;
 /** Euro price (Italian, French, German and Spanish pages). Gatis, 9 Dec 2026. */

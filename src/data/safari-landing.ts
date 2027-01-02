@@ -9,6 +9,7 @@
 // picture, no "free cancellation" or deposit percentage (not agreed for these safaris).
 import type { LpText } from './luxury-landing';
 import { safaris, startCosts, type Safari } from './safaris';
+import { LX_HIDDEN } from './luxury-safari';
 
 const W = '/images/wild/';
 const R = '/images/rooms/';
@@ -51,18 +52,18 @@ export interface SafariUi {
   starts: {
     h: string;
     cols: [string, string, string];
-    train: string; train1: string; car: string; ferry: string; fly: string;
+    train: string; train1: string; car: string; ferry: string;
     /** What each total covers. No breakdown of the car cost (Gatis, 16 Dec 2026: show the price with the car, not what the car costs). */
     included: string;
-    /** Shown after the package price in the plane row: flights are not added in (Gatis, 17 Dec 2026). */
-    plusFlights: string;
     /** Any mix of transport, and the tip to put the safari at the start or the end of a Tanzania trip (Gatis, 17 Dec 2026). */
     mixH: string;
     mix: string;
+    /** {car} is replaced by the extra per car, e.g. "US$150". */
     carAdd: string;
     ferryAdd: string;
-    /** {lo} and {hi} are replaced by the flight range per person each way. */
-    flyAdd: string;
+    /** Zanzibar -> Mikumi flights are no longer sold or priced (Gatis, 2 Jan 2027): one information text. {r} is the price range per person each way. */
+    flightH: string;
+    flightInfo: string;
     note: (taxiTzs: string, taxiUsd: string, carMax: number, oneDay: boolean) => string;
   };
   /** One hero photo per room in room order (Mountain View Cabin, Luxury Mountain View Tent, Jungle Cabin, Luxury Jungle Tent, Luxury Family Tent). */
@@ -186,6 +187,8 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
   const orMore = (n: number) => /more$/.test(tierOf(n)?.people ?? '');
   const groupLine = group ? [3, 4, 5, 6].filter((n) => tierOf(n)).map((n) => ui.each(n, orMore(n), pr(tierOf(n)!.price))).join(', ') : '';
   const groupLineEn = group ? [3, 4, 5, 6].filter((n) => tierOf(n)).map((n) => `${n}${orMore(n) ? '+' : ''}: ${pr(tierOf(n)!.price)}`).join(', ') : '';
+  // Zanzibar -> Mikumi flights: information only, never a price of ours (Gatis, 2 Jan 2027).
+  const flightText = ui.starts.flightInfo.replace('{r}', market?.flight ? `${cur}${market.flight.from}–${cur}${market.flight.to}` : `US$${startCosts.flightEachWay[0]}–${startCosts.flightEachWay[1]}`);
   const excluded = w.excluded.filter((i) => !/November 2026|novembre 2026|noviembre de 2026|ноябр/i.test(i));
 
   const days: LpText['days'] = s.days === 1
@@ -254,19 +257,23 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
     } : undefined,
     starts: market ? undefined : (() => {
       const C = startCosts;
-      const [lo, hi] = C.flightEachWay;
       const usd = (n: number) => `US$${Math.round(n)}`;
       const per = ui.starts;
       const rows = [
-        { from: per.train, add: per.included, total: usd(P) },
+        { from: s.days === 1 ? per.train1 : per.train, add: per.included, total: usd(P) },
         ...(s.days === 1 ? [] : [
-          { from: per.car, add: per.carAdd, total: usd(P + C.carPerCar / 2) },
-          // ferry both ways per person, plus the Dar es Salaam taxi port <-> station both ways, shared by two guests
-          { from: per.ferry, add: per.ferryAdd, total: usd(P + 2 * C.ferryEachWay + C.darTaxiUsd) },
+          // the car is priced per car and shared: the total shown is for two guests
+          { from: per.car, add: per.carAdd.replace('{car}', usd(C.carPerCar)), total: usd(P + C.carPerCar / 2) },
+          // ferry tickets both ways and the Dar es Salaam taxi are in this price (Gatis, 2 Jan 2027)
+          { from: per.ferry, add: per.ferryAdd, total: usd(P + C.ferryExtra) },
         ]),
-        { from: per.fly, add: per.flyAdd.replace('{lo}', usd(lo)).replace('{hi}', usd(hi).replace('US$', '')), total: `${usd(C.flyInPrice[s.days] ?? P)} ${per.plusFlights}` },
       ];
-      return { h: per.h, cols: per.cols, rows, mix: { h: per.mixH, p: per.mix }, note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1) };
+      return {
+        h: per.h, cols: per.cols, rows,
+        mix: s.days === 1 ? undefined : { h: per.mixH, p: per.mix },
+        flight: { h: per.flightH, p: flightText },
+        note: per.note(C.darTaxiTzs.toLocaleString(base.lang), usd(C.darTaxiUsd), C.carMaxGuests, s.days === 1),
+      };
     })(),
     promises: [ui.promises[0], ui.promises[1], base.promises[2]],
 
@@ -312,8 +319,7 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
     steps: [base.steps[0], base.steps[1], ui.step3, ui.step4],
 
     routeOpts: (['train', 'ferry', 'fly', 'road', 'unsure'] as const).map((v, i) => ({ v, l: ui.routeOpts[i] })),
-    // Flights are never added into a price here (Gatis, 17 Dec 2026), only said to be on top.
-    flyNote: `${ui.starts.flyAdd.replace('{lo}', `${market ? market.cur : 'US$'}${market?.flight ? market.flight.from : startCosts.flightEachWay[0]}`).replace('{hi}', String(market?.flight ? market.flight.to : startCosts.flightEachWay[1]))}.`,
+    flyNote: flightText,
     guestOpts: ['1', '2', '3', '4', '5+'],
     nights,
     team: {
@@ -345,12 +351,12 @@ export function buildSafariLanding({ s, w, ui, base, path, href, nameOf, travel,
       base.faqs[4], // Is the camp inside the park?
       base.faqs[5], // What will we see?
       { q: ui.faq.bookQ, a: ui.faq.bookA },
-      { q: ui.faq.luxQ, a: ui.faq.luxA.replace('{price}', luxPrice) },
+      ...(LX_HIDDEN ? [] : [{ q: ui.faq.luxQ, a: ui.faq.luxA.replace('{price}', luxPrice) }]),
     ],
     links: market ? undefined : {
       h: ui.links.h,
       items: [
-        { href: href('/luxury-safari'), label: ui.links.lux },
+        ...(LX_HIDDEN ? [] : [{ href: href('/luxury-safari'), label: ui.links.lux }]),
         ...others.map((o) => ({ href: href(`/safaris/${o.slug}`), label: nameOf(o) })),
         { href: href('/safari-from-dar-es-salaam'), label: ui.links.dar },
         { href: href('/safari-from-zanzibar'), label: ui.links.zan },

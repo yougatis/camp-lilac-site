@@ -26,19 +26,26 @@ const stay = 'Camp Lilac — luxury tent or cabin, just outside the park';
 // Extra cost by where guests start (Gatis, 16 Dec 2026). The package prices are for the SGR train from Dar es Salaam;
 // the transfers Morogoro station <-> camp are always included. Shown as a table on every standard safari page.
 export const startCosts = {
-  /** Private car Dar es Salaam -> Mikumi and back, per car, shared by the guests. Not offered on the 1-day safari (6–8 hours each way). */
+  /** Private car Dar es Salaam -> Mikumi and back instead of the train: extra per car, shared by the guests (Gatis, 2 Jan 2027:
+   *  the car costs about US$300 there and back; US$150 is what it adds to the package). Not offered on the 1-day safari. */
   carPerCar: 150,
   carMaxGuests: 6,
-  /** Fast ferry Zanzibar <-> Dar es Salaam, per person each way. */
+  /** From Zanzibar by ferry: extra per person on top of the package price, ferry tickets both ways and the Dar es Salaam
+   *  taxi included (Gatis, 2 Jan 2027: 3-day safari US$650 against US$595, the same extra on the 2- and 4-day). */
+  ferryExtra: 55,
+  /** Fast ferry Zanzibar <-> Dar es Salaam, per person each way (Gatis, 2 Jan 2027). */
   ferryEachWay: 35,
   /** Taxi in Dar es Salaam from the port or the airport to the SGR station, per car each way. */
   darTaxiTzs: 50000,
   darTaxiUsd: 20,
-  /** Flight Zanzibar <-> Mikumi, per person each way: depends on the day and the time of the flight. */
-  flightEachWay: [150, 270] as [number, number],
-  /** Safari price per person (2 guests) when guests fly in and out: no train and no transfer car (Gatis, 17 Dec 2026). Key = days. */
-  flyInPrice: { 1: 165, 2: 345, 3: 445, 4: 575 } as Record<number, number>,
+  /** Flight Zanzibar <-> Mikumi, per person each way. Not sold or priced into anything since 2 Jan 2027 (Gatis): no set
+   *  schedule, only leftover seats on planes hired by big groups. Shown only as information. */
+  flightEachWay: [150, 300] as [number, number],
 };
+
+/** The one text about Zanzibar -> Mikumi flights (Gatis, 2 Jan 2027). Flights are no longer offered or priced. */
+export const flightInfoEn =
+  'Flights from Zanzibar to Mikumi are hard to plan. Most are planes that big safari companies or hotels hire for their own groups, and only leftover seats are sold. If there is a seat, expect about US$150–300 per person each way. We do not include or promise flights. The ferry and the train are the sure way.';
 
 export const byRoadNote =
   'Prefer to come by road? We can arrange a private car from Dar es Salaam to Mikumi and back (up to 6 guests). It takes 6–8 hours each way, against about 3.5 hours by SGR train and our transfer, so we only suggest it when the train times do not fit.';
@@ -62,8 +69,8 @@ const commonExcluded = [
 export const travelOptions: { title: string; tag?: string; href?: string; text: string }[] = [
   { title: 'From Dar es Salaam by SGR train', tag: 'Recommended', href: '/safari-from-dar-es-salaam', text: 'Morning train to Morogoro (1.5 hours). Our driver meets you on the platform and drives you 2 hours to Mikumi — about 3.5 hours in all.' },
   { title: 'From Dar es Salaam by car', href: '/getting-here#road', text: 'A private car from your hotel or the airport, door to door, for up to 6 guests. It takes 6–8 hours each way instead of about 3.5 by train, so we only suggest it when the train times do not fit. Not possible on the 1-day safari.' },
-  { title: 'From Zanzibar by ferry', href: '/safari-from-zanzibar', text: 'Fast ferry from Stone Town to Dar es Salaam (about 2 hours, US$35 per person each way), then on to the train station. We book it all for you.' },
-  { title: 'From Zanzibar by plane', href: '/safari-from-zanzibar#flight', text: 'A light-aircraft flight from Zanzibar straight to the Mikumi airstrip: about US$150–270 per person each way, depending on the day and the time of the flight. Not included; we book it for you. The only way to do the 1-day safari from Zanzibar.' },
+  { title: 'From Zanzibar by ferry', href: '/safari-from-zanzibar', text: 'Fast ferry from Stone Town to Dar es Salaam (about 2 hours), then on to the train station. We book it all for you.' },
+  { title: 'From Zanzibar by plane', href: '/safari-from-zanzibar#flight', text: flightInfoEn },
   { title: 'Already on the road', href: '/getting-here#south', text: 'Coming from Morogoro, Iringa, Ruaha or by bus? We collect you from your hotel, Morogoro station or Mikumi town. Self-drive guests are welcome too.' },
 ];
 
@@ -74,14 +81,18 @@ export const safaris: Safari[] = [
     metaDescription: 'A full day in Mikumi National Park in a private open 4x4 with our own guide: morning game drive, hot lunch, hippo pools. From Morogoro, the camp or Dar.',
     name: '1-Day Mikumi Safari',
     days: 1,
-    price: 214,
-    tiers: [
-      { people: '1 person', price: 394 },
-      { people: '2 or more', price: 214 },
+    price: 320, // per person for two guests; bigger groups pay less, see tiers
+    tiers: [ // Gatis, 2 Jan 2027 (price rise after market research; 7 or more guests: ask us)
+      { people: '1 person', price: 515 },
+      { people: '2 people', price: 320 },
+      { people: '3 people', price: 285 },
+      { people: '4 people', price: 260 },
+      { people: '5 people', price: 245 },
+      { people: '6 people', price: 235 },
     ],
     variants: [
-      { name: 'From Morogoro or the camp', text: 'Pickup from your hotel in Morogoro, the SGR station or Camp Lilac. Full day in the park, back by evening.', price: 'from US$214 per person' },
-      { name: 'From Dar es Salaam by SGR train — same day', text: 'Early SGR train from Dar es Salaam to Morogoro (1.5 hours), our driver on the platform, a full day in Mikumi, and the evening train back. Long day, no overnight needed.', price: 'from US$214 per person' },
+      { name: 'From Morogoro or the camp', text: 'Pickup from your hotel in Morogoro, the SGR station or Camp Lilac. Full day in the park, back by evening.', price: 'from US$320 per person' },
+      { name: 'From Dar es Salaam by SGR train — same day', text: 'Early SGR train from Dar es Salaam to Morogoro (1.5 hours), our driver on the platform, a full day in Mikumi, and the evening train back. Long day, no overnight needed.', price: 'from US$320 per person' },
     ],
     image: '/images/wild/pkg-1-1600.jpg',
     imageAlt: 'Giraffes grazing near a safari jeep on the savannah',
@@ -107,17 +118,17 @@ export const safaris: Safari[] = [
   {
     slug: '2-day-mikumi-safari',
     metaTitle: '2-Day Mikumi Safari from Dar es Salaam by SGR Train | Camp Lilac',
-    metaDescription: 'The weekend safari from Dar es Salaam or Zanzibar: SGR train to Morogoro, two days of game drives in a private 4x4 and a night in a luxury tent. From US$394 pp.',
+    metaDescription: 'The weekend safari from Dar es Salaam or Zanzibar: SGR train to Morogoro, two days of game drives in a private 4x4 and a night in a luxury tent. From US$495 pp.',
     name: '2-Day, 1-Night Mikumi Safari',
     days: 2,
-    price: 394,
-    tiers: [ // Gatis, 10 Dec 2026
-      { people: '1 person', price: 619 },
-      { people: '2 people', price: 394 },
-      { people: '3 people', price: 394 },
-      { people: '4 people', price: 360 },
-      { people: '5 people', price: 360 },
-      { people: '6 or more', price: 340 },
+    price: 495,
+    tiers: [ // Gatis, 2 Jan 2027 (price rise after market research; 7 or more guests: ask us)
+      { people: '1 person', price: 775 },
+      { people: '2 people', price: 495 },
+      { people: '3 people', price: 445 },
+      { people: '4 people', price: 410 },
+      { people: '5 people', price: 385 },
+      { people: '6 people', price: 365 },
     ],
     image: '/images/wild/pkg-2-1600.jpg',
     imageAlt: 'A guest watching elephants up close from a safari jeep',
@@ -146,17 +157,17 @@ export const safaris: Safari[] = [
   {
     slug: '3-day-mikumi-safari',
     metaTitle: '3-Day Mikumi Safari from Dar es Salaam | Camp Lilac',
-    metaDescription: 'Three days, two nights: SGR train from Dar es Salaam, sunset game drive on arrival, a full day on the Mikumi floodplain, two nights in a luxury tent. From US$495.',
+    metaDescription: 'Three days, two nights: SGR train from Dar es Salaam, sunset game drive on arrival, a full day on the Mikumi floodplain, two nights in a luxury tent. From US$595.',
     name: '3-Day, 2-Night Mikumi Safari',
     days: 3,
-    price: 495, // per person for two guests (Gatis, 10 Dec 2026); bigger groups pay less, see tiers
-    tiers: [
-      { people: '1 person', price: 850 },
-      { people: '2 people', price: 495 },
-      { people: '3 people', price: 460 },
-      { people: '4 people', price: 415 },
-      { people: '5 people', price: 415 },
-      { people: '6 people', price: 395 },
+    price: 595, // per person for two guests (Gatis, 2 Jan 2027); bigger groups pay less, see tiers
+    tiers: [ // Gatis, 2 Jan 2027 (price rise after market research; 7 or more guests: ask us)
+      { people: '1 person', price: 1020 },
+      { people: '2 people', price: 595 },
+      { people: '3 people', price: 535 },
+      { people: '4 people', price: 490 },
+      { people: '5 people', price: 460 },
+      { people: '6 people', price: 440 },
     ],
     variants: [
       { name: 'Classic', text: 'Two full days of game drives, two nights at Camp Lilac.' },
@@ -198,14 +209,14 @@ export const safaris: Safari[] = [
     metaDescription: 'Wildlife and rainforest in one trip: a Maasai boma visit, a full day of game drives in Mikumi, the Sanje Waterfall hike in Udzungwa, three nights at Camp Lilac.',
     name: '4-Day, 3-Night Mikumi & Udzungwa Waterfalls Safari',
     days: 4,
-    price: 619,
-    tiers: [ // Gatis, 10 Dec 2026; 2 and 3 people as on SafariBookings
-      { people: '1 person', price: 895 },
-      { people: '2 people', price: 619 },
-      { people: '3 people', price: 557 },
-      { people: '4 people', price: 475 },
-      { people: '5 people', price: 450 },
-      { people: '6 people', price: 450 },
+    price: 770,
+    tiers: [ // Gatis, 2 Jan 2027 (price rise after market research; 7 or more guests: ask us)
+      { people: '1 person', price: 1190 },
+      { people: '2 people', price: 770 },
+      { people: '3 people', price: 635 },
+      { people: '4 people', price: 570 },
+      { people: '5 people', price: 540 },
+      { people: '6 people', price: 515 },
     ],
     image: '/images/wild/pkg-4-1600.jpg',
     imageAlt: 'A lion walking through tall grass in front of a safari jeep',

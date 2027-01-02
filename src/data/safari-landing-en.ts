@@ -112,15 +112,14 @@ export const safariUiEn: SafariUi = {
     train1: 'From Dar es Salaam by SGR train, or from Morogoro',
     car: 'From Dar es Salaam: private car all the way to Mikumi',
     ferry: 'From Zanzibar: ferry to Dar es Salaam, SGR train to Morogoro, then our transfer car to Mikumi',
-    fly: 'From Zanzibar: flight straight to Mikumi',
     included: 'Train tickets and the transfer to the camp, both ways',
-    plusFlights: '+ flights',
     mixH: 'Mix and match, we arrange it all',
-    mix: 'Fly in and leave by train, or come by train and fly out to Zanzibar: any combination works, and we organise every leg for you. Our tip: put your safari at the start of your trip, right after you land in Dar es Salaam, or at the very end. We collect you on arrival, bring you to Mikumi, and after the safari take you on to Zanzibar or to your flight home. It saves you an extra trip back to the mainland.',
-    carAdd: 'A private car from your hotel or the airport to the camp and back, instead of the train',
+    mix: 'Come by train and leave by private car, or arrive from Dar es Salaam and go on to Zanzibar by ferry: any combination works, and we organise every leg for you. Our tip: put your safari at the start of your trip, right after you land in Dar es Salaam, or at the very end. We collect you on arrival, bring you to Mikumi, and after the safari take you on to Zanzibar or to your flight home. It saves you an extra trip back to the mainland.',
+    carAdd: 'A private car from your hotel or the airport to the camp and back, instead of the train: {car} per car on top, shared by your group',
     ferryAdd: 'Ferry tickets both ways, the taxi to the train station, the train and the transfer',
-    flyAdd: 'Flights are extra: about {lo}–{hi} per person each way, depending on the day and the time of the flight',
-    note: (tzs, usd, max, one) => `The train tickets and the transfer between Morogoro station and the camp are always included. ${one ? 'On the 1-day safari, guests from Zanzibar fly in and out; there is no time to come by ferry or by car.' : `One car takes up to ${max} guests; bigger groups pay less per person.`} Flight prices are confirmed when you book.`,
+    note: (tzs, usd, max, one) => `The train tickets and the transfer between Morogoro station and the camp are always included. ${one ? 'The 1-day safari starts in Dar es Salaam or Morogoro; from Zanzibar there is no time to come and go back in one day.' : `One car takes up to ${max} guests; bigger groups pay less per person.`}`,
+    flightH: 'Flights from Zanzibar',
+    flightInfo: 'Flights from Zanzibar to Mikumi are hard to plan. Most are planes that big safari companies or hotels hire for their own groups, and only leftover seats are sold. If there is a seat, expect about {r} per person each way. We do not include or promise flights. The ferry and the train are the sure way.',
   },
   guests: (n, more) => (n === 1 ? '1 guest' : `${n}${more ? ' or more' : ''} guests`),
   each: (n, more, p) => `${n}${more ? ' or more' : ''} guests ${p} each`,
@@ -171,18 +170,16 @@ export function safariLanding(s: Safari): LpText {
 }
 
 // UK ad landing page for the 3-day safari (/3-day-safari-uk), in pounds. Built 10 Dec 2026 for the UK Meta video ads
-// A, B and C (utm_content a / b / c), which show "£385 per person, two guests" and "£319 per person, four guests".
-// £385 and £319 are Gatis's prices. The other pound prices are the dollar prices converted at the same rate
-// (about 0.77) and rounded: NOT yet confirmed by Gatis.
-export const S3_GBP: Record<number, number> = { 850: 655, 495: 385, 460: 355, 415: 319, 395: 305 };
+// A, B and C (utm_content a / b / c), which showed "£385 per person, two guests" and "£319 per person, four guests" (the old prices; the UK campaign is off).
+// 2 Jan 2027 (Gatis): dollar prices raised; £465 (two guests) and £380 (four guests) agreed, the rest at the same rate.
+export const S3_GBP: Record<number, number> = { 1020: 795, 595: 465, 535: 415, 490: 380, 460: 360, 440: 345 };
 
 export function safariLandingUk(): LpText {
   const s = safaris.find((x) => x.slug === '3-day-mikumi-safari')!;
   const path = '/3-day-safari-uk';
   const gbp = (t: string) => t
-    .replace('about US$150–270 per person each way', 'about £115–£210 per person each way')
-    .replace('US$35 per person each way', 'about £27 per person each way')
-    .replace('about US$20 per car', 'about £15 per car')
+    .replace('about US$150–300 per person each way', 'about £115–£230 per person each way')
+            .replace('about US$20 per car', 'about £15 per car')
     .replace('(about US$20) per car each way', '(about £15) per car each way')
     .replace('guideline US$10 per person per day', 'guideline about £8 per person per day');
   const page = buildSafariLanding({
@@ -199,13 +196,13 @@ export function safariLandingUk(): LpText {
       cur: '£',
       currency: 'GBP',
       prices: S3_GBP,
-      flight: { from: 115, to: 210 }, // same range as in the text of this page
+      flight: { from: 115, to: 230 }, // US$150–300
       tag: 'UK',
-      hooks: { a: 'Going to Zanzibar?', b: 'All the way to Africa, and no safari?', c: 'What does £385 buy on safari?', d: 'Going to Zanzibar?' },
+      hooks: { a: 'Going to Zanzibar?', b: 'All the way to Africa, and no safari?', c: 'What does £465 buy on safari?', d: 'Going to Zanzibar?' },
       h1: ['3-Day Private Safari', 'from Zanzibar or Dar es Salaam'],
-      title: '3-Day Private Safari in Tanzania, £385 per person | Camp Lilac',
-      description: 'Three private days in Mikumi National Park from Zanzibar or Dar es Salaam: your own jeep and guide, park fees, meals and two nights in a luxury tent or cabin. £385 per person for two guests, £319 each for four.',
-      waText: 'Hello Camp Lilac, I saw your 3-day private safari for £385 per person ({ad}). Our dates: ',
+      title: '3-Day Private Safari in Tanzania, £465 per person | Camp Lilac',
+      description: 'Three private days in Mikumi National Park from Zanzibar or Dar es Salaam: your own jeep and guide, park fees, meals and two nights in a luxury tent or cabin. £465 per person for two guests, £380 each for four.',
+      waText: 'Hello Camp Lilac, I saw your 3-day private safari for £465 per person ({ad}). Our dates: ',
     },
   });
   return { ...page, phonePrefill: '+44 ', fPhonePh: '+44 7700 900123' };

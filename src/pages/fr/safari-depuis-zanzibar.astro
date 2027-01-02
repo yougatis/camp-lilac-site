@@ -4,7 +4,8 @@ import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_components/Crumbs.astro';
 import Photo from '../../components/Photo.astro';
-import { safariBySlug } from '../../data/safaris';
+import { safariBySlug, startCosts } from '../../data/safaris';
+const FX = startCosts.ferryExtra; // from Zanzibar: extra per person with the ferry tickets both ways (Gatis, 2 Jan 2027)
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
 import { frSafari, lf } from '../../data/i18n-fr';
@@ -42,7 +43,7 @@ const schema = {
         <h1 style="max-width:17ch"><span class="w"><span>Safari depuis Zanzibar&nbsp;:&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">un vrai safari en deux jours</em></span></h1>
         <p class="lead">Le parc national de Mikumi est le grand parc le plus proche de Zanzibar que l’on rejoint sans vol charter : ferry ou 20 minutes de vol jusqu’à Dar es Salaam, une heure et demie de train SGR, et notre chauffeur vous attend sur le quai. Des éléphants dès l’après-midi, une tente de luxe face aux monts Mikumi pour la nuit.</p>
       </div>
-      <div class="hero-side"><b>À partir de US${s2.price}</b>par personne, 2 jours<br />hors ferry ou vol</div>
+      <div class="hero-side"><b>À partir de US${s2.price}</b>par personne, 2 jours<br />depuis Dar es Salaam ; ferry +US${FX}</div>
     </div>
   </section>
 
@@ -78,17 +79,11 @@ const schema = {
           </tbody>
         </table>
         <p>
-          Les prix s’entendent par personne, à partir de deux personnes voyageant ensemble, et comprennent les droits d’entrée au parc, un 4×4 privé à toit ouvrant avec l’un de nos guides, tous les repas et les nuits à Camp Lilac. Les billets de train SGR entre Dar es Salaam et Morogoro, aller et retour, sont compris pour les safaris de deux jours ou plus. Le ferry ou le vol sont en sus (nous les réservons pour vous à prix coûtant). Les transferts entre la gare de Morogoro et le camp sont compris dans les deux sens. Avant toute confirmation, nous vous envoyons un montant exact.{offersActive && <span data-offer> Offre de novembre : pour tout safari de 2 jours ou plus réservé en direct et commençant en novembre 2026, le transfert gare de Morogoro → camp est offert (valeur US$75) avec le safari de 2 jours ; avec les safaris de 3 ou 4 jours, nous offrons en plus les billets de train SGR en classe économique Dar es Salaam → Morogoro. Aller simple uniquement, le retour est facturé.</span>}
+          Les prix s’entendent par personne, à partir de deux personnes voyageant ensemble, et comprennent les droits d’entrée au parc, un 4×4 privé à toit ouvrant avec l’un de nos guides, tous les repas et les nuits à Camp Lilac. Les billets de train SGR entre Dar es Salaam et Morogoro, aller et retour, sont compris pour les safaris de deux jours ou plus. Depuis Zanzibar, le ferry ajoute US${FX} par personne, billets aller-retour compris ; les vols ne sont pas compris. Les transferts entre la gare de Morogoro et le camp sont compris dans les deux sens. Avant toute confirmation, nous vous envoyons un montant exact.{offersActive && <span data-offer> Offre de novembre : pour tout safari de 2 jours ou plus réservé en direct et commençant en novembre 2026, le transfert gare de Morogoro → camp est offert (valeur US$75) avec le safari de 2 jours ; avec les safaris de 3 ou 4 jours, nous offrons en plus les billets de train SGR en classe économique Dar es Salaam → Morogoro. Aller simple uniquement, le retour est facturé.</span>}
         </p>
 
         <h3>Un exemple concret : deux personnes, deux jours</h3>
-        <ul>
-          <li>Safari de 2 jours : US${s2.price} par personne — entrées du parc, game drives, une nuit, repas, transferts à Dar es Salaam</li>
-          <li>Ferry rapide Zanzibar ⇄ Dar es Salaam : environ 35 à 70 dollars par personne et par trajet</li>
-          <li>Train SGR Dar es Salaam ⇄ Morogoro : quelques dollars par trajet en classe économique</li>
-          <li>Transfert retour camp → gare de Morogoro : 75 dollars par véhicule, soit environ 38 dollars chacun à deux</li>
-        </ul>
-        <p>Comptez au total environ 520 à 600 dollars par personne pour les deux jours avec le ferry ; ajoutez 320 à 400 dollars par personne si vous préférez l’avion à l’aller et au retour.</p>
+        <p>Depuis Zanzibar avec le ferry, par personne pour deux : 2 jours US${s2.price! + FX}, 3 jours US${s3.price! + FX}, 4 jours US${s4.price! + FX}. Les billets de ferry aller-retour, le taxi à Dar es Salaam, le train SGR et le transfert jusqu’au camp sont tous compris dans ce prix. Les groupes plus nombreux paient moins par personne. Avant toute confirmation, nous vous envoyons un montant exact.</p>
 
         <h2 id="vol">Ferry ou avion ?</h2>
         <p>
@@ -132,7 +127,7 @@ const schema = {
         </div>
         <div>
           <h2 class="rv">Où vous dormez</h2>
-          <p class="rv rv-d1">Camp Lilac est un camp de tentes de luxe situé juste à l’extérieur du parc national de Mikumi, à 2 km de la route principale, face à la chaîne des monts Mikumi. Des tentes de luxe en toile et deux cabines au toit de chaume, chacune avec salle de bain privée, climatisation et terrasse privée ; un restaurant avec la seule vue sur les monts de tout Mikumi ; des impalas et des phacochères qui traversent le camp. Découvrez <a href={lf('/rooms')}>les tentes de luxe et les cabines</a>. Vous préférez tout organisé à un seul prix ? Le <a href={lf('/luxury-safari')}>safari de luxe de 3 jours à Mikumi</a> coûte 695 € par personne à partir de deux personnes, avec le ferry, le train et tout le séjour à Mikumi compris. Les vols sont en supplément.</p>
+          <p class="rv rv-d1">Camp Lilac est un camp de tentes de luxe situé juste à l’extérieur du parc national de Mikumi, à 2 km de la route principale, face à la chaîne des monts Mikumi. Des tentes de luxe en toile et deux cabines au toit de chaume, chacune avec salle de bain privée, climatisation et terrasse privée ; un restaurant avec la seule vue sur les monts de tout Mikumi ; des impalas et des phacochères qui traversent le camp. Découvrez <a href={lf('/rooms')}>les tentes de luxe et les cabines</a>.</p>
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ const data = {
   products: quoteProducts,
   sign: CUR_SIGN,
   validDays: QUOTE_VALID_DAYS,
-  flyIn: startCosts.flyInPrice,
+  ferryExtra: startCosts.ferryExtra,
   reviews: { score: reviewScore.score, count: reviewScore.count, logos: sources.map((x) => x.logo) },
   quotes: ['Famille C.', 'Genevieve', 'Nassima & Karim'].map((n) => reviews.find((r) => r.name === n)!),
   company: {
@@ -300,11 +300,9 @@ const data = {
       const back = backSel === 'same' ? route : backSel;
       const rb = { route, back };
       if (p.kind === 'standard') {
-        if (usesFerry(rb)) warn.push('The ferry between Zanzibar and Dar es Salaam is extra on this safari. The quote says so.');
-        if (usesFlight(rb)) warn.push('The flights between Zanzibar and Mikumi are extra on this safari. The quote says so.');
-        if (route === 'zanzibar-flight' && back === 'zanzibar-flight' && p.nights > 0 && /^2-day-one-drive/.test(p.key)) warn.push('Flying in and out: there is no set price without train and transfer for this package. Ask Gatis, then type the price.');
-        else if (route === 'zanzibar-flight' && back === 'zanzibar-flight' && p.nights > 0) warn.push(`Flying in and out: the website price without train and transfer is US$${(D as unknown as { flyIn: Record<number, number> }).flyIn[p.days]} per person (2 guests). Type it as the price if that is what you offer.`);
-        if (usesCar(rb)) warn.push(p.nights > 0 ? 'Private car from Dar es Salaam: not in the website price. The website adds US$150 per car for there and back. Type the new price or total.' : 'The private car is not offered on the 1-day safari (6–8 hours each way). Check with Gatis.');
+        if (usesFerry(rb) && p.nights > 0) warn.push(`From Zanzibar by ferry: the website price is US$${(D as unknown as { ferryExtra: number }).ferryExtra} more per person, with the ferry tickets both ways included (3-day safari: US$650 each for 2). Type that price. The quote then counts the ferry as included.`);
+        if (usesFlight(rb)) warn.push('Flights between Zanzibar and Mikumi: we no longer offer or price them (Gatis, 2 Jan 2027). There is no set schedule and only leftover seats are sold. The quote says the flight is extra and not promised. Ask Gatis first.');
+        if (usesCar(rb)) warn.push(p.nights > 0 ? 'Private car from Dar es Salaam: not in the website price. Add US$150 per car for there and back, shared by the group (2 guests: US$75 each). Type the new price or total.' : 'The private car is not offered on the 1-day safari (6–8 hours each way). Check with Gatis.');
         if (p.nights === 0 && (usesTrain(rb) || usesFerry(rb))) warn.push('1-day safari: check with Gatis whether the train tickets are in the price.');
       }
       if (p.kind === 'luxury' && usesFlight(rb)) warn.push('The flight is extra on the luxury safari. The quote says so.');
@@ -319,8 +317,8 @@ const data = {
       const p = c.p;
       let t = p.notIncluded.replace('{flight}', p.flight[c.cur] || p.flight.USD || '');
       const ex = p.kind !== 'standard' ? [] : [
-        ...(usesFerry(c) ? ['the ferry between Zanzibar and Dar es Salaam (we book it for you)'] : []),
-        ...(usesFlight(c) ? ['the flights between Zanzibar and Mikumi (about US$150–270 per person each way; we book them for you)'] : []),
+        ...(usesFerry(c) && p.nights === 0 ? ['the ferry between Zanzibar and Dar es Salaam (we book it for you)'] : []),
+        ...(usesFlight(c) ? ['flights between Zanzibar and Mikumi (about US$150–300 per person each way if a seat is available; not promised)'] : []),
       ];
       if (ex.length) t = `${ex.join('; ')}; ${/^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t}`;
       return t.charAt(0).toUpperCase() + t.slice(1);
@@ -330,7 +328,7 @@ const data = {
       const p = c.p;
       const extra = p.kind === 'luxury'
         ? (usesFlight(c) ? `\n\nThe flight from Zanzibar is extra, about ${p.flight[c.cur] || p.flight.USD} per person each way.` : '')
-        : p.nights > 0 ? (usesFerry(c) || usesFlight(c) ? `\n\nNot in the price: the ${usesFerry(c) && usesFlight(c) ? 'ferry and the flight' : usesFerry(c) ? 'ferry' : 'flight'} to or from Zanzibar. We book it for you.` : '')
+        : p.nights > 0 ? (usesFlight(c) ? `\n\nNot in the price: the flight to or from Zanzibar. Flights to Mikumi have no set schedule, so we cannot promise a seat.` : usesFerry(c) ? `\n\nThe ferry tickets between Zanzibar and Dar es Salaam are included.` : '')
         : `\n\nNot in the price: train tickets${usesFerry(c) || usesFlight(c) ? ' and the ferry or flight from Zanzibar' : ''}. We book them for you.`;
       const hasDates = !!($('f-from').value && $('f-to').value) && !$('f-dates').value.trim();
       const close = hasDates ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best? I will check them straight away.';
@@ -635,7 +633,7 @@ const data = {
 
       // 7. Included (last page, with the organiser block)
       const many = p.includedGroups.reduce((n, g) => n + g.items.length, 0) > 14;
-      const notList = `${p.kind === 'standard' && usesFerry(c) ? '<li>Ferry between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.kind === 'standard' && usesFlight(c) ? '<li>Flights between Zanzibar and Mikumi, about US$150–270 per person each way (we book them for you)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(p.flight[c.cur] ? x.replace(/about US\$\d+ to US\$\d+/, `about ${p.flight[c.cur]}`) : x)}</li>`).join('')}`;
+      const notList = `${p.kind === 'standard' && usesFerry(c) && p.nights === 0 ? '<li>Ferry between Zanzibar and Dar es Salaam (we book it for you)</li>' : ''}${p.kind === 'standard' && usesFlight(c) ? '<li>Flights between Zanzibar and Mikumi, about US$150–300 per person each way if a seat is available (not promised)</li>' : ''}${p.excludedFull.map((x) => `<li>${esc(p.flight[c.cur] ? x.replace(/about US\$\d+ to US\$\d+/, `about ${p.flight[c.cur]}`) : x)}</li>`).join('')}`;
       const inclPage = page(`${kick('What you get', `${lux ? 'Everything' : 'What is'} <em>included</em>`)}
           ${many ? '' : `<div class="qd-photos">${p.photos.map((x) => `<div style="background-image:url(${x})"></div>`).join('')}</div>`}
           <div class="qd-groups ${many ? 'qd-many' : ''}">${p.includedGroups.map((g) => `<div class="qd-group"><h2>${esc(g.h)}</h2><ul class="qd-in qd-small">${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}

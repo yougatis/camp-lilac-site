@@ -5,7 +5,8 @@ import Crumbs from '../components/Crumbs.astro';
 import Photo from '../components/Photo.astro';
 import Price from '../components/Price.astro';
 import Wildlife from '../components/Wildlife.astro';
-import { safaris, safariBySlug } from '../data/safaris';
+import { safaris, safariBySlug, startCosts, flightInfoEn } from '../data/safaris';
+const FX = startCosts.ferryExtra; // from Zanzibar: extra per person with the ferry tickets both ways (Gatis, 2 Jan 2027)
 import { site } from '../data/site';
 import { offersActive } from '../data/offers';
 
@@ -18,7 +19,7 @@ const s2 = safariBySlug('2-day-mikumi-safari')!, s3 = safariBySlug('3-day-mikumi
 
 const faqs = [
   { q: 'Do I need a new visa to go from Zanzibar to the mainland?', a: 'No. Zanzibar is part of Tanzania, so the visa you entered on covers Dar es Salaam and Mikumi. Bring your passport for the ferry and for the park gate.' },
-  { q: 'Can I fly straight from Zanzibar to Mikumi?', a: 'Yes, by light aircraft to the Mikumi airstrip: about US$150–270 per person each way, depending on the day and the time of the flight. It is the only way to do the 1-day safari from Zanzibar. For two days or more, the ferry and the train cost much less.' },
+  { q: 'Can I fly straight from Zanzibar to Mikumi?', a: flightInfoEn.replace('{r}', 'US$150–300') },
   { q: 'How much luggage should I bring?', a: 'A small bag. Leave the big suitcase at your Zanzibar hotel — most hotels store luggage for free — and bring neutral clothes, a fleece for early mornings in June–August, sun protection and your camera. The tents have everything else.' },
   { q: 'Is Mikumi a malaria area?', a: 'Yes, like Zanzibar and the whole Tanzanian coast. Whatever prophylaxis you are taking for Zanzibar covers Mikumi. The tents have mosquito nets and air conditioning.' },
   { q: 'What if I am flying home from Dar es Salaam?', a: 'Then finish your holiday with the safari: come to Mikumi from Zanzibar, and on the last day we take you to Dar es Salaam (or straight to Julius Nyerere International Airport) instead of back to the island.' },
@@ -40,7 +41,7 @@ const schema = {
         <h1 style="max-width:17ch"><span class="w"><span>Safari from Zanzibar:&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">a real safari in two days</em></span></h1>
         <p class="lead">Mikumi National Park is the closest big-game park to Zanzibar that you can reach without a charter flight: ferry or a 20-minute flight to Dar es Salaam, 1.5 hours by SGR train, and our driver on the platform. Elephants by the afternoon, a luxury tent facing the Mikumi Mountains by night.</p>
       </div>
-      <div class="hero-side"><b>From US${s2.price}</b>per person, 2 days<br />excluding ferry or flight</div>
+      <div class="hero-side"><b>From US${s2.price}</b>per person, 2 days<br />from Dar es Salaam; ferry +US${FX}</div>
     </div>
   </section>
 
@@ -90,16 +91,11 @@ const schema = {
           </tbody>
         </table>
         <p>
-          Prices are per person for two or more people travelling together and include park fees, a private open-roof 4×4 with our own guide, all meals and the nights at Camp Lilac. SGR train tickets between Dar es Salaam and Morogoro, both ways, are included on safaris of two days or more. Ferry or flight tickets are extra (we book them for you at cost). The transfers between Morogoro station and the camp are included both ways.{offersActive && <span data-offer> In November 2026 the transfer into Mikumi is free with a safari of two days or more booked direct, and with three or four days we also pay your train tickets from Dar es Salaam — see the <a href="/offers">deals</a>.</span>}
+          Prices are per person for two or more people travelling together and include park fees, a private open-roof 4×4 with our own guide, all meals and the nights at Camp Lilac. SGR train tickets between Dar es Salaam and Morogoro, both ways, are included on safaris of two days or more. From Zanzibar the ferry adds US${FX} per person, tickets both ways included; flights are not included. The transfers between Morogoro station and the camp are included both ways.{offersActive && <span data-offer> In November 2026 the transfer into Mikumi is free with a safari of two days or more booked direct, and with three or four days we also pay your train tickets from Dar es Salaam — see the <a href="/offers">deals</a>.</span>}
         </p>
 
         <h3>A worked example: two people, two days</h3>
-        <ul>
-          <li>{s2.name}: US${s2.price} per person — park fees, game drives, one night, meals, Dar es Salaam transfers</li>
-          <li>Fast ferry Zanzibar ⇄ Dar es Salaam: about US$35–70 per person each way</li>
-          <li>SGR train Dar es Salaam ⇄ Morogoro: a few US dollars each way in economy</li>
-        </ul>
-        <p>That is roughly US$470–540 per person for the whole two days with the ferry, or add US$320–400 per person if you prefer to fly both ways. We send you one exact figure before you commit to anything.</p>
+        <p>From Zanzibar with the ferry, per person for two guests: 2 days US${s2.price! + FX}, 3 days US${s3.price! + FX}, 4 days US${s4.price! + FX}. Ferry tickets both ways, the taxi in Dar es Salaam, the SGR train and the transfer to the camp are all in that price. Bigger groups pay less per person. We send you one exact figure before you commit to anything.</p>
 
         <h2 id="flight">Ferry or flight?</h2>
         <p>
@@ -150,7 +146,7 @@ const schema = {
         </div>
         <div>
           <h2 class="rv">Where you sleep</h2>
-          <p class="rv rv-d1">Camp Lilac is a luxury tented camp just outside Mikumi National Park, 2 km from the highway, facing the Mikumi mountain ridge. Luxury canvas tents and two thatched cabins, each with a private bathroom, air conditioning and a private deck; a restaurant with the only mountain view in Mikumi; impala and warthog wandering through. See the <a href="/rooms">tents and cabins</a>. Want everything arranged in one price? The <a href="/luxury-safari">3-Day Mikumi Luxury Safari</a> is US$776 per person for two or more guests, with the ferry, the train and everything in Mikumi included. Flights are extra.</p>
+          <p class="rv rv-d1">Camp Lilac is a luxury tented camp just outside Mikumi National Park, 2 km from the highway, facing the Mikumi mountain ridge. Luxury canvas tents and two thatched cabins, each with a private bathroom, air conditioning and a private deck; a restaurant with the only mountain view in Mikumi; impala and warthog wandering through. See the <a href="/rooms">tents and cabins</a>.</p>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 ---
 // Featured block for the 3-Day Mikumi Luxury Safari at the top of the safaris page, in every language.
 // Dark navy card with a photo, gold frame and pills, borrowed from the luxury safari page.
+import { LX_HIDDEN } from '../data/luxury-safari';
 interface Props { href: string; tag: string; name: string; text: string; price: string; pills?: string[]; alt?: string }
 const { href, tag, name, text, price, pills = [], alt = 'A leopard on a sandy track, watching a safari vehicle' } = Astro.props;
 // "US$776 per person, minimum two guests · See the package" -> price line + button label
@@ -8,6 +9,7 @@ const cut = price.lastIndexOf(' · ');
 const priceLine = cut > 0 ? price.slice(0, cut) : price;
 const cta = cut > 0 ? price.slice(cut + 3) : '';
 ---
+{!LX_HIDDEN && (
 <a class="lux-feature rv" href={href}>
   <span class="lux-feature-media">
     <img
@@ -31,6 +33,7 @@ const cta = cut > 0 ? price.slice(cut + 3) : '';
     {cta && <span class="lux-feature-cta">{cta} <span aria-hidden="true">→</span></span>}
   </span>
 </a>
+)}
 
 <style>
   .lux-feature {

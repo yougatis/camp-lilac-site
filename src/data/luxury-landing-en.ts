@@ -2,7 +2,7 @@
 // Google) and the main page (dollars, /luxury-safari). One text, so the two can never drift apart.
 // Layout: src/components/LuxuryLanding.astro. Booking terms and package facts from Gatis (Dec 2026): see the project docs.
 import type { LpText } from './luxury-landing';
-import { LX_DEPOSIT_PCT as DEP, LX_FREE_CANCEL_DAYS as CXL, LX_NAME_EN } from './luxury-safari';
+import { LX_DEPOSIT_PCT as DEP, LX_FREE_CANCEL_DAYS as CXL, LX_NAME_EN, LX_HIDDEN } from './luxury-safari';
 
 export interface LpMarket { variant: 'uk' | 'main'; path: string; cur: string; currency: string; price: number; flight: { from: number; to: number } }
 
@@ -21,7 +21,7 @@ export function enLanding(v: LpMarket): LpText {
   price: P,
   currency: v.currency,
   thanks: '/thank-you',
-  index: !uk,
+  index: !uk && !LX_HIDDEN, // hidden from Google while the luxury safari is off the site (Gatis, 2 Jan 2027)
   name: LX_NAME_EN,
   crumbs: [{ name: 'Safaris', href: '/safaris' }, { name: LX_NAME_EN, href: v.path }],
   unitText: 'per person',

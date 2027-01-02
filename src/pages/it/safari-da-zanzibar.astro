@@ -4,7 +4,8 @@ import { enTag } from '../../data/i18n';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './_Crumbs.astro';
 import Photo from '../../components/Photo.astro';
-import { safariBySlug } from '../../data/safaris';
+import { safariBySlug, startCosts } from '../../data/safaris';
+const FX = startCosts.ferryExtra; // from Zanzibar: extra per person with the ferry tickets both ways (Gatis, 2 Jan 2027)
 import { site } from '../../data/site';
 import { L, safariIt } from '../../data/i18n-it';
 
@@ -40,7 +41,7 @@ const schema = {
         <h1 style="max-width:17ch"><span class="w"><span>Safari da Zanzibar:&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">un vero safari in due giorni</em></span></h1>
         <p class="lead">Il Parco Nazionale di Mikumi è il grande parco più vicino a Zanzibar che si raggiunge senza voli charter: traghetto o 20 minuti di volo fino a Dar es Salaam, un’ora e mezza di treno SGR, e il nostro autista vi aspetta sul binario. Elefanti nel pomeriggio, una tenda di lusso di fronte ai monti Mikumi la notte.</p>
       </div>
-      <div class="hero-side"><b>Da US${s2.price}</b>a persona, 2 giorni<br />traghetto o volo esclusi</div>
+      <div class="hero-side"><b>Da US${s2.price}</b>a persona, 2 giorni<br />da Dar es Salaam; traghetto +US${FX}</div>
     </div>
   </section>
 
@@ -75,16 +76,11 @@ const schema = {
           </tbody>
         </table>
         <p>
-          I prezzi sono a persona per due o più persone che viaggiano insieme e comprendono le tariffe d’ingresso al parco, una jeep privata con tetto apribile e una nostra guida, tutti i pasti e le notti a Camp Lilac. I biglietti del treno SGR tra Dar es Salaam e Morogoro, andata e ritorno, sono inclusi nei safari di due o più giorni. Traghetto o volo sono esclusi (li prenotiamo noi al prezzo di costo). I transfer tra la stazione di Morogoro e il campo sono inclusi, andata e ritorno. Prima di confermare qualsiasi cosa vi mandiamo una cifra esatta.
+          I prezzi sono a persona per due o più persone che viaggiano insieme e comprendono le tariffe d’ingresso al parco, una jeep privata con tetto apribile e una nostra guida, tutti i pasti e le notti a Camp Lilac. I biglietti del treno SGR tra Dar es Salaam e Morogoro, andata e ritorno, sono inclusi nei safari di due o più giorni. Da Zanzibar il traghetto aggiunge US${FX} a persona, biglietti di andata e ritorno compresi; i voli non sono inclusi. I transfer tra la stazione di Morogoro e il campo sono inclusi, andata e ritorno. Prima di confermare qualsiasi cosa vi mandiamo una cifra esatta.
         </p>
 
         <h3>Un esempio concreto: due persone, due giorni</h3>
-        <ul>
-          <li>Safari di 2 giorni: US${s2.price} a persona — ingressi al parco, game drive, una notte, pasti, treno SGR andata e ritorno</li>
-          <li>Traghetto veloce Zanzibar ⇄ Dar es Salaam: 35 dollari a persona per tratta</li>
-          <li>Transfer tra la stazione di Morogoro e il campo: incluso, andata e ritorno</li>
-        </ul>
-        <p>In tutto circa {s2.price! + 90} dollari a persona per i due giorni con il traghetto. In aereo direttamente da Zanzibar alla pista di Mikumi: 150–270 dollari a persona per tratta, secondo il giorno e l’orario del volo.</p>
+        <p>Da Zanzibar con il traghetto, a persona in due: 2 giorni US${s2.price! + FX}, 3 giorni US${s3.price! + FX}, 4 giorni US${s4.price! + FX}. Biglietti del traghetto andata e ritorno, taxi a Dar es Salaam, treno SGR e transfer fino al campo sono tutti compresi in questo prezzo. I gruppi più grandi pagano meno a persona. Prima di confermare qualsiasi cosa vi mandiamo una cifra esatta.</p>
 
         <h2 id="volo">Traghetto o volo?</h2>
         <p>
@@ -128,7 +124,7 @@ const schema = {
         </div>
         <div>
           <h2 class="rv">Dove dormite</h2>
-          <p class="rv rv-d1">Camp Lilac è un campo tendato di lusso appena fuori dal Parco Nazionale di Mikumi, a 2 km dalla strada principale, di fronte alla catena dei monti Mikumi. Tende di lusso in tela e due cabin con tetto di paglia, ognuna con bagno privato, aria condizionata e terrazza privata; un ristorante con l’unica vista sui monti di tutta Mikumi; impala e facoceri che passeggiano nel campo. Guardate le <a href={L('/rooms')}>tende di lusso e le cabin</a>. Volete tutto organizzato a un solo prezzo? Il <a href={L('/luxury-safari')}>safari di lusso di 3 giorni a Mikumi</a> costa 695 € a persona per due o più persone, con traghetto, treno e tutto a Mikumi compreso. I voli sono a parte.</p>
+          <p class="rv rv-d1">Camp Lilac è un campo tendato di lusso appena fuori dal Parco Nazionale di Mikumi, a 2 km dalla strada principale, di fronte alla catena dei monti Mikumi. Tende di lusso in tela e due cabin con tetto di paglia, ognuna con bagno privato, aria condizionata e terrazza privata; un ristorante con l’unica vista sui monti di tutta Mikumi; impala e facoceri che passeggiano nel campo. Guardate le <a href={L('/rooms')}>tende di lusso e le cabin</a>.</p>
         </div>
       </div>
     </div>

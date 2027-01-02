@@ -227,8 +227,8 @@ const toProduct = (s: (typeof safaris)[number]): QuoteProduct => {
 const standard: QuoteProduct[] = safaris.map(toProduct);
 
 // Quote-only package (Gatis, 30 Dec 2026, asked for by Mercy): 2 days and 1 night, but the guests enter the park on ONE
-// of the two days only. Not on the website. US$370 per person for 2-3 guests; the other group sizes keep the same ratios
-// as the normal 2-day safari (619 / 394 / 360 / 340), rounded to the nearest US$5. All meals, the SGR train tickets and
+// of the two days only. Not on the website. Prices raised with the website prices on 2 Jan 2027 (Gatis): US$465 per person for
+// 2 guests (94% of the normal 2-day price, as before), the other group sizes at the same 94%, rounded to the nearest US$5. All meals, the SGR train tickets and
 // the Morogoro transfers are included, like in the normal 2-day safari.
 const two = safaris.find((x) => x.slug === '2-day-mikumi-safari')!;
 const R = (n: string) => `/images/rooms/${n}`;
@@ -264,14 +264,8 @@ const oneDrive = (driveDay: 1 | 2): QuoteProduct => {
   const camp = [R('hero-ridge'), R('mv-tent-2'), R('jungle-cabin-2')];
   const base = toProduct({
     ...two,
-    tiers: [
-      { people: '1 person', price: 580 },
-      { people: '2 people', price: 370 },
-      { people: '3 people', price: 370 },
-      { people: '4 people', price: 340 },
-      { people: '5 people', price: 340 },
-      { people: '6 or more', price: 320 },
-    ],
+    tiers: two.tiers!.map((x) => ({ people: x.people, price: Math.round((x.price * 0.94) / 5) * 5 })),
+
     itinerary,
     included: [`One day of game drives in Mikumi National Park (day ${driveDay})`, ...two.included],
   });

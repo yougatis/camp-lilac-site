@@ -5,7 +5,8 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from './_parts/Crumbs.astro';
 import Wildlife from './_parts/Wildlife.astro';
 import Photo from '../../components/Photo.astro';
-import { safariBySlug } from '../../data/safaris';
+import { safariBySlug, startCosts } from '../../data/safaris';
+const FX = startCosts.ferryExtra; // from Zanzibar: extra per person with the ferry tickets both ways (Gatis, 2 Jan 2027)
 import { site } from '../../data/site';
 import { offersActive } from '../../data/offers';
 import { L, safariDe, roomDe } from '../../data/i18n-de';
@@ -43,7 +44,7 @@ const schema = {
         <h1 style="max-width:17ch"><span class="w"><span>Safari von Sansibar:&nbsp;</span></span><br /><span class="w"><em style="color:#e4d9f7">eine echte Safari in zwei Tagen</em></span></h1>
         <p class="lead">Der Mikumi-Nationalpark ist der nächstgelegene große Safaripark ab Sansibar, den Sie ohne Charterflug erreichen: Fähre oder 20 Minuten Flug nach Dar es Salaam, 1,5 Stunden mit dem SGR-Zug, und unser Fahrer wartet am Bahnsteig. Am Nachmittag Elefanten, nachts ein Luxuszelt mit Blick auf die Mikumi-Berge.</p>
       </div>
-      <div class="hero-side"><b>Ab US${s2.price}</b>pro Person, 2 Tage<br />ohne Fähre oder Flug</div>
+      <div class="hero-side"><b>Ab US${s2.price}</b>pro Person, 2 Tage<br />ab Dar es Salaam; Fähre +US${FX}</div>
     </div>
   </section>
 
@@ -79,16 +80,11 @@ const schema = {
           </tbody>
         </table>
         <p>
-          Die Preise gelten pro Person ab zwei gemeinsam reisenden Personen und enthalten die Parkgebühren, einen privaten offenen Geländewagen mit unserem eigenen Guide, alle Mahlzeiten und die Nächte im Camp Lilac. Die SGR-Zugtickets zwischen Dar es Salaam und Morogoro, hin und zurück, sind bei Safaris ab zwei Tagen enthalten. Fähre oder Flug sind nicht enthalten (wir buchen sie zum Selbstkostenpreis für Sie). Die Transfers zwischen dem Bahnhof Morogoro und dem Camp sind in beide Richtungen enthalten. Vor jeder Buchung schicken wir Ihnen einen genauen Gesamtbetrag.{offersActive && <span data-offer> Für Safaris ab zwei Tagen, die Sie direkt bei uns buchen und die im November 2026 beginnen, gilt außerdem: Bei der 2-Tage-Safari ist der Transfer vom Bahnhof Morogoro zum Camp kostenlos (im Wert von US$75); bei 3 oder 4 Tagen übernehmen wir zusätzlich die Economy-Tickets für den SGR-Zug von Dar es Salaam nach Morogoro. Jeweils nur für die Hinfahrt, die Rückfahrt wird berechnet.</span>}
+          Die Preise gelten pro Person ab zwei gemeinsam reisenden Personen und enthalten die Parkgebühren, einen privaten offenen Geländewagen mit unserem eigenen Guide, alle Mahlzeiten und die Nächte im Camp Lilac. Die SGR-Zugtickets zwischen Dar es Salaam und Morogoro, hin und zurück, sind bei Safaris ab zwei Tagen enthalten. Ab Sansibar kommt die Fähre mit US${FX} pro Person dazu, Tickets für Hin- und Rückfahrt inklusive; Flüge sind nicht enthalten. Die Transfers zwischen dem Bahnhof Morogoro und dem Camp sind in beide Richtungen enthalten. Vor jeder Buchung schicken wir Ihnen einen genauen Gesamtbetrag.{offersActive && <span data-offer> Für Safaris ab zwei Tagen, die Sie direkt bei uns buchen und die im November 2026 beginnen, gilt außerdem: Bei der 2-Tage-Safari ist der Transfer vom Bahnhof Morogoro zum Camp kostenlos (im Wert von US$75); bei 3 oder 4 Tagen übernehmen wir zusätzlich die Economy-Tickets für den SGR-Zug von Dar es Salaam nach Morogoro. Jeweils nur für die Hinfahrt, die Rückfahrt wird berechnet.</span>}
         </p>
 
         <h3>Ein Rechenbeispiel: zwei Personen, zwei Tage</h3>
-        <ul>
-          <li>2-Tage-Safari: US${s2.price} pro Person, inklusive Parkgebühren, Pirschfahrten, einer Nacht, Mahlzeiten und Transfers in Dar es Salaam</li>
-          <li>Schnellfähre Sansibar ⇄ Dar es Salaam: etwa US$35–70 pro Person und Strecke</li>
-          <li>SGR-Zug Dar es Salaam ⇄ Morogoro: wenige US-Dollar pro Strecke in der Economy-Klasse</li>
-        </ul>
-        <p>Insgesamt etwa US$470–540 pro Person für die zwei Tage mit der Fähre; rechnen Sie mit US$320–400 pro Person mehr, wenn Sie in beide Richtungen fliegen möchten.</p>
+        <p>Ab Sansibar mit der Fähre, pro Person bei zwei Gästen: 2 Tage US${s2.price! + FX}, 3 Tage US${s3.price! + FX}, 4 Tage US${s4.price! + FX}. Fährtickets hin und zurück, das Taxi in Dar es Salaam, der SGR-Zug und der Transfer ins Camp sind in diesem Preis enthalten. Größere Gruppen zahlen weniger pro Person. Bevor Sie etwas bestätigen, nennen wir Ihnen einen genauen Betrag.</p>
 
         <h2 id="flug">Fähre oder Flug?</h2>
         <p>
@@ -132,7 +128,7 @@ const schema = {
         </div>
         <div>
           <h2 class="rv">Wo Sie schlafen</h2>
-          <p class="rv rv-d1">Camp Lilac ist ein Luxus-Zeltcamp knapp außerhalb des Mikumi-Nationalparks, 2 km von der Hauptstraße entfernt, mit Blick auf den Bergkamm der Mikumi-Berge. Luxuszelte aus Segeltuch und zwei reetgedeckte Cabins, jede Unterkunft mit eigenem Bad, Klimaanlage und privater Terrasse; ein Restaurant mit dem einzigen Bergblick in ganz Mikumi; Impalas und Warzenschweine, die durchs Camp spazieren. Sehen Sie sich <a href={L('/rooms')}>die Luxuszelte und Cabins</a> an. Lieber alles zu einem Preis? Die <a href={L('/luxury-safari')}>3-tägige Mikumi-Luxussafari</a> kostet 695 € pro Person ab zwei Personen, mit Fähre, Zug und allem in Mikumi inklusive. Flüge kosten extra.</p>
+          <p class="rv rv-d1">Camp Lilac ist ein Luxus-Zeltcamp knapp außerhalb des Mikumi-Nationalparks, 2 km von der Hauptstraße entfernt, mit Blick auf den Bergkamm der Mikumi-Berge. Luxuszelte aus Segeltuch und zwei reetgedeckte Cabins, jede Unterkunft mit eigenem Bad, Klimaanlage und privater Terrasse; ein Restaurant mit dem einzigen Bergblick in ganz Mikumi; Impalas und Warzenschweine, die durchs Camp spazieren. Sehen Sie sich <a href={L('/rooms')}>die Luxuszelte und Cabins</a> an.</p>
         </div>
       </div>
     </div>
