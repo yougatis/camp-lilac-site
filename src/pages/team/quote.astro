@@ -610,7 +610,7 @@ const data = {
       const stayPage = p.nights === 0 ? '' : page(`${kick('Where you stay', lux ? 'A luxury suite <em>facing the Mikumi Mountains</em>' : 'Camp Lilac: <em>a luxury tent or cabin</em>')}
         <div class="qd-rooms ${rooms.length === 5 ? 'qd-rooms5' : ''}">${rooms.map((r, i) => ph(im(r.img, i === 0), i === 0 ? 'qd-rbig' : '', `<b>${esc(r.name)}</b> ${esc(r.text)}`, i === 0 ? 'center 60%' : 'center')).join('')}</div>
         <div class="qd-staytxt"><ul class="qd-in qd-small">
-          ${lux ? '' : '<li>You stay in one of these rooms, depending on which is free on your dates</li>'}<li>Just outside the gate of Mikumi National Park</li><li>King-size bed, private bathroom and air conditioning</li>${lux ? '<li>Open-air restaurant facing the Mikumi Mountains</li><li>Wi-Fi in the restaurant</li>' : '<li>Open-air restaurant facing the Mikumi Mountains, with Wi-Fi</li>'}</ul>${quote(D.quotes[0])}</div>`);
+          ${lux ? '' : '<li>Tell us which room you would like, and we will check if it is free on your dates</li>'}<li>Just outside the gate of Mikumi National Park</li><li>King-size bed, private bathroom and air conditioning</li>${lux ? '<li>Open-air restaurant facing the Mikumi Mountains</li><li>Wi-Fi in the restaurant</li>' : '<li>Open-air restaurant facing the Mikumi Mountains, with Wi-Fi</li>'}</ul>${quote(D.quotes[0])}</div>`);
 
       // 6. The price
       const pricePage = page(`${kick('Your price', `One price, <em>${lux ? 'everything included' : 'no surprises'}</em>`)}
