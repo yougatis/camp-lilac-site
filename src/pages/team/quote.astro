@@ -15,6 +15,8 @@ const data = {
   sign: CUR_SIGN,
   validDays: QUOTE_VALID_DAYS,
   ferryExtra: startCosts.ferryExtra,
+  carPerCar: startCosts.carPerCar,
+  carMaxGuests: startCosts.carMaxGuests,
   reviews: { score: reviewScore.score, count: reviewScore.count, logos: sources.map((x) => x.logo) },
   quotes: ['Famille C.', 'Genevieve', 'Nassima & Karim'].map((n) => reviews.find((r) => r.name === n)!),
   company: {
@@ -230,6 +232,33 @@ const data = {
         if (below === undefined) { ok = false; warn.push('No price for this group size: ask Gatis.'); }
         else { pp = table[below]; if (!p.openEnded) warn.push(`No set price for ${guests} guests. Using the price for ${below}: check with Gatis.`); }
       }
+      // How the guests travel changes the price by itself (Gatis, 2 Jan 2027): ferry from Zanzibar and private car from
+      // Dar es Salaam are added to the website price, so nobody types them. Standard safaris with a night only.
+      const route0 = $<HTMLSelectElement>('f-route').value;
+      const back0 = $<HTMLSelectElement>('f-back').value === 'same' ? route0 : $<HTMLSelectElement>('f-back').value;
+      const travelNotes: string[] = [];
+      if (p.kind === 'standard' && p.nights > 0 && pp > 0) {
+        const T = D as unknown as { ferryExtra: number; carPerCar: number; carMaxGuests: number };
+        const usd0 = (p.prices.USD || {}) as Record<string, number>;
+        const kx = Object.keys(table).find((k) => usd0[k]);
+        const fx = cur === 'USD' || !kx ? 1 : table[kx as unknown as number] / usd0[kx]; // pounds: same rate as the package price
+        const sg = cur === 'USD' ? 'US$' : cur === 'GBP' ? '£' : '€';
+        const ferryLegs = [route0, back0].filter((w) => w.startsWith('zanzibar-ferry')).length;
+        const carLegs = [route0, back0].filter((w) => w.endsWith('-car')).length;
+        if (ferryLegs) {
+          // both ways: the website extra; one way: half of it, rounded up to US$5
+          const e = Math.round((ferryLegs === 2 ? T.ferryExtra : Math.ceil(T.ferryExtra / 2 / 5) * 5) * fx);
+          pp += e;
+          travelNotes.push(`Ferry ${ferryLegs === 2 ? 'both ways' : 'one way'}: ${sg}${e} per person is added to the price by itself. The ferry tickets are included.`);
+        }
+        if (carLegs) {
+          const cars = Math.ceil(guests / T.carMaxGuests);
+          const perCar = Math.round((T.carPerCar * carLegs) / 2 * fx);
+          const e = Math.round((perCar * cars) / guests);
+          pp += e;
+          travelNotes.push(`Private car ${carLegs === 2 ? 'there and back' : 'one way'}: ${sg}${perCar} per car${cars > 1 ? ` (${cars} cars)` : ''}, that is ${sg}${e} per person, is added to the price by itself.`);
+        }
+      }
       // The website price is filled in automatically; staff can type another price or deposit % over it.
       const autoPp = pp;
       const ppEl = $('f-pp'); const depEl = $('f-dep');
@@ -239,7 +268,7 @@ const data = {
         const typed = parseFloat(ppEl.value);
         if (typed > 0) {
           pp = Math.round(typed * 100) / 100; ok = true; warn.length = 0;
-          if (pp !== autoPp) warn.push(autoPp ? `Price typed by hand. The website price is ${sign}${autoPp} per person.` : 'Price typed by hand. There is no website price for this group size.');
+          if (pp !== autoPp) warn.push(autoPp ? `Price typed by hand. The website price is ${sign}${autoPp} per person${travelNotes.length ? ', ferry or private car included' : ''}.` : 'Price typed by hand. There is no website price for this group size.');
         } else { ok = false; warn.push('Type a price per person, or press "Use website price".'); }
       }
       let depPct = p.depositPct;
@@ -300,9 +329,9 @@ const data = {
       const back = backSel === 'same' ? route : backSel;
       const rb = { route, back };
       if (p.kind === 'standard') {
-        if (usesFerry(rb) && p.nights > 0) warn.push(`From Zanzibar by ferry: the website price is US$${(D as unknown as { ferryExtra: number }).ferryExtra} more per person, with the ferry tickets both ways included (3-day safari: US$650 each for 2). Type that price. The quote then counts the ferry as included.`);
+        if (!ppTouched && !totalTouched) warn.push(...travelNotes);
         if (usesFlight(rb)) warn.push('Flights between Zanzibar and Mikumi: we no longer offer or price them (Gatis, 2 Jan 2027). There is no set schedule and only leftover seats are sold. The quote says the flight is extra and not promised. Ask Gatis first.');
-        if (usesCar(rb)) warn.push(p.nights > 0 ? 'Private car from Dar es Salaam: not in the website price. Add US$150 per car for there and back, shared by the group (2 guests: US$75 each). Type the new price or total.' : 'The private car is not offered on the 1-day safari (6–8 hours each way). Check with Gatis.');
+        if (usesCar(rb) && p.nights === 0) warn.push('The private car is not offered on the 1-day safari (6–8 hours each way). Check with Gatis.');
         if (p.nights === 0 && (usesTrain(rb) || usesFerry(rb))) warn.push('1-day safari: check with Gatis whether the train tickets are in the price.');
       }
       if (p.kind === 'luxury' && usesFlight(rb)) warn.push('The flight is extra on the luxury safari. The quote says so.');
@@ -418,7 +447,16 @@ const data = {
         <p class="qd-legal">${co.legal} · ${co.licence} · ${co.place}</p></div>`;
       const startP = WAYS[c.route].place;
       const title2 = p.kind !== 'luxury' ? p.title[1] : startP === 'znz' ? 'from Zanzibar' : startP === 'dar' ? 'from Dar es Salaam' : 'in Mikumi National Park';
-      const included = p.kind !== 'luxury' ? p.included : [
+      // Standard safaris: the "Train and transfers" line follows the way the guests travel.
+      const stdWay = [
+        ...(usesFerry(c) ? ['ferry tickets between Zanzibar and Dar es Salaam'] : []),
+        ...(usesTrain(c) ? ['SGR train tickets between Dar es Salaam and Morogoro', 'a private car between Morogoro station and the camp'] : []),
+        ...(usesCar(c) ? ['a private car between Dar es Salaam and the camp'] : []),
+      ];
+      const stdIncluded = p.nights > 0 && (usesFerry(c) || usesCar(c))
+        ? p.included.map((x) => (x.b === 'Train and transfers:' ? { b: 'Getting here and back:', t: `${stdWay.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` } : x))
+        : p.included;
+      const included = p.kind !== 'luxury' ? stdIncluded : [
         { b: 'Getting here and back:', t: (() => {
           const bits = [
             ...(usesFerry(c) ? ['ferry tickets between Zanzibar and Dar es Salaam'] : []),
