@@ -12,6 +12,10 @@ import {
 
 /** Deposit for standard safaris (Gatis, 11 Dec 2026: luxury stays 20%, standard is 10%). */
 export const STD_DEPOSIT_PCT = 10;
+/** Standard safaris (Gatis, 2 Jan 2027): the deposit is US$100 for 1 to 3 guests; from 4 guests it is 10% of the safari
+ *  price, and never less than US$100. Luxury is not changed. */
+export const STD_DEPOSIT_MIN_USD = 100;
+export const STD_DEPOSIT_PCT_FROM_GUESTS = 4;
 /** Free cancellation for standard safaris. NOT yet confirmed by Gatis (Mercy prefers a non-refundable deposit; Gatis
  *  said on 11 Dec 2026 that this "doesn't sound great"). The quote maker lets Mercy switch the line per quote. */
 export const STD_FREE_CANCEL_DAYS = 14;
@@ -30,6 +34,9 @@ export type QuoteProduct = {
   days: number;
   nights: number;
   depositPct: number;
+  /** Smallest deposit in US$ and the group size from which the percentage applies (standard safaris only). */
+  depositMinUsd?: number;
+  depositPctFromGuests?: number;
   freeCancelDays: number;
   /** Per-person price by number of guests, per currency. The last entry also covers bigger groups when `openEnded`. */
   prices: Partial<Record<Cur, Record<number, number>>>;
@@ -175,6 +182,8 @@ const toProduct = (s: (typeof safaris)[number]): QuoteProduct => {
     days: s.days,
     nights,
     depositPct: STD_DEPOSIT_PCT,
+    depositMinUsd: STD_DEPOSIT_MIN_USD,
+    depositPctFromGuests: STD_DEPOSIT_PCT_FROM_GUESTS,
     freeCancelDays: STD_FREE_CANCEL_DAYS,
     prices: { USD: usd, ...(is3 ? { GBP: Object.fromEntries(Object.entries(usd).map(([n, p]) => [n, S3_GBP[p]])) } : {}) },
     openEnded,

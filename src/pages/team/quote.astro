@@ -115,7 +115,7 @@ const data = {
     type Cur = 'USD' | 'GBP' | 'EUR';
     type Product = {
       key: string; kind: 'luxury' | 'standard'; name: string; short: string; title: [string, string]; days: number; nights: number;
-      depositPct: number; freeCancelDays: number; prices: Partial<Record<Cur, Record<string, number>>>; openEnded: boolean; minGuests: number;
+      depositPct: number; depositMinUsd?: number; depositPctFromGuests?: number; freeCancelDays: number; prices: Partial<Record<Cur, Record<string, number>>>; openEnded: boolean; minGuests: number;
       hero: string; heroPos: string; page: string; included: { b: string; t: string }[]; daysShort: string[]; notIncluded: string;
       flight: Partial<Record<Cur, string>>; daysLong: { title: string; text?: string; parts?: { t: string; d: string }[]; meals?: string; stay?: string }[];
       includedGroups: { h: string; items: string[] }[]; excludedFull: string[]; photos: string[]; inclShort: string;
@@ -205,7 +205,7 @@ const data = {
         : `<option value="free">${free}</option><option value="nonref">The deposit is non-refundable</option>`;
     }
 
-    type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; adults: number; kids: number; free: number; kidPp: number; kidOff: number; party: string; flat: boolean; rows: boolean; pp: number; total: number; deposit: number; depPct: number; balance: number;
+    type Calc = { ok: boolean; warn: string[]; p: Product; cur: Cur; guests: number; adults: number; kids: number; free: number; kidPp: number; kidOff: number; party: string; flat: boolean; rows: boolean; depLabel: string; pp: number; total: number; deposit: number; depPct: number; balance: number;
       cancel: string; dates: string; name: string; first: string; route: string; back: string };
     function calc(): Calc {
       const p = product();
@@ -243,10 +243,10 @@ const data = {
         } else { ok = false; warn.push('Type a price per person, or press "Use website price".'); }
       }
       let depPct = p.depositPct;
-      if (!depTouched) { if (document.activeElement !== depEl) depEl.value = String(p.depositPct); }
+      const stdDep = !depTouched && !!p.depositMinUsd;
+      if (!depTouched) { if (document.activeElement !== depEl) depEl.value = stdDep ? '' : String(p.depositPct); }
       else { const d = parseFloat(depEl.value); if (d >= 0 && d <= 100) { depPct = d; if (d !== p.depositPct) warn.push(`Deposit typed by hand. The usual deposit is ${p.depositPct}%.`); } }
       $('f-pp-note').innerHTML = ppTouched ? '<a href="#" id="f-pp-reset">Use website price</a>' : 'From the website. You can change it.';
-      $('f-dep-note').innerHTML = depTouched ? '<a href="#" id="f-dep-reset">Use the usual deposit</a>' : '';
       // US$15 off in dollars; in pounds and euros the same share of the price, rounded to a whole number.
       const usd = p.prices.USD || {};
       const k0 = Object.keys(table).find((k) => usd[k]);
@@ -277,7 +277,17 @@ const data = {
         } else { ok = false; warn.push('Type a total price, or press "Use the calculated total".'); }
       }
       $('f-total-note').innerHTML = totalTouched ? '<a href="#" id="f-total-reset">Use the calculated total</a>' : 'Calculated. You can change it.';
-      const deposit = Math.round(total * depPct) / 100;
+      let deposit = Math.round(total * depPct) / 100, depLabel = `${depPct}%`;
+      if (stdDep) {
+        // Standard safaris: US$100 for 1 to 3 guests; from 4 guests 10%, never under US$100 (Gatis, 2 Jan 2027).
+        const usd = (p.prices.USD || {}) as Record<string, number>, own = (p.prices[cur] || {}) as Record<string, number>;
+        const k = Object.keys(usd).find((x) => own[x] && usd[x]);
+        const min = cur === 'USD' || !k ? p.depositMinUsd! : Math.round((p.depositMinUsd! * own[k] / usd[k]) / 5) * 5;
+        const pct = adults + kids >= (p.depositPctFromGuests || 4) ? deposit : 0; // paying guests: children under 5 are free and not counted
+        if (pct > min) deposit = pct; else { deposit = Math.min(min, total || min); depLabel = ''; }
+      }
+      depEl.placeholder = stdDep ? 'usual' : '';
+      $('f-dep-note').innerHTML = depTouched ? '<a href="#" id="f-dep-reset">Use the usual deposit</a>' : stdDep ? `Usual deposit: ${money(cur, deposit)} (${depLabel || '1 to 3 guests, or the smallest deposit'}). Type a % to change it.` : '';
       const from = parseIso($('f-from').value);
       const to = parseIso($('f-to').value);
       if (from && to) {
@@ -302,7 +312,7 @@ const data = {
       const cancel = $<HTMLSelectElement>('f-cancel').value === 'nonref'
         ? 'The deposit is non-refundable'
         : `Free cancellation up to ${p.freeCancelDays} days before arrival`;
-      return { ok, warn, p, cur, guests: adults + nKids, adults, kids, free, kidPp, kidOff, party, flat, rows: nKids > 0 && !flat, pp, total, deposit, depPct, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route, back };
+      return { ok, warn, p, cur, guests: adults + nKids, adults, kids, free, kidPp, kidOff, party, flat, rows: nKids > 0 && !flat, pp, total, deposit, depPct, depLabel, balance: Math.round((total - deposit) * 100) / 100, cancel, dates, name, first: name.split(/\s+/)[0] || '', route, back };
     }
 
     function notIncluded(c: Calc) {
@@ -327,7 +337,7 @@ const data = {
       const priceLine = c.flat ? `${money(c.cur, c.total)} in total for your group.`
         : c.rows ? `${money(c.cur, c.pp)} per adult.${c.kids ? ` ${money(c.cur, c.kidPp)} per child aged 5 to 15.` : ''}${c.free ? ' Children aged 0 to 4 are free.' : ''} ${money(c.cur, c.total)} in total.`
         : `${money(c.cur, c.pp)} per person. ${money(c.cur, c.total)} in total.`;
-      return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.party}.\n${priceLine}\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${c.depPct}% deposit (${money(c.cur, c.deposit)}) by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
+      return `Hello ${c.first || 'there'}, here is your quote.\n\n${p.name}, ${c.dates}, ${c.party}.\n${priceLine}\n\nIncluded: ${p.inclShort}.${extra}\n\nTo book: ${c.depLabel ? `${c.depLabel} deposit (${money(c.cur, c.deposit)})` : `${money(c.cur, c.deposit)} deposit`} by card. ${c.cancel}. The rest you pay on arrival.\n\n${close}`;
     }
 
     // ---------- the journey map (drawn here, no map service: real positions, simplified coast) ----------
@@ -442,7 +452,7 @@ const data = {
             ${c.rows && c.kids ? `<div class="qd-rowp"><span>${c.kids} × child 5 to 15, ${money(c.cur, c.kidPp)}</span><b>${money(c.cur, Math.round(c.kidPp * c.kids * 100) / 100)}</b></div>` : ''}
             ${c.rows && c.free ? `<div class="qd-rowp"><span>${c.free} × child 0 to 4</span><b>Free</b></div>` : ''}
             ${c.flat ? '' : `<div class="qd-rowp"><span>${c.rows ? 'Total' : `${c.party}, total`}</span><b>${money(c.cur, c.total)}</b></div>`}
-            <div class="qd-rowp"><span>Deposit to book (${c.depPct}%)</span><b>${money(c.cur, c.deposit)}</b></div>
+            <div class="qd-rowp"><span>Deposit to book${c.depLabel ? ` (${c.depLabel})` : ''}</span><b>${money(c.cur, c.deposit)}</b></div>
             <div class="qd-rowp"><span>Balance, on arrival</span><b>${money(c.cur, c.balance)}</b></div></div>
           <div class="qd-book"><h2>How to book</h2>
             <p class="qd-step"><i>1</i>Reply “yes” to ${esc(organiser.split(/\s+/)[0])}.</p>
@@ -609,14 +619,14 @@ const data = {
             ${c.rows && c.kids ? `<div class="qd-rowp"><span>${c.kids} × child 5 to 15, ${money(c.cur, c.kidPp)}</span><b>${money(c.cur, Math.round(c.kidPp * c.kids * 100) / 100)}</b></div>` : ''}
             ${c.rows && c.free ? `<div class="qd-rowp"><span>${c.free} × child 0 to 4</span><b>Free</b></div>` : ''}
             ${c.flat ? '' : `<div class="qd-rowp"><span>Total</span><b>${money(c.cur, c.total)}</b></div>`}
-            <div class="qd-rowp"><span>Deposit to book (${c.depPct}%)</span><b>${money(c.cur, c.deposit)}</b></div>
+            <div class="qd-rowp"><span>Deposit to book${c.depLabel ? ` (${c.depLabel})` : ''}</span><b>${money(c.cur, c.deposit)}</b></div>
             <div class="qd-rowp"><span>Balance, on arrival</span><b>${money(c.cur, c.balance)}</b></div></div>
           <div><div class="qd-book"><h2>How to book</h2>
             <p class="qd-step"><i>1</i>Reply “yes” to ${esc(organiser.split(/\s+/)[0])}.</p>
             <p class="qd-step"><i>2</i>You get a secure card payment link for the deposit.</p>
             <p class="qd-step"><i>3</i>You receive your written confirmation.</p></div>
           <div class="qd-terms"><h2>Booking terms</h2>
-            <p><b>Deposit:</b> ${c.depPct}% (${money(c.cur, c.deposit)}) by card holds your dates.</p>
+            <p><b>Deposit:</b> ${c.depLabel ? `${c.depLabel} (${money(c.cur, c.deposit)})` : money(c.cur, c.deposit)} by card holds your dates.</p>
             <p><b>Cancellation:</b> ${c.cancel.charAt(0).toLowerCase()}${c.cancel.slice(1)}.</p>
             <p><b>Balance:</b> ${money(c.cur, c.balance)} on arrival, by card or payment link.</p>
             <p><b>Price:</b> fixed${valid ? ` until ${longDate(valid)}` : ''}. It changes only if government park fees or taxes change.</p></div></div></div>
@@ -794,7 +804,7 @@ const data = {
         `Included: ${c.p.included.map((i) => `${i.b} ${i.t}`).join(' ')}`,
         `Days: ${c.p.daysShort.map((d, i) => `Day ${i + 1}: ${d}`).join(' ')}`,
         `Not included: ${notIncluded(c)}`,
-        `Deposit to book: ${c.depPct}% = ${money(c.cur, c.deposit)}, by card through a secure payment link`,
+        `Deposit to book: ${c.depLabel ? c.depLabel + ' = ' : ''}${money(c.cur, c.deposit)}, by card through a secure payment link`,
         `Cancellation: ${c.cancel}`, `Balance: ${money(c.cur, c.balance)}, paid on arrival by card or payment link`,
         `A PDF quote is attached${$('f-long').checked ? ' with the day-by-day plan' : ''}.`,
         `Closing question: ${$('f-from').value && !$('f-dates').value.trim() ? `Shall I hold ${c.dates} for you?` : 'Which dates suit you best?'}`,
