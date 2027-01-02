@@ -25,8 +25,8 @@ Mikumi está en el continente, a unas 3,5 horas de Dar es Salaam en tren SGR y c
 
 Desde Zanzíbar hay dos formas de llegar:
 
-- **Ferry y tren.** Ferry a Dar es Salaam, tren SGR a Morogoro y luego nuestro coche hasta el campamento. En nuestras páginas de safari, esta ruta cuesta por ejemplo 484 US$ por persona para dos personas en el safari de 2 días, con el ferry, el tren y los traslados.
-- **En avión.** Una avioneta directa a Mikumi. Nuestro safari de 2 días sin tren ni traslado cuesta desde 345 US$ por persona para dos personas, más los vuelos, unos 150–270 US$ por persona y trayecto según el día y la hora del vuelo.
+- **Ferry y tren.** Ferry a Dar es Salaam, tren SGR a Morogoro y luego nuestro coche hasta el campamento. En nuestras páginas de safari, esta ruta cuesta por ejemplo 550 US$ por persona para dos personas en el safari de 2 días, con el ferry, el tren y los traslados.
+- **En avión.** Una avioneta directa a Mikumi. Nuestro safari de 2 días sin tren ni traslado cuesta desde 345 US$ por persona para dos personas, más los vuelos, unos 150–300 US$ por persona y trayecto según el día y la hora del vuelo.
 
 El safari de 1 día desde Zanzíbar solo funciona volando ida y vuelta. Para dos o tres días, el ferry y el tren funcionan muy bien. Todas las opciones están en [nuestra página de safari desde Zanzíbar](/es/safari-desde-zanzibar).
 

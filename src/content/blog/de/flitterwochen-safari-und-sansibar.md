@@ -26,22 +26,9 @@ Mikumi ist ruhig im Vergleich zu den berühmten Parks im Norden. Auf vielen Fahr
 
 Wählen Sie für die Flitterwochen die [Mountain View Cabin](/de/zelte-und-cabins/mountain-view-cabin), unser schönstes Zimmer. Eine private Cabin mit Strohdach mit Blick auf die Mikumi-Berge, mit Kingsize-Bett, großer privater Terrasse und einer freistehenden Badewanne am Fenster mit Blick in den Busch. Die Luxury Mountain View Tents blicken auf dieselben Berge und passen zu Paaren, die gern unter Zeltdach schlafen.
 
-Genießen Sie den Sonnenuntergang über den Mikumi-Bergen von Ihrer Terrasse aus. Bei der Luxus-Safari kann auch das Frühstück auf Ihrer Terrasse serviert werden.
+Genießen Sie den Sonnenuntergang über den Mikumi-Bergen von Ihrer Terrasse aus.
 
-## Die 3-Tage-Luxus-Safari in Mikumi
-
-Unsere [3-Tage-Luxus-Safari in Mikumi](/de/luxus-safari) ist für Paare gemacht, die sich um nichts kümmern möchten: 695 € pro Person, all-inclusive, ab zwei Gästen.
-
-- Zwei Nächte in der Mountain View Cabin oder einem Luxury Mountain View Tent
-- Ihr eigener offener Land Rover und ein erfahrener Guide
-- Eine Pirschfahrt am Nachmittag von Tag 1 und ein ganzer Tag im Park an Tag 2
-- Ein Mittagessen vom Koch an einem gedeckten Tisch im Park
-- Alle Mahlzeiten und alle Getränke im Camp, inklusive Bar
-- Die Fähre ab Sansibar und der SGR-Zug, oder ein Privatauto ab Dar es Salaam
-
-Wenn Sie lieber von Sansibar nach Mikumi fliegen, kommen die Flüge dazu: etwa 135–240 € pro Person und Strecke, je nach Tag und Uhrzeit des Flugs.
-
-Mit kleinerem Budget beginnen unsere 2- und 3-Tage-Safaris bei 394 US$ und 495 US$ pro Person bei zwei Reisenden, mit Zug, Transfers und Parkgebühren. Auch dabei können Sie die Mountain View Cabin wählen.
+Unsere 2- und 3-Tage-Safaris beginnen bei 495 US$ und 595 US$ pro Person bei zwei Reisenden, mit Zug, Transfers und Parkgebühren. Auch dabei können Sie die Mountain View Cabin wählen.
 
 ## Ein Flitterwochenplan für 10 Tage
 

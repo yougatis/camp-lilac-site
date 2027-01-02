@@ -17,7 +17,6 @@ Un boma è il villaggio di una famiglia Maasai. Con la vostra guida incontrate l
 
 - Nel nostro [safari di 4 giorni](/it/safari-mikumi/4-day-mikumi-udzungwa-safari) la visita è il primo giorno, all'arrivo.
 - Nel [safari di 3 giorni](/it/safari-mikumi/3-day-mikumi-safari) potete sostituire una parte del secondo giorno con un boma o un villaggio vicino, allo stesso prezzo. Ditecelo quando prenotate.
-- Nel [safari di lusso](/it/safari-di-lusso) è una vostra scelta del secondo giorno, ed è inclusa.
 
 ## Camminare fino alla cascata di Sanje
 
@@ -25,7 +24,7 @@ I monti Udzungwa sono a circa un'ora di auto dal campo. Mikumi è una prateria a
 
 L'escursione alla cascata di Sanje dura circa cinque ore tra andata e ritorno, con un ranger del parco. In alcuni tratti è ripida, e si può nuotare nelle pozze sotto la cascata. Lungo il sentiero potete vedere i colobi rossi.
 
-È il terzo giorno del nostro safari di 4 giorni, che costa US$619 a persona per due persone. Se avete dubbi sulla forma fisica, leggete prima [la nostra guida all'escursione](/it/blog/monti-udzungwa-e-cascata-di-sanje).
+È il terzo giorno del nostro safari di 4 giorni, che costa US$770 a persona per due persone. Se avete dubbi sulla forma fisica, leggete prima [la nostra guida all'escursione](/it/blog/monti-udzungwa-e-cascata-di-sanje).
 
 ## Fermarsi alle pozze degli ippopotami
 

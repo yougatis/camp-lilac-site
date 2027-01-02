@@ -26,22 +26,9 @@ Mikumi es tranquilo comparado con los famosos parques del norte. En muchos safar
 
 Para una luna de miel, elegid la [Mountain View Cabin](/es/tiendas-y-cabanas/mountain-view-cabin), nuestra mejor habitación. Una cabaña privada con techo de paja frente a los montes de Mikumi, con cama king size, una amplia terraza privada y una bañera exenta junto a la ventana con vistas a la sabana. Las Luxury Mountain View Tents miran a los mismos montes y son perfectas para parejas a las que les gusta dormir bajo lona.
 
-Disfrutad del atardecer sobre los montes de Mikumi desde vuestra terraza. Con el safari de lujo, el desayuno también se puede servir en vuestra terraza.
+Disfrutad del atardecer sobre los montes de Mikumi desde vuestra terraza.
 
-## El safari de lujo de 3 días en Mikumi
-
-Nuestro [safari de lujo de 3 días en Mikumi](/es/safari-de-lujo) está pensado para parejas que quieren tenerlo todo resuelto: 695 € por persona, todo incluido, a partir de dos viajeros.
-
-- Dos noches en la Mountain View Cabin o en una Luxury Mountain View Tent
-- Vuestro propio Land Rover abierto y un guía con experiencia
-- Un safari por la tarde el día 1 y un día completo en el parque el día 2
-- Una comida del chef en una mesa preparada en el parque
-- Todas las comidas y todas las bebidas en el campamento, bar incluido
-- El ferry desde Zanzíbar y el tren SGR, o un coche privado desde Dar es Salaam
-
-Si preferís volar de Zanzíbar a Mikumi, los vuelos van aparte: unos 135–240 € por persona y trayecto, según el día y la hora del vuelo.
-
-Con un presupuesto más ajustado, nuestros safaris de 2 y 3 días empiezan en 394 US$ y 495 US$ por persona para dos personas, con el tren, los traslados y las entradas al parque. También en estos podéis elegir la Mountain View Cabin.
+Nuestros safaris de 2 y 3 días empiezan en 495 US$ y 595 US$ por persona para dos personas, con el tren, los traslados y las entradas al parque. También en estos podéis elegir la Mountain View Cabin.
 
 ## Un plan de luna de miel de 10 días
 

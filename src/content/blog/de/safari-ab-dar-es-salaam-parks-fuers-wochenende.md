@@ -7,7 +7,7 @@ coverAlt: "Die Straße durch den Mikumi-Nationalpark bei Sonnenuntergang"
 tags: ["Dar es Salaam", "Reiseplanung", "Wochenend-Safari"]
 ---
 
-Vier Parks liegen nah genug an Dar es Salaam für ein Wochenende: Mikumi, Nyerere (Selous), Saadani und Udzungwa. Für große Tiere in zwei Tagen ohne Flug ist Mikumi die praktische Wahl: 1,5 Stunden mit dem SGR-Zug, 2 Stunden auf der Straße und eine 2-Tage-Safari ab 394 US$ pro Person bei zwei Reisenden, Zugtickets inklusive. So schneiden die vier im Vergleich ab (Stand Dezember 2026).
+Vier Parks liegen nah genug an Dar es Salaam für ein Wochenende: Mikumi, Nyerere (Selous), Saadani und Udzungwa. Für große Tiere in zwei Tagen ohne Flug ist Mikumi die praktische Wahl: 1,5 Stunden mit dem SGR-Zug, 2 Stunden auf der Straße und eine 2-Tage-Safari ab 495 US$ pro Person bei zwei Reisenden, Zugtickets inklusive. So schneiden die vier im Vergleich ab (Stand Dezember 2026).
 
 ## Die vier Parks im Vergleich
 
@@ -24,7 +24,7 @@ Ruaha ist ein wunderbarer Park, aber für ein Wochenende zu weit, außer Sie fli
 
 Mikumi ist der einzige Großwildpark, den Sie ab Dar es Salaam schnell und ohne Flug erreichen. Sie nehmen morgens den SGR-Zug, ein Fahrer holt Sie in Morogoro am Bahnsteig ab, und noch am selben Tag sind Sie auf Pirschfahrt. Die Mkata-Ebene ist offenes Grasland, deshalb finden Sie die Tiere schnell, und das zählt bei zwei Tagen.
 
-Abfahrt am Samstagmorgen, Rückkehr nach Dar es Salaam am Sonntagabend. Unsere [2-Tage-Safari in Mikumi](/de/mikumi-safaris/2-day-mikumi-safari) kostet ab 394 US$ pro Person bei zwei Reisenden. Darin enthalten sind die Zugtickets für Hin- und Rückfahrt, die Transfers, die Parkgebühren, ein privates Fahrzeug mit Guide, die Mahlzeiten und eine Nacht im Luxuszelt. Auch ein Tagesausflug mit dem frühen Zug ist möglich, ab 214 US$ pro Person inklusive Zugtickets, aber es ist ein langer Tag.
+Abfahrt am Samstagmorgen, Rückkehr nach Dar es Salaam am Sonntagabend. Unsere [2-Tage-Safari in Mikumi](/de/mikumi-safaris/2-day-mikumi-safari) kostet ab 495 US$ pro Person bei zwei Reisenden. Darin enthalten sind die Zugtickets für Hin- und Rückfahrt, die Transfers, die Parkgebühren, ein privates Fahrzeug mit Guide, die Mahlzeiten und eine Nacht im Luxuszelt. Auch ein Tagesausflug mit dem frühen Zug ist möglich, ab 320 US$ pro Person inklusive Zugtickets, aber es ist ein langer Tag.
 
 ## Nyerere (Selous): größer und wilder, aber weit
 
@@ -54,7 +54,7 @@ Saadani und Mikumi liegen am nächsten. Mikumi erreichen Sie dank des SGR-Zugs s
 Ja, in Mikumi, mit dem frühen Zug. Es ist ein langer Tag, und mit einer Nacht wird die Reise viel besser.
 
 **Was kostet eine Wochenend-Safari ab Dar es Salaam?**
-In Mikumi ab 394 US$ pro Person bei zwei Reisenden, mit Zugtickets, Transfers, Parkgebühren, Mahlzeiten und einer Nacht.
+In Mikumi ab 495 US$ pro Person bei zwei Reisenden, mit Zugtickets, Transfers, Parkgebühren, Mahlzeiten und einer Nacht.
 
 **Brauche ich einen Geländewagen oder einen Guide?**
 Mit einem Paket ist beides enthalten. In Mikumi können Sie auch selbst fahren, aber die Fernstraße ab Dar es Salaam ist langsam und voller Lastwagen.

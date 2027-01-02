@@ -76,7 +76,7 @@ Le Camp Lilac est un camp de tentes de luxe juste à l'extérieur du parc : à 2
 
 Pour être honnêtes sur ce que nous n'avons pas : pas de sorties de nuit, pas encore de piscine, et pas de Wi-Fi dans les tentes. Il fonctionne au restaurant.
 
-Nos safaris comprennent la chambre, les droits du parc, un 4×4 privé avec guide et tous les repas. Le [safari de 3 jours](/fr/safaris-mikumi/3-day-mikumi-safari) coûte US$495 par personne pour deux personnes.
+Nos safaris comprennent la chambre, les droits du parc, un 4×4 privé avec guide et tous les repas. Le [safari de 3 jours](/fr/safaris-mikumi/3-day-mikumi-safari) coûte US$595 par personne pour deux personnes.
 
 ## Questions fréquentes
 

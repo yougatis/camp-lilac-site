@@ -14,9 +14,9 @@ Ja, bei einem Stopover in Daressalam ist eine Safari möglich. Mit einem freien 
 | Freie Zeit in Daressalam | Was passt | Preis pro Person, bei zwei Personen |
 |---|---|---|
 | Weniger als ein ganzer Tag | Keine Safari. Bleiben Sie in der Stadt. | |
-| Ein ganzer Tag | [1-Tages-Safari](/de/mikumi-safaris/1-day-mikumi-safari) mit dem Zug | US$214 |
-| Zwei Tage, eine Nacht | [2-Tage-Safari](/de/mikumi-safaris/2-day-mikumi-safari) | US$394 |
-| Drei Tage, zwei Nächte | [3-Tage-Safari](/de/mikumi-safaris/3-day-mikumi-safari) | US$495 |
+| Ein ganzer Tag | [1-Tages-Safari](/de/mikumi-safaris/1-day-mikumi-safari) mit dem Zug | US$320 |
+| Zwei Tage, eine Nacht | [2-Tage-Safari](/de/mikumi-safaris/2-day-mikumi-safari) | US$495 |
+| Drei Tage, zwei Nächte | [3-Tage-Safari](/de/mikumi-safaris/3-day-mikumi-safari) | US$595 |
 
 Jeder Preis enthält die SGR-Zugtickets hin und zurück, unseren Fahrer, die Parkgebühren, einen privaten Jeep mit offenem Dach und Guide sowie die Mahlzeiten auf der Safari.
 

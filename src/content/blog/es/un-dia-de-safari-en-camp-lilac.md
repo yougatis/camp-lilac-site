@@ -88,4 +88,4 @@ Sombrero, protector solar, algo de abrigo para la mañana y prismáticos. Vea [q
 **¿Veré leones?**
 A menudo, pero nunca con seguridad. La primera hora de la mañana le da la mejor oportunidad. Lea [los animales del Parque Nacional de Mikumi](/es/blog/animales-del-parque-nacional-de-mikumi).
 
-El safari de 3 días cuesta US$495 por persona para dos personas, con el tren desde Dar es Salaam, dos noches, las tasas del parque y todas las comidas. Vea [todos nuestros safaris](/es/safaris-mikumi).
+El safari de 3 días cuesta US$595 por persona para dos personas, con el tren desde Dar es Salaam, dos noches, las tasas del parque y todas las comidas. Vea [todos nuestros safaris](/es/safaris-mikumi).

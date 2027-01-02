@@ -7,7 +7,7 @@ coverAlt: "La route qui traverse le parc national de Mikumi au coucher du soleil
 tags: ["Dar es Salaam", "préparer son voyage", "safari de week-end"]
 ---
 
-Quatre parcs sont assez proches de Dar es Salaam pour un week-end : Mikumi, Nyerere (Selous), Saadani et Udzungwa. Pour voir les grands animaux en deux jours sans avion, Mikumi est le choix pratique : 1 h 30 en train SGR, 2 heures de route, et un safari de 2 jours à partir de 394 US$ par personne pour deux, billets de train compris. Voici la comparaison des quatre, vérifiée en décembre 2026.
+Quatre parcs sont assez proches de Dar es Salaam pour un week-end : Mikumi, Nyerere (Selous), Saadani et Udzungwa. Pour voir les grands animaux en deux jours sans avion, Mikumi est le choix pratique : 1 h 30 en train SGR, 2 heures de route, et un safari de 2 jours à partir de 495 US$ par personne pour deux, billets de train compris. Voici la comparaison des quatre, vérifiée en décembre 2026.
 
 ## Les quatre parcs côte à côte
 
@@ -24,7 +24,7 @@ Ruaha est un parc magnifique, mais trop éloigné pour un week-end, à moins de 
 
 Mikumi est le seul parc de grands animaux que l’on rejoint depuis Dar es Salaam rapidement et sans avion. Vous prenez un train SGR le matin, un chauffeur vous attend sur le quai à Morogoro, et vous êtes en safari le jour même. La plaine du Mkata est une prairie ouverte : on y trouve vite les animaux, et cela compte quand on a deux jours.
 
-Départ le samedi matin, retour à Dar es Salaam le dimanche soir. Notre [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) coûte à partir de 394 US$ par personne pour deux. Ce prix comprend les billets de train aller-retour, les transferts, les droits d’entrée du parc, un véhicule privé avec guide, les repas et une nuit en tente de luxe. L’aller-retour dans la journée par le premier train est possible aussi, à partir de 214 US$ par personne, billets de train compris, mais la journée est longue.
+Départ le samedi matin, retour à Dar es Salaam le dimanche soir. Notre [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) coûte à partir de 495 US$ par personne pour deux. Ce prix comprend les billets de train aller-retour, les transferts, les droits d’entrée du parc, un véhicule privé avec guide, les repas et une nuit en tente de luxe. L’aller-retour dans la journée par le premier train est possible aussi, à partir de 320 US$ par personne, billets de train compris, mais la journée est longue.
 
 ## Nyerere (Selous) : plus grand et plus sauvage, mais loin
 
@@ -54,7 +54,7 @@ Saadani et Mikumi sont les plus proches. Mikumi est le plus rapide à rejoindre,
 Oui, à Mikumi, par le premier train. La journée est longue, et une nuit sur place rend le voyage bien meilleur.
 
 **Combien coûte un safari de week-end depuis Dar es Salaam ?**
-À Mikumi, à partir de 394 US$ par personne pour deux, avec les billets de train, les transferts, les droits d’entrée, les repas et une nuit.
+À Mikumi, à partir de 495 US$ par personne pour deux, avec les billets de train, les transferts, les droits d’entrée, les repas et une nuit.
 
 **Faut-il un 4×4 ou un guide ?**
 Avec une formule, les deux sont compris. On peut aussi conduire soi-même à Mikumi, mais la route depuis Dar es Salaam est lente et chargée de camions.

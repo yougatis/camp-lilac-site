@@ -26,22 +26,9 @@ Mikumi is quiet compared with the famous northern parks. On many drives you have
 
 For a honeymoon, choose the [Mountain View Cabin](/rooms/mountain-view-cabin), our best room. It is a private thatched cabin facing the Mikumi Mountains, with a king-size bed, a wide private deck and a freestanding bathtub by the window with a view of the bush. The Luxury Mountain View Tents face the same mountains and suit couples who want the feeling of sleeping under canvas.
 
-Watch the sunset over the Mikumi Mountains from your deck. On the luxury safari, breakfast can be served on your deck too.
+Watch the sunset over the Mikumi Mountains from your deck.
 
-## The 3-Day Mikumi Luxury Safari
-
-Our [3-Day Mikumi Luxury Safari](/luxury-safari) is made for couples who want everything taken care of: US$776 per person, all-inclusive, for two or more guests.
-
-- Two nights in the Mountain View Cabin or a Luxury Mountain View Tent
-- Your own open-sided Land Rover and an experienced guide
-- An afternoon game drive on day 1 and a full day in the park on day 2
-- A chef's lunch at a set table in the park
-- Every meal and every drink at the camp, the bar included
-- The ferry from Zanzibar and the SGR train, or a private car from Dar es Salaam
-
-If you prefer to fly from Zanzibar to Mikumi, flights are extra: about US$150–270 per person each way, depending on the day and the time of the flight.
-
-On a smaller budget, our 2- and 3-day safaris start from US$394 and US$495 per person for two people, with the train, transfers and park fees included. You can choose the Mountain View Cabin on these too.
+Our 2- and 3-day safaris start from US$495 and US$595 per person for two people, with the train, transfers and park fees included. You can choose the Mountain View Cabin on these too.
 
 ## A 10-day honeymoon plan
 

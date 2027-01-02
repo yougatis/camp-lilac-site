@@ -29,7 +29,7 @@ Al revés también funciona. Si ya estás en Zanzíbar, te recogemos en el ferry
 
 **Días 5–7. Zanzíbar.** Ferry o vuelo corto hasta la isla. Stone Town, las playas de la costa norte o este y tu vuelo de vuelta desde Zanzíbar.
 
-Este plan usa nuestro [safari de 3 días en Mikumi](/es/safaris-mikumi/3-day-mikumi-safari): desde 495 US$ por persona para dos personas, con el tren SGR de ida y vuelta, los traslados, dos noches en una tienda de lujo o una cabin, las entradas al parque, un vehículo privado con guía y las comidas. Precios de diciembre de 2026.
+Este plan usa nuestro [safari de 3 días en Mikumi](/es/safaris-mikumi/3-day-mikumi-safari): desde 595 US$ por persona para dos personas, con el tren SGR de ida y vuelta, los traslados, dos noches en una tienda de lujo o una cabin, las entradas al parque, un vehículo privado con guía y las comidas. Precios de diciembre de 2026.
 
 ## El plan de 10 días: safari de 4 días con Udzungwa + Zanzíbar
 
@@ -45,13 +45,13 @@ Este plan usa nuestro [safari de 3 días en Mikumi](/es/safaris-mikumi/3-day-mik
 
 **Días 6–10. Zanzíbar.** Cinco noches: dos en Stone Town y tres en la playa es un buen reparto. Vuelo de vuelta desde Zanzíbar.
 
-Este plan usa nuestro [safari de 4 días por Mikumi y Udzungwa](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari): desde 619 US$ por persona para dos personas, con el tren, los traslados, tres noches en el campamento, la entrada al parque de Udzungwa y la caminata, las entradas a los parques, un vehículo privado con guía y las comidas.
+Este plan usa nuestro [safari de 4 días por Mikumi y Udzungwa](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari): desde 770 US$ por persona para dos personas, con el tren, los traslados, tres noches en el campamento, la entrada al parque de Udzungwa y la caminata, las entradas a los parques, un vehículo privado con guía y las comidas.
 
 ## De Mikumi a Zanzíbar
 
 - **Tren y ferry.** Tren de Morogoro a Dar es Salaam y luego el ferry rápido a Zanzíbar, unas 2 horas. La opción más barata; con los horarios del tren, a menudo hace falta una noche en Dar es Salaam entre medias.
 - **Tren y avión.** Tren hasta Dar es Salaam y luego un vuelo corto a Zanzíbar.
-- **Directo en avión.** Una avioneta de Mikumi a Zanzíbar: unos 150–270 US$ por persona y trayecto, según el día y la hora del vuelo. La forma más rápida: llegas a la isla el mismo día.
+- **Directo en avión.** Una avioneta de Mikumi a Zanzíbar: unos 150–300 US$ por persona y trayecto, según el día y la hora del vuelo. La forma más rápida: llegas a la isla el mismo día.
 
 Cada página de safari muestra el precio según cómo llegues: en tren, en coche, en ferry o en avión. Dinos qué prefieres y lo organizamos.
 

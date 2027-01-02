@@ -41,7 +41,7 @@ Nyerere, once part of the Selous Game Reserve, is one of the largest parks in Af
 
 ## How to combine them
 
-- **4 days: Mikumi and Udzungwa.** This is our [4-day safari](/safaris/4-day-mikumi-udzungwa-safari): a Maasai boma visit, a full day of game drives, the Sanje Waterfall hike and three nights at the camp. US$619 per person for two guests, with the train from Dar es Salaam.
+- **4 days: Mikumi and Udzungwa.** This is our [4-day safari](/safaris/4-day-mikumi-udzungwa-safari): a Maasai boma visit, a full day of game drives, the Sanje Waterfall hike and three nights at the camp. US$770 per person for two guests, with the train from Dar es Salaam.
 - **About a week: add Ruaha.** After Mikumi and Udzungwa, continue by road through Iringa to Ruaha. Mikumi is on this road, so it is the natural first stop, and a good overnight stop on the way back.
 - **Ten days or more: add Nyerere.** Return to Dar es Salaam and fly to Nyerere, or end on Zanzibar.
 

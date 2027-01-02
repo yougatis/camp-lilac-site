@@ -61,7 +61,7 @@ These are general tips for driving in Tanzania, not rules of ours:
 | Flexible times | Yes | Fixed train times |
 | Best for | Own car, late flights, lots of luggage | Almost everyone else |
 
-The train does Dar es Salaam to Morogoro in about 1.5 hours, and our driver meets you on the platform. Our safaris of two days or more include the train tickets both ways and the transfers. The [2-day safari](/safaris/2-day-mikumi-safari) is US$394 per person for two guests. Read [Dar es Salaam to Mikumi by SGR train](/blog/dar-es-salaam-to-mikumi-by-sgr-train) for the steps.
+The train does Dar es Salaam to Morogoro in about 1.5 hours, and our driver meets you on the platform. Our safaris of two days or more include the train tickets both ways and the transfers. The [2-day safari](/safaris/2-day-mikumi-safari) is US$495 per person for two guests. Read [Dar es Salaam to Mikumi by SGR train](/blog/dar-es-salaam-to-mikumi-by-sgr-train) for the steps.
 
 ## Questions people ask
 

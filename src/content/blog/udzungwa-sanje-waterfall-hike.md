@@ -58,7 +58,7 @@ The hike is possible all year. June to October is the dry season: the path is fi
 
 Our [4-Day Mikumi and Udzungwa Safari](/safaris/4-day-mikumi-udzungwa-safari) includes the hike. Day 1 is the train from Dar es Salaam and a visit to a Maasai boma, day 2 is a full day of game drives in Mikumi, and on day 3 you leave the camp at 07:00 for Udzungwa and come back for dinner. Udzungwa park entry and the ranger-guided hike are included.
 
-It costs from US$619 per person for two people, checked in December 2026, including the SGR train tickets both ways, transfers, three nights in a luxury tent or cabin, park fees, a private vehicle with a guide, and meals.
+It costs from US$770 per person for two people, checked in December 2026, including the SGR train tickets both ways, transfers, three nights in a luxury tent or cabin, park fees, a private vehicle with a guide, and meals.
 
 If you are not sure whether to take three or four days, read [how many days you need in Mikumi](/blog/how-many-days-in-mikumi). For what you will see on the game drives, see [which animals you will see in Mikumi](/blog/mikumi-safari-animals).
 

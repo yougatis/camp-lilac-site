@@ -76,7 +76,7 @@ Camp Lilac è un campo tendato di lusso appena fuori dal parco: a 2 km dalla str
 
 Per onestà, ecco cosa non abbiamo: game drive notturni, una piscina (non ancora) e il Wi-Fi nelle tende. Funziona al ristorante.
 
-I nostri safari comprendono la camera, le tariffe del parco, una jeep privata con guida e tutti i pasti. Il [safari di 3 giorni](/it/safari-mikumi/3-day-mikumi-safari) costa US$495 a persona per due persone.
+I nostri safari comprendono la camera, le tariffe del parco, una jeep privata con guida e tutti i pasti. Il [safari di 3 giorni](/it/safari-mikumi/3-day-mikumi-safari) costa US$595 a persona per due persone.
 
 ## Domande frequenti
 

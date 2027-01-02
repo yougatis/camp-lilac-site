@@ -41,7 +41,7 @@ Nyerere, antes parte de la reserva de Selous, es uno de los parques más grandes
 
 ## Cómo combinarlos
 
-- **4 días: Mikumi y Udzungwa.** Es nuestro [safari de 4 días](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari): visita a un boma masái, un día entero de recorridos, la caminata a la cascada de Sanje y tres noches en el campamento. US$619 por persona para dos personas, con el tren desde Dar es Salaam.
+- **4 días: Mikumi y Udzungwa.** Es nuestro [safari de 4 días](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari): visita a un boma masái, un día entero de recorridos, la caminata a la cascada de Sanje y tres noches en el campamento. US$770 por persona para dos personas, con el tren desde Dar es Salaam.
 - **Alrededor de una semana: añada Ruaha.** Después de Mikumi y Udzungwa, siga por carretera vía Iringa hasta Ruaha. Mikumi está en esa carretera: es la primera parada natural, y un buen sitio para pasar la noche a la vuelta.
 - **Diez días o más: añada Nyerere.** Vuelva a Dar es Salaam y vuele a Nyerere, o termine en Zanzíbar.
 

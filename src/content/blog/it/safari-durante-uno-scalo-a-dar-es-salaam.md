@@ -14,9 +14,9 @@ Sì, potete fare un safari durante uno scalo a Dar es Salaam. Con un giorno libe
 | Tempo libero a Dar es Salaam | Cosa ci sta | Prezzo a persona, per due persone |
 |---|---|---|
 | Meno di un giorno intero | Nessun safari. Restate in città. | |
-| Un giorno intero | [Safari di 1 giorno](/it/safari-mikumi/1-day-mikumi-safari) in treno | US$214 |
-| Due giorni, una notte | [Safari di 2 giorni](/it/safari-mikumi/2-day-mikumi-safari) | US$394 |
-| Tre giorni, due notti | [Safari di 3 giorni](/it/safari-mikumi/3-day-mikumi-safari) | US$495 |
+| Un giorno intero | [Safari di 1 giorno](/it/safari-mikumi/1-day-mikumi-safari) in treno | US$320 |
+| Due giorni, una notte | [Safari di 2 giorni](/it/safari-mikumi/2-day-mikumi-safari) | US$495 |
+| Tre giorni, due notti | [Safari di 3 giorni](/it/safari-mikumi/3-day-mikumi-safari) | US$595 |
 
 Ogni prezzo comprende i biglietti del treno SGR andata e ritorno, il nostro autista, le tariffe del parco, una jeep privata con tetto apribile e guida, e i pasti durante il safari.
 

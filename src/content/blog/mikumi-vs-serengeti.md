@@ -17,7 +17,7 @@ Choose the Serengeti if you have four days or more and a budget of a few thousan
 | Size | 3,230 km² | About 14,760 km² |
 | Time you need | 2–3 days | 4 days or more |
 | Park entry per adult per day | US$35.40 | About US$83 in high season |
-| Typical cost | 3 days from US$495 per person for two | Usually from about US$2,000 per person for 3–4 days with flights |
+| Typical cost | 3 days from US$595 per person for two | Usually from about US$2,000 per person for 3–4 days with flights |
 | Famous for | Easy wildlife on open plains, close to the coast | The wildebeest migration, big cats, endless plains |
 | Missing | Rhinos, cheetahs, the migration | Nothing much, except quiet in high season |
 | Other vehicles | Few | Many at popular sightings from June to October |
@@ -35,7 +35,7 @@ If Tanzania is your once-in-a-lifetime safari and you have the time and the mone
 ## What Mikumi has that the Serengeti does not
 
 - **It is close.** From Dar es Salaam it is 1.5 hours on the SGR train and 2 hours by road. From Zanzibar, add the morning ferry or a 20-minute flight. You need no domestic flight and no extra week.
-- **It costs far less.** Park entry is less than half, there are no flights to pay for, and a private 3-day safari with a vehicle, a guide, meals and two nights in a luxury tent starts at US$495 per person for two people.
+- **It costs far less.** Park entry is less than half, there are no flights to pay for, and a private 3-day safari with a vehicle, a guide, meals and two nights in a luxury tent starts at US$595 per person for two people.
 - **It is quiet.** At a lion sighting in Mikumi you are often the only vehicle, or one of two or three.
 - **It fits a beach holiday.** You can leave Zanzibar in the morning, spend two or three days on safari and be back on the beach without rebuilding your whole trip.
 

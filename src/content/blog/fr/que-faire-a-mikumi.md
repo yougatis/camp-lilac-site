@@ -17,7 +17,6 @@ Un boma est le village d'une famille maasaï. Avec votre guide, vous rencontrez 
 
 - Dans notre [safari de 4 jours](/fr/safaris-mikumi/4-day-mikumi-udzungwa-safari), la visite a lieu le premier jour, à l'arrivée.
 - Dans le [safari de 3 jours](/fr/safaris-mikumi/3-day-mikumi-safari), vous pouvez remplacer une partie du deuxième jour par un boma ou un village voisin, au même prix. Dites-le-nous à la réservation.
-- Dans le [safari de luxe](/fr/safari-de-luxe), c'est votre choix du deuxième jour, et c'est compris.
 
 ## Marcher jusqu'à la cascade de Sanje
 
@@ -25,7 +24,7 @@ Les monts Udzungwa sont à environ une heure de route du camp. Mikumi est une sa
 
 La randonnée jusqu'à la cascade de Sanje dure environ cinq heures aller-retour, avec un ranger du parc. Elle est raide par endroits, et l'on peut nager dans les bassins au pied de la chute. Vous verrez peut-être des colobes rouges en chemin.
 
-C'est le troisième jour de notre safari de 4 jours, qui coûte US$619 par personne pour deux personnes. Si vous doutez de votre forme, lisez d'abord [notre guide de la randonnée](/fr/blog/monts-udzungwa-et-cascade-de-sanje).
+C'est le troisième jour de notre safari de 4 jours, qui coûte US$770 par personne pour deux personnes. Si vous doutez de votre forme, lisez d'abord [notre guide de la randonnée](/fr/blog/monts-udzungwa-et-cascade-de-sanje).
 
 ## S'arrêter à la mare aux hippopotames
 

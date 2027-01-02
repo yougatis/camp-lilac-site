@@ -26,22 +26,9 @@ Mikumi est calme comparé aux célèbres parcs du nord. Lors de nombreux safaris
 
 Pour une lune de miel, choisissez la [Mountain View Cabin](/fr/tentes-et-cabines/mountain-view-cabin), notre plus belle chambre. Une cabine privée au toit de chaume face aux monts Mikumi, avec un lit king size, une grande terrasse privée et une baignoire îlot près de la fenêtre, avec vue sur la brousse. Les Luxury Mountain View Tents font face aux mêmes montagnes et conviennent aux couples qui aiment dormir sous la toile.
 
-Admirez le coucher du soleil sur les monts Mikumi depuis votre terrasse. Avec le safari de luxe, le petit-déjeuner peut aussi être servi sur votre terrasse.
+Admirez le coucher du soleil sur les monts Mikumi depuis votre terrasse.
 
-## Le safari de luxe de 3 jours à Mikumi
-
-Notre [safari de luxe de 3 jours à Mikumi](/fr/safari-de-luxe) est conçu pour les couples qui veulent que tout soit pris en charge : 695 € par personne, tout compris, à partir de deux voyageurs.
-
-- Deux nuits dans la Mountain View Cabin ou une Luxury Mountain View Tent
-- Votre propre Land Rover ouvert et un guide expérimenté
-- Un safari l'après-midi du jour 1 et une journée entière dans le parc le jour 2
-- Un déjeuner du chef sur une table dressée dans le parc
-- Tous les repas et toutes les boissons au camp, bar compris
-- Le ferry depuis Zanzibar et le train SGR, ou une voiture privée depuis Dar es Salaam
-
-Si vous préférez prendre l'avion de Zanzibar à Mikumi, les vols sont en plus : environ 135–240 € par personne et par trajet, selon le jour et l'heure du vol.
-
-Avec un budget plus serré, nos safaris de 2 et 3 jours commencent à 394 US$ et 495 US$ par personne pour deux personnes, avec le train, les transferts et les droits d'entrée du parc. Vous pouvez aussi y choisir la Mountain View Cabin.
+Nos safaris de 2 et 3 jours commencent à 495 US$ et 595 US$ par personne pour deux personnes, avec le train, les transferts et les droits d'entrée du parc. Vous pouvez aussi y choisir la Mountain View Cabin.
 
 ## Un itinéraire de lune de miel de 10 jours
 

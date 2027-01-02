@@ -56,7 +56,7 @@ Conseils :
 
 Nos safaris de 2, 3 et 4 jours comprennent les billets SGR en classe économique de Dar es Salaam à Morogoro aller-retour, ainsi que les transferts entre la gare de Morogoro et le camp. Nous réservons les billets, nous vous les envoyons, et notre chauffeur vous attend sur le quai à Morogoro.
 
-Le [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) est le week-end classique depuis Dar es Salaam : à partir de 394 US$ par personne pour deux personnes (prix de décembre 2026), avec le train, les transferts, les droits d'entrée du parc, un véhicule privé avec guide, une nuit en tente de luxe et les repas.
+Le [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) est le week-end classique depuis Dar es Salaam : à partir de 495 US$ par personne pour deux personnes (prix de décembre 2026), avec le train, les transferts, les droits d'entrée du parc, un véhicule privé avec guide, une nuit en tente de luxe et les repas.
 
 Pour tout le voyage étape par étape, lisez [de Dar es Salaam à Mikumi en train SGR](/fr/blog/de-dar-es-salaam-a-mikumi-en-train-sgr). Pour tous les moyens de venir au camp, y compris par la route, voyez [comment venir](/fr/comment-venir), et pour les budgets [combien coûte un safari à Mikumi](/fr/blog/combien-coute-un-safari-a-mikumi).
 

@@ -29,7 +29,7 @@ Funziona anche al contrario. Se siete già a Zanzibar, vi prendiamo al traghetto
 
 **Giorni 5–7. Zanzibar.** Traghetto o volo breve fino all'isola. Stone Town, le spiagge della costa nord o est e il volo di ritorno da Zanzibar.
 
-Questo itinerario usa il nostro [safari di 3 giorni a Mikumi](/it/safari-mikumi/3-day-mikumi-safari): da 495 US$ a persona in due, con il treno SGR andata e ritorno, i trasferimenti, due notti in tenda di lusso o in una cabin, gli ingressi al parco, un veicolo privato con guida e i pasti. Prezzi di dicembre 2026.
+Questo itinerario usa il nostro [safari di 3 giorni a Mikumi](/it/safari-mikumi/3-day-mikumi-safari): da 595 US$ a persona in due, con il treno SGR andata e ritorno, i trasferimenti, due notti in tenda di lusso o in una cabin, gli ingressi al parco, un veicolo privato con guida e i pasti. Prezzi di dicembre 2026.
 
 ## L'itinerario di 10 giorni: safari di 4 giorni con Udzungwa + Zanzibar
 
@@ -45,13 +45,13 @@ Questo itinerario usa il nostro [safari di 3 giorni a Mikumi](/it/safari-mikumi/
 
 **Giorni 6–10. Zanzibar.** Cinque notti: due a Stone Town e tre al mare sono una buona divisione. Volo di ritorno da Zanzibar.
 
-Questo itinerario usa il nostro [safari di 4 giorni Mikumi e Udzungwa](/it/safari-mikumi/4-day-mikumi-udzungwa-safari): da 619 US$ a persona in due, con il treno, i trasferimenti, tre notti al campo, l'ingresso al parco di Udzungwa e il trekking, gli ingressi al parco, un veicolo privato con guida e i pasti.
+Questo itinerario usa il nostro [safari di 4 giorni Mikumi e Udzungwa](/it/safari-mikumi/4-day-mikumi-udzungwa-safari): da 770 US$ a persona in due, con il treno, i trasferimenti, tre notti al campo, l'ingresso al parco di Udzungwa e il trekking, gli ingressi al parco, un veicolo privato con guida e i pasti.
 
 ## Da Mikumi a Zanzibar
 
 - **Treno e traghetto.** Treno da Morogoro a Dar es Salaam, poi il traghetto veloce per Zanzibar, circa 2 ore. Il modo più economico; con gli orari del treno spesso serve una notte a Dar es Salaam in mezzo.
 - **Treno e volo.** Treno fino a Dar es Salaam, poi un volo breve per Zanzibar.
-- **Direttamente in aereo.** Un piccolo aereo da Mikumi a Zanzibar: circa 150–270 US$ a persona per tratta, secondo il giorno e l'orario del volo. Il modo più veloce, e arrivate sull'isola lo stesso giorno.
+- **Direttamente in aereo.** Un piccolo aereo da Mikumi a Zanzibar: circa 150–300 US$ a persona per tratta, secondo il giorno e l'orario del volo. Il modo più veloce, e arrivate sull'isola lo stesso giorno.
 
 Ogni pagina safari mostra il prezzo per ogni modo di arrivare, in treno, in auto, in traghetto o in aereo. Diteci cosa preferite e organizziamo tutto.
 

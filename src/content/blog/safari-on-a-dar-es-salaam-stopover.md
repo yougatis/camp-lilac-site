@@ -14,9 +14,9 @@ Yes, you can do a safari on a stopover in Dar es Salaam. With one free day you t
 | Free time in Dar es Salaam | What fits | Price per person, for two guests |
 |---|---|---|
 | Less than a full day | No safari. Stay in the city. | |
-| One full day | [1-day safari](/safaris/1-day-mikumi-safari) by train | US$214 |
-| Two days, one night | [2-day safari](/safaris/2-day-mikumi-safari) | US$394 |
-| Three days, two nights | [3-day safari](/safaris/3-day-mikumi-safari) | US$495 |
+| One full day | [1-day safari](/safaris/1-day-mikumi-safari) by train | US$320 |
+| Two days, one night | [2-day safari](/safaris/2-day-mikumi-safari) | US$495 |
+| Three days, two nights | [3-day safari](/safaris/3-day-mikumi-safari) | US$595 |
 
 Each price includes the SGR train tickets both ways, our driver, park fees, a private open-roof jeep with a guide, and meals on safari.
 

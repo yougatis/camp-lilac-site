@@ -17,7 +17,7 @@ Wählen Sie die Serengeti, wenn Sie vier Tage oder mehr und ein Budget von einig
 | Größe | 3.230 km² | Etwa 14.760 km² |
 | Zeit, die Sie brauchen | 2–3 Tage | 4 Tage oder mehr |
 | Parkeintritt pro Erwachsenem und Tag | 35,40 US$ | Etwa 83 US$ in der Hochsaison |
-| Typische Kosten | 3 Tage ab 495 US$ pro Person bei zwei Reisenden | Meist ab etwa 2.000 US$ pro Person für 3–4 Tage mit Flügen |
+| Typische Kosten | 3 Tage ab 595 US$ pro Person bei zwei Reisenden | Meist ab etwa 2.000 US$ pro Person für 3–4 Tage mit Flügen |
 | Bekannt für | Tiere, die auf offenen Ebenen leicht zu sehen sind, nah an der Küste | Die Gnuwanderung, Großkatzen, endlose Ebenen |
 | Es fehlen | Nashörner, Geparden, die Wanderung | Kaum etwas, außer Ruhe in der Hochsaison |
 | Andere Fahrzeuge | Wenige | Viele an beliebten Sichtungen von Juni bis Oktober |
@@ -35,7 +35,7 @@ Wenn Tansania Ihre Safari ist, die man nur einmal im Leben macht, und Sie Zeit u
 ## Was Mikumi hat und die Serengeti nicht
 
 - **Es ist nah.** Ab Dar es Salaam sind es 1,5 Stunden mit dem SGR-Zug und 2 Stunden auf der Straße. Ab Sansibar kommt die Fähre am Morgen oder ein 20-Minuten-Flug dazu. Sie brauchen keinen Inlandsflug und keine zusätzliche Woche.
-- **Es kostet viel weniger.** Der Parkeintritt ist weniger als halb so hoch, Flüge fallen nicht an, und eine private 3-Tage-Safari mit Fahrzeug, Guide, Mahlzeiten und zwei Nächten im Luxuszelt beginnt bei 495 US$ pro Person für zwei Reisende.
+- **Es kostet viel weniger.** Der Parkeintritt ist weniger als halb so hoch, Flüge fallen nicht an, und eine private 3-Tage-Safari mit Fahrzeug, Guide, Mahlzeiten und zwei Nächten im Luxuszelt beginnt bei 595 US$ pro Person für zwei Reisende.
 - **Es ist ruhig.** Bei einer Löwensichtung in Mikumi sind Sie oft das einzige Fahrzeug oder eines von zwei oder drei.
 - **Es passt zum Strandurlaub.** Sie verlassen Sansibar am Morgen, sind zwei oder drei Tage auf Safari und liegen wieder am Strand, ohne die ganze Reise umzuplanen.
 

@@ -58,7 +58,7 @@ Die Wanderung geht das ganze Jahr. Von Juni bis Oktober ist Trockenzeit: Der Weg
 
 Unsere [4-Tage-Safari Mikumi und Udzungwa](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari) enthält die Wanderung. Tag 1 ist die Zugfahrt ab Dar es Salaam und der Besuch eines Maasai-Bomas, Tag 2 ein ganzer Tag Pirschfahrten in Mikumi, und an Tag 3 fahren Sie um 07:00 Uhr nach Udzungwa und sind zum Abendessen zurück im Camp. Der Eintritt in den Udzungwa-Park und die Wanderung mit Ranger sind inklusive.
 
-Sie kostet ab 619 US$ pro Person bei zwei Reisenden (Stand Dezember 2026), inklusive SGR-Zugtickets hin und zurück, Transfers, drei Nächten in einem Luxuszelt oder einer Cabin, Parkgebühren, privatem Fahrzeug mit Guide und Mahlzeiten.
+Sie kostet ab 770 US$ pro Person bei zwei Reisenden (Stand Dezember 2026), inklusive SGR-Zugtickets hin und zurück, Transfers, drei Nächten in einem Luxuszelt oder einer Cabin, Parkgebühren, privatem Fahrzeug mit Guide und Mahlzeiten.
 
 Wenn Sie zwischen drei und vier Tagen schwanken, lesen Sie [Wie viele Tage braucht man für Mikumi?](/de/blog/wie-viele-tage-fuer-mikumi). Was Sie auf den Pirschfahrten sehen, steht in [Welche Tiere sehen Sie in Mikumi?](/de/blog/tiere-im-mikumi-nationalpark).
 

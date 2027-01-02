@@ -13,10 +13,10 @@ Mikumi ist die günstigste Großwild-Safari Tansanias, die Sie ohne Flug erreich
 
 Für zwei oder mehr Personen, die zusammen reisen, können Sie in der Saison 2026/27 ungefähr rechnen mit:
 
-- **Einem Tag im Park ab Morogoro oder ab dem Camp:** ab US$214 pro Person, alles im Park inklusive.
-- **Einem Wochenende ab Dar es Salaam mit dem Zug (2 Tage, 1 Nacht):** US$394 pro Person insgesamt, die Zugtickets sind im Paket enthalten.
-- **Demselben Wochenende ab Sansibar mit der Fähre:** etwa US$470–540 pro Person; rechnen Sie US$320–400 dazu, wenn Sie in beide Richtungen fliegen.
-- **Drei Tagen und zwei Nächten ab Dar es Salaam:** etwa US$500 pro Person insgesamt.
+- **Einem Tag im Park ab Morogoro oder ab dem Camp:** ab US$320 pro Person, alles im Park inklusive.
+- **Einem Wochenende ab Dar es Salaam mit dem Zug (2 Tage, 1 Nacht):** US$495 pro Person insgesamt, die Zugtickets sind im Paket enthalten.
+- **Demselben Wochenende ab Sansibar mit der Fähre:** etwa US$550 pro Person; rechnen Sie US$320–400 dazu, wenn Sie in beide Richtungen fliegen.
+- **Drei Tagen und zwei Nächten ab Dar es Salaam:** etwa US$600 pro Person insgesamt.
 
 Wer allein reist, zahlt für dieselbe Reise mehr, weil Fahrzeug und Guide privat sind und sich die Kosten nicht teilen. Im Camp Lilac reisen Kinder unter 4 Jahren kostenlos, Kinder von 4 bis 11 Jahren zahlen die Hälfte.
 
@@ -67,26 +67,26 @@ Unsere Pakete haben einen Preis pro Person ab zwei Personen und enthalten alles 
 
 | Paket | Pro Person, ab 2 Personen | Alleinreisende |
 |---|---|---|
-| [Mikumi-Tagessafari](/de/mikumi-safaris/1-day-mikumi-safari) | Ab US$214 | US$394 |
-| [Mikumi-Safari, 2 Tage, 1 Nacht](/de/mikumi-safaris/2-day-mikumi-safari) | US$394 | US$619 |
-| [Mikumi-Safari, 3 Tage, 2 Nächte](/de/mikumi-safaris/3-day-mikumi-safari) | US$495 | US$850 |
-| [Safari Mikumi und Udzungwa-Wasserfälle, 4 Tage, 3 Nächte](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari) | US$619 | US$895 |
+| [Mikumi-Tagessafari](/de/mikumi-safaris/1-day-mikumi-safari) | Ab US$320 | US$515 |
+| [Mikumi-Safari, 2 Tage, 1 Nacht](/de/mikumi-safaris/2-day-mikumi-safari) | US$495 | US$775 |
+| [Mikumi-Safari, 3 Tage, 2 Nächte](/de/mikumi-safaris/3-day-mikumi-safari) | US$595 | US$1020 |
+| [Safari Mikumi und Udzungwa-Wasserfälle, 4 Tage, 3 Nächte](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari) | US$770 | US$1190 |
 
 ## 5. Vier durchgerechnete Budgets
 
 Alle Beträge pro Person, für zwei Personen, die sich ein Fahrzeug und ein Zelt teilen, Saison 2026/27.
 
 **A. Ein Tag im Park ab Morogoro**
-Mikumi-Tagessafari US$214. Rechnen Sie eine Nacht im Camp Lilac davor oder danach dazu (ab US$70 pro Person im geteilten Luxuszelt, Frühstück und Abendessen inklusive), wenn Sie nicht am selben Abend nach Morogoro zurückfahren möchten. **Insgesamt: US$214–290.**
+Mikumi-Tagessafari US$320. Rechnen Sie eine Nacht im Camp Lilac davor oder danach dazu (ab US$70 pro Person im geteilten Luxuszelt, Frühstück und Abendessen inklusive), wenn Sie nicht am selben Abend nach Morogoro zurückfahren möchten. **Insgesamt: US$320–390.**
 
 **B. Das Wochenende ab Dar es Salaam mit dem Zug**
-2-Tage-Safari US$394, Zugtickets hin und zurück enthalten. **Insgesamt: US$394.** Die Abholung an Ihrem Hotel, am Flughafen oder an der Fähre in Dar es Salaam ist schon im Paket enthalten.
+2-Tage-Safari US$495, Zugtickets hin und zurück enthalten. **Insgesamt: US$495.** Die Abholung an Ihrem Hotel, am Flughafen oder an der Fähre in Dar es Salaam ist schon im Paket enthalten.
 
 **C. Das Wochenende ab Sansibar**
-Budget B plus die Schnellfähre hin und zurück (US$70–140). **Insgesamt: etwa US$470–540.** Lieber fliegen? Ersetzen Sie die Fähre durch Flüge zu US$160–200 pro Strecke: etwa US$720–800.
+Budget B plus die Schnellfähre hin und zurück (US$55). **Insgesamt: etwa US$550.** Lieber fliegen? Ersetzen Sie die Fähre durch Flüge zu US$160–200 pro Strecke: etwa US$815–895.
 
 **D. Drei Tage ab Dar es Salaam**
-3-Tage-Safari US$495, Zugtickets enthalten. **Insgesamt: US$495.** Pro Tag im Park ist das das günstigste der vier Budgets, weil Sie der ganze mittlere Tag nur die zusätzliche Nacht und die Mahlzeiten kostet.
+3-Tage-Safari US$595, Zugtickets enthalten. **Insgesamt: US$595.** Pro Tag im Park ist das das günstigste der vier Budgets, weil Sie der ganze mittlere Tag nur die zusätzliche Nacht und die Mahlzeiten kostet.
 
 ## 6. Weniger ausgeben, ohne an der Safari zu sparen
 

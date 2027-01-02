@@ -17,7 +17,7 @@ Choisissez le Serengeti si vous avez quatre jours ou plus et un budget de quelqu
 | Superficie | 3 230 km² | Environ 14 760 km² |
 | Temps nécessaire | 2 à 3 jours | 4 jours ou plus |
 | Entrée par adulte et par jour | 35,40 US$ | Environ 83 US$ en haute saison |
-| Budget type | 3 jours à partir de 495 US$ par personne pour deux | Généralement à partir d’environ 2 000 US$ par personne pour 3 à 4 jours avec les vols |
+| Budget type | 3 jours à partir de 595 US$ par personne pour deux | Généralement à partir d’environ 2 000 US$ par personne pour 3 à 4 jours avec les vols |
 | Connu pour | Des animaux faciles à voir dans des plaines ouvertes, près de la côte | La migration des gnous, les grands félins, des plaines sans fin |
 | Ce qui manque | Les rhinocéros, les guépards, la migration | Presque rien, sauf le calme en haute saison |
 | Autres véhicules | Peu | Beaucoup aux observations les plus courues, de juin à octobre |
@@ -35,7 +35,7 @@ Si la Tanzanie est le safari de votre vie et que vous avez le temps et le budget
 ## Ce que Mikumi a et que le Serengeti n’a pas
 
 - **Il est proche.** Depuis Dar es Salaam, il faut 1 h 30 en train SGR et 2 heures de route. Depuis Zanzibar, ajoutez le ferry du matin ou un vol de 20 minutes. Il ne faut ni vol intérieur ni semaine supplémentaire.
-- **Il coûte bien moins cher.** L’entrée du parc est inférieure de plus de moitié, il n’y a pas de vols à payer, et un safari privé de 3 jours avec véhicule, guide, repas et deux nuits en tente de luxe commence à 495 US$ par personne pour deux.
+- **Il coûte bien moins cher.** L’entrée du parc est inférieure de plus de moitié, il n’y a pas de vols à payer, et un safari privé de 3 jours avec véhicule, guide, repas et deux nuits en tente de luxe commence à 595 US$ par personne pour deux.
 - **Il est calme.** Devant des lions, à Mikumi, vous êtes souvent le seul véhicule, ou l’un des deux ou trois présents.
 - **Il se combine avec un séjour à la plage.** Vous pouvez quitter Zanzibar le matin, passer deux ou trois jours en safari et retrouver la plage sans refaire tout votre voyage.
 

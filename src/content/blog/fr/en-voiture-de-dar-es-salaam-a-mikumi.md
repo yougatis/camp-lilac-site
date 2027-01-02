@@ -61,7 +61,7 @@ Ce sont des conseils généraux pour conduire en Tanzanie, pas des règles à no
 | Horaires libres | Oui | Horaires fixes du train |
 | Idéal pour | Voiture personnelle, vols tardifs, beaucoup de bagages | Presque tous les autres |
 
-Le train relie Dar es Salaam à Morogoro en 1 h 30 environ, et notre chauffeur vous attend sur le quai. Nos safaris de deux jours ou plus comprennent les billets de train aller-retour et les transferts. Le [safari de 2 jours](/fr/safaris-mikumi/2-day-mikumi-safari) coûte US$394 par personne pour deux personnes. Lisez [de Dar es Salaam à Mikumi en train SGR](/fr/blog/de-dar-es-salaam-a-mikumi-en-train-sgr) pour les étapes.
+Le train relie Dar es Salaam à Morogoro en 1 h 30 environ, et notre chauffeur vous attend sur le quai. Nos safaris de deux jours ou plus comprennent les billets de train aller-retour et les transferts. Le [safari de 2 jours](/fr/safaris-mikumi/2-day-mikumi-safari) coûte US$495 par personne pour deux personnes. Lisez [de Dar es Salaam à Mikumi en train SGR](/fr/blog/de-dar-es-salaam-a-mikumi-en-train-sgr) pour les étapes.
 
 ## Questions fréquentes
 

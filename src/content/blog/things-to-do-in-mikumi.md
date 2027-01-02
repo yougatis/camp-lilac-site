@@ -17,7 +17,6 @@ A boma is a Maasai family homestead. With your guide you meet the family, see ho
 
 - On our [4-day safari](/safaris/4-day-mikumi-udzungwa-safari) the visit is on day 1, on arrival.
 - On the [3-day safari](/safaris/3-day-mikumi-safari) you can swap part of day 2 for a boma or a nearby village, at the same price. Tell us when you book.
-- On the [luxury safari](/luxury-safari) it is your choice on day 2, and it is included.
 
 ## Hike to the Sanje Waterfall
 
@@ -25,7 +24,7 @@ The Udzungwa Mountains are about an hour's drive from the camp. Mikumi is open g
 
 The hike to the Sanje Waterfall takes about five hours there and back, with a park ranger. It is steep in places, and you can swim in the pools below the falls. You may see red colobus monkeys on the way.
 
-It is day 3 of our 4-day safari, which costs US$619 per person for two guests. Read [our guide to the hike](/blog/udzungwa-sanje-waterfall-hike) first if you are not sure about your fitness.
+It is day 3 of our 4-day safari, which costs US$770 per person for two guests. Read [our guide to the hike](/blog/udzungwa-sanje-waterfall-hike) first if you are not sure about your fitness.
 
 ## Stand at the hippo pools
 

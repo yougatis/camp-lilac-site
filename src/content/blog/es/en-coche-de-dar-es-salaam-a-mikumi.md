@@ -61,7 +61,7 @@ Son consejos generales para conducir en Tanzania, no normas nuestras:
 | Horario flexible | Sí | Horarios fijos del tren |
 | Mejor para | Coche propio, vuelos que llegan tarde, mucho equipaje | Casi todos los demás |
 
-El tren hace Dar es Salaam–Morogoro en alrededor de 1,5 horas, y nuestro conductor le espera en el andén. Nuestros safaris de dos días o más incluyen los billetes de tren de ida y vuelta y los traslados. El [safari de 2 días](/es/safaris-mikumi/2-day-mikumi-safari) cuesta US$394 por persona para dos personas. Lea [de Dar es Salaam a Mikumi en tren SGR](/es/blog/de-dar-es-salaam-a-mikumi-en-tren-sgr) para ver los pasos.
+El tren hace Dar es Salaam–Morogoro en alrededor de 1,5 horas, y nuestro conductor le espera en el andén. Nuestros safaris de dos días o más incluyen los billetes de tren de ida y vuelta y los traslados. El [safari de 2 días](/es/safaris-mikumi/2-day-mikumi-safari) cuesta US$495 por persona para dos personas. Lea [de Dar es Salaam a Mikumi en tren SGR](/es/blog/de-dar-es-salaam-a-mikumi-en-tren-sgr) para ver los pasos.
 
 ## Preguntas frecuentes
 

@@ -76,7 +76,7 @@ Camp Lilac ist ein Luxus-Zeltcamp direkt außerhalb des Parks: 2 km von der Fern
 
 Ehrlich gesagt, was wir nicht haben: keine Nachtfahrten, noch keinen Pool und kein WLAN in den Zelten. Im Restaurant funktioniert es.
 
-Unsere Safaris enthalten das Zimmer, die Parkgebühren, einen privaten Jeep mit Guide und alle Mahlzeiten. Die [3-Tage-Safari](/de/mikumi-safaris/3-day-mikumi-safari) kostet US$495 pro Person bei zwei Personen.
+Unsere Safaris enthalten das Zimmer, die Parkgebühren, einen privaten Jeep mit Guide und alle Mahlzeiten. Die [3-Tage-Safari](/de/mikumi-safaris/3-day-mikumi-safari) kostet US$595 pro Person bei zwei Personen.
 
 ## Häufige Fragen
 

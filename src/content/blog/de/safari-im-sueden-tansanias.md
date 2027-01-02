@@ -41,7 +41,7 @@ Nyerere, früher Teil des Selous-Wildreservats, ist einer der größten Parks Af
 
 ## So kombinieren Sie die Parks
 
-- **4 Tage: Mikumi und Udzungwa.** Das ist unsere [4-Tage-Safari](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari): Besuch eines Maasai-Bomas, ein ganzer Tag Pirschfahrten, die Wanderung zum Sanje-Wasserfall und drei Nächte im Camp. US$619 pro Person bei zwei Personen, mit dem Zug ab Daressalam.
+- **4 Tage: Mikumi und Udzungwa.** Das ist unsere [4-Tage-Safari](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari): Besuch eines Maasai-Bomas, ein ganzer Tag Pirschfahrten, die Wanderung zum Sanje-Wasserfall und drei Nächte im Camp. US$770 pro Person bei zwei Personen, mit dem Zug ab Daressalam.
 - **Etwa eine Woche: Ruaha dazu.** Nach Mikumi und Udzungwa fahren Sie auf der Straße über Iringa weiter nach Ruaha. Mikumi liegt an dieser Straße. Es ist der natürliche erste Halt und auf dem Rückweg ein guter Ort zum Übernachten.
 - **Zehn Tage oder mehr: Nyerere dazu.** Sie kehren nach Daressalam zurück und fliegen nach Nyerere, oder Sie beenden die Reise auf Sansibar.
 

@@ -61,7 +61,7 @@ Das sind allgemeine Tipps für das Fahren in Tansania, keine Regeln von uns:
 | Flexible Zeiten | Ja | Feste Zugzeiten |
 | Am besten für | Eigenes Auto, späte Flüge, viel Gepäck | Fast alle anderen |
 
-Der Zug braucht von Daressalam nach Morogoro etwa 1,5 Stunden, und unser Fahrer erwartet Sie am Bahnsteig. Unsere Safaris ab zwei Tagen enthalten die Zugtickets hin und zurück und die Transfers. Die [2-Tage-Safari](/de/mikumi-safaris/2-day-mikumi-safari) kostet US$394 pro Person bei zwei Personen. Die einzelnen Schritte lesen Sie in [mit dem SGR-Zug von Daressalam nach Mikumi](/de/blog/mit-dem-sgr-zug-von-dar-es-salaam-nach-mikumi).
+Der Zug braucht von Daressalam nach Morogoro etwa 1,5 Stunden, und unser Fahrer erwartet Sie am Bahnsteig. Unsere Safaris ab zwei Tagen enthalten die Zugtickets hin und zurück und die Transfers. Die [2-Tage-Safari](/de/mikumi-safaris/2-day-mikumi-safari) kostet US$495 pro Person bei zwei Personen. Die einzelnen Schritte lesen Sie in [mit dem SGR-Zug von Daressalam nach Mikumi](/de/blog/mit-dem-sgr-zug-von-dar-es-salaam-nach-mikumi).
 
 ## Häufige Fragen
 

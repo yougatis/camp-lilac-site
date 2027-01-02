@@ -61,7 +61,7 @@ Sono consigli generali per guidare in Tanzania, non regole nostre:
 | Orari flessibili | Sì | Orari fissi del treno |
 | Adatto a | Auto propria, voli che arrivano tardi, molti bagagli | Quasi tutti gli altri |
 
-Il treno percorre Dar es Salaam–Morogoro in circa 1,5 ore, e il nostro autista vi aspetta sul binario. I nostri safari da due giorni in su comprendono i biglietti del treno andata e ritorno e i transfer. Il [safari di 2 giorni](/it/safari-mikumi/2-day-mikumi-safari) costa US$394 a persona per due persone. Leggete [da Dar es Salaam a Mikumi in treno SGR](/it/blog/da-dar-es-salaam-a-mikumi-in-treno-sgr) per i passaggi.
+Il treno percorre Dar es Salaam–Morogoro in circa 1,5 ore, e il nostro autista vi aspetta sul binario. I nostri safari da due giorni in su comprendono i biglietti del treno andata e ritorno e i transfer. Il [safari di 2 giorni](/it/safari-mikumi/2-day-mikumi-safari) costa US$495 a persona per due persone. Leggete [da Dar es Salaam a Mikumi in treno SGR](/it/blog/da-dar-es-salaam-a-mikumi-in-treno-sgr) per i passaggi.
 
 ## Domande frequenti
 

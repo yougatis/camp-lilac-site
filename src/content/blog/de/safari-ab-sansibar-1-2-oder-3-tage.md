@@ -34,7 +34,7 @@ Sie verzichten dabei auf die beste Tageszeit. Die Tiere sind bei Sonnenaufgang u
 
 Die Route mit Übernachtung führt über See und Schiene: die Fähre um 07:00 Uhr nach Dar es Salaam, der SGR-Zug nach Morogoro (1,5 Stunden) und 2 Stunden mit dem Auto. Am Nachmittag sind Sie im Park, für eine Pirschfahrt bis in die goldene Stunde; danach gibt es Abendessen im Camp mit Blick auf die Mikumi-Berge und eine Nacht im Luxuszelt mit eigenem Bad. Am nächsten Morgen sind Sie bei Sonnenaufgang wieder im Park und nach dem Mittagessen im Zug.
 
-Für zwei Personen kostet die ganze Reise etwa 520–600 US$ pro Person: unsere [2-Tage-Safari in Mikumi](/de/mikumi-safaris/2-day-mikumi-safari) ab 394 US$ pro Person, dazu die Fähre, der Zug und der Transfer zurück zum Bahnhof. Das ist die Preisspanne des Tagesausflugs, aber mit privatem Fahrzeug, zwei Pirschfahrten zur richtigen Tageszeit und einer Nacht im Busch.
+Für zwei Personen kostet die ganze Reise etwa 520–600 US$ pro Person: unsere [2-Tage-Safari in Mikumi](/de/mikumi-safaris/2-day-mikumi-safari) ab 495 US$ pro Person, dazu die Fähre, der Zug und der Transfer zurück zum Bahnhof. Das ist die Preisspanne des Tagesausflugs, aber mit privatem Fahrzeug, zwei Pirschfahrten zur richtigen Tageszeit und einer Nacht im Busch.
 
 Die Rückreise braucht etwas Planung. Der Nachmittagszug erreicht Dar es Salaam meist erst, wenn die letzte Fähre schon weg ist; die meisten Gäste nehmen deshalb einen Abendflug zurück auf die Insel oder übernachten in Dar es Salaam. Die Routen stehen in [Von Sansibar nach Mikumi: Flug, Fähre und Zug im Vergleich](/de/blog/von-sansibar-nach-mikumi).
 
@@ -43,8 +43,6 @@ Die Rückreise braucht etwas Planung. Der Nachmittagszug erreicht Dar es Salaam 
 Die [3-Tage-Safari in Mikumi](/de/mikumi-safaris/3-day-mikumi-safari) kostet 79 US$ mehr pro Person als die 2-Tage-Safari. Dafür bekommen Sie eine Fahrt zum Sonnenuntergang am Ankunftstag, einen ganzen Tag im Park, eine letzte Fahrt auf dem Heimweg und zwei Nächte im Camp.
 
 Der ganze Tag macht den Unterschied. Sie erreichen die Hippo-Pools und die Pisten weiter weg vom Tor, können bei einer Sichtung warten, statt weiterzufahren, und kommen ins Camp zurück, ohne auf die Uhr zu sehen. Die Anreise ist dieselbe wie bei zwei Tagen; Sie bekommen also viel mehr Park für dieselbe Reise.
-
-Wenn Sie alles in einem Preis möchten, einschließlich Fähre und Zug, gibt es auch die [3-Tage-Luxussafari in Mikumi](/de/luxus-safari) für 776 US$ pro Person ab zwei Gästen.
 
 ## Was sollten Sie buchen?
 

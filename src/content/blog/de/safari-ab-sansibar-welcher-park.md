@@ -25,8 +25,8 @@ Mikumi liegt auf dem Festland, etwa 3,5 Stunden von Dar es Salaam mit dem SGR-Zu
 
 Ab Sansibar gibt es zwei Wege:
 
-- **Fähre und Zug.** Fähre nach Dar es Salaam, SGR-Zug nach Morogoro, dann unser Auto zum Camp. Auf unseren Safariseiten kostet dieser Weg zum Beispiel bei der 2-Tage-Safari 484 US$ pro Person bei zwei Reisenden, mit Fähre, Zug und Transfers.
-- **Mit dem Flugzeug.** Ein Kleinflugzeug direkt nach Mikumi. Unsere 2-Tage-Safari ohne Zug und Transfer kostet ab 345 US$ pro Person bei zwei Reisenden, dazu Flüge für ca. 150–270 US$ pro Person und Strecke, je nach Tag und Uhrzeit des Flugs.
+- **Fähre und Zug.** Fähre nach Dar es Salaam, SGR-Zug nach Morogoro, dann unser Auto zum Camp. Auf unseren Safariseiten kostet dieser Weg zum Beispiel bei der 2-Tage-Safari 550 US$ pro Person bei zwei Reisenden, mit Fähre, Zug und Transfers.
+- **Mit dem Flugzeug.** Ein Kleinflugzeug direkt nach Mikumi. Unsere 2-Tage-Safari ohne Zug und Transfer kostet ab 345 US$ pro Person bei zwei Reisenden, dazu Flüge für ca. 150–300 US$ pro Person und Strecke, je nach Tag und Uhrzeit des Flugs.
 
 Die 1-Tages-Safari ab Sansibar geht nur mit Hin- und Rückflug. Für zwei oder drei Tage funktionieren Fähre und Zug gut. Alle Möglichkeiten finden Sie auf [unserer Seite zur Safari ab Sansibar](/de/safari-ab-sansibar).
 

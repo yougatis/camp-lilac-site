@@ -58,7 +58,7 @@ La caminata se puede hacer todo el año. De junio a octubre es la temporada seca
 
 Nuestro [safari de 4 días por Mikumi y Udzungwa](/es/safaris-mikumi/4-day-mikumi-udzungwa-safari) incluye la caminata. El día 1 es el tren desde Dar es Salaam y la visita a un boma masái, el día 2 es un día completo de safari en Mikumi, y el día 3 sales del campamento a las 07:00 hacia Udzungwa y vuelves para la cena. La entrada al parque de Udzungwa y la caminata con guarda están incluidas.
 
-Cuesta desde 619 US$ por persona para dos personas (precios de diciembre de 2026), con los billetes de tren SGR de ida y vuelta, los traslados, tres noches en una tienda de lujo o una cabin, las entradas a los parques, un vehículo privado con guía y las comidas.
+Cuesta desde 770 US$ por persona para dos personas (precios de diciembre de 2026), con los billetes de tren SGR de ida y vuelta, los traslados, tres noches en una tienda de lujo o una cabin, las entradas a los parques, un vehículo privado con guía y las comidas.
 
 Si dudas entre tres y cuatro días, lee [cuántos días necesitas en Mikumi](/es/blog/cuantos-dias-en-mikumi). Para saber qué verás en los safaris, lee [qué animales verás en Mikumi](/es/blog/animales-del-parque-nacional-de-mikumi).
 

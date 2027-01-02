@@ -29,7 +29,7 @@ Andersherum geht es auch. Wenn Sie schon auf Sansibar sind, holen wir Sie an der
 
 **Tag 5–7. Sansibar.** Mit der Fähre oder einem kurzen Flug auf die Insel. Stone Town, die Strände im Norden oder Osten und Ihr Rückflug ab Sansibar.
 
-Dieser Plan nutzt unsere [3-Tage-Safari in Mikumi](/de/mikumi-safaris/3-day-mikumi-safari): ab 495 US$ pro Person bei zwei Reisenden, mit SGR-Zug hin und zurück, Transfers, zwei Nächten im Luxuszelt oder in einer Cabin, Parkgebühren, privatem Fahrzeug mit Guide und Mahlzeiten. Preise Stand Dezember 2026.
+Dieser Plan nutzt unsere [3-Tage-Safari in Mikumi](/de/mikumi-safaris/3-day-mikumi-safari): ab 595 US$ pro Person bei zwei Reisenden, mit SGR-Zug hin und zurück, Transfers, zwei Nächten im Luxuszelt oder in einer Cabin, Parkgebühren, privatem Fahrzeug mit Guide und Mahlzeiten. Preise Stand Dezember 2026.
 
 ## Der 10-Tage-Plan: 4-Tage-Safari mit Udzungwa + Sansibar
 
@@ -45,13 +45,13 @@ Dieser Plan nutzt unsere [3-Tage-Safari in Mikumi](/de/mikumi-safaris/3-day-miku
 
 **Tag 6–10. Sansibar.** Fünf Nächte: zwei in Stone Town und drei am Strand sind eine gute Aufteilung. Rückflug ab Sansibar.
 
-Dieser Plan nutzt unsere [4-Tage-Safari Mikumi und Udzungwa](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari): ab 619 US$ pro Person bei zwei Reisenden, mit Zug, Transfers, drei Nächten im Camp, Eintritt in den Udzungwa-Park und Wanderung, Parkgebühren, privatem Fahrzeug mit Guide und Mahlzeiten.
+Dieser Plan nutzt unsere [4-Tage-Safari Mikumi und Udzungwa](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari): ab 770 US$ pro Person bei zwei Reisenden, mit Zug, Transfers, drei Nächten im Camp, Eintritt in den Udzungwa-Park und Wanderung, Parkgebühren, privatem Fahrzeug mit Guide und Mahlzeiten.
 
 ## Von Mikumi nach Sansibar
 
 - **Zug und Fähre.** Mit dem Zug von Morogoro nach Dar es Salaam, dann mit der Schnellfähre nach Sansibar, etwa 2 Stunden. Der günstigste Weg; wegen der Zugzeiten oft mit einer Nacht in Dar es Salaam dazwischen.
 - **Zug und Flug.** Mit dem Zug nach Dar es Salaam, dann ein kurzer Flug nach Sansibar.
-- **Direkt mit dem Flugzeug.** Ein Kleinflugzeug von Mikumi nach Sansibar: ca. 150–270 US$ pro Person und Strecke, je nach Tag und Uhrzeit des Flugs. Der schnellste Weg, Sie sind am selben Tag auf der Insel.
+- **Direkt mit dem Flugzeug.** Ein Kleinflugzeug von Mikumi nach Sansibar: ca. 150–300 US$ pro Person und Strecke, je nach Tag und Uhrzeit des Flugs. Der schnellste Weg, Sie sind am selben Tag auf der Insel.
 
 Jede Safariseite zeigt den Preis für jede Art der Anreise, mit Zug, Auto, Fähre oder Flugzeug. Sagen Sie uns, was Sie bevorzugen, und wir organisieren es.
 

@@ -88,4 +88,4 @@ Einen Hut, Sonnencreme, etwas Warmes für den Morgen und ein Fernglas. Sehen Sie
 **Werde ich Löwen sehen?**
 Oft, aber nie sicher. Der frühe Morgen bietet die beste Chance. Lesen Sie [die Tiere im Mikumi-Nationalpark](/de/blog/tiere-im-mikumi-nationalpark).
 
-Die 3-Tage-Safari kostet US$495 pro Person bei zwei Personen, mit dem Zug ab Daressalam, zwei Nächten, Parkgebühren und allen Mahlzeiten. Sehen Sie sich [alle unsere Safaris](/de/mikumi-safaris) an.
+Die 3-Tage-Safari kostet US$595 pro Person bei zwei Personen, mit dem Zug ab Daressalam, zwei Nächten, Parkgebühren und allen Mahlzeiten. Sehen Sie sich [alle unsere Safaris](/de/mikumi-safaris) an.

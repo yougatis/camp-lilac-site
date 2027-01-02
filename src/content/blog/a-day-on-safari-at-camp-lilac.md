@@ -88,4 +88,4 @@ A hat, sunscreen, a warm layer for the morning and binoculars. See [what to pack
 **Will I see lions?**
 Often, but never for sure. The early morning gives you the best chance. Read [which animals you will see in Mikumi](/blog/mikumi-safari-animals).
 
-The 3-day safari is US$495 per person for two guests, with the train from Dar es Salaam, two nights, park fees and all meals. See [all our safaris](/safaris).
+The 3-day safari is US$595 per person for two guests, with the train from Dar es Salaam, two nights, park fees and all meals. See [all our safaris](/safaris).

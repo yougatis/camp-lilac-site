@@ -17,7 +17,7 @@ Elija el Serengeti si tiene cuatro días o más y un presupuesto de unos miles d
 | Tamaño | 3.230 km² | Unos 14.760 km² |
 | Tiempo necesario | 2–3 días | 4 días o más |
 | Entrada por adulto y día | 35,40 US$ | Unos 83 US$ en temporada alta |
-| Coste típico | 3 días desde 495 US$ por persona para dos | Normalmente desde unos 2.000 US$ por persona por 3–4 días con vuelos |
+| Coste típico | 3 días desde 595 US$ por persona para dos | Normalmente desde unos 2.000 US$ por persona por 3–4 días con vuelos |
 | Famoso por | Fauna fácil de ver en llanuras abiertas, cerca de la costa | La migración de los ñus, los grandes felinos, llanuras sin fin |
 | Lo que falta | Rinocerontes, guepardos, la migración | Casi nada, salvo tranquilidad en temporada alta |
 | Otros vehículos | Pocos | Muchos en los avistamientos populares, de junio a octubre |
@@ -35,7 +35,7 @@ Si Tanzania es el safari de su vida y tiene tiempo y dinero, vaya al norte.
 ## Lo que tiene Mikumi y el Serengeti no
 
 - **Está cerca.** Desde Dar es Salaam son 1,5 horas en el tren SGR y 2 horas por carretera. Desde Zanzíbar, añada el ferry de la mañana o un vuelo de 20 minutos. No necesita vuelos internos ni una semana más.
-- **Cuesta mucho menos.** La entrada al parque es menos de la mitad, no hay vuelos que pagar, y un safari privado de 3 días con vehículo, guía, comidas y dos noches en una tienda de lujo empieza en 495 US$ por persona para dos personas.
+- **Cuesta mucho menos.** La entrada al parque es menos de la mitad, no hay vuelos que pagar, y un safari privado de 3 días con vehículo, guía, comidas y dos noches en una tienda de lujo empieza en 595 US$ por persona para dos personas.
 - **Es tranquilo.** Ante unos leones, en Mikumi a menudo es el único vehículo, o uno de dos o tres.
 - **Encaja con unas vacaciones de playa.** Puede salir de Zanzíbar por la mañana, pasar dos o tres días de safari y volver a la playa sin rehacer todo el viaje.
 

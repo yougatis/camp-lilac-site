@@ -25,10 +25,10 @@ Mikumi is on the mainland, about 3.5 hours from Dar es Salaam by SGR train and o
 
 From Zanzibar you have two ways in:
 
-- **Ferry and train.** Ferry to Dar es Salaam, SGR train to Morogoro, then our car to the camp. On our safari pages this route costs, for example, US$484 per person for two people on the 2-day safari, with the ferry, the train and the transfers.
-- **By plane.** A small plane straight to Mikumi. Our 2-day safari without the train and transfer costs from US$345 per person for two people, plus flights of about US$150–270 per person each way, depending on the day and the time of the flight.
+- **Ferry and train.** Ferry to Dar es Salaam, SGR train to Morogoro, then our car to the camp. On our safari pages this route costs, for example, US$550 per person for two people on the 2-day safari, with the ferry, the train and the transfers.
+- **By plane.** Flights from Zanzibar straight to Mikumi are hard to plan. Most are planes that big safari companies or hotels hire for their own groups, and only leftover seats are sold, at about US$150–300 per person each way. We do not include or promise flights.
 
-The 1-day safari from Zanzibar only works by flying in and out. For two or three days, the ferry and train work well. See every option on [our safari from Zanzibar page](/safari-from-zanzibar).
+From Zanzibar, plan two or three days: the ferry and train work well, and a single day is too short without a flight. See every option on [our safari from Zanzibar page](/safari-from-zanzibar).
 
 ## Nyerere (Selous): wilderness and boat safaris
 

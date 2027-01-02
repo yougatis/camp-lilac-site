@@ -76,7 +76,7 @@ Camp Lilac is a luxury tented camp just outside the park: 2 km from the highway,
 
 To be fair about what we do not have: no night game drives, no pool yet, and no Wi-Fi in the tents. It works at the restaurant.
 
-Our safaris include the room, the park fees, a private jeep with a guide, and all meals. The [3-day safari](/safaris/3-day-mikumi-safari) is US$495 per person for two guests.
+Our safaris include the room, the park fees, a private jeep with a guide, and all meals. The [3-day safari](/safaris/3-day-mikumi-safari) is US$595 per person for two guests.
 
 ## Questions people ask
 

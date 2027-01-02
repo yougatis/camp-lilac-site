@@ -17,7 +17,6 @@ Ein Boma ist das Gehöft einer Maasai-Familie. Mit Ihrem Guide lernen Sie die Fa
 
 - Auf unserer [4-Tage-Safari](/de/mikumi-safaris/4-day-mikumi-udzungwa-safari) ist der Besuch am ersten Tag, bei der Ankunft.
 - Auf der [3-Tage-Safari](/de/mikumi-safaris/3-day-mikumi-safari) können Sie einen Teil des zweiten Tages gegen ein Boma oder ein Dorf in der Nähe tauschen, zum gleichen Preis. Sagen Sie es uns bei der Buchung.
-- Auf der [Luxus-Safari](/de/luxus-safari) ist es Ihre Wahl am zweiten Tag, und es ist inklusive.
 
 ## Zum Sanje-Wasserfall wandern
 
@@ -25,7 +24,7 @@ Die Udzungwa-Berge liegen etwa eine Stunde Fahrt vom Camp entfernt. Mikumi ist o
 
 Die Wanderung zum Sanje-Wasserfall dauert hin und zurück etwa fünf Stunden, mit einem Parkranger. Sie ist stellenweise steil, und in den Becken unter dem Wasserfall kann man schwimmen. Unterwegs sehen Sie vielleicht Rote Stummelaffen.
 
-Sie ist der dritte Tag unserer 4-Tage-Safari, die US$619 pro Person bei zwei Personen kostet. Wenn Sie bei Ihrer Kondition unsicher sind, lesen Sie zuerst [unseren Ratgeber zur Wanderung](/de/blog/udzungwa-berge-und-sanje-wasserfall).
+Sie ist der dritte Tag unserer 4-Tage-Safari, die US$770 pro Person bei zwei Personen kostet. Wenn Sie bei Ihrer Kondition unsicher sind, lesen Sie zuerst [unseren Ratgeber zur Wanderung](/de/blog/udzungwa-berge-und-sanje-wasserfall).
 
 ## An den Hippo-Pools stehen
 

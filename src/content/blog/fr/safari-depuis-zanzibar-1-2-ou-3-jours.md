@@ -34,7 +34,7 @@ Ce que vous perdez, c’est le bon moment de la journée. Les animaux sont le pl
 
 L’itinéraire avec une nuit passe par la mer et le rail : le ferry de 07 h 00 pour Dar es Salaam, le train SGR jusqu’à Morogoro (1 h 30) et 2 heures de route. Vous êtes dans le parc en milieu d’après-midi pour une sortie qui se prolonge jusqu’à l’heure dorée, puis vous dînez au camp face aux monts Mikumi et vous dormez dans une tente de luxe avec salle de bain privée. Le lendemain matin, vous êtes de retour dans le parc à l’aube, et dans le train après le déjeuner.
 
-Pour deux personnes, le voyage complet revient à environ 520 à 600 US$ chacune : notre [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) à partir de 394 US$ par personne, plus le ferry, le train et le transfert retour vers la gare. C’est la fourchette de prix de l’excursion d’une journée, mais avec un véhicule privé, deux sorties aux bonnes heures et une nuit dans la brousse.
+Pour deux personnes, le voyage complet revient à environ 520 à 600 US$ chacune : notre [safari de 2 jours à Mikumi](/fr/safaris-mikumi/2-day-mikumi-safari) à partir de 495 US$ par personne, plus le ferry, le train et le transfert retour vers la gare. C’est la fourchette de prix de l’excursion d’une journée, mais avec un véhicule privé, deux sorties aux bonnes heures et une nuit dans la brousse.
 
 Le retour demande un peu d’organisation. Le train de l’après-midi arrive à Dar es Salaam quand le dernier ferry est généralement déjà parti ; la plupart des voyageurs prennent donc un vol du soir pour l’île ou dorment à Dar es Salaam. Les itinéraires sont expliqués dans [De Zanzibar à Mikumi : avion, ferry et train comparés](/fr/blog/de-zanzibar-a-mikumi).
 
@@ -43,8 +43,6 @@ Le retour demande un peu d’organisation. Le train de l’après-midi arrive à
 Le [safari de 3 jours à Mikumi](/fr/safaris-mikumi/3-day-mikumi-safari) coûte 79 US$ de plus par personne que celui de 2 jours. Pour ce prix, vous avez une sortie au coucher du soleil le jour de l’arrivée, une journée entière dans le parc, une dernière sortie sur le chemin du retour et deux nuits au camp.
 
 C’est la journée entière qui fait la différence. Vous pouvez aller jusqu’aux mares aux hippopotames et aux pistes plus éloignées de l’entrée, rester devant un animal au lieu de repartir, et rentrer au camp sans regarder l’heure. Le trajet est le même que pour deux jours : vous avez donc beaucoup plus de parc pour le même voyage.
-
-Si vous voulez tout dans un seul prix, ferry et train compris, il y a aussi le [safari de luxe de 3 jours à Mikumi](/fr/safari-de-luxe) à 776 US$ par personne à partir de deux voyageurs.
 
 ## Lequel réserver ?
 

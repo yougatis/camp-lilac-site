@@ -13,7 +13,7 @@ Dos días y una noche es el mínimo que recomendamos para el Parque Nacional de 
 
 | | 1 día | 2 días, 1 noche | 3 días, 2 noches | 4 días, 3 noches |
 |---|---|---|---|---|
-| Precio por persona, para dos | Desde 214 US$ | Desde 394 US$ | Desde 495 US$ | Desde 619 US$ |
+| Precio por persona, para dos | Desde 320 US$ | Desde 495 US$ | Desde 595 US$ | Desde 770 US$ |
 | Salidas por el parque | Una salida larga en las horas centrales | Una por la tarde y otra al amanecer | Una al atardecer, un día completo y otra por la mañana | Un día completo en Mikumi, más un día en Udzungwa |
 | La mejor luz para la fauna | Se pierde | Sí, dos veces | Sí, tres veces | Sí |
 | Noches en el campamento | Ninguna | Una | Dos | Tres |
@@ -25,13 +25,13 @@ Una excursión de un día desde Morogoro, o desde Dar es Salaam en el primer tre
 
 El punto débil es el horario. Los animales están más activos al amanecer y en la última hora antes de la puesta de sol, y una excursión de un día queda justo en medio. Los leones duermen en las horas de calor, así que la probabilidad de verlos es menor. Desde Dar es Salaam, además, es un día muy largo.
 
-Elija un día si pasa por Morogoro, o si es eso o nada. Nuestro [safari de 1 día en Mikumi](/es/safaris-mikumi/1-day-mikumi-safari) empieza en 214 US$ por persona para dos o más, con los billetes de tren incluidos si viene en el día desde Dar es Salaam.
+Elija un día si pasa por Morogoro, o si es eso o nada. Nuestro [safari de 1 día en Mikumi](/es/safaris-mikumi/1-day-mikumi-safari) empieza en 320 US$ por persona para dos o más, con los billetes de tren incluidos si viene en el día desde Dar es Salaam.
 
 ## Dos días: el mínimo para un safari de verdad
 
 Con una noche tiene las dos salidas que importan: la última hora de la tarde hasta la hora dorada, y el amanecer del día siguiente. Entre una y otra, la cena en el campamento y una noche en una tienda de lujo, con los sonidos de la sabana alrededor.
 
-Desde Dar es Salaam cabe en un fin de semana: salida el sábado por la mañana y regreso el domingo por la tarde. El [safari de 2 días en Mikumi](/es/safaris-mikumi/2-day-mikumi-safari) cuesta desde 394 US$ por persona e incluye los billetes de tren, los traslados, las tasas del parque, un vehículo privado con guía y las comidas.
+Desde Dar es Salaam cabe en un fin de semana: salida el sábado por la mañana y regreso el domingo por la tarde. El [safari de 2 días en Mikumi](/es/safaris-mikumi/2-day-mikumi-safari) cuesta desde 495 US$ por persona e incluye los billetes de tren, los traslados, las tasas del parque, un vehículo privado con guía y las comidas.
 
 ## Tres días: el que recomendamos
 
@@ -66,4 +66,4 @@ Dos: una la tarde del primer día y otra al amanecer del segundo.
 Sí. A cualquier safari se le pueden añadir noches. Díganos qué le gustaría.
 
 **¿Cuánto cuesta en total?**
-Desde 394 US$ por persona por dos días y 495 US$ por tres, para dos personas. Los detalles están en [Cuánto cuesta un safari en Mikumi](/es/blog/cuanto-cuesta-un-safari-en-mikumi), o [escríbanos sus fechas por WhatsApp](https://wa.me/255740036915).
+Desde 495 US$ por persona por dos días y 595 US$ por tres, para dos personas. Los detalles están en [Cuánto cuesta un safari en Mikumi](/es/blog/cuanto-cuesta-un-safari-en-mikumi), o [escríbanos sus fechas por WhatsApp](https://wa.me/255740036915).

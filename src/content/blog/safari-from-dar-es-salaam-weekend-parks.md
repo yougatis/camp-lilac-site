@@ -7,7 +7,7 @@ coverAlt: "The road through Mikumi National Park at sunset"
 tags: ["Dar es Salaam", "planning", "weekend safari"]
 ---
 
-Four parks are close enough to Dar es Salaam for a weekend: Mikumi, Nyerere (Selous), Saadani and Udzungwa. For big animals in two days without a flight, Mikumi is the practical choice: 1.5 hours on the SGR train, 2 hours by road, and a 2-day safari from US$394 per person for two, with the train tickets included. Here is how the four compare, checked in December 2026.
+Four parks are close enough to Dar es Salaam for a weekend: Mikumi, Nyerere (Selous), Saadani and Udzungwa. For big animals in two days without a flight, Mikumi is the practical choice: 1.5 hours on the SGR train, 2 hours by road, and a 2-day safari from US$495 per person for two, with the train tickets included. Here is how the four compare, checked in December 2026.
 
 ## The four parks side by side
 
@@ -24,7 +24,7 @@ Ruaha is a wonderful park, but it is too far for a weekend unless you fly and st
 
 Mikumi is the only big-game park you can reach from Dar es Salaam quickly and without a flight. You leave on a morning SGR train, a driver meets you on the platform in Morogoro, and you are on a game drive the same day. The Mkata floodplain is open grassland, so you find animals fast, which matters when you have two days.
 
-Leave Saturday morning, be back in Dar es Salaam on Sunday evening. Our [2-Day Mikumi Safari](/safaris/2-day-mikumi-safari) costs from US$394 per person for two people. That includes the train tickets both ways, the transfers, the park fees, a private vehicle with a guide, meals, and a night in a luxury tent. A same-day trip by the early train is possible too, from US$214 per person with the train tickets included, though it is a long day.
+Leave Saturday morning, be back in Dar es Salaam on Sunday evening. Our [2-Day Mikumi Safari](/safaris/2-day-mikumi-safari) costs from US$495 per person for two people. That includes the train tickets both ways, the transfers, the park fees, a private vehicle with a guide, meals, and a night in a luxury tent. A same-day trip by the early train is possible too, from US$320 per person with the train tickets included, though it is a long day.
 
 ## Nyerere (Selous): bigger and wilder, but far
 
@@ -54,7 +54,7 @@ Saadani and Mikumi are the closest. Mikumi is the quicker one to reach, thanks t
 Yes, in Mikumi, by the early train. It is a long day, and one night makes a much better trip.
 
 **How much is a weekend safari from Dar es Salaam?**
-In Mikumi, from US$394 per person for two people, with train tickets, transfers, park fees, meals and one night included.
+In Mikumi, from US$495 per person for two people, with train tickets, transfers, park fees, meals and one night included.
 
 **Do I need a 4×4 or a guide?**
 With a package, both are included. Self-drive is possible in Mikumi, but the highway from Dar es Salaam is slow and full of trucks.
